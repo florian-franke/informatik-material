@@ -1,5 +1,6 @@
 window.material = window.material || {};
-window.material[12] = [
+window.material.informatik = window.material.informatik || {};
+window.material.informatik[12] = [
         {
           name: "1 – Unterkapitel 1",
           files: [

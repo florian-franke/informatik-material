@@ -1,5 +1,6 @@
 window.material = window.material || {};
-window.material[10] = [
+window.material.informatik = window.material.informatik || {};
+window.material.informatik[10] = [
   {
     name: "2 – Modellierung und Programmierung Online-IDE",
     files: [

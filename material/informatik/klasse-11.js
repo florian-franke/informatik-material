@@ -1,5 +1,6 @@
 window.material = window.material || {};
-window.material[11] = [
+window.material.informatik = window.material.informatik || {};
+window.material.informatik[11] = [
   {
     name: "1-Codierung",
     files: [
