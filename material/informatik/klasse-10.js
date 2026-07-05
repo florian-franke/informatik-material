@@ -24,29 +24,12 @@ window.material.informatik[10] = [
         ]
       },
       {
-        name: "3 – Beziehungen",
-        files: [
-          { name: "tabellenInstaHub.pdf", path: "inf10/1-Datenbanken/3-Beziehungen/tabellenInstaHub.pdf" }
-        ]
-      },
-      {
         name: "4 – Kreuzprodukt",
         files: [
           { name: "AB-Kreuzprodukt.docx", path: "inf10/1-Datenbanken/4-Kreuzprodukt/AB-Kreuzprodukt.docx" },
-          { name: "AB2-Kreuzprodukt.pdf", path: "inf10/1-Datenbanken/4-Kreuzprodukt/AB2-Kreuzprodukt.pdf" },
-          { name: "AB2_Lsg_SQL.docx", path: "inf10/1-Datenbanken/4-Kreuzprodukt/AB2_Lsg_SQL.docx" },
-          { name: "AB3_Kreuzprodukt.pdf", path: "inf10/1-Datenbanken/4-Kreuzprodukt/AB3_Kreuzprodukt.pdf" },
-          { name: "AB3_Lsg_Kreuzprodukt.pdf", path: "inf10/1-Datenbanken/4-Kreuzprodukt/AB3_Lsg_Kreuzprodukt.pdf" },
           { name: "Kreuzprodukt.pptx", path: "inf10/1-Datenbanken/4-Kreuzprodukt/Kreuzprodukt.pptx" },
           { name: "Mensa-Unplugged.docx", path: "inf10/1-Datenbanken/4-Kreuzprodukt/Mensa-Unplugged.docx" },
           { name: "Skript3-Kreuzprodukt-Verbund.pdf", path: "inf10/1-Datenbanken/4-Kreuzprodukt/Skript3-Kreuzprodukt-Verbund.pdf" }
-        ]
-      },
-      {
-        name: "5 – Verbund",
-        files: [
-          { name: "Mensa-Unplugged.docx", path: "inf10/1-Datenbanken/5-Verbund/Mensa-Unplugged.docx" },
-          { name: "verbundInstaHub_01.docx", path: "inf10/1-Datenbanken/5-Verbund/verbundInstaHub_01.docx" }
         ]
       },
       {
