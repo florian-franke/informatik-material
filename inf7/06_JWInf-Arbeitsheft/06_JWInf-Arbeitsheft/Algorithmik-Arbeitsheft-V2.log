@@ -1,0 +1,3217 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 23.5) (preloaded format=pdflatex 2023.6.25)  18 SEP 2026 03:48
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./Algorithmik-Arbeitsheft-V2.tex
+(Algorithmik-Arbeitsheft-V2.tex
+LaTeX2e <2023-06-01> patch level 1
+L3 programming layer <2023-06-16>
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
+Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/base\size10.clo
+File: size10.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count185
+\c@section=\count186
+\c@subsection=\count187
+\c@subsubsection=\count188
+\c@paragraph=\count189
+\c@subparagraph=\count190
+\c@figure=\count191
+\c@table=\count192
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\bibindent=\dimen140
+)
+(tikz-uml.sty
+Package: tikz-uml 2011/01/26
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.
+sty
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.st
+y
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-common.tex
+\pgfutil@everybye=\toks17
+\pgfutil@tempdima=\dimen141
+\pgfutil@tempdimb=\dimen142
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-latex.def
+\pgfutil@abb=\box51
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.
+code.tex
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
+))
+Package: pgf 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.
+sty
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks18
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen143
+\Gin@req@width=\dimen144
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.
+sty
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s.code.tex
+Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex
+\pgfkeys@pathtoks=\toks19
+\pgfkeys@temptoks=\toks20
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+libraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks21
+))
+\pgf@x=\dimen145
+\pgf@y=\dimen146
+\pgf@xa=\dimen147
+\pgf@ya=\dimen148
+\pgf@xb=\dimen149
+\pgf@yb=\dimen150
+\pgf@xc=\dimen151
+\pgf@yc=\dimen152
+\pgf@xd=\dimen153
+\pgf@yd=\dimen154
+\w@pgf@writea=\write3
+\r@pgf@reada=\read2
+\c@pgf@counta=\count193
+\c@pgf@countb=\count194
+\c@pgf@countc=\count195
+\c@pgf@countd=\count196
+\t@pgf@toka=\toks22
+\t@pgf@tokb=\toks23
+\t@pgf@tokc=\toks24
+\pgf@sys@id@count=\count197
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.c
+fg
+File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-pdftex.def
+File: pgfsys-pdftex.def 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-common-pdf.def
+File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
+)))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+ssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfsyssoftpath@smallbuffer@items=\count198
+\pgfsyssoftpath@bigbuffer@items=\count199
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+sprotocol.code.tex
+File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+Package: xcolor 2022/06/12 v2.14 LaTeX color extensions (UK)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 227.
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1353.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1357.
+Package xcolor Info: Model `RGB' extended on input line 1369.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1371.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1372.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1373.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1374.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1375.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1376.
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+e.code.tex
+Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.
+code.tex)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparse
+r.code.tex
+\pgfmath@dimen=\dimen155
+\pgfmath@count=\count266
+\pgfmath@box=\box52
+\pgfmath@toks=\toks25
+\pgfmath@stack@operand=\toks26
+\pgfmath@stack@operation=\toks27
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.code.tex)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.basic.code.tex)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.trigonometric.code.tex)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.random.code.tex)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.comparison.code.tex)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.base.code.tex)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.round.code.tex)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.misc.code.tex)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.integerarithmetics.code.tex)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.
+code.tex)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat
+.code.tex
+\c@pgfmathroundto@lastzeros=\count267
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.
+tex)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epoints.code.tex
+File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@picminx=\dimen156
+\pgf@picmaxx=\dimen157
+\pgf@picminy=\dimen158
+\pgf@picmaxy=\dimen159
+\pgf@pathminx=\dimen160
+\pgf@pathmaxx=\dimen161
+\pgf@pathminy=\dimen162
+\pgf@pathmaxy=\dimen163
+\pgf@xx=\dimen164
+\pgf@xy=\dimen165
+\pgf@yx=\dimen166
+\pgf@yy=\dimen167
+\pgf@zx=\dimen168
+\pgf@zy=\dimen169
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@path@lastx=\dimen170
+\pgf@path@lasty=\dimen171
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathusage.code.tex
+File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@shorten@end@additional=\dimen172
+\pgf@shorten@start@additional=\dimen173
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+escopes.code.tex
+File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfpic=\box53
+\pgf@hbox=\box54
+\pgf@layerbox@main=\box55
+\pgf@picture@serial@count=\count268
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+egraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgflinewidth=\dimen174
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransformations.code.tex
+File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@pt@x=\dimen175
+\pgf@pt@y=\dimen176
+\pgf@pt@temp=\dimen177
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+equick.code.tex
+File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eobjects.code.tex
+File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+earrows.code.tex
+File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfarrowsep=\dimen178
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eshade.code.tex
+File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@max=\dimen179
+\pgf@sys@shading@range@num=\count269
+\pgf@shadingcount=\count270
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eimage.code.tex
+File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eexternal.code.tex
+File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfexternal@startupbox=\box56
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+elayers.code.tex
+File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransparency.code.tex
+File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epatterns.code.tex
+File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+erdf.code.tex
+File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+shapes.code.tex
+File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfnodeparttextbox=\box57
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+plot.code.tex
+File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-0-65.sty
+Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
+\pgf@nodesepstart=\dimen180
+\pgf@nodesepend=\dimen181
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-1-18.sty
+Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.st
+y
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.s
+ty
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.
+code.tex
+Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
+\pgffor@iter=\dimen182
+\pgffor@skip=\dimen183
+\pgffor@stack=\toks28
+\pgffor@toks=\toks29
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z\tikz.code.tex
+Package: tikz 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@plot@mark@count=\count271
+\pgfplotmarksize=\dimen184
+)
+\tikz@lastx=\dimen185
+\tikz@lasty=\dimen186
+\tikz@lastxsaved=\dimen187
+\tikz@lastysaved=\dimen188
+\tikz@lastmovetox=\dimen189
+\tikz@lastmovetoy=\dimen190
+\tikzleveldistance=\dimen191
+\tikzsiblingdistance=\dimen192
+\tikz@figbox=\box58
+\tikz@figbox@bg=\box59
+\tikz@tempbox=\box60
+\tikz@tempbox@bg=\box61
+\tikztreelevel=\count272
+\tikznumberofchildren=\count273
+\tikznumberofcurrentchild=\count274
+\tikz@fig@count=\count275
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+matrix.code.tex
+File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfmatrixcurrentrow=\count276
+\pgfmatrixcurrentcolumn=\count277
+\pgf@matrix@numberofcolumns=\count278
+)
+\tikz@expandcount=\count279
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/xstring\xstring.sty
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/xstring\xstring.tex
+\integerpart=\count280
+\decimalpart=\count281
+)
+Package: xstring 2023/01/14 v1.85 String manipulations (CT)
+) (C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty
+Package: calc 2017/05/25 v4.3 Infix arithmetic (KKT,FJ)
+\calc@Acount=\count282
+\calc@Bcount=\count283
+\calc@Adimen=\dimen193
+\calc@Bdimen=\dimen194
+\calc@Askip=\skip50
+\calc@Bskip=\skip51
+LaTeX Info: Redefining \setlength on input line 80.
+LaTeX Info: Redefining \addtolength on input line 81.
+\calc@Ccount=\count284
+\calc@Cskip=\skip52
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/pgfopts\pgfopts.sty
+Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
+\pgfopts@list@add@a@toks=\toks30
+\pgfopts@list@add@b@toks=\toks31
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@layerbox@background=\box62
+\pgf@layerboxsaved@background=\box63
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryarrows.code.tex
+File: tikzlibraryarrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryarrows.code.tex
+File: pgflibraryarrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\arrowsize=\dimen195
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.code.tex
+File: tikzlibraryshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.misc.code.tex
+File: tikzlibraryshapes.misc.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.misc.code.tex
+File: pgflibraryshapes.misc.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.symbols.code.tex
+File: tikzlibraryshapes.symbols.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.symbols.code.tex
+File: pgflibraryshapes.symbols.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.arrows.code.tex
+File: tikzlibraryshapes.arrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.arrows.code.tex
+File: pgflibraryshapes.arrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.callouts.code.tex
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.callouts.code.tex))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.multipart.code.tex
+File: tikzlibraryshapes.multipart.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.multipart.code.tex
+File: pgflibraryshapes.multipart.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfnodepartlowerbox=\box64
+\pgfnodeparttwobox=\box65
+\pgfnodepartthreebox=\box66
+\pgfnodepartfourbox=\box67
+\pgfnodeparttwentybox=\box68
+\pgfnodepartnineteenbox=\box69
+\pgfnodeparteighteenbox=\box70
+\pgfnodepartseventeenbox=\box71
+\pgfnodepartsixteenbox=\box72
+\pgfnodepartfifteenbox=\box73
+\pgfnodepartfourteenbox=\box74
+\pgfnodepartthirteenbox=\box75
+\pgfnodeparttwelvebox=\box76
+\pgfnodepartelevenbox=\box77
+\pgfnodeparttenbox=\box78
+\pgfnodepartninebox=\box79
+\pgfnodeparteightbox=\box80
+\pgfnodepartsevenbox=\box81
+\pgfnodepartsixbox=\box82
+\pgfnodepartfivebox=\box83
+)))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshadows.code.tex
+File: tikzlibraryshadows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryfadings.code.tex
+File: tikzlibraryfadings.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryfadings.code.tex
+File: pgflibraryfadings.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarydecorations.markings.code.tex
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarydecorations.code.tex
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+decorations.code.tex
+\pgfdecoratedcompleteddistance=\dimen196
+\pgfdecoratedremainingdistance=\dimen197
+\pgfdecoratedinputsegmentcompleteddistance=\dimen198
+\pgfdecoratedinputsegmentremainingdistance=\dimen199
+\pgf@decorate@distancetomove=\dimen256
+\pgf@decorate@repeatstate=\count285
+\pgfdecorationsegmentamplitude=\dimen257
+\pgfdecorationsegmentlength=\dimen258
+)
+\tikz@lib@dec@box=\box84
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorat
+ions\pgflibrarydecorations.markings.code.tex))
+\c@tikzumlPackageLayers=\count286
+\pgf@layerbox@package0=\box85
+\pgf@layerboxsaved@package0=\box86
+\pgf@layerbox@package1=\box87
+\pgf@layerboxsaved@package1=\box88
+\pgf@layerbox@package2=\box89
+\pgf@layerboxsaved@package2=\box90
+\pgf@layerbox@package3=\box91
+\pgf@layerboxsaved@package3=\box92
+\c@tikzumlFragmentLayers=\count287
+\pgf@layerbox@fragment0=\box93
+\pgf@layerboxsaved@fragment0=\box94
+\pgf@layerbox@fragment1=\box95
+\pgf@layerboxsaved@fragment1=\box96
+\pgf@layerbox@fragment2=\box97
+\pgf@layerboxsaved@fragment2=\box98
+\pgf@layerbox@fragment3=\box99
+\pgf@layerboxsaved@fragment3=\box100
+\c@tikzumlStateLayers=\count288
+\pgf@layerbox@state0=\box101
+\pgf@layerboxsaved@state0=\box102
+\pgf@layerbox@state1=\box103
+\pgf@layerboxsaved@state1=\box104
+\pgf@layerbox@state2=\box105
+\pgf@layerboxsaved@state2=\box106
+\pgf@layerbox@state3=\box107
+\pgf@layerboxsaved@state3=\box108
+\c@tikzumlComponentLayers=\count289
+\pgf@layerbox@component0=\box109
+\pgf@layerboxsaved@component0=\box110
+\pgf@layerbox@component1=\box111
+\pgf@layerboxsaved@component1=\box112
+\pgf@layerbox@component2=\box113
+\pgf@layerboxsaved@component2=\box114
+\pgf@layerbox@component3=\box115
+\pgf@layerboxsaved@component3=\box116
+\pgf@layerbox@lifelines=\box117
+\pgf@layerboxsaved@lifelines=\box118
+\pgf@layerbox@activity=\box119
+\pgf@layerboxsaved@activity=\box120
+\pgf@layerbox@connections=\box121
+\pgf@layerboxsaved@connections=\box122
+\c@tikzumlPackageClassNum=\count290
+\c@tikzumlPackageSubPackageNum=\count291
+\c@tikzumlRelationNum=\count292
+\c@tikzumlNoteNum=\count293
+\c@pos=\count294
+\c@posT=\count295
+\c@posStereo=\count296
+\c@tikzumlPackageLevel=\count297
+\tikzumlNestingSymbolSize=\dimen259
+\c@tikzumlSystemUseCaseNum=\count298
+\c@tikzumlSystemLevel=\count299
+\c@tikzumlUseCaseNum=\count300
+\c@tikzumlActorNum=\count301
+\c@tikzumlStateJoinNum=\count302
+\c@tikzumlStateDecisionNum=\count303
+\c@tikzumlStateInitialNum=\count304
+\c@tikzumlStateFinalNum=\count305
+\c@tikzumlStateEnterNum=\count306
+\c@tikzumlStateExitNum=\count307
+\c@tikzumlStateEndNum=\count308
+\c@tikzumlStateHistoryNum=\count309
+\c@tikzumlStateDeepHistoryNum=\count310
+\c@tikzumlStateLevel=\count311
+\c@tikzumlStateSubStateNum=\count312
+\c@tikzumlStateText=\count313
+\c@tikzumlObjectNum=\count314
+\c@tikzumlCallLevel=\count315
+\c@tikzumlCallNum=\count316
+\c@tikzumlFragmentLevel=\count317
+\c@tikzumlFragmentLevelNum=\count318
+\c@tikzumlFragmentNum=\count319
+\c@tikzumlFragmentPartNum=\count320
+\c@tikzumlCallStartFragmentNum=\count321
+\c@tikzumlCallEndFragmentNum=\count322
+\c@tikzumlSDNodeNum=\count323
+\tikzumlCall@xa=\skip53
+\tikzumlCall@xb=\skip54
+\c@tikzumlComponentLevel=\count324
+\c@tikzumlComponentSubComponentNum=\count325
+\c@tikzumlConnectorNum=\count326
+\tikzuml@AC@xa=\skip55
+\tikzuml@AC@ya=\skip56
+\tikzuml@AC@xb=\skip57
+\tikzuml@AC@yb=\skip58
+\tikzuml@AC@xi=\skip59
+\tikzuml@AC@yi=\skip60
+\tikzuml@AC@xic=\skip61
+\tikzuml@AC@yic=\skip62
+\tikzuml@AC@xio=\skip63
+\tikzuml@AC@yio=\skip64
+\tikzuml@AC@AB=\skip65
+\tikzuml@AC@lambda=\skip66
+\tikzuml@AC@xtrc=\skip67
+\tikzuml@AC@ytrc=\skip68
+\tikzuml@AC@xtlc=\skip69
+\tikzuml@AC@ytlc=\skip70
+\tikzuml@AC@xblc=\skip71
+\tikzuml@AC@yblc=\skip72
+\tikzuml@AC@xbrc=\skip73
+\tikzuml@AC@ybrc=\skip74
+\tikzuml@AC@middleArm=\skip75
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2021/02/14 v1.3d Input encoding file
+\inpenc@prehook=\toks32
+\inpenc@posthook=\toks33
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/ucs\utf8x.def
+File: utf8x.def 2023/11/09 UCS: Input encoding UTF-8
+
+
+Package ucs Info: utf8x disabled, assuming standard utf8 processing
+(ucs)             load ucs package to force utf8x processing.
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/base\utf8.def
+File: utf8.def 2022/06/07 v1.3c UTF-8 support
+Now handling font encoding OML ...
+... no UTF-8 mapping file for font encoding OML
+Now handling font encoding OMS ...
+... processing UTF-8 mapping file for font encoding OMS
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/base\omsenc.dfu
+File: omsenc.dfu 2022/06/07 v1.3c UTF-8 support
+   defining Unicode char U+00A7 (decimal 167)
+   defining Unicode char U+00B6 (decimal 182)
+   defining Unicode char U+00B7 (decimal 183)
+   defining Unicode char U+2020 (decimal 8224)
+   defining Unicode char U+2021 (decimal 8225)
+   defining Unicode char U+2022 (decimal 8226)
+)
+Now handling font encoding OT1 ...
+... processing UTF-8 mapping file for font encoding OT1
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/base\ot1enc.dfu
+File: ot1enc.dfu 2022/06/07 v1.3c UTF-8 support
+   defining Unicode char U+00A0 (decimal 160)
+   defining Unicode char U+00A1 (decimal 161)
+   defining Unicode char U+00A3 (decimal 163)
+   defining Unicode char U+00AD (decimal 173)
+   defining Unicode char U+00B8 (decimal 184)
+   defining Unicode char U+00BF (decimal 191)
+   defining Unicode char U+00C5 (decimal 197)
+   defining Unicode char U+00C6 (decimal 198)
+   defining Unicode char U+00D8 (decimal 216)
+   defining Unicode char U+00DF (decimal 223)
+   defining Unicode char U+00E6 (decimal 230)
+   defining Unicode char U+00EC (decimal 236)
+   defining Unicode char U+00ED (decimal 237)
+   defining Unicode char U+00EE (decimal 238)
+   defining Unicode char U+00EF (decimal 239)
+   defining Unicode char U+00F8 (decimal 248)
+   defining Unicode char U+0131 (decimal 305)
+   defining Unicode char U+0141 (decimal 321)
+   defining Unicode char U+0142 (decimal 322)
+   defining Unicode char U+0152 (decimal 338)
+   defining Unicode char U+0153 (decimal 339)
+   defining Unicode char U+0174 (decimal 372)
+   defining Unicode char U+0175 (decimal 373)
+   defining Unicode char U+0176 (decimal 374)
+   defining Unicode char U+0177 (decimal 375)
+   defining Unicode char U+0218 (decimal 536)
+   defining Unicode char U+0219 (decimal 537)
+   defining Unicode char U+021A (decimal 538)
+   defining Unicode char U+021B (decimal 539)
+   defining Unicode char U+0237 (decimal 567)
+   defining Unicode char U+2013 (decimal 8211)
+   defining Unicode char U+2014 (decimal 8212)
+   defining Unicode char U+2018 (decimal 8216)
+   defining Unicode char U+2019 (decimal 8217)
+   defining Unicode char U+201C (decimal 8220)
+   defining Unicode char U+201D (decimal 8221)
+   defining Unicode char U+FB00 (decimal 64256)
+   defining Unicode char U+FB01 (decimal 64257)
+   defining Unicode char U+FB02 (decimal 64258)
+   defining Unicode char U+FB03 (decimal 64259)
+   defining Unicode char U+FB04 (decimal 64260)
+   defining Unicode char U+FB05 (decimal 64261)
+   defining Unicode char U+FB06 (decimal 64262)
+)
+Now handling font encoding T1 ...
+... processing UTF-8 mapping file for font encoding T1
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/base\t1enc.dfu
+File: t1enc.dfu 2022/06/07 v1.3c UTF-8 support
+   defining Unicode char U+00A0 (decimal 160)
+   defining Unicode char U+00A1 (decimal 161)
+   defining Unicode char U+00A3 (decimal 163)
+   defining Unicode char U+00AB (decimal 171)
+   defining Unicode char U+00AD (decimal 173)
+   defining Unicode char U+00BB (decimal 187)
+   defining Unicode char U+00BF (decimal 191)
+   defining Unicode char U+00C0 (decimal 192)
+   defining Unicode char U+00C1 (decimal 193)
+   defining Unicode char U+00C2 (decimal 194)
+   defining Unicode char U+00C3 (decimal 195)
+   defining Unicode char U+00C4 (decimal 196)
+   defining Unicode char U+00C5 (decimal 197)
+   defining Unicode char U+00C6 (decimal 198)
+   defining Unicode char U+00C7 (decimal 199)
+   defining Unicode char U+00C8 (decimal 200)
+   defining Unicode char U+00C9 (decimal 201)
+   defining Unicode char U+00CA (decimal 202)
+   defining Unicode char U+00CB (decimal 203)
+   defining Unicode char U+00CC (decimal 204)
+   defining Unicode char U+00CD (decimal 205)
+   defining Unicode char U+00CE (decimal 206)
+   defining Unicode char U+00CF (decimal 207)
+   defining Unicode char U+00D0 (decimal 208)
+   defining Unicode char U+00D1 (decimal 209)
+   defining Unicode char U+00D2 (decimal 210)
+   defining Unicode char U+00D3 (decimal 211)
+   defining Unicode char U+00D4 (decimal 212)
+   defining Unicode char U+00D5 (decimal 213)
+   defining Unicode char U+00D6 (decimal 214)
+   defining Unicode char U+00D8 (decimal 216)
+   defining Unicode char U+00D9 (decimal 217)
+   defining Unicode char U+00DA (decimal 218)
+   defining Unicode char U+00DB (decimal 219)
+   defining Unicode char U+00DC (decimal 220)
+   defining Unicode char U+00DD (decimal 221)
+   defining Unicode char U+00DE (decimal 222)
+   defining Unicode char U+00DF (decimal 223)
+   defining Unicode char U+00E0 (decimal 224)
+   defining Unicode char U+00E1 (decimal 225)
+   defining Unicode char U+00E2 (decimal 226)
+   defining Unicode char U+00E3 (decimal 227)
+   defining Unicode char U+00E4 (decimal 228)
+   defining Unicode char U+00E5 (decimal 229)
+   defining Unicode char U+00E6 (decimal 230)
+   defining Unicode char U+00E7 (decimal 231)
+   defining Unicode char U+00E8 (decimal 232)
+   defining Unicode char U+00E9 (decimal 233)
+   defining Unicode char U+00EA (decimal 234)
+   defining Unicode char U+00EB (decimal 235)
+   defining Unicode char U+00EC (decimal 236)
+   defining Unicode char U+00ED (decimal 237)
+   defining Unicode char U+00EE (decimal 238)
+   defining Unicode char U+00EF (decimal 239)
+   defining Unicode char U+00F0 (decimal 240)
+   defining Unicode char U+00F1 (decimal 241)
+   defining Unicode char U+00F2 (decimal 242)
+   defining Unicode char U+00F3 (decimal 243)
+   defining Unicode char U+00F4 (decimal 244)
+   defining Unicode char U+00F5 (decimal 245)
+   defining Unicode char U+00F6 (decimal 246)
+   defining Unicode char U+00F8 (decimal 248)
+   defining Unicode char U+00F9 (decimal 249)
+   defining Unicode char U+00FA (decimal 250)
+   defining Unicode char U+00FB (decimal 251)
+   defining Unicode char U+00FC (decimal 252)
+   defining Unicode char U+00FD (decimal 253)
+   defining Unicode char U+00FE (decimal 254)
+   defining Unicode char U+00FF (decimal 255)
+   defining Unicode char U+0100 (decimal 256)
+   defining Unicode char U+0101 (decimal 257)
+   defining Unicode char U+0102 (decimal 258)
+   defining Unicode char U+0103 (decimal 259)
+   defining Unicode char U+0104 (decimal 260)
+   defining Unicode char U+0105 (decimal 261)
+   defining Unicode char U+0106 (decimal 262)
+   defining Unicode char U+0107 (decimal 263)
+   defining Unicode char U+0108 (decimal 264)
+   defining Unicode char U+0109 (decimal 265)
+   defining Unicode char U+010A (decimal 266)
+   defining Unicode char U+010B (decimal 267)
+   defining Unicode char U+010C (decimal 268)
+   defining Unicode char U+010D (decimal 269)
+   defining Unicode char U+010E (decimal 270)
+   defining Unicode char U+010F (decimal 271)
+   defining Unicode char U+0110 (decimal 272)
+   defining Unicode char U+0111 (decimal 273)
+   defining Unicode char U+0112 (decimal 274)
+   defining Unicode char U+0113 (decimal 275)
+   defining Unicode char U+0114 (decimal 276)
+   defining Unicode char U+0115 (decimal 277)
+   defining Unicode char U+0116 (decimal 278)
+   defining Unicode char U+0117 (decimal 279)
+   defining Unicode char U+0118 (decimal 280)
+   defining Unicode char U+0119 (decimal 281)
+   defining Unicode char U+011A (decimal 282)
+   defining Unicode char U+011B (decimal 283)
+   defining Unicode char U+011C (decimal 284)
+   defining Unicode char U+011D (decimal 285)
+   defining Unicode char U+011E (decimal 286)
+   defining Unicode char U+011F (decimal 287)
+   defining Unicode char U+0120 (decimal 288)
+   defining Unicode char U+0121 (decimal 289)
+   defining Unicode char U+0122 (decimal 290)
+   defining Unicode char U+0123 (decimal 291)
+   defining Unicode char U+0124 (decimal 292)
+   defining Unicode char U+0125 (decimal 293)
+   defining Unicode char U+0128 (decimal 296)
+   defining Unicode char U+0129 (decimal 297)
+   defining Unicode char U+012A (decimal 298)
+   defining Unicode char U+012B (decimal 299)
+   defining Unicode char U+012C (decimal 300)
+   defining Unicode char U+012D (decimal 301)
+   defining Unicode char U+012E (decimal 302)
+   defining Unicode char U+012F (decimal 303)
+   defining Unicode char U+0130 (decimal 304)
+   defining Unicode char U+0131 (decimal 305)
+   defining Unicode char U+0132 (decimal 306)
+   defining Unicode char U+0133 (decimal 307)
+   defining Unicode char U+0134 (decimal 308)
+   defining Unicode char U+0135 (decimal 309)
+   defining Unicode char U+0136 (decimal 310)
+   defining Unicode char U+0137 (decimal 311)
+   defining Unicode char U+0139 (decimal 313)
+   defining Unicode char U+013A (decimal 314)
+   defining Unicode char U+013B (decimal 315)
+   defining Unicode char U+013C (decimal 316)
+   defining Unicode char U+013D (decimal 317)
+   defining Unicode char U+013E (decimal 318)
+   defining Unicode char U+0141 (decimal 321)
+   defining Unicode char U+0142 (decimal 322)
+   defining Unicode char U+0143 (decimal 323)
+   defining Unicode char U+0144 (decimal 324)
+   defining Unicode char U+0145 (decimal 325)
+   defining Unicode char U+0146 (decimal 326)
+   defining Unicode char U+0147 (decimal 327)
+   defining Unicode char U+0148 (decimal 328)
+   defining Unicode char U+014A (decimal 330)
+   defining Unicode char U+014B (decimal 331)
+   defining Unicode char U+014C (decimal 332)
+   defining Unicode char U+014D (decimal 333)
+   defining Unicode char U+014E (decimal 334)
+   defining Unicode char U+014F (decimal 335)
+   defining Unicode char U+0150 (decimal 336)
+   defining Unicode char U+0151 (decimal 337)
+   defining Unicode char U+0152 (decimal 338)
+   defining Unicode char U+0153 (decimal 339)
+   defining Unicode char U+0154 (decimal 340)
+   defining Unicode char U+0155 (decimal 341)
+   defining Unicode char U+0156 (decimal 342)
+   defining Unicode char U+0157 (decimal 343)
+   defining Unicode char U+0158 (decimal 344)
+   defining Unicode char U+0159 (decimal 345)
+   defining Unicode char U+015A (decimal 346)
+   defining Unicode char U+015B (decimal 347)
+   defining Unicode char U+015C (decimal 348)
+   defining Unicode char U+015D (decimal 349)
+   defining Unicode char U+015E (decimal 350)
+   defining Unicode char U+015F (decimal 351)
+   defining Unicode char U+0160 (decimal 352)
+   defining Unicode char U+0161 (decimal 353)
+   defining Unicode char U+0162 (decimal 354)
+   defining Unicode char U+0163 (decimal 355)
+   defining Unicode char U+0164 (decimal 356)
+   defining Unicode char U+0165 (decimal 357)
+   defining Unicode char U+0168 (decimal 360)
+   defining Unicode char U+0169 (decimal 361)
+   defining Unicode char U+016A (decimal 362)
+   defining Unicode char U+016B (decimal 363)
+   defining Unicode char U+016C (decimal 364)
+   defining Unicode char U+016D (decimal 365)
+   defining Unicode char U+016E (decimal 366)
+   defining Unicode char U+016F (decimal 367)
+   defining Unicode char U+0170 (decimal 368)
+   defining Unicode char U+0171 (decimal 369)
+   defining Unicode char U+0172 (decimal 370)
+   defining Unicode char U+0173 (decimal 371)
+   defining Unicode char U+0174 (decimal 372)
+   defining Unicode char U+0175 (decimal 373)
+   defining Unicode char U+0176 (decimal 374)
+   defining Unicode char U+0177 (decimal 375)
+   defining Unicode char U+0178 (decimal 376)
+   defining Unicode char U+0179 (decimal 377)
+   defining Unicode char U+017A (decimal 378)
+   defining Unicode char U+017B (decimal 379)
+   defining Unicode char U+017C (decimal 380)
+   defining Unicode char U+017D (decimal 381)
+   defining Unicode char U+017E (decimal 382)
+   defining Unicode char U+01C4 (decimal 452)
+   defining Unicode char U+01C5 (decimal 453)
+   defining Unicode char U+01C6 (decimal 454)
+   defining Unicode char U+01C7 (decimal 455)
+   defining Unicode char U+01C8 (decimal 456)
+   defining Unicode char U+01C9 (decimal 457)
+   defining Unicode char U+01CA (decimal 458)
+   defining Unicode char U+01CB (decimal 459)
+   defining Unicode char U+01CC (decimal 460)
+   defining Unicode char U+01CD (decimal 461)
+   defining Unicode char U+01CE (decimal 462)
+   defining Unicode char U+01CF (decimal 463)
+   defining Unicode char U+01D0 (decimal 464)
+   defining Unicode char U+01D1 (decimal 465)
+   defining Unicode char U+01D2 (decimal 466)
+   defining Unicode char U+01D3 (decimal 467)
+   defining Unicode char U+01D4 (decimal 468)
+   defining Unicode char U+01E2 (decimal 482)
+   defining Unicode char U+01E3 (decimal 483)
+   defining Unicode char U+01E6 (decimal 486)
+   defining Unicode char U+01E7 (decimal 487)
+   defining Unicode char U+01E8 (decimal 488)
+   defining Unicode char U+01E9 (decimal 489)
+   defining Unicode char U+01EA (decimal 490)
+   defining Unicode char U+01EB (decimal 491)
+   defining Unicode char U+01F0 (decimal 496)
+   defining Unicode char U+01F4 (decimal 500)
+   defining Unicode char U+01F5 (decimal 501)
+   defining Unicode char U+0218 (decimal 536)
+   defining Unicode char U+0219 (decimal 537)
+   defining Unicode char U+021A (decimal 538)
+   defining Unicode char U+021B (decimal 539)
+   defining Unicode char U+0232 (decimal 562)
+   defining Unicode char U+0233 (decimal 563)
+   defining Unicode char U+0237 (decimal 567)
+   defining Unicode char U+02D9 (decimal 729)
+   defining Unicode char U+02DB (decimal 731)
+   defining Unicode char U+1E02 (decimal 7682)
+   defining Unicode char U+1E03 (decimal 7683)
+   defining Unicode char U+1E0D (decimal 7693)
+   defining Unicode char U+1E1E (decimal 7710)
+   defining Unicode char U+1E1F (decimal 7711)
+   defining Unicode char U+1E25 (decimal 7717)
+   defining Unicode char U+1E30 (decimal 7728)
+   defining Unicode char U+1E31 (decimal 7729)
+   defining Unicode char U+1E37 (decimal 7735)
+   defining Unicode char U+1E8E (decimal 7822)
+   defining Unicode char U+1E8F (decimal 7823)
+   defining Unicode char U+1E43 (decimal 7747)
+   defining Unicode char U+1E45 (decimal 7749)
+   defining Unicode char U+1E47 (decimal 7751)
+   defining Unicode char U+1E5B (decimal 7771)
+   defining Unicode char U+1E63 (decimal 7779)
+   defining Unicode char U+1E6D (decimal 7789)
+   defining Unicode char U+1E90 (decimal 7824)
+   defining Unicode char U+1E91 (decimal 7825)
+   defining Unicode char U+1E9E (decimal 7838)
+   defining Unicode char U+1EF2 (decimal 7922)
+   defining Unicode char U+1EF3 (decimal 7923)
+   defining Unicode char U+200C (decimal 8204)
+   defining Unicode char U+2010 (decimal 8208)
+   defining Unicode char U+2011 (decimal 8209)
+   defining Unicode char U+2012 (decimal 8210)
+   defining Unicode char U+2013 (decimal 8211)
+   defining Unicode char U+2014 (decimal 8212)
+   defining Unicode char U+2015 (decimal 8213)
+   defining Unicode char U+2018 (decimal 8216)
+   defining Unicode char U+2019 (decimal 8217)
+   defining Unicode char U+201A (decimal 8218)
+   defining Unicode char U+201C (decimal 8220)
+   defining Unicode char U+201D (decimal 8221)
+   defining Unicode char U+201E (decimal 8222)
+   defining Unicode char U+2030 (decimal 8240)
+   defining Unicode char U+2031 (decimal 8241)
+   defining Unicode char U+2039 (decimal 8249)
+   defining Unicode char U+203A (decimal 8250)
+   defining Unicode char U+2423 (decimal 9251)
+   defining Unicode char U+1E20 (decimal 7712)
+   defining Unicode char U+1E21 (decimal 7713)
+   defining Unicode char U+FB00 (decimal 64256)
+   defining Unicode char U+FB01 (decimal 64257)
+   defining Unicode char U+FB02 (decimal 64258)
+   defining Unicode char U+FB03 (decimal 64259)
+   defining Unicode char U+FB04 (decimal 64260)
+   defining Unicode char U+FB05 (decimal 64261)
+   defining Unicode char U+FB06 (decimal 64262)
+)
+Now handling font encoding TS1 ...
+... processing UTF-8 mapping file for font encoding TS1
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/base\ts1enc.dfu
+File: ts1enc.dfu 2022/06/07 v1.3c UTF-8 support
+   defining Unicode char U+00A2 (decimal 162)
+   defining Unicode char U+00A3 (decimal 163)
+   defining Unicode char U+00A4 (decimal 164)
+   defining Unicode char U+00A5 (decimal 165)
+   defining Unicode char U+00A6 (decimal 166)
+   defining Unicode char U+00A7 (decimal 167)
+   defining Unicode char U+00A8 (decimal 168)
+   defining Unicode char U+00A9 (decimal 169)
+   defining Unicode char U+00AA (decimal 170)
+   defining Unicode char U+00AC (decimal 172)
+   defining Unicode char U+00AE (decimal 174)
+   defining Unicode char U+00AF (decimal 175)
+   defining Unicode char U+00B0 (decimal 176)
+   defining Unicode char U+00B1 (decimal 177)
+   defining Unicode char U+00B2 (decimal 178)
+   defining Unicode char U+00B3 (decimal 179)
+   defining Unicode char U+00B4 (decimal 180)
+   defining Unicode char U+00B5 (decimal 181)
+   defining Unicode char U+00B6 (decimal 182)
+   defining Unicode char U+00B7 (decimal 183)
+   defining Unicode char U+00B9 (decimal 185)
+   defining Unicode char U+00BA (decimal 186)
+   defining Unicode char U+00BC (decimal 188)
+   defining Unicode char U+00BD (decimal 189)
+   defining Unicode char U+00BE (decimal 190)
+   defining Unicode char U+00D7 (decimal 215)
+   defining Unicode char U+00F7 (decimal 247)
+   defining Unicode char U+0192 (decimal 402)
+   defining Unicode char U+02C7 (decimal 711)
+   defining Unicode char U+02D8 (decimal 728)
+   defining Unicode char U+02DD (decimal 733)
+   defining Unicode char U+0E3F (decimal 3647)
+   defining Unicode char U+2016 (decimal 8214)
+   defining Unicode char U+2020 (decimal 8224)
+   defining Unicode char U+2021 (decimal 8225)
+   defining Unicode char U+2022 (decimal 8226)
+   defining Unicode char U+2030 (decimal 8240)
+   defining Unicode char U+2031 (decimal 8241)
+   defining Unicode char U+203B (decimal 8251)
+   defining Unicode char U+203D (decimal 8253)
+   defining Unicode char U+2044 (decimal 8260)
+   defining Unicode char U+204E (decimal 8270)
+   defining Unicode char U+2052 (decimal 8274)
+   defining Unicode char U+20A1 (decimal 8353)
+   defining Unicode char U+20A4 (decimal 8356)
+   defining Unicode char U+20A6 (decimal 8358)
+   defining Unicode char U+20A9 (decimal 8361)
+   defining Unicode char U+20AB (decimal 8363)
+   defining Unicode char U+20AC (decimal 8364)
+   defining Unicode char U+20B1 (decimal 8369)
+   defining Unicode char U+2103 (decimal 8451)
+   defining Unicode char U+2116 (decimal 8470)
+   defining Unicode char U+2117 (decimal 8471)
+   defining Unicode char U+211E (decimal 8478)
+   defining Unicode char U+2120 (decimal 8480)
+   defining Unicode char U+2122 (decimal 8482)
+   defining Unicode char U+2126 (decimal 8486)
+   defining Unicode char U+2127 (decimal 8487)
+   defining Unicode char U+212E (decimal 8494)
+   defining Unicode char U+2190 (decimal 8592)
+   defining Unicode char U+2191 (decimal 8593)
+   defining Unicode char U+2192 (decimal 8594)
+   defining Unicode char U+2193 (decimal 8595)
+   defining Unicode char U+2329 (decimal 9001)
+   defining Unicode char U+3008 (decimal 12296)
+   defining Unicode char U+232A (decimal 9002)
+   defining Unicode char U+3009 (decimal 12297)
+   defining Unicode char U+2422 (decimal 9250)
+   defining Unicode char U+25E6 (decimal 9702)
+   defining Unicode char U+25EF (decimal 9711)
+   defining Unicode char U+266A (decimal 9834)
+   defining Unicode char U+27E8 (decimal 10216)
+   defining Unicode char U+27E9 (decimal 10217)
+   defining Unicode char U+FEFF (decimal 65279)
+)
+Now handling font encoding OMX ...
+... no UTF-8 mapping file for font encoding OMX
+Now handling font encoding U ...
+... no UTF-8 mapping file for font encoding U
+   defining Unicode char U+00A9 (decimal 169)
+   defining Unicode char U+00AA (decimal 170)
+   defining Unicode char U+00AE (decimal 174)
+   defining Unicode char U+00BA (decimal 186)
+   defining Unicode char U+02C6 (decimal 710)
+   defining Unicode char U+02DC (decimal 732)
+   defining Unicode char U+200C (decimal 8204)
+   defining Unicode char U+2026 (decimal 8230)
+   defining Unicode char U+2122 (decimal 8482)
+   defining Unicode char U+2423 (decimal 9251)
+   defining Unicode char U+FEFF (decimal 65279)
+)))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+Package: babel 2023/05/11 v3.89 The Babel package
+\babel@savecnt=\count327
+\U@D=\dimen260
+\l@unhyphenated=\language79
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
+\bbl@readstream=\read3
+\bbl@dirlevel=\count328
+
+*************************************
+* Local config file bblopts.cfg used
+*
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg
+File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of
+ babel
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/babel-german\ngerman.ld
+f
+Language: ngerman 2021/02/27 v2.13 German support for babel (post-1996 orthogra
+phy)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/babel-german\ngermanb.l
+df
+Language: ngermanb 2021/02/27 v2.13 German support for babel (post-1996 orthogr
+aphy)
+Package babel Info: Making " an active character on input line 122.
+)))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/de\babel
+-ngerman.tex
+Package babel Info: Importing font and identification data for ngerman
+(babel)             from babel-de.ini. Reported on input line 11.
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2023/05/13 v2.17o AMS math features
+\@mathmargin=\skip76
+
+For additional information on amsmath, use the `?' option.
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks34
+\ex@=\dimen261
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen262
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count329
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count330
+\leftroot@=\count331
+LaTeX Info: Redefining \overline on input line 399.
+LaTeX Info: Redefining \colon on input line 410.
+\classnum@=\count332
+\DOTSCASE@=\count333
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
+\Mathstrutbox@=\box123
+\strutbox@=\box124
+LaTeX Info: Redefining \big on input line 722.
+LaTeX Info: Redefining \Big on input line 723.
+LaTeX Info: Redefining \bigg on input line 724.
+LaTeX Info: Redefining \Bigg on input line 725.
+\big@size=\dimen263
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count334
+LaTeX Info: Redefining \bmod on input line 905.
+LaTeX Info: Redefining \pmod on input line 910.
+LaTeX Info: Redefining \smash on input line 940.
+LaTeX Info: Redefining \relbar on input line 970.
+LaTeX Info: Redefining \Relbar on input line 971.
+\c@MaxMatrixCols=\count335
+\dotsspace@=\muskip16
+\c@parentequation=\count336
+\dspbrk@lvl=\count337
+\tag@help=\toks35
+\row@=\count338
+\column@=\count339
+\maxfields@=\count340
+\andhelp@=\toks36
+\eqnshift@=\dimen264
+\alignsep@=\dimen265
+\tagshift@=\dimen266
+\tagwidth@=\dimen267
+\totwidth@=\dimen268
+\lineht@=\dimen269
+\@envbody=\toks37
+\multlinegap=\skip77
+\multlinetaggap=\skip78
+\mathdisplay@stack=\toks38
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcolorbox.sty
+Package: tcolorbox 2023/06/19 version 6.0.4 text color boxes
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tools\verbatim.sty
+Package: verbatim 2022-07-02 v1.5u LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks39
+\verbatim@line=\toks40
+\verbatim@in@stream=\read4
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/environ\environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/trimspaces\trimspaces.s
+ty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count341
+)
+\tcb@titlebox=\box125
+\tcb@upperbox=\box126
+\tcb@lowerbox=\box127
+\tcb@phantombox=\box128
+\c@tcbbreakpart=\count342
+\c@tcblayer=\count343
+\c@tcolorbox@number=\count344
+\tcb@temp=\box129
+\tcb@temp=\box130
+\tcb@temp=\box131
+\tcb@temp=\box132
+) (C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/graphics\rotating.sty
+Package: rotating 2016/08/11 v2.16d rotated objects in LaTeX
+\c@r@tfl@t=\count345
+\rotFPtop=\skip79
+\rotFPbot=\skip80
+\rot@float@box=\box133
+\rot@mess@toks=\toks41
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide\tkz-euclide
+.sty
+2026/01/25 5.13c tkz-euclide.sty
+Package: tkz-euclide  2026/01/25 5.13c for pure Euclidean Geometry 
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryangles.code.tex
+File: tikzlibraryangles.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfarrowinset=\dimen270
+\pgfarrowlength=\dimen271
+\pgfarrowwidth=\dimen272
+\pgfarrowlinewidth=\dimen273
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarydecorations.pathreplacing.code.tex
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorat
+ions\pgflibrarydecorations.pathreplacing.code.tex))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarydecorations.shapes.code.tex
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorat
+ions\pgflibrarydecorations.shapes.code.tex))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarydecorations.text.code.tex
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorat
+ions\pgflibrarydecorations.text.code.tex
+\pgf@lib@dec@text@box=\box134
+)
+\tikz@lib@dec@te@box=\box135
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarydecorations.pathmorphing.code.tex
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorat
+ions\pgflibrarydecorations.pathmorphing.code.tex))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryintersections.code.tex
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryintersections.code.tex
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryfpu.code.tex)
+\pgf@intersect@solutions=\count346
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarymath.code.tex
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryfpu.code.tex)
+\tikz@math@for@depth=\count347
+\tikz@math@dimen=\dimen274
+\tikz@math@toks=\toks42
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryplotmarks.code.tex
+File: tikzlibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryplotmarks.code.tex
+File: pgflibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryquotes.code.tex
+File: tikzlibraryquotes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarythrough.code.tex
+File: tikzlibrarythrough.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xfp\xfp.sty
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+Package: expl3 2023-06-16 L3 programming layer (loader) 
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def
+File: l3backend-pdftex.def 2023-04-19 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count348
+\l__pdf_internal_box=\box136
+))
+Package: xfp 2023-02-02 L3 Floating point unit
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/xpatch\xpatch.sty
+Package: xpatch 2020/03/25 v0.3a Extending etoolbox patching commands
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xpars
+e.sty
+Package: xparse 2023-02-02 L3 Experimental document command parser
+))
+\tkzRadius=\dimen275
+\tkzLength=\dimen276
+\tkz@radi=\dimen277
+\tkz@ax=\dimen278
+\tkz@ay=\dimen279
+\tkz@bx=\dimen280
+\tkz@by=\dimen281
+\tkz@cx=\dimen282
+\tkz@cy=\dimen283
+\tkz@dx=\dimen284
+\tkz@dy=\dimen285
+\tkz@cntmk=\count349
+
+Local configuration file tkz-euclide.cfg found and used
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide\tkz-euclide
+.cfg
+2026/01/25 5.13c tkz-euclide.cfg
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/tools\tkz-t
+ools-eu-base.tex
+2026/01/25 5.13c tkz-tools-eu-base.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/tools\tkz-t
+ools-eu-utilities.tex
+2026/01/25 5.13c tkz-tools-eu-utilities.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/tools\tkz-t
+ools-eu-BB.tex
+2026/01/25 5.13c tkz-obj-eu-BB.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/obj\tkz-obj
+-eu-grids.tex
+2026/01/25 5.13c tkz-obj-eu-grids.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/libs\tkz-li
+b-eu-marks.tex
+2026/01/25 5.13c tkz-lib-eu-marks.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/tools\tkz-t
+ools-eu-text.tex
+2026/01/25 5.13c tkz-tools-eu-text.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/libs\tkz-li
+b-eu-shape.tex
+2026/01/25 5.13c tkz-lib-eu-shape.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/obj\tkz-obj
+-eu-axesmin.tex
+2026/01/25 5.13c tkz-obj-eu-axesmin
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/tools\tkz-t
+ools-eu-colors.tex
+2026/01/25 5.13c tkz-tools-eu-colors
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/obj\tkz-obj
+-eu-points.tex
+2026/01/25 5.13c tkz-obj-eu-points.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/drawings\tk
+z-draw-eu-points.tex
+2026/01/25 5.13c tkz-draw-eu-points.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/obj\tkz-obj
+-eu-points.tex
+2026/01/25 5.13c tkz-obj-eu-points.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/obj\tkz-obj
+-eu-points-by.tex
+2026/01/25 5.13c tkz-tools-eu-points-by.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/tools\tkz-t
+ools-eu-math.tex
+2026/01/25 5.13c tkz-tools-eu-math.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/tools\tkz-t
+ools-eu-intersections.tex
+2026/01/25 5.13c tkz-tools-eu-intersections.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/obj\tkz-obj
+-eu-points-with.tex
+2026/01/25 5.13c tkz-obj-eu-points-with.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/obj\tkz-obj
+-eu-points-spc.tex
+2026/01/25 5.13c tkz-obj-el-points.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/tools\tkz-t
+ools-eu-angles.tex
+2026/01/25 5.13c tkz-tools-eu-angles.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/obj\tkz-obj
+-eu-circles.tex
+2026/01/25 5.13c tkz-obj-eu-circles.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/obj\tkz-obj
+-eu-circles-by.tex
+2026/01/25 5.13c tkz-obj-eu-circles.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/obj\tkz-obj
+-eu-points-rnd.tex
+2026/01/25 5.13c tkz-obj-eu-points-rnd.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/obj\tkz-obj
+-eu-lines.tex
+2026/01/25 5.13c tkz-obj-eu-lines.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/obj\tkz-obj
+-eu-polygons.tex
+2026/01/25 5.13c tkz-obj-eu-polygons.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/obj\tkz-obj
+-eu-triangles.tex
+2026/01/25 5.13c tkz-obj-eu-triangles.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/drawings\tk
+z-draw-eu-lines.tex
+2026/01/25 5.13c tkz-obj-eu-draw-lines.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/drawings\tk
+z-draw-eu-circles.tex
+2026/01/25 5.13c tkz-obj-eu-draw-circles.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/drawings\tk
+z-draw-eu-ellipses.tex
+2026/01/25 5.13c tkz-obj-eu-draw-ellipses.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/drawings\tk
+z-draw-eu-polygons.tex
+2026/01/25 5.13c tkz-obj-eu-polygons.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/drawings\tk
+z-draw-eu-arcs.tex
+2026/01/25 5.13c tkz-tool-eu-arcs.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/drawings\tk
+z-draw-eu-angles.tex
+2026/01/25 5.13c tkz-tool-eu-angles.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/drawings\tk
+z-draw-eu-sectors.tex
+2026/01/25 5.13c tkz-obj-eu-sectors.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/drawings\tk
+z-draw-eu-compass.tex
+2026/01/25 5.13c tkz-obj-eu-compass.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/drawings\tk
+z-draw-eu-show.tex
+2026/01/25 5.13c tkz-obj-eu-show.tex
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tkz-euclide/drawings\tk
+z-draw-eu-protractor.tex
+2026/01/25 5.13c tkz-obj-eu-protractor.tex
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2023-05-16 v7.00y Hypertext links for LaTeX
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2020-05-10 v1.25 LaTeX kernel commands for general use (HO)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+ty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+ty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+) (C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/letltxmacro\letltxmacro
+.sty
+Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/auxhook\auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+Package: nameref 2023-05-16 v2.51 Cross-referencing by name of section
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count350
+)
+\@linkdim=\dimen286
+\Hy@linkcounter=\count351
+\Hy@pagecounter=\count352
+ (C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+File: pd1enc.def 2023-05-16 v7.00y Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count353
+ (C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
+File: puenc.def 2023-05-16 v7.00y Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4167.
+Package hyperref Info: Link nesting OFF on input line 4172.
+Package hyperref Info: Hyper index ON on input line 4175.
+Package hyperref Info: Plain pages OFF on input line 4182.
+Package hyperref Info: Backreferencing OFF on input line 4187.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4434.
+\c@Hy@tempcnt=\count354
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4772.
+\XeTeXLinkMargin=\dimen287
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count355
+\Field@Width=\dimen288
+\Fld@charsize=\dimen289
+Package hyperref Info: Hyper figures OFF on input line 6051.
+Package hyperref Info: Link nesting OFF on input line 6056.
+Package hyperref Info: Hyper index ON on input line 6059.
+Package hyperref Info: backreferencing OFF on input line 6066.
+Package hyperref Info: Link coloring OFF on input line 6071.
+Package hyperref Info: Link coloring with OCG OFF on input line 6076.
+Package hyperref Info: PDF/A mode OFF on input line 6081.
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/base\atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count356
+\c@Item=\count357
+\c@Hfootnote=\count358
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+File: hpdftex.def 2023-05-16 v7.00y Hyperref driver for pdfTeX
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/base\atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
+with kernel methods
+)
+\Fld@listcount=\count359
+\c@bookmark@seq@number=\count360
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+85.
+)
+\Hy@SectionHShift=\skip81
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tools\xspace.sty
+Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
+Package: multicol 2023/03/30 v1.9f multicolumn formatting (FMi)
+\c@tracingmulticols=\count361
+\mult@box=\box137
+\multicol@leftmargin=\dimen290
+\c@unbalance=\count362
+\c@collectmore=\count363
+\doublecol@number=\count364
+\multicoltolerance=\count365
+\multicolpretolerance=\count366
+\full@width=\dimen291
+\page@free=\dimen292
+\premulticols=\dimen293
+\postmulticols=\dimen294
+\multicolsep=\skip82
+\multicolbaselineskip=\skip83
+\partial@page=\box138
+\last@line=\box139
+\mc@boxedresult=\box140
+\maxbalancingoverflow=\dimen295
+\mult@rightbox=\box141
+\mult@grightbox=\box142
+\mult@firstbox=\box143
+\mult@gfirstbox=\box144
+\@tempa=\box145
+\@tempa=\box146
+\@tempa=\box147
+\@tempa=\box148
+\@tempa=\box149
+\@tempa=\box150
+\@tempa=\box151
+\@tempa=\box152
+\@tempa=\box153
+\@tempa=\box154
+\@tempa=\box155
+\@tempa=\box156
+\@tempa=\box157
+\@tempa=\box158
+\@tempa=\box159
+\@tempa=\box160
+\@tempa=\box161
+\@tempa=\box162
+\@tempa=\box163
+\@tempa=\box164
+\@tempa=\box165
+\@tempa=\box166
+\@tempa=\box167
+\@tempa=\box168
+\@tempa=\box169
+\@tempa=\box170
+\@tempa=\box171
+\@tempa=\box172
+\@tempa=\box173
+\@tempa=\box174
+\@tempa=\box175
+\@tempa=\box176
+\@tempa=\box177
+\@tempa=\box178
+\@tempa=\box179
+\@tempa=\box180
+\c@minrows=\count367
+\c@columnbadness=\count368
+\c@finalcolumnbadness=\count369
+\last@try=\dimen296
+\multicolovershoot=\dimen297
+\multicolundershoot=\dimen298
+\mult@nat@firstbox=\box181
+\colbreak@box=\box182
+\mc@col@check@num=\count370
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.sty
+Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
+\MT@toks=\toks43
+\MT@tempbox=\box183
+\MT@count=\count371
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1084.
+LaTeX Info: Redefining \leftprotrusion on input line 1085.
+\MT@prot@toks=\toks44
+LaTeX Info: Redefining \rightprotrusion on input line 1104.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen299
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count372
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pdf
+tex.def
+File: microtype-pdftex.def 2026/03/01 v3.2d Definitions specific to pdftex (RS)
+
+LaTeX Info: Redefining \lsstyle on input line 944.
+LaTeX Info: Redefining \lslig on input line 944.
+\MT@outer@space=\skip84
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.cfg
+File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/colortbl\colortbl.sty
+Package: colortbl 2022/06/20 v1.0f Color table columns (DPC)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2022/09/04 v2.5g Tabular extension package (FMi)
+\col@sep=\dimen300
+\ar@mcellbox=\box184
+\extrarowheight=\dimen301
+\NC@list=\toks45
+\extratabsurround=\skip85
+\backup@length=\skip86
+\ar@cellbox=\box185
+)
+\everycr=\toks46
+\minrowclearance=\skip87
+\rownum=\count373
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/slantsc\slantsc.sty
+Package: slantsc 2012/01/01 v2.11 Provide Slanted an Italic Small Caps
+LaTeX Info: Redefining \upshape on input line 35.
+LaTeX Info: Redefining \slshape on input line 45.
+LaTeX Info: Redefining \itshape on input line 55.
+LaTeX Info: Redefining \scshape on input line 65.
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty
+Package: longtable 2021-09-01 v4.17 Multi-page Table package (DPC)
+\LTleft=\skip88
+\LTright=\skip89
+\LTpre=\skip90
+\LTpost=\skip91
+\LTchunksize=\count374
+\LTcapwidth=\dimen302
+\LT@head=\box186
+\LT@firsthead=\box187
+\LT@foot=\box188
+\LT@lastfoot=\box189
+\LT@gbox=\box190
+\LT@cols=\count375
+\LT@rows=\count376
+\c@LT@tables=\count377
+\c@LT@chunks=\count378
+\LT@p@ftn=\toks47
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/struktex\struktex.sty
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/struktex\struktxf.sty
+\symitalics=\mathgroup6
+LaTeX Font Info:    Redeclaring symbol font `AMSb' on input line 38.
+LaTeX Font Info:    Overwriting symbol font `AMSb' in version `normal'
+(Font)                  U/msb/m/n --> U/msb/m/n on input line 38.
+LaTeX Font Info:    Overwriting symbol font `AMSb' in version `bold'
+(Font)                  U/msb/m/n --> U/msb/m/n on input line 38.
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/struktex\struktxp.sty)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/pict2e\pict2e.sty
+Package: pict2e 2020/09/30 v0.4b Improved picture commands (HjG,RN,JT)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/pict2e\pict2e.cfg
+File: pict2e.cfg 2016/02/05 v0.1u pict2e configuration for teTeX/TeXLive
+)
+Package pict2e Info: Driver file: pdftex.def on input line 112.
+Package pict2e Info: Driver file for pict2e: p2e-pdftex.def on input line 114.
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/pict2e\p2e-pdftex.def
+File: p2e-pdftex.def 2016/02/05 v0.1u Driver-dependant file (RN,HjG,JT)
+)
+\pIIe@GRAPH=\toks48
+\@arclen=\dimen303
+\@arcrad=\dimen304
+\pIIe@tempdima=\dimen305
+\pIIe@tempdimb=\dimen306
+\pIIe@tempdimc=\dimen307
+\pIIe@tempdimd=\dimen308
+\pIIe@tempdime=\dimen309
+\pIIe@tempdimf=\dimen310
+)
+debug inactive
+\savelength@nss=\dimen311
+\gx@nss=\count379
+\gy@nss=\count380
+\gsize@nss=\count381
+\TextBox@nss=\box191
+\TextBoxHt@nss=\dimen312
+LaTeX Font Info:    Redeclaring math symbol \varnothing on input line 167.
+\descriptionindent=\skip92
+\descriptionwidth=\skip93
+\descriptionsep=\skip94
+\descriptionwidth@nss=\skip95
+\indentmeasure@nss=\dimen313
+\indentmeasureright@nss=\dimen314
+\thisindent@nss=\dimen315
+\thisindentright@nss=\dimen316
+\thislength@nss=\dimen317
+\CenterBox@nss=\box192
+) (C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/eurosym\eurosym.sty
+Package: eurosym 1998/08/06 v1.1 European currency symbol ``Euro''
+\@eurobox=\box193
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
+Package: enumitem 2019/06/20 v3.9 Customized lists
+\labelindent=\skip96
+\enit@outerparindent=\dimen318
+\enit@toks=\toks49
+\enit@inbox=\box194
+\enit@count@id=\count382
+\enitdp@description=\count383
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/yfonts\yfonts.sty
+Package: yfonts 2019/04/04 v1.4 (WaS&NP)
+Now handling font encoding LY ...
+... no UTF-8 mapping file for font encoding LY
+Now handling font encoding LYG ...
+... no UTF-8 mapping file for font encoding LYG
+LaTeX Info: Composite with undeclared \" in encoding LYG on input line 58.
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/lettrine\lettrine.sty
+File: lettrine.sty 2025-12-06 v2.83 (Daniel Flipo)
+\c@DefaultLines=\count384
+\c@DefaultDepth=\count385
+\DefaultFindent=\dimen319
+\DefaultNindent=\dimen320
+\DefaultSlope=\dimen321
+\DiscardVskip=\dimen322
+\L@lbox=\box195
+\c@L@lines=\count386
+\c@L@depth=\count387
+\L@Pindent=\dimen323
+\L@Findent=\dimen324
+\L@Nindent=\dimen325
+\L@lraise=\dimen326
+\L@first=\dimen327
+\L@next=\dimen328
+\L@slope=\dimen329
+\L@height=\dimen330
+\L@novskip=\dimen331
+\L@target@ht=\dimen332
+\L@target@dp=\dimen333
+\L@target@tht=\dimen334
+\LettrineWidth=\dimen335
+\LettrineHeight=\dimen336
+\LettrineDepth=\dimen337
+\L@finalht=\dimen338
+\L@finaldp=\dimen339
+
+Loading lettrine.cfg
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/lettrine\lettrine.cfg)
+\Lettrine@tweaks=\toks50
+\Llist@everypar=\toks51
+) (C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlayer-sc
+rpage.sty
+Package: scrlayer-scrpage 2023/04/24 v3.40 KOMA-Script package (end user interf
+ace for scrlayer)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlayer.st
+y
+Package: scrlayer 2023/04/24 v3.40 KOMA-Script package (defining layers and pag
+e styles)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrkbase.st
+y
+Package: scrkbase 2023/04/24 v3.40 KOMA-Script package (KOMA-Script-dependent b
+asics and keyval usage)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrbase.sty
+Package: scrbase 2023/04/24 v3.40 KOMA-Script package (KOMA-Script-independent 
+basics and keyval usage)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlfile.st
+y
+Package: scrlfile 2023/04/24 v3.40 KOMA-Script package (file load hooks)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlfile-ho
+ok.sty
+Package: scrlfile-hook 2023/04/24 v3.40 KOMA-Script package (using LaTeX hooks)
+
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlogo.sty
+Package: scrlogo 2023/04/24 v3.40 KOMA-Script package (logo)
+)))
+Applying: [2021/05/01] Usage of raw or classic option list on input line 252.
+Already applied: [0000/00/00] Usage of raw or classic option list on input line
+ 368.
+))
+\footheight=\skip97
+Package scrlayer Info: patching LaTeX kernel macro \pagestyle on input line 217
+6.
+)) (C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/lm\lmodern.sty
+Package: lmodern 2015/05/01 v1.6.1 Latin Modern Fonts
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/lmr/m/n on input line 22.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> OML/lmm/m/it on input line 23.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> OMS/lmsy/m/n on input line 24.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 25.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 26.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> OML/lmm/b/it on input line 27.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> OMS/lmsy/b/n on input line 28.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 29.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 31.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 32.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> OT1/lmr/m/it on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 34.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 35.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> OT1/lmss/bx/n on input line 36.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> OT1/lmr/bx/it on input line 37.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
+) (C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/capt-of\capt-of.sty
+Package: capt-of 2009/12/29 v0.2 standard captions outside of floats
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/crossword\cwpuzzle.sty
+Package: cwpuzzle 2026/05/20 1.17 for typesetting crossword puzzles and more. 
+Package: cwpuzzle 2026/05/20gene
+\PuzzleUnitlength=\dimen340
+\Puzzle@X=\count388
+\Puzzle@Y=\count389
+) (C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
+\lst@mode=\count390
+\lst@gtempboxa=\box196
+\lst@token=\toks52
+\lst@length=\count391
+\lst@currlwidth=\dimen341
+\lst@column=\count392
+\lst@pos=\count393
+\lst@lostspace=\dimen342
+\lst@width=\dimen343
+\lst@newlines=\count394
+\lst@lineno=\count395
+\lst@maxwidth=\dimen344
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
+File: lstmisc.sty 2023/02/27 1.9 (Carsten Heinz)
+\c@lstnumber=\count396
+\lst@skipnumbers=\count397
+\lst@framebox=\box197
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg
+File: listings.cfg 2023/02/27 1.9 listings configuration
+))
+Package: listings 2023/02/27 1.9 (Carsten Heinz)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/mdframed\mdframed.sty
+Package: mdframed 2013/07/01 1.9b: mdframed
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/zref\zref-abspage.sty
+Package: zref-abspage 2022-04-07 v2.34 Module abspage for zref (HO)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/zref\zref-base.sty
+Package: zref-base 2022-04-07 v2.34 Module base for zref (HO)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/etexcmds\etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+)
+Package zref Info: New property list: main on input line 767.
+Package zref Info: New property: default on input line 768.
+Package zref Info: New property: page on input line 769.
+)
+\c@abspage=\count398
+Package zref Info: New property: abspage on input line 65.
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/needspace\needspace.sty
+Package: needspace 2010/09/12 v1.3d reserve vertical space
+)
+\mdf@templength=\skip98
+\c@mdf@globalstyle@cnt=\count399
+\mdf@skipabove@length=\skip99
+\mdf@skipbelow@length=\skip100
+\mdf@leftmargin@length=\skip101
+\mdf@rightmargin@length=\skip102
+\mdf@innerleftmargin@length=\skip103
+\mdf@innerrightmargin@length=\skip104
+\mdf@innertopmargin@length=\skip105
+\mdf@innerbottommargin@length=\skip106
+\mdf@splittopskip@length=\skip107
+\mdf@splitbottomskip@length=\skip108
+\mdf@outermargin@length=\skip109
+\mdf@innermargin@length=\skip110
+\mdf@linewidth@length=\skip111
+\mdf@innerlinewidth@length=\skip112
+\mdf@middlelinewidth@length=\skip113
+\mdf@outerlinewidth@length=\skip114
+\mdf@roundcorner@length=\skip115
+\mdf@footenotedistance@length=\skip116
+\mdf@userdefinedwidth@length=\skip117
+\mdf@needspace@length=\skip118
+\mdf@frametitleaboveskip@length=\skip119
+\mdf@frametitlebelowskip@length=\skip120
+\mdf@frametitlerulewidth@length=\skip121
+\mdf@frametitleleftmargin@length=\skip122
+\mdf@frametitlerightmargin@length=\skip123
+\mdf@shadowsize@length=\skip124
+\mdf@extratopheight@length=\skip125
+\mdf@subtitleabovelinewidth@length=\skip126
+\mdf@subtitlebelowlinewidth@length=\skip127
+\mdf@subtitleaboveskip@length=\skip128
+\mdf@subtitlebelowskip@length=\skip129
+\mdf@subtitleinneraboveskip@length=\skip130
+\mdf@subtitleinnerbelowskip@length=\skip131
+\mdf@subsubtitleabovelinewidth@length=\skip132
+\mdf@subsubtitlebelowlinewidth@length=\skip133
+\mdf@subsubtitleaboveskip@length=\skip134
+\mdf@subsubtitlebelowskip@length=\skip135
+\mdf@subsubtitleinneraboveskip@length=\skip136
+\mdf@subsubtitleinnerbelowskip@length=\skip137
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/mdframed\md-frame-1.mdf
+File: md-frame-1.mdf 2013/07/01\ 1.9b: md-frame-1
+)
+\mdf@frametitlebox=\box198
+\mdf@footnotebox=\box199
+\mdf@splitbox@one=\box256
+\mdf@splitbox@two=\box257
+\mdf@splitbox@save=\box258
+\mdfsplitboxwidth=\skip138
+\mdfsplitboxtotalwidth=\skip139
+\mdfsplitboxheight=\skip140
+\mdfsplitboxdepth=\skip141
+\mdfsplitboxtotalheight=\skip142
+\mdfframetitleboxwidth=\skip143
+\mdfframetitleboxtotalwidth=\skip144
+\mdfframetitleboxheight=\skip145
+\mdfframetitleboxdepth=\skip146
+\mdfframetitleboxtotalheight=\skip147
+\mdffootnoteboxwidth=\skip148
+\mdffootnoteboxtotalwidth=\skip149
+\mdffootnoteboxheight=\skip150
+\mdffootnoteboxdepth=\skip151
+\mdffootnoteboxtotalheight=\skip152
+\mdftotallinewidth=\skip153
+\mdfboundingboxwidth=\skip154
+\mdfboundingboxtotalwidth=\skip155
+\mdfboundingboxheight=\skip156
+\mdfboundingboxdepth=\skip157
+\mdfboundingboxtotalheight=\skip158
+\mdf@freevspace@length=\skip159
+\mdf@horizontalwidthofbox@length=\skip160
+\mdf@verticalmarginwhole@length=\skip161
+\mdf@horizontalspaceofbox=\skip162
+\mdfsubtitleheight=\skip163
+\mdfsubsubtitleheight=\skip164
+\c@mdfcountframes=\count400
+
+****** mdframed patching \endmdf@trivlist
+
+****** -- success******
+
+\mdf@envdepth=\count401
+\c@mdf@env@i=\count402
+\c@mdf@env@ii=\count403
+\c@mdf@zref@counter=\count404
+Package zref Info: New property: mdf@pagevalue on input line 895.
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryautomata.code.tex
+File: tikzlibraryautomata.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries/datavisualization\tikzlibrarydatavisualization.code.tex
+File: tikzlibrarydatavisualization.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+datavisualization.code.tex
+File: pgfmoduledatavisualization.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+oo.code.tex
+\pgfoo@objectcount=\count405
+\pgfoothis@count=\count406
+\pgfoo@toks=\toks53
+)
+\pgf@lib@dv@cache@count=\count407
+\pgf@lib@dv@cache@count=\count408
+)
+\tikzdvvisualizercounter=\count409
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries/datavisualization\tikzlibrarydatavisualization.polar.code.tex
+File: tikzlibrarydatavisualization.polar.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/datavis
+ualization\pgflibrarydatavisualization.polar.code.tex
+File: pgflibrarydatavisualization.polar.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarytrees.code.tex
+File: tikzlibrarytrees.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarychains.code.tex
+File: tikzlibrarychains.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarymatrix.code.tex
+File: tikzlibrarymatrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryscopes.code.tex
+File: tikzlibraryscopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+)
+\Gm@cnth=\count410
+\Gm@cntv=\count411
+\c@Gm@tempcnt=\count412
+\Gm@bindingoffset=\dimen345
+\Gm@wd@mp=\dimen346
+\Gm@odd@mp=\dimen347
+\Gm@even@mp=\dimen348
+\Gm@layoutwidth=\dimen349
+\Gm@layoutheight=\dimen350
+\Gm@layouthoffset=\dimen351
+\Gm@layoutvoffset=\dimen352
+\Gm@dimlist=\toks54
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(Info_Header.tex
+\c@merkec=\count413
+\c@arbeitsauftrag=\count414
+\c@uebung=\count415
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2023/02/27 1.9 listings language file
+)
+\c@ersteMethode=\count416
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 50.
+
+Package scrlayer-scrpage Warning: replacing deprecated \clearscrheadfoot by
+(scrlayer-scrpage)                \clearpairofpagestyles on input line 52.
+
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 84
+.
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
+File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+
+LaTeX Warning: Unused global option(s):
+    [headings].
+
+(Algorithmik-Arbeitsheft-V2.aux)
+\openout1 = `Algorithmik-Arbeitsheft-V2.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for LY/yfrak/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+LaTeX Font Info:    Checking defaults for LYG/ygoth/m/n on input line 84.
+LaTeX Font Info:    ... okay on input line 84.
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count417
+\scratchdimen=\dimen353
+\scratchbox=\box259
+\nofMPsegments=\count418
+\nofMParguments=\count419
+\everyMPshowfont=\toks55
+\MPscratchCnt=\count420
+\MPscratchDim=\dimen354
+\MPnumerator=\count421
+\makeMPintoPDFobject=\count422
+\everyMPtoPDFconversion=\toks56
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+Package hyperref Info: Link coloring ON on input line 84.
+ (Algorithmik-Arbeitsheft-V2.out) (Algorithmik-Arbeitsheft-V2.out)
+\@outlinefile=\write4
+\openout4 = `Algorithmik-Arbeitsheft-V2.out'.
+
+LaTeX Info: Redefining \microtypecontext on input line 84.
+Package microtype Info: Applying patch `item' on input line 84.
+Package microtype Info: Applying patch `toc' on input line 84.
+Package microtype Info: Applying patch `eqnum' on input line 84.
+Package microtype Info: Applying patch `footnote' on input line 84.
+Package microtype Info: Applying patch `verbatim' on input line 84.
+LaTeX Info: Redefining \microtypesetup on input line 84.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+Package microtype Info: Patching command `\showhyphens'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
+(RS)
+)
+!!! switch to italics
+
+Package lettrine.sty Warning: File  loaded! on input line 84.
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/tools\.tex
+File ignored)
+
+Package scrlayer-scrpage Warning: Very small head height detected!
+(scrlayer-scrpage)                Using scrlayer-scrpage the head height
+(scrlayer-scrpage)                should be at least \baselineskip, which is
+(scrlayer-scrpage)                17.39996pt currently.
+(scrlayer-scrpage)                But head height is currently 12.0pt only.
+(scrlayer-scrpage)                You may use
+(scrlayer-scrpage)                geometry option `head=17.39996pt'
+(scrlayer-scrpage)                or load package `scrlayer-scrpage' with
+(scrlayer-scrpage)                option `singlespacing=true'
+(scrlayer-scrpage)                to avoid this warning.
+
+\c@lstlisting=\count423
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: twoside 
+* h-part:(L,W,R)=(62.59596pt, 483.69687pt, 51.21504pt)
+* v-part:(T,H,B)=(56.9055pt, 736.9263pt, 51.21504pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=483.69687pt
+* \textheight=736.9263pt
+* \oddsidemargin=-9.67403pt
+* \evensidemargin=-21.05495pt
+* \topmargin=-11.76445pt
+* \headheight=12.0pt
+* \headsep=-15.60004pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=111.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidetrue
+* \@mparswitchtrue
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+(algorithmik.tex
+Package mdframed Info: mdframed works in twoside mode on input line 46.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 4
+8.
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+<contentn/jwinf1.png, id=51, 331.99031pt x 291.33844pt>
+File: contentn/jwinf1.png Graphic file (type png)
+<use contentn/jwinf1.png>
+Package pdftex.def Info: contentn/jwinf1.png  used on input line 54.
+(pdftex.def)             Requested size: 160.8967pt x 141.19672pt.
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 56.
+<content/play.png, id=53, 49.68562pt x 48.93282pt>
+File: content/play.png Graphic file (type png)
+<use content/play.png>
+Package pdftex.def Info: content/play.png  used on input line 58.
+(pdftex.def)             Requested size: 28.45274pt x 28.02264pt.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 5
+9.
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
+File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 5
+9.
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
+File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
+59.
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
+File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
+59.
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
+File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 59.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 59.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 59.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 59.
+
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 59.
+
+
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+(C:\Users\ffran\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+<contentn/jwinf1a.png, id=54, 286.06876pt x 341.77687pt>
+File: contentn/jwinf1a.png Graphic file (type png)
+<use contentn/jwinf1a.png>
+Package pdftex.def Info: contentn/jwinf1a.png  used on input line 65.
+(pdftex.def)             Requested size: 137.91046pt x 164.76549pt.
+<contentn/jwinf1a3.png, id=55, 286.06876pt x 405.01312pt>
+File: contentn/jwinf1a3.png Graphic file (type png)
+<use contentn/jwinf1a3.png>
+Package pdftex.def Info: contentn/jwinf1a3.png  used on input line 71.
+(pdftex.def)             Requested size: 160.8967pt x 227.79459pt.
+<contentn/jwinf1a4.png, id=56, 347.04657pt x 479.54156pt>
+File: contentn/jwinf1a4.png Graphic file (type png)
+<use contentn/jwinf1a4.png>
+Package pdftex.def Info: contentn/jwinf1a4.png  used on input line 71.
+(pdftex.def)             Requested size: 160.8967pt x 222.32597pt.
+<contentn/jwinf2.png, id=57, 373.395pt x 130.23656pt>
+File: contentn/jwinf2.png Graphic file (type png)
+<use contentn/jwinf2.png>
+Package pdftex.def Info: contentn/jwinf2.png  used on input line 77.
+(pdftex.def)             Requested size: 206.86218pt x 72.15099pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 81--82
+
+ []
+
+<contentn/jwinf3.png, id=58, 469.00218pt x 248.42813pt>
+File: contentn/jwinf3.png Graphic file (type png)
+<use contentn/jwinf3.png>
+Package pdftex.def Info: contentn/jwinf3.png  used on input line 83.
+(pdftex.def)             Requested size: 206.86218pt x 109.57405pt.
+<contentn/jwinf4.png, id=59, 469.00218pt x 228.855pt>
+File: contentn/jwinf4.png Graphic file (type png)
+<use contentn/jwinf4.png>
+Package pdftex.def Info: contentn/jwinf4.png  used on input line 83.
+(pdftex.def)             Requested size: 206.86218pt x 100.94095pt.
+Package mdframed Info: Not enough space on this page on input line 87.
+<content/logo.png, id=60, 1069.74657pt x 308.65312pt>
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 87.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+
+Package scrlayer-scrpage Warning: \headheight to low.
+(scrlayer-scrpage)                At least 80.81485pt needed,
+(scrlayer-scrpage)                but only 12.0pt found.
+(scrlayer-scrpage)                I'll enlarge \headheight, for further
+(scrlayer-scrpage)                processing, but you should do this yourself,
+(scrlayer-scrpage)                e.g., setting geometry's option
+(scrlayer-scrpage)                `head=80.81485pt'.
+(scrlayer-scrpage)                I'll also decrease \topmargin on input line 8
+7.
+
+
+Overfull \vbox (68.81485pt too high) has occurred while \output is active []
+
+
+[1{C:/Users/ffran/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/ff
+ran/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}
+
+ <./content/logo.png> <./contentn/jwinf1.png> <./content/play.png> <./contentn/
+jwinf1a.png>]
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 87.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+
+[2 <./contentn/jwinf1a3.png> <./contentn/jwinf1a4.png>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 89.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [3 <./contentn/jwinf2.png> <./contentn/jwinf3.png> <./contentn/jwinf4.png>]
+Package mdframed Info: mdframed works in twoside mode on input line 89.
+
+Overfull \hbox (2.28033pt too wide) in paragraph at lines 90--92
+[]\T1/lmr/m/n/10 (-20) Logge dich auf der Sei-te \T1/lmtt/m/n/10 www.jwinf.de \
+T1/lmr/m/n/10 (-20) mit dei-ner Ken-nung ein und ge-he zu \T1/lmtt/m/n/10 Grund
+bausteine -- Einführung\T1/lmr/m/n/10 (-20) . 
+ []
+
+<contentn/jwinf1b.png, id=94, 234.1247pt x 323.70938pt>
+File: contentn/jwinf1b.png Graphic file (type png)
+<use contentn/jwinf1b.png>
+Package pdftex.def Info: contentn/jwinf1b.png  used on input line 95.
+(pdftex.def)             Requested size: 128.0374pt x 177.03801pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 97--100
+
+ []
+
+<contentn/jwinf1b3.png, id=95, 264.99pt x 405.01312pt>
+File: contentn/jwinf1b3.png Graphic file (type png)
+<use contentn/jwinf1b3.png>
+Package pdftex.def Info: contentn/jwinf1b3.png  used on input line 101.
+(pdftex.def)             Requested size: 128.0374pt x 195.6957pt.
+<contentn/jwinf1b4.png, id=96, 347.04657pt x 423.83344pt>
+File: contentn/jwinf1b4.png Graphic file (type png)
+<use contentn/jwinf1b4.png>
+Package pdftex.def Info: contentn/jwinf1b4.png  used on input line 101.
+(pdftex.def)             Requested size: 170.71652pt x 208.49506pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 106--108
+
+ []
+
+<contentn/jwinf1c.png, id=97, 279.29344pt x 324.46219pt>
+File: contentn/jwinf1c.png Graphic file (type png)
+<use contentn/jwinf1c.png>
+Package pdftex.def Info: contentn/jwinf1c.png  used on input line 109.
+(pdftex.def)             Requested size: 128.0374pt x 148.74942pt.
+<contentn/lupe.png, id=98, 441.65pt x 467.7475pt>
+File: contentn/lupe.png Graphic file (type png)
+<use contentn/lupe.png>
+Package pdftex.def Info: contentn/lupe.png  used on input line 109.
+(pdftex.def)             Requested size: 128.0374pt x 135.60046pt.
+
+Overfull \hbox (0.27042pt too wide) in paragraph at lines 111--114
+\T1/lmr/m/n/10 (-20) Dir ste-hen hier-für die Bau-stei-ne  [] ,  []  und  []
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 111--114
+
+ []
+
+<contentn/jwinf1c3.png, id=99, 280.04625pt x 387.69844pt>
+File: contentn/jwinf1c3.png Graphic file (type png)
+<use contentn/jwinf1c3.png>
+Package pdftex.def Info: contentn/jwinf1c3.png  used on input line 115.
+(pdftex.def)             Requested size: 128.0374pt x 177.26085pt.
+<contentn/jwinf1c4.png, id=100, 369.63094pt x 438.8897pt>
+File: contentn/jwinf1c4.png Graphic file (type png)
+<use contentn/jwinf1c4.png>
+Package pdftex.def Info: contentn/jwinf1c4.png  used on input line 115.
+(pdftex.def)             Requested size: 170.71652pt x 202.70203pt.
+Package mdframed Info: Not enough space on this page on input line 119.
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 119.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+[4 <./contentn/jwinf1b.png> <./contentn/jwinf1b3.png> <./contentn/jwinf1b4.png>
+]
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 119.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [5 <./contentn/jwinf1c.png> <./contentn/lupe.png>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 122.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [6 <./contentn/jwinf1c3.png> <./contentn/jwinf1c4.png>]
+Package mdframed Info: mdframed works in twoside mode on input line 122.
+Package mdframed Info: Not enough space on this page on input line 126.
+Package mdframed Info: mdframed works in twoside mode on input line 128.
+
+===> dbg Args:   0, 12000, 30000
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 146.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+[7]
+<content/wegweiser.png, id=131, 599.23875pt x 732.7375pt>
+File: content/wegweiser.png Graphic file (type png)
+<use content/wegweiser.png>
+Package pdftex.def Info: content/wegweiser.png  used on input line 154.
+(pdftex.def)             Requested size: 96.73973pt x 118.29137pt.
+
+Overfull \hbox (4.2664pt too wide) in paragraph at lines 151--156
+$[]$| $[]$ 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 151--156
+
+ []
+
+Package mdframed Info: mdframed works in twoside mode on input line 158.
+<content/jwwiederhole.png, id=132, 246.9225pt x 124.465pt>
+File: content/jwwiederhole.png Graphic file (type png)
+<use content/jwwiederhole.png>
+Package pdftex.def Info: content/jwwiederhole.png  used on input line 174.
+(pdftex.def)             Requested size: 137.91046pt x 69.5157pt.
+===> dbg Args:   0, 12000, 40000
+===> dbg Args:   \tempx@nss , \tempy@nss , \tempxx@nss 
+
+Overfull \hbox (2.2222pt too wide) in paragraph at lines 159--175
+[]$ $[]$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 159--175
+
+ []
+
+Package mdframed Info: mdframed works in twoside mode on input line 177.
+
+Overfull \hbox (2.28033pt too wide) in paragraph at lines 178--180
+[]\T1/lmr/m/n/10 (-20) Logge dich auf der Sei-te \T1/lmtt/m/n/10 www.jwinf.de \
+T1/lmr/m/n/10 (-20) mit dei-ner Ken-nung ein und ge-he zu \T1/lmtt/m/n/10 Grund
+bausteine -- Einführung\T1/lmr/m/n/10 (-20) . 
+ []
+
+<contentn/jwinf5.png, id=133, 520.19344pt x 118.19156pt>
+File: contentn/jwinf5.png Graphic file (type png)
+<use contentn/jwinf5.png>
+Package pdftex.def Info: contentn/jwinf5.png  used on input line 183.
+(pdftex.def)             Requested size: 298.80016pt x 67.88928pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 185--189
+
+ []
+
+<contentn/jwinf6.png, id=134, 469.00218pt x 160.34906pt>
+File: contentn/jwinf6.png Graphic file (type png)
+<use contentn/jwinf6.png>
+Package pdftex.def Info: contentn/jwinf6.png  used on input line 190.
+(pdftex.def)             Requested size: 252.83467pt x 86.44284pt.
+<contentn/jwinf7.png, id=135, 257.46187pt x 313.9228pt>
+File: contentn/jwinf7.png Graphic file (type png)
+<use contentn/jwinf7.png>
+Package pdftex.def Info: contentn/jwinf7.png  used on input line 190.
+(pdftex.def)             Requested size: 160.8967pt x 196.18689pt.
+<contentn/jwinf8.png, id=136, 509.65407pt x 143.03438pt>
+File: contentn/jwinf8.png Graphic file (type png)
+<use contentn/jwinf8.png>
+Package pdftex.def Info: contentn/jwinf8.png  used on input line 198.
+(pdftex.def)             Requested size: 206.86218pt x 58.05518pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 200--203
+
+ []
+
+<contentn/jwinf9.png, id=137, 599.23875pt x 570.13pt>
+File: contentn/jwinf9.png Graphic file (type png)
+<use contentn/jwinf9.png>
+Package pdftex.def Info: contentn/jwinf9.png  used on input line 204.
+(pdftex.def)             Requested size: 183.87593pt x 174.93768pt.
+<contentn/jwinf10.png, id=138, 752.8125pt x 430.60875pt>
+File: contentn/jwinf10.png Graphic file (type png)
+<use contentn/jwinf10.png>
+Package pdftex.def Info: contentn/jwinf10.png  used on input line 204.
+(pdftex.def)             Requested size: 229.84843pt x 131.47017pt.
+<contentn/jwinf17.png, id=139, 516.42938pt x 124.96687pt>
+File: contentn/jwinf17.png Graphic file (type png)
+<use contentn/jwinf17.png>
+Package pdftex.def Info: contentn/jwinf17.png  used on input line 213.
+(pdftex.def)             Requested size: 298.80016pt x 72.30731pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 215--218
+
+ []
+
+<contentn/jwinf18.png, id=140, 711.65875pt x 290.08376pt>
+File: contentn/jwinf18.png Graphic file (type png)
+<use contentn/jwinf18.png>
+Package pdftex.def Info: contentn/jwinf18.png  used on input line 219.
+(pdftex.def)             Requested size: 206.86218pt x 84.31688pt.
+<contentn/jwinf19.png, id=141, 710.655pt x 473.77pt>
+File: contentn/jwinf19.png Graphic file (type png)
+<use contentn/jwinf19.png>
+Package pdftex.def Info: contentn/jwinf19.png  used on input line 219.
+(pdftex.def)             Requested size: 206.86218pt x 137.91028pt.
+<contentn/jwinf20.png, id=142, 520.19344pt x 145.29282pt>
+File: contentn/jwinf20.png Graphic file (type png)
+<use contentn/jwinf20.png>
+Package pdftex.def Info: contentn/jwinf20.png  used on input line 228.
+(pdftex.def)             Requested size: 298.80016pt x 83.45624pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 230--234
+
+ []
+
+<contentn/jwinf21.png, id=143, 591.20876pt x 587.19376pt>
+File: contentn/jwinf21.png Graphic file (type png)
+<use contentn/jwinf21.png>
+Package pdftex.def Info: contentn/jwinf21.png  used on input line 235.
+(pdftex.def)             Requested size: 206.86218pt x 205.45818pt.
+<contentn/jwinf22.png, id=144, 590.205pt x 590.205pt>
+File: contentn/jwinf22.png Graphic file (type png)
+<use contentn/jwinf22.png>
+Package pdftex.def Info: contentn/jwinf22.png  used on input line 235.
+(pdftex.def)             Requested size: 206.86218pt x 206.85402pt.
+Package mdframed Info: Box was splittet wrong
+ starting loop to iterate the splitting point
+(mdframed)              on input line 240.
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 240.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+[8
+
+{C:/Users/ffran/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc} <./
+content/wegweiser.png (PNG copy)> <./content/jwwiederhole.png (PNG copy)> <./co
+ntentn/jwinf5.png>]
+Package mdframed Info: Box was splittet wrong
+ starting loop to iterate the splitting point
+(mdframed)              on input line 240.
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 240.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [9 <./contentn/jwinf6.png> <./contentn/jwinf7.png> <./contentn/jwinf8.png>]
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 240.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [10 <./contentn/jwinf9.png (PNG copy)> <./contentn/jwinf10.png> <./contentn/jw
+inf17.png>]
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 240.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [11 <./contentn/jwinf18.png (PNG copy)> <./contentn/jwinf19.png (PNG copy)>]
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 244.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [12 <./contentn/jwinf20.png> <./contentn/jwinf21.png (PNG copy)> <./contentn/j
+winf22.png (PNG copy)>]
+File: content/wegweiser.png Graphic file (type png)
+<use content/wegweiser.png>
+Package pdftex.def Info: content/wegweiser.png  used on input line 251.
+(pdftex.def)             Requested size: 96.73973pt x 118.29137pt.
+
+Overfull \hbox (4.2664pt too wide) in paragraph at lines 248--253
+$[]$| $[]$ 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 248--253
+
+ []
+
+Package mdframed Info: mdframed works in twoside mode on input line 254.
+<content/bedingteAnweisung.png, id=181, 252.945pt x 106.3975pt>
+File: content/bedingteAnweisung.png Graphic file (type png)
+<use content/bedingteAnweisung.png>
+Package pdftex.def Info: content/bedingteAnweisung.png  used on input line 272.
+
+(pdftex.def)             Requested size: 124.11856pt x 52.2099pt.
+===> dbg Args:   0, 12000, 70000
+
+Overfull \hbox (36.20778pt too wide) in paragraph at lines 272--272
+[]\T1/lmr/m/n/10 (-20) .39996pt 
+ []
+
+===> dbg Args:   \x@nss , \y@nss , \tempx@nss 
+===> dbg Args:   \xx@nss , \y@nss , \tempxx@nss 
+
+Overfull \hbox (16.35971pt too wide) in paragraph at lines 272--272
+$[]$ 
+ []
+
+
+Overfull \hbox (0.56827pt too wide) in paragraph at lines 272--272
+[][] 
+ []
+
+
+Overfull \hbox (2.2222pt too wide) in paragraph at lines 255--273
+[]$ $[]$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 255--273
+
+ []
+
+Package mdframed Info: mdframed works in twoside mode on input line 276.
+
+Overfull \hbox (2.28033pt too wide) in paragraph at lines 277--279
+[]\T1/lmr/m/n/10 (-20) Logge dich auf der Sei-te \T1/lmtt/m/n/10 www.jwinf.de \
+T1/lmr/m/n/10 (-20) mit dei-ner Ken-nung ein und ge-he zu \T1/lmtt/m/n/10 Grund
+bausteine -- Einführung\T1/lmr/m/n/10 (-20) . 
+ []
+
+<contentn/jwinf11.png, id=182, 520.19344pt x 104.64093pt>
+File: contentn/jwinf11.png Graphic file (type png)
+<use contentn/jwinf11.png>
+Package pdftex.def Info: contentn/jwinf11.png  used on input line 282.
+(pdftex.def)             Requested size: 298.80016pt x 60.10577pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 286--287
+
+ []
+
+<contentn/jwinf13.png, id=183, 712.6625pt x 263.98625pt>
+File: contentn/jwinf13.png Graphic file (type png)
+<use contentn/jwinf13.png>
+Package pdftex.def Info: contentn/jwinf13.png  used on input line 288.
+(pdftex.def)             Requested size: 206.86218pt x 76.62654pt.
+<contentn/jwinf12.png, id=184, 714.67pt x 315.1775pt>
+File: contentn/jwinf12.png Graphic file (type png)
+<use contentn/jwinf12.png>
+Package pdftex.def Info: contentn/jwinf12.png  used on input line 288.
+(pdftex.def)             Requested size: 206.86218pt x 91.226pt.
+<contentn/jwinf14.png, id=185, 519.44063pt x 250.68657pt>
+File: contentn/jwinf14.png Graphic file (type png)
+<use contentn/jwinf14.png>
+Package pdftex.def Info: contentn/jwinf14.png  used on input line 296.
+(pdftex.def)             Requested size: 298.80016pt x 144.20102pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 301--302
+
+ []
+
+<contentn/jwinf15.png, id=186, 712.6625pt x 488.82625pt>
+File: contentn/jwinf15.png Graphic file (type png)
+<use contentn/jwinf15.png>
+Package pdftex.def Info: contentn/jwinf15.png  used on input line 303.
+(pdftex.def)             Requested size: 206.86218pt x 141.89023pt.
+<contentn/jwinf16.png, id=187, 712.6625pt x 353.32pt>
+File: contentn/jwinf16.png Graphic file (type png)
+<use contentn/jwinf16.png>
+Package pdftex.def Info: contentn/jwinf16.png  used on input line 303.
+(pdftex.def)             Requested size: 206.86218pt x 102.5572pt.
+<contentn/jwinf23.png, id=188, 520.19344pt x 92.59593pt>
+File: contentn/jwinf23.png Graphic file (type png)
+<use contentn/jwinf23.png>
+Package pdftex.def Info: contentn/jwinf23.png  used on input line 311.
+(pdftex.def)             Requested size: 298.80016pt x 53.18713pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 313--316
+
+ []
+
+<contentn/jwinf24.png, id=189, 715.67375pt x 523.9575pt>
+File: contentn/jwinf24.png Graphic file (type png)
+<use contentn/jwinf24.png>
+Package pdftex.def Info: contentn/jwinf24.png  used on input line 317.
+(pdftex.def)             Requested size: 206.86218pt x 151.4401pt.
+<contentn/jwinf25.png, id=190, 717.68124pt x 518.93875pt>
+File: contentn/jwinf25.png Graphic file (type png)
+<use contentn/jwinf25.png>
+Package pdftex.def Info: contentn/jwinf25.png  used on input line 317.
+(pdftex.def)             Requested size: 206.86218pt x 149.57777pt.
+<contentn/jwinf26.png, id=191, 462.22687pt x 465.99094pt>
+File: contentn/jwinf26.png Graphic file (type png)
+<use contentn/jwinf26.png>
+Package pdftex.def Info: contentn/jwinf26.png  used on input line 327.
+(pdftex.def)             Requested size: 206.86218pt x 208.5492pt.
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 333.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+[13
+
+ <./content/bedingteAnweisung.png (PNG copy)> <./contentn/jwinf11.png>]
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 333.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+
+[14 <./contentn/jwinf13.png (PNG copy)> <./contentn/jwinf12.png (PNG copy)> <./
+contentn/jwinf14.png>]
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 333.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [15 <./contentn/jwinf15.png (PNG copy)> <./contentn/jwinf16.png> <./contentn/j
+winf23.png>]
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 333.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [16 <./contentn/jwinf24.png> <./contentn/jwinf25.png (PNG copy)>]
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 336.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [17 <./contentn/jwinf26.png>]
+File: content/wegweiser.png Graphic file (type png)
+<use content/wegweiser.png>
+Package pdftex.def Info: content/wegweiser.png  used on input line 343.
+(pdftex.def)             Requested size: 96.73973pt x 118.29137pt.
+
+Overfull \hbox (4.2664pt too wide) in paragraph at lines 340--345
+$[]$| $[]$ 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 340--345
+
+ []
+
+Package mdframed Info: mdframed works in twoside mode on input line 347.
+<content/bedwdh.png, id=226, 365.365pt x 111.41624pt>
+File: content/bedwdh.png Graphic file (type png)
+<use content/bedwdh.png>
+Package pdftex.def Info: content/bedwdh.png  used on input line 365.
+(pdftex.def)             Requested size: 165.49423pt x 50.46666pt.
+===> dbg Args:   0, 12000, 60000
+===> dbg Args:   \tempx@nss , \tempy@nss , \tempxx@nss 
+
+Overfull \hbox (2.2222pt too wide) in paragraph at lines 348--366
+[]$ $[]$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 348--366
+
+ []
+
+Package mdframed Info: mdframed works in twoside mode on input line 368.
+<contentn/jwinf27.png, id=227, 524.71031pt x 56.46094pt>
+File: contentn/jwinf27.png Graphic file (type png)
+<use contentn/jwinf27.png>
+Package pdftex.def Info: contentn/jwinf27.png  used on input line 375.
+(pdftex.def)             Requested size: 298.80016pt x 32.1529pt.
+<contentn/jwinf27a.png, id=228, 517.18219pt x 62.48344pt>
+File: contentn/jwinf27a.png Graphic file (type png)
+<use contentn/jwinf27a.png>
+Package pdftex.def Info: contentn/jwinf27a.png  used on input line 376.
+(pdftex.def)             Requested size: 298.80016pt x 36.10121pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 378--379
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 380--384
+
+ []
+
+<contentn/jwinf28.png, id=229, 713.66624pt x 587.19376pt>
+File: contentn/jwinf28.png Graphic file (type png)
+<use contentn/jwinf28.png>
+Package pdftex.def Info: contentn/jwinf28.png  used on input line 385.
+(pdftex.def)             Requested size: 206.86218pt x 170.20119pt.
+<contentn/jwinf29.png, id=230, 713.66624pt x 587.19376pt>
+File: contentn/jwinf29.png Graphic file (type png)
+<use contentn/jwinf29.png>
+Package pdftex.def Info: contentn/jwinf29.png  used on input line 385.
+(pdftex.def)             Requested size: 206.86218pt x 170.20119pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 390--396
+
+ []
+
+<content-pl/jwinf1135-3c.png, id=231, 218.2554pt x 149.358pt>
+File: content-pl/jwinf1135-3c.png Graphic file (type png)
+<use content-pl/jwinf1135-3c.png>
+Package pdftex.def Info: content-pl/jwinf1135-3c.png  used on input line 397.
+(pdftex.def)             Requested size: 206.86218pt x 141.56337pt.
+<content-pl/jwinf1135-4c.png, id=232, 219.219pt x 202.356pt>
+File: content-pl/jwinf1135-4c.png Graphic file (type png)
+<use content-pl/jwinf1135-4c.png>
+Package pdftex.def Info: content-pl/jwinf1135-4c.png  used on input line 397.
+(pdftex.def)             Requested size: 206.86218pt x 190.96188pt.
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 405.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+[18
+
+ <./content/bedwdh.png (PNG copy)> <./contentn/jwinf27.png> <./contentn/jwinf27
+a.png>]
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 405.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [19 <./contentn/jwinf28.png> <./contentn/jwinf29.png>]
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 407.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [20 <./content-pl/jwinf1135-3c.png> <./content-pl/jwinf1135-4c.png>]
+File: content/wegweiser.png Graphic file (type png)
+<use content/wegweiser.png>
+Package pdftex.def Info: content/wegweiser.png  used on input line 414.
+(pdftex.def)             Requested size: 96.73973pt x 118.29137pt.
+
+Overfull \hbox (4.2664pt too wide) in paragraph at lines 411--416
+$[]$| $[]$ 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 411--416
+
+ []
+
+Package mdframed Info: mdframed works in twoside mode on input line 418.
+<content/zweiseitig.png, id=255, 408.52625pt x 167.62625pt>
+File: content/zweiseitig.png Graphic file (type png)
+<use content/zweiseitig.png>
+Package pdftex.def Info: content/zweiseitig.png  used on input line 436.
+(pdftex.def)             Requested size: 189.62599pt x 77.80727pt.
+===> dbg Args:   0, 12000, 75000
+
+Overfull \hbox (36.20778pt too wide) in paragraph at lines 436--436
+[]\T1/lmr/m/n/10 (-20) .39996pt 
+ []
+
+===> dbg Args:   \x@nss , \y@nss , \tempx@nss 
+===> dbg Args:   \xx@nss , \y@nss , \tempxx@nss 
+
+Overfull \hbox (0.60886pt too wide) in paragraph at lines 436--436
+[][] 
+ []
+
+
+Overfull \hbox (6.53348pt too wide) in paragraph at lines 436--436
+ []$[]$ 
+ []
+
+
+Overfull \hbox (2.2222pt too wide) in paragraph at lines 419--437
+[]$ $[]$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 419--437
+
+ []
+
+Package mdframed Info: mdframed works in twoside mode on input line 440.
+<contentn/jwinf32.png, id=256, 323.70938pt x 186.6975pt>
+File: contentn/jwinf32.png Graphic file (type png)
+<use contentn/jwinf32.png>
+Package pdftex.def Info: contentn/jwinf32.png  used on input line 446.
+(pdftex.def)             Requested size: 160.8967pt x 92.79585pt.
+<contentn/jwinf33.png, id=257, 458.46281pt x 188.20313pt>
+File: contentn/jwinf33.png Graphic file (type png)
+<use contentn/jwinf33.png>
+Package pdftex.def Info: contentn/jwinf33.png  used on input line 446.
+(pdftex.def)             Requested size: 229.84843pt x 94.35403pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 448--451
+
+ []
+
+<contentn/jwinf34.png, id=258, 543.02875pt x 467.7475pt>
+File: contentn/jwinf34.png Graphic file (type png)
+<use contentn/jwinf34.png>
+Package pdftex.def Info: contentn/jwinf34.png  used on input line 452.
+(pdftex.def)             Requested size: 160.8967pt x 138.59097pt.
+<contentn/jwinf35.png, id=259, 751.80875pt x 458.71375pt>
+File: contentn/jwinf35.png Graphic file (type png)
+<use contentn/jwinf35.png>
+Package pdftex.def Info: contentn/jwinf35.png  used on input line 452.
+(pdftex.def)             Requested size: 229.84843pt x 140.23996pt.
+<contentn/jwinf36.png, id=260, 543.02875pt x 467.7475pt>
+File: contentn/jwinf36.png Graphic file (type png)
+<use contentn/jwinf36.png>
+Package pdftex.def Info: contentn/jwinf36.png  used on input line 453.
+(pdftex.def)             Requested size: 160.8967pt x 138.59097pt.
+<contentn/jwinf37.png, id=261, 751.80875pt x 458.71375pt>
+File: contentn/jwinf37.png Graphic file (type png)
+<use contentn/jwinf37.png>
+Package pdftex.def Info: contentn/jwinf37.png  used on input line 453.
+(pdftex.def)             Requested size: 229.84843pt x 140.23996pt.
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 457.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+[21
+
+ <./content/zweiseitig.png (PNG copy)> <./contentn/jwinf32.png> <./contentn/jwi
+nf33.png>]
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 457.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [22 <./contentn/jwinf34.png (PNG copy)> <./contentn/jwinf35.png> <./contentn/j
+winf36.png (PNG copy)> <./contentn/jwinf37.png (PNG copy)>]
+File: content/wegweiser.png Graphic file (type png)
+<use content/wegweiser.png>
+Package pdftex.def Info: content/wegweiser.png  used on input line 464.
+(pdftex.def)             Requested size: 96.73973pt x 118.29137pt.
+
+Overfull \hbox (4.2664pt too wide) in paragraph at lines 461--466
+$[]$| $[]$ 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 468.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [23]
+Package mdframed Info: mdframed works in twoside mode on input line 468.
+<contentn/jwinf44.png, id=280, 418.56375pt x 284.56313pt>
+File: contentn/jwinf44.png Graphic file (type png)
+<use contentn/jwinf44.png>
+Package pdftex.def Info: contentn/jwinf44.png  used on input line 472.
+(pdftex.def)             Requested size: 193.07184pt x 131.26102pt.
+<contentn/jwinf45.png, id=281, 694.595pt x 539.01375pt>
+File: contentn/jwinf45.png Graphic file (type png)
+<use contentn/jwinf45.png>
+Package pdftex.def Info: contentn/jwinf45.png  used on input line 478.
+(pdftex.def)             Requested size: 188.47739pt x 146.25941pt.
+<contentn/jwinf46.png, id=282, 756.8275pt x 532.99126pt>
+File: contentn/jwinf46.png Graphic file (type png)
+<use contentn/jwinf46.png>
+Package pdftex.def Info: contentn/jwinf46.png  used on input line 478.
+(pdftex.def)             Requested size: 206.86218pt x 145.68251pt.
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 481.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+
+[24 <./contentn/jwinf44.png> <./contentn/jwinf45.png> <./contentn/jwinf46.png>]
+Package mdframed Info: mdframed works in twoside mode on input line 483.
+<contentn/jwinf38.png, id=291, 462.22687pt x 460.72125pt>
+File: contentn/jwinf38.png Graphic file (type png)
+<use contentn/jwinf38.png>
+Package pdftex.def Info: contentn/jwinf38.png  used on input line 487.
+(pdftex.def)             Requested size: 193.07184pt x 192.44006pt.
+<contentn/jwinf39.png, id=292, 518.93875pt x 591.20876pt>
+File: contentn/jwinf39.png Graphic file (type png)
+<use contentn/jwinf39.png>
+Package pdftex.def Info: contentn/jwinf39.png  used on input line 494.
+(pdftex.def)             Requested size: 206.86218pt x 235.67642pt.
+<contentn/jwinf40.png, id=293, 518.93875pt x 591.20876pt>
+File: contentn/jwinf40.png Graphic file (type png)
+<use contentn/jwinf40.png>
+Package pdftex.def Info: contentn/jwinf40.png  used on input line 494.
+(pdftex.def)             Requested size: 206.86218pt x 235.67642pt.
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 497.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+[25 <./contentn/jwinf38.png>]
+Package mdframed Info: mdframed works in twoside mode on input line 499.
+<contentn/jwinf41.png, id=301, 480.29437pt x 453.19313pt>
+File: contentn/jwinf41.png Graphic file (type png)
+<use contentn/jwinf41.png>
+Package pdftex.def Info: contentn/jwinf41.png  used on input line 505.
+(pdftex.def)             Requested size: 206.86218pt x 195.19426pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 507--510
+
+ []
+
+<contentn/jwinf42.png, id=302, 426.09187pt x 481.8pt>
+File: contentn/jwinf42.png Graphic file (type png)
+<use contentn/jwinf42.png>
+Package pdftex.def Info: contentn/jwinf42.png  used on input line 513.
+(pdftex.def)             Requested size: 206.86218pt x 233.90796pt.
+<contentn/jwinf43.png, id=303, 521.69907pt x 458.46281pt>
+File: contentn/jwinf43.png Graphic file (type png)
+<use contentn/jwinf43.png>
+Package pdftex.def Info: contentn/jwinf43.png  used on input line 521.
+(pdftex.def)             Requested size: 206.86218pt x 181.78688pt.
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 526.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+[26 <./contentn/jwinf39.png (PNG copy)> <./contentn/jwinf40.png (PNG copy)>]
+Package mdframed Info: Not enough space on this page on input line 526.
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 526.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+
+[27 <./contentn/jwinf41.png>]
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 526.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [28 <./contentn/jwinf42.png>]
+Package mdframed Info: mdframed works in twoside mode on input line 528.
+<contentn/jwinf30.png, id=321, 413.29407pt x 415.5525pt>
+File: contentn/jwinf30.png Graphic file (type png)
+<use contentn/jwinf30.png>
+Package pdftex.def Info: contentn/jwinf30.png  used on input line 532.
+(pdftex.def)             Requested size: 298.80016pt x 300.44037pt.
+<contentn/jwinf31.png, id=322, 525.46312pt x 54.2025pt>
+File: contentn/jwinf31.png Graphic file (type png)
+<use contentn/jwinf31.png>
+Package pdftex.def Info: contentn/jwinf31.png  used on input line 538.
+(pdftex.def)             Requested size: 298.80016pt x 30.82295pt.
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 543.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [29 <./contentn/jwinf43.png>]
+Package mdframed Info: Not enough space on this page on input line 543.
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 543.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [30 <./contentn/jwinf30.png>])
+File: content/logo.png Graphic file (type png)
+<use content/logo.png>
+Package pdftex.def Info: content/logo.png  used on input line 166.
+(pdftex.def)             Requested size: 85.35826pt x 24.62682pt.
+ [31 <./contentn/jwinf31.png>]
+Overfull \hbox (57.30524pt too wide) in paragraph at lines 169--172
+[]| [] 
+ []
+
+
+Overfull \vbox (53.07867pt too high) has occurred while \output is active []
+
+
+[32] (Algorithmik-Arbeitsheft-V2.aux)
+ ***********
+LaTeX2e <2023-06-01> patch level 1
+L3 programming layer <2020/03/25>
+ ***********
+Package rerunfilecheck Info: File `Algorithmik-Arbeitsheft-V2.out' has not chan
+ged.
+(rerunfilecheck)             Checksum: 2E99A3A094A04B4B209B3CC1B12F2ADF;943.
+ ) 
+Here is how much of TeX's memory you used:
+ 44034 strings out of 476037
+ 969277 string characters out of 5779845
+ 1935763 words of memory out of 5000000
+ 63699 multiletter control sequences out of 15000+600000
+ 564480 words of font info for 123 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 123i,23n,121p,1196b,1157s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/ffran/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
+cmti10.pfb><C:/Users/ffran/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/
+lmbx10.pfb><C:/Users/ffran/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/
+lmbx12.pfb><C:/Users/ffran/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/
+lmbx9.pfb><C:/Users/ffran/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/l
+mr10.pfb><C:/Users/ffran/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lm
+r8.pfb><C:/Users/ffran/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9
+.pfb><C:/Users/ffran/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10
+.pfb><C:/Users/ffran/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10
+.pfb><C:/Users/ffran/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10
+.pfb><C:/Users/ffran/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/
+symbols/msbm10.pfb>
+Output written on Algorithmik-Arbeitsheft-V2.pdf (32 pages, 4524978 bytes).
+PDF statistics:
+ 414 PDF objects out of 1000 (max. 8388607)
+ 73 named destinations out of 1000 (max. 500000)
+ 29663 words of extra memory for PDF output out of 29859 (max. 10000000)
+

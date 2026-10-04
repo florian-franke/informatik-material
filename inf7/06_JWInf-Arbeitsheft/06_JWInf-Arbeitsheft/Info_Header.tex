@@ -1,0 +1,541 @@
+\definecolor{mygreen}{rgb}{0,0.85,0}
+\definecolor{myblue}{rgb}{0,0.35,0.6}
+\definecolor{myred}{cmyk}{0,0.91,0.76,0}
+\definecolor{mgreen}{cmyk}{1,0,0.83,0.47}
+\definecolor{myorange}{RGB}{252,184,3}
+\definecolor{mygreeen}{RGB}{12,184,220}
+\definecolor{mygreeeen}{RGB}{121,242,0}
+\definecolor{myblue2}{RGB}{13,186,223}
+\definecolor{mygreeen}{RGB}{77,172,105}
+\definecolor{iGrau}{rgb}{0.8,0.8,0.8}
+\definecolor{dGrau}{rgb}{0.39,0.39,0.39}
+\definecolor{iGrau}{rgb}{0.8,0.8,0.8}
+\definecolor{myturkis}{RGB}{39,226,170}
+\definecolor{testc}{RGB}{199,65,88}
+\definecolor{dbGrau1}{rgb}{0.95,0.95,0.95}
+\definecolor{dbGrau2}{rgb}{0.85,0.85,0.85}
+\definecolor{dbBlau}{rgb}{0.2,0.2,1}
+\definecolor{deckblau}{RGB}{4,46,76}
+\definecolor{umschlaggruen}{RGB}{52,178,46}
+\definecolor{umschlagblau}{RGB}{56,178,223}
+\newcommand{\seitenrand}[4]{\usepackage[left=#1,right=#2,top=#3,bottom=#4]{geometry}}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\kg}{\,\text{kg}}
+\newcommand{\mm}{\,\text{mm}}
+\newcommand{\cm}{\,\text{cm}}
+\newcommand{\h}{\,\text{h}}
+\newcommand{\V}{\,\text{V}}
+\newcommand{\A}{\,\text{A}}
+\newcommand{\Ohm}{\,\Omega}
+\newcommand{\folge}{\(\rightarrow\)\;}
+
+\newcommand{\bfblau}[1]{\textbf{\textcolor{myblue}{#1}}}
+\newcommand{\bfgreen}[1]{\textbf{\textcolor{mygreen}{#1}}}
+\newcommand{\bforange}[1]{\textbf{\textcolor{myorange}{#1}}}
+\newcommand{\bfrot}[1]{\textbf{\textcolor{myred}{#1}}}
+\newcommand{\rot}[1]{\textcolor{myred}{#1}}
+\newcommand{\ttblau}[1]{\texttt{\textcolor{myblue}{#1}}}
+\newcommand{\ttrot}[1]{\texttt{\textcolor{myred}{#1}}}
+
+\newcommand{\zh}[1]{\parbox[0][#1][0]{0cm}{}}
+\newcommand{\rk}[1]{\left(#1\right)}
+
+
+\setlength{\parindent}{0cm}
+\renewcommand{\baselinestretch}{1.45}
+\mdfsetup{skipabove=\topskip,skipbelow=\topskip}
+
+\newcounter{merkec}\setcounter{merkec}{0}
+\renewcommand{\themerkec}{\arabic{merkec}}
+
+\newcounter{arbeitsauftrag}\setcounter{arbeitsauftrag}{0}
+\renewcommand{\thearbeitsauftrag}{\arabic{arbeitsauftrag}}
+
+\newcounter{uebung}\setcounter{uebung}{0}
+\renewcommand{\theuebung}{\arabic{uebung}}
+
+\newenvironment{merke}[1][]{%
+	\refstepcounter{merkec}
+	\mdfsetup{%
+		frametitle={%
+			\tikz[baseline=(current bounding box.east),outer sep=0pt]
+			\node[anchor=east,rectangle,fill=myorange]
+			{\strut Merke~(#1)};}%
+	}
+	\mdfsetup{%
+		innertopmargin=10pt,linecolor=myorange,%
+		linewidth=2pt,topline=true,%
+		frametitleaboveskip=\dimexpr-\ht\strutbox\relax%
+	}
+	\begin{mdframed}[]\relax}{%
+\end{mdframed}}
+
+\newenvironment{projekt}[1][]{%
+	\mdfsetup{%
+		frametitle={%
+			\tikz[baseline=(current bounding box.east),outer sep=0pt]
+			\node[anchor=east,rectangle,fill=myturkis]
+			{\strut Projekt~(#1)};}%
+	}
+	\mdfsetup{%
+		innertopmargin=10pt,linecolor=myturkis,%
+		linewidth=2pt,topline=true,%
+		frametitleaboveskip=\dimexpr-\ht\strutbox\relax%
+	}
+	\begin{mdframed}[]\relax}{%
+\end{mdframed}}
+
+
+\newenvironment{zusammenfassung}[1][]{%
+	\mdfsetup{%
+		frametitle={%
+			\tikz[baseline=(current bounding box.east),outer sep=0pt]
+			\node[anchor=east,rectangle,fill=mygreen!40]
+			{\strut Zusammenfassung~(#1)};}%
+	}
+	\mdfsetup{%
+		innertopmargin=10pt,linecolor=mygreen!40,%
+		linewidth=2pt,topline=true,%
+		frametitleaboveskip=\dimexpr-\ht\strutbox\relax%
+	}
+	\begin{mdframed}[]\relax}{%
+\end{mdframed}}
+
+\newenvironment{info}[1][]{%
+	\mdfsetup{%
+		frametitle={%
+			\tikz[baseline=(current bounding box.east),outer sep=0pt]
+			\node[anchor=east,rectangle,fill=myblue2!90]
+			{\strut Info~(#1)};}%
+	}
+	\mdfsetup{%
+		innertopmargin=10pt,linecolor=myblue2!90,%
+		linewidth=2pt,topline=true,%
+		frametitleaboveskip=\dimexpr-\ht\strutbox\relax%
+	}
+	\begin{mdframed}[]\relax}{%
+\end{mdframed}}
+
+
+\newenvironment{exkurs}[1][]{%
+	\mdfsetup{%
+		frametitle={%
+			\tikz[baseline=(current bounding box.east),outer sep=0pt]
+			\node[anchor=east,rectangle,fill=mygreeeen!80]
+			{\strut Exkurs~(#1)};}%
+	}
+	\mdfsetup{%
+		innertopmargin=10pt,linecolor=mygreeeen!80,%
+		linewidth=2pt,topline=true,%
+		frametitleaboveskip=\dimexpr-\ht\strutbox\relax%
+	}
+	\begin{mdframed}[]\relax}{%
+\end{mdframed}}
+
+
+\newenvironment{ziele}[1][]{%
+	\mdfsetup{%
+		frametitle={%
+			\tikz[baseline=(current bounding box.east),outer sep=0pt]
+			\node[anchor=east,rectangle,fill=myorange!40]
+			{\strut Ziele};}%
+	}
+	\mdfsetup{%
+		innertopmargin=10pt,linecolor=myorange!40,%
+		linewidth=2pt,topline=true,%
+		frametitleaboveskip=\dimexpr-\ht\strutbox\relax%
+	}
+	\begin{mdframed}[]\relax}{%
+\end{mdframed}}
+
+
+\newenvironment{wiederholung}[1][]{%
+	\mdfsetup{%
+		frametitle={%
+			\tikz[baseline=(current bounding box.east),outer sep=0pt]
+			\node[anchor=east,rectangle,fill=myorange!40]
+			{\strut Wiederholung~(#1)};}%
+	}
+	\mdfsetup{%
+		innertopmargin=10pt,linecolor=myorange!40,%
+		linewidth=2pt,topline=true,%
+		frametitleaboveskip=\dimexpr-\ht\strutbox\relax%
+	}
+	\begin{mdframed}[]\relax}{%
+\end{mdframed}}
+
+
+
+\newenvironment{test}[1][]{%
+	\mdfsetup{%
+		frametitle={%
+			\tikz[baseline=(current bounding box.east),outer sep=0pt]
+			\node[anchor=east,rectangle,fill=testc!60]
+			{\strut Test~(#1)};}%
+	}
+	\mdfsetup{%
+		innertopmargin=10pt,linecolor=testc!60,%
+		linewidth=2pt,topline=true,%
+		frametitleaboveskip=\dimexpr-\ht\strutbox\relax%
+	}
+	\begin{mdframed}[]\relax}{%
+\end{mdframed}}
+
+
+
+\newenvironment{arbeitsauftrag}[1][]{%
+	\refstepcounter{arbeitsauftrag}
+	\mdfsetup{%
+		frametitle={%
+			\tikz[baseline=(current bounding box.east),outer sep=0pt]
+			\node[anchor=east,rectangle,fill=myblue!60]
+			{\strut Arbeitsauftrag~\thearbeitsauftrag:~#1};}%
+	}
+	\mdfsetup{%
+		innertopmargin=10pt,linecolor=myblue!60,%
+		linewidth=2pt,topline=true,%
+		frametitleaboveskip=\dimexpr-\ht\strutbox\relax%
+	}
+	\begin{mdframed}[]\relax}{%
+\end{mdframed}}
+
+
+\newenvironment{aufgabe}[1][]{%
+	\mdfsetup{%
+		frametitle={%
+			\tikz[baseline=(current bounding box.east),outer sep=0pt]
+			\node[anchor=east,rectangle,fill=myorange!60]
+			{\strut Aufgabe:~#1};}%
+	}
+	\mdfsetup{%
+		innertopmargin=10pt,linecolor=myorange!60,%
+		linewidth=2pt,topline=true,%
+		frametitleaboveskip=\dimexpr-\ht\strutbox\relax%
+	}
+	\begin{mdframed}[]\relax}{%
+\end{mdframed}}
+
+\newenvironment{uebung}[1][]{
+	\refstepcounter{uebung}
+	
+	\ifstrempty{#1}%
+	% if condition (without title)
+	{\mdfsetup{%
+			frametitle={%
+				\tikz[baseline=(current bounding box.east),outer sep=0pt]
+				\node[anchor=east,rectangle,fill=myblue!60]
+				{\strut Arbeitsauftrag~\theuebung};}
+		}%
+		% else condition (with title)
+	}{\mdfsetup{%
+			frametitle={%
+				\tikz[baseline=(current bounding box.east),outer sep=0pt]
+				\node[anchor=east,rectangle,fill=myblue!60]
+				{\strut Arbeitsauftrag~\theuebung:~#1};}%
+		}%
+	}%
+	% Both conditions
+	\mdfsetup{%
+		innertopmargin=10pt,linecolor=myblue!60,%
+		linewidth=2pt,topline=true,%
+		frametitleaboveskip=\dimexpr-\ht\strutbox\relax%
+	}
+	
+	\begin{mdframed}[]\relax}{%
+\end{mdframed}}
+
+\newenvironment{fachbegriffe}[1][]{%
+	\refstepcounter{merkec}
+	\mdfsetup{%
+		frametitle={%
+			\tikz[baseline=(current bounding box.east),outer sep=0pt]
+			\node[anchor=east,rectangle,fill=myred!60]
+			{\strut Fachbegriffe~(#1)};}%
+	}
+	\mdfsetup{%
+		innertopmargin=10pt,linecolor=myred!60,%
+		linewidth=2pt,topline=true,%
+		frametitleaboveskip=\dimexpr-\ht\strutbox\relax%
+	}
+	\begin{mdframed}[]\relax}{%
+\end{mdframed}}
+
+\newenvironment{wdh}[1][]{%
+	\mdfsetup{%
+		frametitle={%
+			\tikz[baseline=(current bounding box.east),outer sep=0pt]
+			\node[anchor=east,rectangle,fill=mygreeeen]
+			{\strut Wiederholung~(#1)};}%
+	}
+	\mdfsetup{%
+		innertopmargin=10pt,linecolor=mygreeeen,%
+		linewidth=2pt,topline=true,%
+		frametitleaboveskip=\dimexpr-\ht\strutbox\relax%
+	}
+	\begin{mdframed}[]\relax}{%
+\end{mdframed}}
+
+
+\newenvironment{beispiel}[1][]{%
+	\mdfsetup{%
+		frametitle={%
+			\tikz[baseline=(current bounding box.east),outer sep=0pt]
+			\node[anchor=east,rectangle,fill=myorange!40]
+			{\strut Beispiel~(#1)};}%
+	}
+	\mdfsetup{%
+		innertopmargin=10pt,linecolor=myorange!40,%
+		linewidth=2pt,topline=true,%
+		frametitleaboveskip=\dimexpr-\ht\strutbox\relax%
+	}
+	\begin{mdframed}[]\relax}{%
+\end{mdframed}}
+
+
+
+%\newcommand{\zweispalten}[2]{\begin{minipage}[c]{.6\textwidth}
+%		#1
+%	\end{minipage}\hspace*{.5cm}\begin{minipage}[c]{.35\textwidth}
+%	#2
+%\end{minipage}}
+
+\newcommand{\zweispalten}[5]{\begin{minipage}[c]{#1}
+		#2
+	\end{minipage}\hspace*{#3}\begin{minipage}[c]{#4}
+		#5
+\end{minipage}}
+
+
+\definecolor{jdkgreen}{rgb}{0,0.6,0}
+\definecolor{jgray}{rgb}{0.5,0.5,0.5}
+\definecolor{jmauve}{rgb}{0.58,0,0.82}
+
+\lstset{frame=tb,
+	language=Java,
+	aboveskip=3mm,
+	belowskip=3mm,
+	showstringspaces=false,
+	columns=flexible,
+	basicstyle={\small\ttfamily},
+	numbers=none,
+	numberstyle=\tiny\color{jgray},
+	keywordstyle=\color{myblue},
+	commentstyle=\color{jdkgreen},
+	stringstyle=\color{jmauve},
+	breaklines=true,
+	breakatwhitespace=true,
+	tabsize=3,
+}
+
+\lstset{escapechar=\%}% siehe Anleitung zu listings
+\makeatletter% Ab hier wird getrickst!
+\lst@AddToHook{Output}{\highlight}
+\lst@AddToHook{OutputOther}{\highlight}
+\newcommand*{\highlight}{}
+\newcommand*{\lstrot}{\gdef\highlight{\color{myred}}}
+\newcommand*{\lstgruen}{\gdef\highlight{\color{jdkgreen}}}
+\newcommand*{\lstende}{\gdef\highlight{\color{black}}}
+\makeatother
+
+\newcommand{\luecke}[2]{\begin{minipage}[c]{#1.5cm}
+		\fbox{\TextField[multiline, width=#1cm, height=.5cm, name=#2, bordercolor=0 0 0, backgroundcolor=.8 .8 .8, borderstyle=I borderwidth=3, value={}]{}}\end{minipage}}
+
+\newcommand{\eingabe}[3]{\fbox{\TextField[multiline, width=#1, height=#2, name=#3, bordercolor=0 0 0, backgroundcolor=.8 .8 .8, borderstyle=I borderwidth=3, value={}]{}}}
+
+\newcommand{\textfeld}[3]{\begin{minipage}[c]{#1}
+	\fbox{\TextField[multiline, width=#2, height=.35cm, name=#3, bordercolor=0 0 0, backgroundcolor=.8 .8 .8, borderstyle=I borderwidth=3, value={}]{}}\end{minipage}}
+
+
+\newcommand{\zweispaltig}[4]{
+	\begin{minipage}{#1\textwidth}
+		#2
+	\end{minipage}
+	\begin{minipage}{#3\textwidth}
+		#4
+	\end{minipage}
+}
+
+\newcommand{\dreispaltig}[6]{
+	\begin{minipage}{#1\textwidth}
+		#2
+	\end{minipage}
+	\begin{minipage}{#3\textwidth}
+		#4
+	\end{minipage}
+	\begin{minipage}{#5\textwidth}
+		#6
+	\end{minipage}
+}
+
+\newcommand{\knotenK}[1]{
+	{\large\textcircled{\small #1}}
+}
+
+\newcommand{\button}[1]{
+	\tikz[baseline=(text.base)] {
+		\node [draw=white, rectangle, rounded corners, fill=iGrau] (text) {#1};
+		\node [draw, rectangle, rounded corners, fill=iGrau!30, xshift=-2pt, yshift=2pt] (text) {#1};
+	}
+}
+
+\newcommand{\buttonIcon}[2]{
+	\tikz[baseline=(text.base)] {
+		\node [draw=white, rectangle, rounded corners, fill=iGrau] (text) {\includegraphics[height=9px]{content/icons/#1.png} #2};
+		\node [draw, rectangle, rounded corners, fill=iGrau!30, xshift=-2pt, yshift=2pt] (text) {\includegraphics[height=9px]{content/icons/#1.png} #2};
+	}
+}
+
+\newcommand{\taste}[1]{
+	\tikz[baseline=(text.base)] {
+		\node [draw=white, rounded corners, fill=iGrau] (text) {#1};
+		\node [draw, rounded corners, fill=iGrau!30, xshift=-2pt, yshift=2pt] (text) {#1};
+	}
+}
+
+
+\newcommand{\kreuzwoerter}[3]{
+	
+	\begin{minipage}[t]{0.48\textwidth}
+		\vspace{0.3cm}
+		\textbf{Horizontal}
+		\begin{itemize}
+			#1
+		\end{itemize}
+	\end{minipage}
+	\begin{minipage}[t]{0.04\textwidth}
+		~
+	\end{minipage}
+	\begin{minipage}[t]{0.48\textwidth}
+		\vspace{0.3cm}
+		\textbf{Vertikal}
+		\begin{itemize}
+			#2
+		\end{itemize}
+	\end{minipage}
+	\\[0.5cm]
+	\bfblau{Lösungswort:} \ \textfeld{4.5cm}{4cm}{#3}
+}
+
+\newcommand{\formel}[1]{
+	\tikz[baseline=(text.base)] {
+		\node [draw=dGrau, rectangle, fill=iGrau!20] (text) {\ttblau{#1}};
+	}
+}
+
+\newenvironment{objektkarte}[3][7cm]{
+	\begin{center}		
+		\begin{tcolorbox}[width=#1, colback=myred!20, colframe=black, sharp corners, rounded corners=north ]
+			\begin{center}
+				\textit{#2}~~:~~\texttt{#3}
+			\end{center}
+		\end{tcolorbox}
+		\vspace{-0.4cm}
+		\begin{tcolorbox}[width=#1, colback=white, colframe=black, sharp corners, rounded corners=south]
+			\begin{center}
+				\begin{tabular}{lcl}
+					
+				}{
+				\end{tabular}
+			\end{center}
+		\end{tcolorbox}
+	\end{center}
+}
+
+\newcommand{\attribut}[2]{
+	\ifstrempty{#1}{}{
+		\ifthenelse{
+			\equal{#1}{-}
+		}{
+			\bfrot{−}
+		}{ 
+			\bfgreen{+}
+		}
+	} & \texttt{#2} \\
+}
+
+\newcommand{\attributbild}[2]{
+	\centering
+	\small
+	\rule{0pt}{15pt}\bildh{0.4cm}{#1} & \texttt{#2} \\
+}
+\newcommand{\bildh}[2]{
+	\IfFileExists{content/#2}{\includegraphics[height=#1]{content/#2}}{}						
+}
+
+\newcommand{\tkzbild}[2]{
+	\IfFileExists{content/#2}{\includegraphics[width=#1\textwidth]{content/#2}}{\includegraphics[width=#1\textwidth]{../../gfx/#2}}						
+}
+
+\newcommand{\attributwert}[2]{
+	\texttt{#1} & $ = $ & \texttt{#2} \\
+}
+
+\newenvironment{klassenkarte}[2][]{
+	\setlength{\arrayrulewidth}{1.5pt}
+	\begin{center}
+		\begin{tabular}{|cl|}
+			\hline
+			\multicolumn{2}{|c|}{\cellcolor{myorange} \texttt{#2}} \\
+			\ifstrempty{#1}{}{
+				\multicolumn{2}{|c|}{\cellcolor{myorange} \textit{#1}} \\			
+			}
+			\hline
+		}{
+			\hline
+		\end{tabular}
+	\end{center}
+	\setlength{\arrayrulewidth}{0.5pt}
+}
+\newcounter{ersteMethode}
+\setcounter{ersteMethode}{0}
+\newcommand{\methode}[2]{
+	\ifnum\value{ersteMethode} < 1
+	\hline
+	\fi
+	\ifthenelse{
+		\equal{#1}{+}
+	}{
+		\bfgreen{+}~
+	}{ 
+		\ifthenelse{
+			\equal{#1}{-}
+		}{
+			\bfrot{−}~
+		}{ 
+			
+		}
+	} & \texttt{#2} 
+	\ifnum\value{ersteMethode} < 1
+	\stepcounter{ersteMethode}
+	\fi \\
+}
+
+\newcommand{\hinweis}[2]{\textbf{Hinweis:} \quad \begin{minipage}[t]{#1\textwidth}
+		#2
+	\end{minipage}\hfill\begin{minipage}{1cm}
+		\includegraphics[width=.75cm]{content/bulp.jpg}
+\end{minipage}}
+
+
+\definecolor{snapBlau}{RGB}{74,108,212}
+\definecolor{snapHellblau}{RGB}{4,148,220}
+\definecolor{snapOrange}{RGB}{230,168,34}
+\definecolor{snapGruen}{RGB}{0,161,120}
+\definecolor{snapLila}{RGB}{103,91,165}
+\definecolor{jwturkis}{RGB}{91,165,165}
+\definecolor{jwgruen}{RGB}{116,165,91}
+\definecolor{jwbedblau}{RGB}{91,140,165}
+\definecolor{jwpurple}{RGB}{165,91,128}
+\definecolor{jwgelb}{RGB}{165,165,91}
+\definecolor{iWeiss}{rgb}{1,1,1}
+
+\newcommand{\baustein}[2]{
+	\tikz[baseline=(text.base)] {
+		\node [draw=#1, rectangle, fill=#1!80, rounded corners] (text) {\texttt{\textcolor{iWeiss}{\textbf{#2}}}};
+	}
+}
+

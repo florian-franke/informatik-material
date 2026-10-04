@@ -1,0 +1,24 @@
+{
+  "id": "phy11-kreisbewegungen",
+  "outputHtml": "phy11/1-Kreisbewegungen/phy11-kreisbewegungen.html",
+  "teacherCodeSource": "../../../../unterricht/lehrercodes-dekodierung.pdf",
+  "resources": {
+    "aufgabe1": { "url": "https://bycs.link/Phy11", "displayUrl": "bycs.link/Phy11", "websitePath": "faecher/physik/klasse-11/1-Kreisbewegungen/aufgabe1.html", "qr": "../../../phy11/Phy11.svg", "teacherCode": "R5KV-DQ2M", "codeLabel": "Lehrercode für Sicherungsblatt Wiederholung 1" },
+    "aufgabe2": { "url": "https://bycs.link/Phy11", "displayUrl": "bycs.link/Phy11", "websitePath": "faecher/physik/klasse-11/1-Kreisbewegungen/aufgabe2.html", "qr": "../../../phy11/Phy11.svg", "teacherCode": "R8NT-DKPV", "codeLabel": "Lehrercode für Sicherungsblatt Wiederholung 2" },
+    "aufgabe3": { "url": "https://bycs.link/Phy11", "displayUrl": "bycs.link/Phy11", "websitePath": "faecher/physik/klasse-11/1-Kreisbewegungen/aufgabe3.html", "qr": "../../../phy11/Phy11.svg", "teacherCode": "R4JX-DNM9", "codeLabel": "Lehrercode für Sicherungsblatt 3" },
+    "aufgabe4": { "url": "https://bycs.link/Phy11", "displayUrl": "bycs.link/Phy11", "websitePath": "faecher/physik/klasse-11/1-Kreisbewegungen/aufgabe4.html", "qr": "../../../phy11/Phy11.svg", "teacherCode": "R6WF-DH7K", "codeLabel": "Lehrercode für Sicherungsblatt 4" },
+    "aufgabe5": { "url": "https://bycs.link/Phy11", "displayUrl": "bycs.link/Phy11", "websitePath": "faecher/physik/klasse-11/1-Kreisbewegungen/aufgabe5.html", "qr": "../../../phy11/Phy11.svg", "teacherCode": "R3KM-DQX8", "codeLabel": "Lehrercode für Sicherungsblatt 5" },
+    "aufgabe6": { "url": "https://bycs.link/Phy11", "displayUrl": "bycs.link/Phy11", "websitePath": "faecher/physik/klasse-11/1-Kreisbewegungen/aufgabe6.html", "qr": "../../../phy11/Phy11.svg", "teacherCode": "R7HZ-DWB4", "codeLabel": "Lehrercode für Sicherungsblatt 6" },
+    "aufgabe7": { "url": "https://bycs.link/Phy11", "displayUrl": "bycs.link/Phy11", "websitePath": "faecher/physik/klasse-11/1-Kreisbewegungen/aufgabe7.html", "qr": "../../../phy11/Phy11.svg" }
+  },
+  "slides": [
+    { "kind": "module", "title": "Wiederholung 1: Bewegung von Körpern", "resources": ["aufgabe1"], "instruction": "Klicke auf Wiederholung 1." },
+    { "kind": "module", "title": "Wiederholung 2: Kräfte und Bewegung", "resources": ["aufgabe2"], "instruction": "Klicke auf Wiederholung 2." },
+    { "kind": "module", "title": "Aufgabe 3: Winkelgeschwindigkeit", "resources": ["aufgabe3"], "instruction": "Klicke auf Aufgabe 3." },
+    { "kind": "module", "title": "Aufgabe 4: Zentripetalkraft", "resources": ["aufgabe4"], "instruction": "Klicke auf Aufgabe 4." },
+    { "kind": "module", "title": "Aufgabe 5: Haftreibung als Zentripetalkraft", "resources": ["aufgabe5"], "instruction": "Klicke auf Aufgabe 5." },
+    { "kind": "module", "title": "Aufgabe 6: Kräfte beim Kettenkarussell", "resources": ["aufgabe6"], "instruction": "Klicke auf Aufgabe 6." },
+    { "kind": "module", "title": "Aufgabe 7: Übungen zur Zentripetalkraft", "resources": ["aufgabe7"], "instruction": "Klicke auf Aufgabe 7." }
+  ]
+}
+

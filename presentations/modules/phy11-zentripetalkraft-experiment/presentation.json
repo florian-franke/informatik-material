@@ -1,0 +1,86 @@
+{
+  "id": "phy11-zentripetalkraft-experiment",
+  "outputHtml": "phy11/1-Kreisbewegungen/phy11-zentripetalkraft-experiment.html",
+  "sources": {
+    "video": {
+      "url": "https://www.youtube.com/watch?v=W9p_KNRK-0Y",
+      "label": "phyphox-Video: Smartphone-Experiment",
+      "qr": "qr/video.svg"
+    },
+    "wiki": {
+      "url": "https://phyphox.org/wiki/index.php?title=Experiment:_Centrifugal_Acceleration",
+      "label": "phyphox: Versuchsanleitung",
+      "qr": "qr/anleitung.svg"
+    }
+  },
+  "slides": [
+    {
+      "kind": "intro",
+      "title": "Zentripetalkraft und Winkelgeschwindigkeit",
+      "question": "Wie hängt F<sub>Z</sub> von der Winkelgeschwindigkeit ω ab?",
+      "subline": "Wir untersuchen die Kreisbewegung mit einem Smartphone."
+    },
+    {
+      "kind": "sources",
+      "title": "Video und Versuchsanleitung",
+      "instruction": "Seht euch zuerst das Video an. Achtet auf Befestigung, Drehgerät und Messkurve."
+    },
+    {
+      "kind": "devices",
+      "title": "Mögliche Drehgeräte",
+      "intro": "Im Video werden diese Aufbauten gezeigt:",
+      "devices": ["Salatschleuder", "Fahrrad-Hinterrad", "Drehbarer Bürostuhl", "Spielplatzkarussell"],
+      "note": "Wählt einen Aufbau, den ihr sicher und mit verschiedenen Drehgeschwindigkeiten bewegen könnt."
+    },
+    {
+      "kind": "setup",
+      "title": "Aufbau: Das Handy bleibt an seinem Platz",
+      "steps": [
+        "Handy fest am Drehgerät sichern und gegen Stöße polstern.",
+        "Abstand r zwischen Drehachse und Handy während der Messung konstant halten.",
+        "Vor dem Drehen prüfen, ob sich nichts lösen kann."
+      ],
+      "note": "Ein Handy an einer Schnur ist ungeeignet: Der Radius kann sich beim Drehen ändern."
+    },
+    {
+      "kind": "sensor",
+      "title": "Was phyphox misst",
+      "intro": "Das Handy liefert zwei Messgrößen:",
+      "quantities": [
+        { "symbol": "ω", "name": "Winkelgeschwindigkeit", "unit": "rad/s" },
+        { "symbol": "a", "name": "Beschleunigung", "unit": "m/s²" }
+      ],
+      "bridge": "Bei gleichmäßiger Drehung gilt für dasselbe Handy: F<sub>Z</sub> = m · a. Deshalb zeigt der Verlauf von a auch, wie F<sub>Z</sub> wächst.",
+      "note": "In phyphox: Mechanik → Zentripetalbeschleunigung (je nach App-Version: Zentrifugalbeschleunigung)."
+    },
+    {
+      "kind": "task",
+      "title": "Messauftrag",
+      "steps": [
+        "Startet die Messung, bevor sich das Handy dreht.",
+        "Dreht zunächst langsam. Steigert ω in mehreren Stufen und haltet jede Stufe kurz gleichmäßig.",
+        "Untersucht im Diagramm, wie die Messwerte von a mit ω wachsen."
+      ],
+      "note": "Mit einem zweiten Gerät könnt ihr die Messung per phyphox-Fernzugriff beobachten."
+    },
+    {
+      "kind": "analysis",
+      "title": "Auswertung: Was zeigt eure Messkurve?",
+      "questions": [
+        "Ist der Graph von a gegen ω eine Gerade oder gekrümmt?",
+        "Was folgt für F<sub>Z</sub>, wenn sich ω verdoppelt?",
+        "Tragt a gegen ω² auf. Welche Form hat dieser Graph?"
+      ],
+      "note": "Vergleicht nur Messwerte desselben Handys bei gleichem Radius r."
+    },
+    {
+      "kind": "result",
+      "title": "Ergebnis: F<sub>Z</sub> wächst mit ω²",
+      "statement": "Bei gleicher Masse m und gleichem Radius r gilt:",
+      "formula": "F<sub>Z</sub> ∝ ω²",
+      "detail": "F<sub>Z</sub> = m · r · ω²",
+      "consequence": "Doppelte Winkelgeschwindigkeit → vierfache Zentripetalkraft.",
+      "note": "Das Handy misst a. Für das Handy mit fester Masse folgt aus F<sub>Z</sub> = m · a derselbe quadratische Zusammenhang."
+    }
+  ]
+}

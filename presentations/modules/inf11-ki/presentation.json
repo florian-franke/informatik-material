@@ -1,0 +1,21 @@
+{
+  "id": "inf11-ki",
+  "outputHtml": "inf11/inf11-ki.html",
+  "teacherCodeSource": "../../../../unterricht/lehrercodes-dekodierung.pdf",
+  "resources": {
+    "aufgabe1": { "url": "https://bycs.link/Inf-11", "displayUrl": "bycs.link/Inf-11", "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe1.html", "qr": "../../../inf11/Inf-11.svg", "teacherCode": "M4RX-DK2P", "codeLabel": "Lehrercode für Sicherungsblatt KI 1" },
+    "aufgabe2": { "url": "https://bycs.link/Inf-11", "displayUrl": "bycs.link/Inf-11", "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe2.html", "qr": "../../../inf11/Inf-11.svg", "teacherCode": "M6BW-DJPR", "codeLabel": "Lehrercode für Sicherungsblatt KI 2" },
+    "aufgabe3a": { "url": "https://bycs.link/Inf-11", "displayUrl": "bycs.link/Inf-11", "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3.html", "qr": "../../../inf11/Inf-11.svg", "teacherCode": "M2HV-DNMF", "codeLabel": "Lehrercode für Sicherungsblatt KI 3a" },
+    "aufgabe3a-quiz": { "url": "https://www.florian-franke.org/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3a-quiz.html", "displayUrl": "www.florian-franke.org/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3a-quiz.html", "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3a-quiz.html", "qr": "../../../inf11/inf11-aufgabe3a-quiz.svg" },
+    "aufgabe3b": { "url": "https://bycs.link/Inf-11", "displayUrl": "bycs.link/Inf-11", "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3.html", "qr": "../../../inf11/Inf-11.svg" },
+    "aufgabe3c": { "url": "https://bycs.link/Inf-11", "displayUrl": "bycs.link/Inf-11", "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3c.html", "qr": "../../../inf11/Inf-11.svg", "teacherCode": "M8KT-DWMR", "codeLabel": "Lehrercode für Sicherungsblatt KI 3c" }
+  },
+  "slides": [
+    { "kind": "module", "title": "Aufgabe 1: Entscheidungsbäume", "resources": ["aufgabe1"], "instruction": "Klicke auf Aufgabe 1." },
+    { "kind": "module", "title": "Aufgabe 2.2: Zwei Bäume im Vergleich", "resources": ["aufgabe2"], "instruction": "Klicke auf Aufgabe 2.2." },
+    { "kind": "module", "title": "Aufgabe 3a: Entscheidungsbaum mit Fischdaten", "resources": ["aufgabe3a"], "instruction": "Klicke auf Aufgabe 3a." },
+    { "kind": "module", "title": "Quiz zu Aufgabe 3a: Entscheidungsbaum mit Fischdaten", "resources": ["aufgabe3a-quiz"], "instruction": "Bearbeite das Quiz zu Aufgabe 3a." },
+    { "kind": "module", "title": "Aufgabe 3b (optional): Entropie als Splitkriterium", "resources": ["aufgabe3b"], "instruction": "Klicke auf Aufgabe 3b · optional." },
+    { "kind": "module", "title": "Aufgabe 3c: Klassifikation der Testdaten", "resources": ["aufgabe3c"], "instruction": "Klicke auf Aufgabe 3c." }
+  ]
+}

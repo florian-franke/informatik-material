@@ -1,0 +1,71 @@
+{
+  "id": "inf10-abfrage-aufgabe-3-beziehungen",
+  "outputHtml": "inf10/1-Datenbanken/wiederholungs-praesentation.html",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "Frage 2 · 1:n-Beziehung",
+      "lead": "users 1:n photos",
+      "question": "Beschreibe die Beziehung in beide Richtungen.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Ein Benutzer kann mehrere Fotos besitzen.",
+          "Jedes Foto gehört genau einem Benutzer."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Frage 3 · Schlüssel",
+      "question": "Beschreibe users.id und photos.user_id als Schlüssel.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "users.id: Primärschlüssel; identifiziert den Benutzer.",
+          "photos.user_id: Fremdschlüssel; verweist auf users.id."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Frage 4 · Foto zuordnen",
+      "lead": "Neues Foto: id 4 · Benutzer: id 7",
+      "question": "Beschreibe den Wert von photos.user_id und begründe ihn.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "photos.user_id = 7: Das Foto gehört Benutzer 7.",
+          "photos.id = 4: Diese ID identifiziert das Foto."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Frage 5 · Klassendiagramm",
+      "lead": "Eine Schulklasse hat viele Schüler; jeder Schüler gehört zu genau einer Schulklasse.",
+      "question": "Skizziere ein Klassendiagramm.",
+      "solution": {
+        "kind": "class-diagram",
+        "left": "Schulklasse",
+        "right": "Schüler",
+        "leftMultiplicity": "1",
+        "rightMultiplicity": "*"
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Frage 6 · Benutzer-ID",
+      "lead": "Fotos 11 und 12: verschiedene photos.id, jeweils photos.user_id = 3",
+      "question": "Beschreibe die Bedeutung beider Spalten.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "photos.id: eindeutige ID jedes Fotos (11 und 12).",
+          "photos.user_id: beide Fotos gehören Benutzer 3.",
+          "Der Fremdschlüssel darf sich wiederholen (1:n)."
+        ]
+      }
+    }
+  ]
+}

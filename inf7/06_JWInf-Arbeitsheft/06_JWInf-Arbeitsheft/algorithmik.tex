@@ -1,0 +1,545 @@
+% Kapitelvorspann (Kompetenzerwartungen, Merke Algorithmus, Info zu jwinf.de).
+% Wird uebersprungen, wenn das einbindende Dokument \schuelerfassung definiert.
+\ifdefined\schuelerfassung\else
+\vspace*{-.25cm}
+\begin{minipage}{.7\textwidth}
+	\textbf{Kompetenzerwartungen:}
+	\begin{itemize}
+		\item Analyse und Strukturierung von Problemstellungen
+		\item Entwicklung von Algorithmen unter Verwendung von Kontrollstrukturen
+		\item Nutzung der algorithmischen Bausteine zur Lösung von Problemstellungen mithilfe eines geeigneten Programmierwerkzeuges
+	\end{itemize}
+\end{minipage}\hspace*{1cm}\begin{minipage}{.25\textwidth}
+	\includegraphics[width=.9\textwidth,keepaspectratio]{content/kompetenz.png}
+\end{minipage}\\[0.95cm]
+
+
+\begin{minipage}{.7\textwidth}
+		Auch in unserem Alltag finden wir fast überall verschiedene Folgen von Anweisungen, sei es beim Rezept zum Kuchen backen, beim Montieren von Schränken, beim Basteln oder beim Wäsche waschen. Diese Anweisungen beschreiben uns Schritt für Schritt den genauen Ablauf von bestimmten Tätigkeiten und geben uns eine Reihenfolge vor, in der wir einzelne Aufgaben erledigen müssen. \\ All diese Anleitungen führen wir aus, um am Ende ein gewünschtes Ergebnis zu erhalten. Solche Folgen von Anweisungen nennt man \bfblau{Algorithmen}.
+	\end{minipage}\hspace*{1cm}\begin{minipage}{.25\textwidth}
+		\includegraphics[width=.8\textwidth,keepaspectratio]{content/wegweiser.png}
+	\end{minipage}\\[0.35cm]
+
+
+	\begin{merke}[Algorithmus]
+		Ein \bfblau{Algorithmus} ist eine \textbf{endliche} Folge von \textbf{eindeutigen} und \textbf{ausführbaren} Anweisungen zur Lösung eines Problems.\\
+		Unter gleichen Voraussetzungen liefert die Ausführung eines Algorithmus stets das gleiche Ergebnis.
+	\end{merke}
+	\vspace*{.65cm}
+
+	\begin{minipage}{.7\textwidth}
+		Ein Teilgebiet der Informatik beschäftigt sich mit dem \bfblau{Programmieren}. Letztendlich liegt jedem Programm, das ein Programmierer erstellt, ein \bfblau{Algorithmus} zugrunde. Es gilt hierbei ein Problem mithilfe von Programmierbausteinen durch logisches Denken zu lösen. In diesem Abschnitt lernst du mithilfe einer bausteinorientierten Programmiersprache, selbstständig Programme zu entwerfen, die gegebene Problemstellungen lösen. Wir nutzen hierbei Trainingsaufgaben der Seite \ttblau{www.jwinf.de} (Jugendwettbewerb Informatik).
+	\end{minipage}\hspace*{1cm}\begin{minipage}{.25\textwidth}
+		\includegraphics[width=.8\textwidth,keepaspectratio]{content/wegweiser.png}
+	\end{minipage}\\[0.35cm]
+
+	\enlargethispage{.75cm}
+	\begin{info}[Die Seite \ttblau{www.jwinf.de}]
+		Die Seite des \bfblau{Jugendwettbewerbes Informatik} bietet viele Aufgaben, die sich für unseren Unterricht bestens eignen. Du erhältst einen \textbf{Gruppencode} und kannst dich damit anmelden. Notiere dir hier anschließend den dir zugewiesenen Login-Code, mit dem du dich ab jetzt immer auf dieser Seite anmelden kannst:
+		\begin{center}
+			\tikz \draw[very thick,rounded corners] (0,0) rectangle (10,1);
+		\end{center}
+	\end{info}
+	\clearpage
+\fi
+	
+	\begin{arbeitsauftrag}[Erste Programme]
+		\vspace*{-0.2cm}
+		Gebe folgende URL in deinen Browser ein: \href{https://bycs.link/Inf7}{\ttblau{bycs.link/Inf7}}\\
+		Klicke auf die erste Aufgabe \texttt{Einstieg: Bausteine zusammensetzen}.
+		\begin{enumerate}
+			\item \texttt{Einstieg: Bausteine zusammensetzen}\\[0.15cm]
+			Programmiere den Roboter: Der Roboter soll die rote Fahne erreichen, ohne gegen die Hindernisse zu laufen:
+			\begin{center}
+				\includegraphics[width=.35\textwidth]{contentn/jwinf1.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts} und \baustein{snapLila}{gehe nach oben} zur Verfügung.\\[0.15cm]
+			Klicke anschließend auf das \begin{minipage}[c]{1cm}
+				\includegraphics[width=\textwidth]{content/play.png}
+			\end{minipage}-Symbol, um das Programm überprüfen zu lassen.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-2.5);
+			%
+			\item \texttt{Sequenz: Objekte im Weltraum}\\[0.15cm]
+			Programmiere den Roboter. Sammle das im Weltraum verlorene Objekt ein. Nutze den Baustein \baustein{snapLila}{hebe Objekt auf}, um das Objekt einzusammeln.
+			\begin{center}
+				\includegraphics[width=.3\textwidth]{contentn/jwinf1a.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{drehe nach links}, \baustein{snapLila}{drehe nach rechts}, \baustein{snapLila}{gehe vorwärts} und \baustein{snapLila}{hebe Objekt auf} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-3.5);\\[0.25cm]
+			Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Löse auch diese Aufgaben und dokumentiere deine Programme hier im Skript:
+			\begin{center}
+				\includegraphics[width=.35\textwidth]{contentn/jwinf1a3.png}\hspace*{1.5cm}\includegraphics[width=.35\textwidth]{contentn/jwinf1a4.png}\\[0.25cm]
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-11.5);
+			\end{center}
+			\item \texttt{Sequenz: Murmeln}\\[0.15cm]
+			Programmiere den Roboter: Er soll die Murmel im Loch ablegen:
+			\begin{center}
+				\includegraphics[width=.45\textwidth]{contentn/jwinf2.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts}, \baustein{snapLila}{gehe nach links}, \baustein{snapLila}{hebe Murmel auf} und \baustein{snapLila}{lege Murmel ab} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-3.5);\newpage
+			Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Löse auch diese Aufgaben und dokumentiere deine Programme hier im Skript:\\[-1cm]
+			\begin{center}
+				\includegraphics[width=.45\textwidth]{contentn/jwinf3.png}\hfill\includegraphics[width=.45\textwidth]{contentn/jwinf4.png}\\[0.25cm]
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-10);
+			\end{center}
+		\end{enumerate}
+	\end{arbeitsauftrag}
+
+	\begin{arbeitsauftrag}[Plattformen und Lichter anzünden]
+		Logge dich auf der Seite \texttt{www.jwinf.de} mit deiner Kennung ein und gehe zu \texttt{Grundbausteine -- Einführung}.
+		\begin{enumerate}
+			\item \texttt{Plattformen}\\[0.15cm]
+			Programmiere den Roboter. Der Roboter soll alle Zahnräder in die Maschine einsetzen:
+			\begin{center}
+				\includegraphics[width=4.5cm,keepaspectratio]{contentn/jwinf1b.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe vorwärts}, \baustein{snapLila}{hebe Zahnrad auf}, \baustein{snapLila}{baue Zahnrad ein} und \baustein{snapLila}{spring hoch} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-3);\\[0.25cm]
+			Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Bei der 3-Sterne-Variante steht dir zusätzlich der Baustein \baustein{snapLila}{baue eine Plattform vorne} und bei dir 4-Sterne Variante nochmal zusätzlich die Bausteine \baustein{snapLila}{drehe um} sowie \baustein{snapLila}{baue eine Plattform oben} zur Verfügung. Löse auch diese Aufgaben und dokumentiere deine Programme hier im Skript:\\[-1cm]
+			\begin{center}
+				\includegraphics[width=4.5cm,keepaspectratio]{contentn/jwinf1b3.png}\hspace*{1.5cm}\includegraphics[width=6cm,keepaspectratio]{contentn/jwinf1b4.png}\\[0.25cm]
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-9.5);
+			\end{center}
+			%
+			%
+			\item \texttt{Lichter anzünden}\\[0.15cm]
+			Programmiere den Roboter. Alle Punkte müssen mit dem Laserstrahl angeschaltet werden. Laser müssen dabei über die Spiegel (dargestellt als weiße Balken) gelenkt werden. Ein Laserstrahl beleuchtet alle Stellen auf seinem Weg. Einmal erleuchtete Stellen bleiben erleuchtet. Um einen Laserwerfer zu verwenden, muss der Roboter auf dem gleichen Feld stehen. Die Richtung wird durch eine ganze Zahl zwischen 0 und 7 vorgegeben. Die Richtungen werden auf dem Laserwerfer angezeigt:\\[0.25cm]
+			\begin{center}
+				\includegraphics[width=4.5cm,keepaspectratio]{contentn/jwinf1c.png}\hspace*{1.5cm}\includegraphics[width=4.5cm,keepaspectratio]{contentn/lupe.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe vorwärts}, \baustein{snapLila}{richte Laserstrahl aus nach} und \baustein{snapBlau}{Ziffer} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-3);\\[0.25cm]
+			Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Bei diesen Versionen stehen dir zusätzlich die Bausteine \baustein{snapLila}{drehe nach links} und \baustein{snapLila}{drehe nach rechts} zur Verfügung. Löse auch diese Aufgaben und dokumentiere deine Programme hier im Skript:\\[-1cm]
+			\begin{center}
+				\includegraphics[width=4.5cm,keepaspectratio]{contentn/jwinf1c3.png}\hspace*{1.5cm}\includegraphics[width=6cm,keepaspectratio]{contentn/jwinf1c4.png}\\[0.25cm]
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-16.5);
+			\end{center}
+		\end{enumerate}
+	\end{arbeitsauftrag}
+
+
+	\begin{merke}[Anweisung, Sequenz und Programm]
+		Der Roboter wird durch \bfblau{Anweisungen} gesteuert, die man als Methodenaufrufe betrachten kann.\\[0.15cm]
+		Eine \bfblau{Sequenz} ist eine Folge von Anweisungen, bei deren \bfblau{Ablauf} diese in der angegebenen Reihenfolge abgearbeitet werden.\\[0.15cm]
+		Ein \bfblau{Programm} ist eine Folge von Anweisungen in einer \bfblau{Programmiersprache}, die von einem Gerät ausgeführt werden können.
+	\end{merke}
+
+	\begin{merke}[Struktogramme]
+		Zur graphischen Darstellung eines Programmablaufs verwendet man sogenannte \bfblau{Struktogramme}. Damit lassen sich Programmabläufe unabhängig von konkreten Programmiersprachen übersichtlich darstellen.\\[0.25cm]
+		Für eine \bfblau{Sequenz} sieht das Struktogramm folgendermaßen aus.				
+		\begin{center}
+			\begin{struktogramm}(30,12)
+				\assign{Anweisung 1}
+				\assign{Anweisung 2}
+				\assign{Anweisung 3}
+				\assign{...}
+			\end{struktogramm}
+			\vspace{0.8cm}
+		\end{center}
+	\end{merke}
+	\vspace*{.25cm}
+	\textit{Platz für Notizen:}\\[0.25cm]
+	\tikz \draw[dotted] (0,0) grid[step=.5cm] (16,-13);
+	
+
+	\clearpage
+	
+	\subsection{Wiederholung mit fester Anzahl}
+	
+	\vspace*{.25cm}
+	\begin{minipage}{.7\textwidth}
+		Im vorherigen Programm haben wir gesehen, dass unser Algorithmus mit so vielen Anweisungen sehr lang und unübersichtlich wird. Wir haben außerdem immer wieder die gleichen Anweisungen verwendet. Einfacher wäre es doch, wenn wir unserem Programm sagen könnten, dass es eine ganze Sequenz einfach z.B. $10$ mal wiederholen soll. Dazu gibt es in der Algorithmik die Kontrollstruktur \bfblau{Wiederholung mit fester Anzahl}. Wir können so ganze Sequenzen wiederholen, ohne sie jedes mal wieder neu schreiben zu müssen.
+	\end{minipage}\hspace*{1cm}\begin{minipage}{.25\textwidth}
+		\includegraphics[width=.8\textwidth,keepaspectratio]{content/wegweiser.png}
+	\end{minipage}\\[0.55cm]
+
+	
+	\begin{merke}[Wiederholung mit fester Anzahl]
+		Die Kontrollstruktur \bfblau{Wiederholung mit fester Anzahl} dient dazu, mehrfache Wiederholungen von Anweisungen oder ganzen Sequenzen einfach zu realisieren. Die Anzahl der Wiederholungen steht dabei von Anfang an bereits fest. \\[0.2cm]
+		\zweispaltig{0.6}{
+			\begin{center}
+				\includegraphics[width=.5\textwidth]{content/jwwiederhole.png}\\[0.15cm]
+				\textit{Wiederholung mit fester Anzahl}
+			\end{center}
+		}{0.4}{
+			\begin{center}
+				\textbf{Struktogramm:}\\[0.2cm]				
+				\begin{struktogramm}(40,12)
+					\while[8]{\textbf{wiederhole} \(x\)-\textbf{mal}}
+					\assign{\(Sequenz\)}
+					\whileend
+				\end{struktogramm}
+			\end{center}
+		}
+	\end{merke}
+
+	\begin{arbeitsauftrag}[Wiederholung mit fester Anzahl]
+		Logge dich auf der Seite \texttt{www.jwinf.de} mit deiner Kennung ein und gehe zu \texttt{Grundbausteine -- Einführung}.
+		\begin{enumerate}
+			\item \texttt{Wiederholungen}\\[0.15cm]
+			Programmiere den Roboter: Er soll die Murmel im das Loch legen.
+			\begin{center}
+				\includegraphics[width=.65\textwidth]{contentn/jwinf5.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts}, \baustein{snapLila}{gehe nach links}, \baustein{snapLila}{gehe nach oben} \baustein{snapLila}{gehe nach unten}, \baustein{snapLila}{hebe Murmel auf}, \baustein{snapLila}{lege Murmel ab} und \baustein{jwturkis}{wiederhole x mal} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-3);\\
+			%\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-3.5);\\[0.25cm]
+			Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Löse auch diese Aufgaben und dokumentiere deine Programme hier im Skript:\\[-1cm]
+			\begin{center}
+				\includegraphics[width=.55\textwidth]{contentn/jwinf6.png}\hspace*{.5cm}\includegraphics[width=.35\textwidth]{contentn/jwinf7.png}\\[0.25cm]
+				%\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-13);
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-6);
+			\end{center}
+			%
+			\item \texttt{Muster malen}\\[0.15cm]
+			Programmiere den Roboter: Der Roboter soll die markierten Felder färben:
+			\begin{center}
+				\includegraphics[width=.45\textwidth]{contentn/jwinf8.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts}, \baustein{snapLila}{gehe nach links}, \baustein{snapLila}{gehe nach oben} \baustein{snapLila}{gehe nach unten}, \baustein{snapLila}{färbe das Feld} und \baustein{jwturkis}{wiederhole x mal} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-4);\\
+			Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Löse auch diese Aufgaben und dokumentiere deine Programme hier im Skript:\\[-1cm]
+			\begin{center}
+				\includegraphics[width=.4\textwidth]{contentn/jwinf9.png}\hspace*{.5cm}\includegraphics[width=.5\textwidth]{contentn/jwinf10.png}\\[0.25cm]
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-7.5);\\
+				%\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-7.5);
+			\end{center}
+			%
+			%
+			\item \texttt{Mehr Wiederholungen}\\[0.15cm]
+			Programmiere den Roboter: Der Roboter soll jeden Fisch aufheben und auf der entsprechenden Insel ablegen. Der Roboter kann höchstens einen Fisch auf einmal tragen:
+			\begin{center}
+				\includegraphics[width=.65\textwidth]{contentn/jwinf17.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts}, \baustein{snapLila}{gehe nach links}, \baustein{snapLila}{gehe nach oben} \baustein{snapLila}{fange Fisch}, \baustein{snapLila}{liefere Fisch ab} und \baustein{jwturkis}{wiederhole x mal} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-9);\\
+			Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Löse auch diese Aufgaben und dokumentiere deine Programme hier im Skript:\\[-1cm]
+			\begin{center}
+				\includegraphics[width=.45\textwidth]{contentn/jwinf18.png}\hspace*{.5cm}\includegraphics[width=.45\textwidth]{contentn/jwinf19.png}\\[0.25cm]
+				%\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-19);
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-10);
+			\end{center}
+			%
+			%
+			\item \texttt{Zick-Zack}\\[0.15cm]
+			Programmiere den Roboter: Der Roboter soll die rote Fahne am Ende des Parcours erreichen, ohne gegen Hindernisse zu laufen:
+			\begin{center}
+				\includegraphics[width=.65\textwidth]{contentn/jwinf20.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts}, \baustein{snapLila}{gehe nach oben}, \baustein{snapLila}{gehe nach unten} und \baustein{jwturkis}{wiederhole x mal} zur Verfügung.\\[0.25cm]
+			%\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-9);
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-4);\\
+			Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Löse auch diese Aufgaben und dokumentiere deine Programme hier im Skript:\\[-.8cm]
+			\begin{center}
+				\includegraphics[width=.45\textwidth]{contentn/jwinf21.png}\hspace*{.5cm}\includegraphics[width=.45\textwidth]{contentn/jwinf22.png}\newpage
+				%\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-25);
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-5);
+			\end{center}
+		\end{enumerate}
+	\end{arbeitsauftrag}
+
+
+
+\clearpage
+	\subsection{Bedingte Anweisung}
+	
+	\vspace*{-.5cm}
+	\begin{minipage}{.7\textwidth}
+		Bisher sind wir immer davon ausgegangen, dass Sequenzen beliebig oft ausgeführt werden und erst bei Eintreten einer Bedingung beendet werden. Oftmals ist es aber gewünscht, dass Anweisungen oder Sequenzen nur dann ein einziges mal ausgeführt werden, wenn zuvor ein bestimmtes Ereignis eingetreten ist. Dies lässt sich mit der \glqq{\texttt{bedingten Anweisung}}\grqq\ realisieren.
+	\end{minipage}\hspace*{1cm}\begin{minipage}{.25\textwidth}
+		\includegraphics[width=.8\textwidth,keepaspectratio]{content/wegweiser.png}
+	\end{minipage}\\[0.25cm]
+	
+	\begin{merke}[Bedingte Anweisung]
+		Die Kontrollstruktur \bfblau{bedingte Anweisung} dient dazu, eine Sequenz abhängig von einer Bedingung auszuführen. \\[0.2cm]
+		\zweispaltig{0.45}{
+			\begin{center}
+				\includegraphics[width=.6\textwidth]{content/bedingteAnweisung.png}\\[0.15cm]
+				\textit{Bedingte Anweisung}
+			\end{center}
+		}{0.55}{
+			\begin{center}
+				\textbf{Struktogramm:}\\[0.2cm]
+				\begin{struktogramm}(70,12)
+					\ifthenelse{3}{3}{Bedingung erfüllt?}{\texttt{WAHR~~~}}{\texttt{~~~FALSCH}}
+					\assign{Sequenz}
+					\change
+					\assign{\parbox{3.5cm}{\centering $ \emptyset $}}
+					\ifend
+				\end{struktogramm}
+			\end{center}
+		}
+	\end{merke}
+
+
+	\begin{arbeitsauftrag}[Bedingte Anweisung]
+		Logge dich auf der Seite \texttt{www.jwinf.de} mit deiner Kennung ein und gehe zu \texttt{Grundbausteine -- Einführung}.
+		\begin{enumerate}
+			\item \texttt{Bedingte Anweisung}\\[0.15cm]
+			Programmiere den Roboter: Der Roboter soll alle markieren Felder färben:
+			\begin{center}
+				\includegraphics[width=.65\textwidth]{contentn/jwinf11.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts}, \baustein{snapLila}{gehe nach links}, \baustein{snapLila}{gehe nach oben} \baustein{snapLila}{gehe nach unten}, \baustein{snapLila}{färbe das feld}, \baustein{jwbedblau}{auf markiertem Feld}, \baustein{jwturkis}{wiederhole x mal} und \baustein{jwgruen}{falls x mache y} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-5);\newpage
+			Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Löse auch diese Aufgaben und dokumentiere deine Programme hier im Skript:\\[-1cm]
+			\begin{center}
+				\includegraphics[width=.45\textwidth]{contentn/jwinf13.png}\hspace*{.5cm}\includegraphics[width=.45\textwidth]{contentn/jwinf12.png}\\[0.25cm]
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-5.5);
+			\end{center}
+			%
+			%
+			\item \texttt{Labyrinth}\\[0.15cm]
+			Programmiere den Roboter: Der Roboter soll die rote Fahne erreichen, ohne gegen die Hindernisse zu laufen:
+			\begin{center}
+				\includegraphics[width=.65\textwidth]{contentn/jwinf14.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts},  \baustein{snapLila}{gehe nach oben} \baustein{snapLila}{gehe nach unten}, \baustein{jwbedblau}{Hindernis rechts}, \baustein{jwturkis}{wiederhole x mal} und \baustein{jwgruen}{falls x mache y} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-5);\newpage
+			%\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-4);\\[0.25cm]
+			Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Hier steht dir zusätzlich der Baustein \baustein{jwgruen}{falls x mache y sonst z} zur Verfügung. Löse auch diese Aufgaben und dokumentiere deine Programme hier im Skript:\\[-1cm]
+			\begin{center}
+				\includegraphics[width=.45\textwidth]{contentn/jwinf15.png}\hspace*{.5cm}\includegraphics[width=.45\textwidth]{contentn/jwinf16.png}\\[0.25cm]
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-5);
+			\end{center}
+			%
+			%
+			\item \texttt{Fischen}\\[0.15cm]
+			Programmiere den Roboter: Der Roboter soll jeden Fisch aufheben und auf einer Insel ablegen. Der Roboter kann höchstens einen Fisch auf einmal tragen:
+			\begin{center}
+				\includegraphics[width=.65\textwidth]{contentn/jwinf23.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts},  \baustein{snapLila}{gehe nach links}, \baustein{snapLila}{gehe nach oben} \baustein{snapLila}{fange Fisch}, \baustein{snapLila}{liefere Fisch ab}, \baustein{jwbedblau}{auf Fisch}, \baustein{jwbedblau}{auf Insel},\\ \baustein{jwturkis}{wiederhole x mal} und \baustein{jwgruen}{falls x mache y} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-6);\\[0.25cm]
+			Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Löse auch diese Aufgaben und dokumentiere deine Programme hier im Skript:\\[-1cm]
+			\begin{center}
+				\includegraphics[width=.45\textwidth]{contentn/jwinf24.png}\hspace*{.5cm}\includegraphics[width=.45\textwidth]{contentn/jwinf25.png}\\[0.25cm]
+				%\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-4);
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-18);
+			\end{center}
+			%
+			\newpage
+			%
+			\item \texttt{Haus malen}\\[0.15cm]
+			Programmiere den Roboter: Der Roboter soll alle markierten Felder färben:
+			\begin{center}
+				\includegraphics[width=.45\textwidth]{contentn/jwinf26.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts},  \baustein{snapLila}{gehe nach links}, \baustein{snapLila}{gehe nach oben} \baustein{snapLila}{gehe nach unten}, \baustein{snapLila}{färbe das Feld},  \baustein{jwbedblau}{auf Markierung}, \baustein{jwturkis}{wiederhole x mal} und\\ \baustein{jwgruen}{falls x mache y} zur Verfügung.\\[0.25cm]
+			%\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-5);\\
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-11.5);
+		\end{enumerate}
+	\end{arbeitsauftrag}
+	
+	
+	\clearpage
+	\subsection{Wiederholung mit Bedingung}
+	
+	\vspace*{-.25cm}
+	\begin{minipage}{.7\textwidth}
+		Bisher wussten wir bei Wiederholungen bereits deren genaue Anzahl. Meistens ist das aber nicht der Fall. Stattdessen sollen Wiederholungen solange ausgeführt werden, bis irgendein Ereignis eintritt. Dann soll die Wiederholung gestoppt werden. Dieses Konzept nennt man \bfblau{Wiederholung mit Bedingung}.
+	\end{minipage}\hspace*{1cm}\begin{minipage}{.25\textwidth}
+		\includegraphics[width=.8\textwidth,keepaspectratio]{content/wegweiser.png}
+	\end{minipage}\\[0.25cm]
+
+
+	\begin{merke}[Bedingte Wiederholung]
+		Die Kontrollstruktur \bfblau{bedingte Wiederholung} wird verwendet, um eine Sequenz abhängig von einer Bedingung auszuführen. Sie wird dazu verwendet, Anweisungen oder ganze Sequenzen zu wiederholen, ohne dass zuvor die Anzahl der Wiederholungen bekannt sein muss.\\
+		Die Anweisungen werden dann solange ausgeführt, bis eine Abbruchbedingung eintritt (z.B. eine gedrückte Taste, ein Hindernis, usw.).\\[0.2cm]
+		\zweispaltig{0.6}{
+			\begin{center}
+				\includegraphics[width=.6\textwidth]{content/bedwdh.png}\\[0.15cm]
+				\textit{Bedingte Wiederholung}
+			\end{center}
+		}{0.4}{
+			\begin{center}
+				\textbf{Struktogramm:}\\[0.2cm]
+				\begin{struktogramm}(60,12)
+					\while[8]{\textbf{wiederhole bis} \(Bedingung\)}
+					\assign{\(Sequenz\)}
+					\whileend
+				\end{struktogramm}
+				\vspace{0.8cm}
+			\end{center}
+		}
+	\end{merke}
+
+	\begin{arbeitsauftrag}[Bedingte Wiederholung]
+		
+		\begin{enumerate}
+			\item Logge dich auf der Seite \texttt{www.jwinf.de} mit deiner Kennung ein und gehe zu \texttt{Wiederholungen -- Übung}.\\[0.15cm] 
+			\texttt{Murmel ablegen}\\[0.15cm]
+			Programmiere den Roboter: Der Roboter soll die Murmel im Loch ablegen. Die Murmel liegt immer vor dem Roboter, das Loch immer einige Schritte dahinter. \textit{Dein Programm muss mit allen Testfällen zurechtkommen.}
+			\begin{center}
+				\includegraphics[width=.65\textwidth]{contentn/jwinf27.png}\\
+				\includegraphics[width=.65\textwidth]{contentn/jwinf27a.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts}, \baustein{snapLila}{hebe Murmel auf}, \baustein{snapLila}{lege Murmel ab}, \baustein{jwbedblau}{auf Loch}, \baustein{jwbedblau}{auf Murmel}, \baustein{jwturkis}{wiederhole bis x}, \baustein{jwturkis}{wiederhole solange x} und \baustein{jwgruen}{nicht} zur Verfügung.\\[0.25cm]
+			\newpage
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-5.5);\\[0.25cm]
+			%\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-2);\\
+			%\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-5.5);\\[0.25cm]
+			Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Bei der 3-Sterne-Version gibt es zusätzlich den Baustein \baustein{snapLila}{gehe nach oben}, bei der 4-Sterne-Version nochmals zusätzlich die Bausteine\baustein{snapLila}{gehe nach links} und \baustein{jwbedblau}{links vom Gitterrand}. Löse auch diese Aufgaben und dokumentiere deine Programme hier im Skript. \textit{Beachte auch hier, dass dein Programm jeweils mit allen Testfällen zurechtkommen muss}:\\[-.75cm]
+			\begin{center}
+				\includegraphics[width=.45\textwidth]{contentn/jwinf28.png}\hspace*{.5cm}\includegraphics[width=.45\textwidth]{contentn/jwinf29.png}\\[0.25cm]
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-9.5);
+			\end{center}
+			%
+			%
+			\item Logge dich auf der Seite \texttt{www.jwinf.de} mit deiner Kennung ein und gehe zu \texttt{Wiederholungen -- Vertiefung}.\\[0.15cm] 
+			\texttt{Solange / Bis: Schatz }\\[0.15cm]
+			Programmiere den Roboter: Der Roboter soll die Schatztruhe erreichen, wenn er den Pfeilen folgt.  \\[0.15cm]
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts}, \baustein{snapLila}{hebe Murmel auf}, \baustein{snapLila}{lege Murmel ab}, \baustein{jwbedblau}{auf Loch}, \baustein{jwbedblau}{auf Murmel}, \baustein{jwturkis}{wiederhole bis x} und \baustein{jwgruen}{nicht} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-5.5);\\[0.25cm]
+			Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Bei der 3-Sterne-Version gibt es zusätzlich den Baustein \baustein{snapLila}{gehe nach oben}, bei der 4-Sterne-Version nochmals zusätzlich die Bausteine\baustein{snapLila}{gehe nach links}. Löse auch diese Aufgaben und dokumentiere deine Programme hier im Skript. \textit{Beachte auch hier, dass dein Programm jeweils mit allen Testfällen zurechtkommen muss}:\\[-.75cm]
+			\begin{center}
+				\includegraphics[width=.45\textwidth]{content-pl/jwinf1135-3c.png}\hspace*{.5cm}\includegraphics[width=.45\textwidth]{content-pl/jwinf1135-4c.png}\\[0.25cm]
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-5.5);
+				%\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-24.5);
+			\end{center}
+			%
+			%
+		\end{enumerate}
+		
+	\end{arbeitsauftrag}
+
+	\clearpage 
+	\subsection{Zweiseitig bedingte Anweisung}
+	
+	\vspace*{.25cm}
+	\begin{minipage}{.7\textwidth}
+		Bisher haben wir uns bei Bedingungen nur darauf beschränkt, Anweisungen auszuführen, wenn eine zu überprüfende Bedingung \texttt{wahr} ist. Falls die Bedingung nicht eingetreten ist, wurden alle Anweisungen innerhalb der Kontrollstruktur ignoriert und das restliche Programm abgearbeitet. Oftmals ist es aber notwendig, dass auch im Falle einer nicht eintretenden Bedingung bestimmte Anweisungen ausgeführt werden sollen.
+	\end{minipage}\hspace*{1cm}\begin{minipage}{.25\textwidth}
+		\includegraphics[width=.8\textwidth,keepaspectratio]{content/wegweiser.png}
+	\end{minipage}\\[0.55cm]
+	
+	
+	\begin{merke}[Zweiseitig bedingte Anweisung]
+		Die Kontrollstruktur \bfblau{zweiseitig bedingte Anweisung} dient dazu, um unterschiedliche Sequenzen abhängig von einer Bedingung auszuführen. Dabei werden sowohl im Fall \ttblau{wahr} (engl. \texttt{true}) als auch im Fall \ttblau{falsch} (engl. \texttt{false}) zusätzliche Anweisungen ausgeführt.\\[0.2cm]
+		\zweispaltig{0.55}{
+			\begin{center}
+				\includegraphics[width=.75\textwidth]{content/zweiseitig.png}\\[0.15cm]
+				\textit{Zweiseitig bedingte Anweisung}
+			\end{center}
+		}{0.45}{
+			\begin{center}
+				\textbf{Struktogramm:}\\[0.2cm]
+				\begin{struktogramm}(75,12)
+					\ifthenelse{3}{3}{Bedingung erfüllt?}{\texttt{WAHR~~~}}{\texttt{~~~FALSCH}}
+					\assign{Sequenz 1}
+					\change
+					\assign{Sequenz 2}
+					\ifend
+				\end{struktogramm}
+			\end{center}
+		}
+	\end{merke}
+
+
+	\begin{arbeitsauftrag}[Zweiseitig bedingte Anweisung]
+		Logge dich auf der Seite \texttt{www.jwinf.de} mit deiner Kennung ein und gehe zu \texttt{Bedingte Anweisungen -- Übungen}.
+		\begin{enumerate}
+			\item \texttt{Finde das Ziel}\\[0.15cm]
+			Programmiere Roboter: Der Roboter soll die rote Flagge erreichen. Die rote Flagge befindet sich immer in einer Lücke über dem Gang. \textit{Beachte, dass dein Programm mit allen Testfällen zurechtkommen muss:}
+			\begin{center}
+				\includegraphics[width=.35\textwidth]{contentn/jwinf32.png}\hspace*{.5cm}\includegraphics[width=.5\textwidth]{contentn/jwinf33.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe vorwärts}, \baustein{snapLila}{drehe nach rechts}, \baustein{snapLila}{drehe nach links} \baustein{jwbedblau}{vor Hindernis}, \baustein{jwbedblau}{Flagge erobert}, \baustein{jwgruen}{falls x mache y}, \baustein{jwgruen}{falls x mache y sonst z},\\ \baustein{jwturkis}{wiederhole bis x} und \baustein{jwturkis}{wiederhole solange x} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-12.5);\\[0.25cm]
+			Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Hier steht dir zusätzlich noch der \baustein{jwgruen}{nicht}-Baustein zur Verfügung, mit dem du beispielsweise rausfinden kannst, ob du auf keinem grünen Feld stehst. Löse auch diese Aufgaben und dokumentiere deine Programme hier im Skript. Beachte, dass dein Programm jeweils beide dargestellten Fälle richtig absolvieren muss:\\[-1cm]
+			\begin{center}
+				\includegraphics[width=.35\textwidth]{contentn/jwinf34.png}\hspace*{.5cm}\includegraphics[width=.5\textwidth]{contentn/jwinf35.png}\\
+				\includegraphics[width=.35\textwidth]{contentn/jwinf36.png}\hspace*{.5cm}\includegraphics[width=.5\textwidth]{contentn/jwinf37.png}\\[0.25cm]
+				\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-25);
+			\end{center}
+		\end{enumerate}
+	\end{arbeitsauftrag}
+
+	\subsection{Vermischte und schwere Aufgaben}
+	\vspace*{-.65cm}
+	\begin{minipage}{.7\textwidth}
+		In diesem Abschnitt findest du nun Aufgaben, die du mit den bisher gelernten Kontrollstrukturen lösen kannst. Versuche, so viele Sterne wie möglich zu erreichen.
+	\end{minipage}\hspace*{1cm}\begin{minipage}{.25\textwidth}
+		\includegraphics[width=.8\textwidth,keepaspectratio]{content/wegweiser.png}
+	\end{minipage}
+
+	\enlargethispage*{.75cm}
+	\begin{arbeitsauftrag}[Zünde alle Kerzen an]
+		Logge dich auf der Seite \texttt{www.jwinf.de} mit deiner Kennung ein und gehe zu \texttt{Bedingte Anweisungen -- Übungen}.\\[0.25cm]
+		Der Roboter soll alle Kerzen anzünden:
+		\begin{center}
+			\includegraphics[width=.42\textwidth]{contentn/jwinf44.png}
+		\end{center}
+		Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts}, \baustein{snapLila}{gehe nach links}, \baustein{snapLila}{gehe nach oben}, \baustein{snapLila}{gehe nach unten}, \baustein{snapLila}{zünde Kerze an} und \baustein{jwturkis}{wiederhole x mal} zur Verfügung.\\[0.25cm]
+		\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-4);\\[0.25cm]
+		Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Bei der 4-Sterne-Variante stehen dir zusätzlich auch noch die Bausteine \baustein{jwbedblau}{auf Kerze} und \baustein{jwgruen}{falls x mache y} zur Verfügung:
+		\begin{center}
+			\includegraphics[width=.41\textwidth]{contentn/jwinf45.png}\hspace*{.5cm}\includegraphics[width=.45\textwidth]{contentn/jwinf46.png}\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-10);
+		\end{center}
+	\end{arbeitsauftrag}
+
+	\begin{arbeitsauftrag}[Finde den Weg zum See]
+		Logge dich auf der Seite \texttt{www.jwinf.de} mit deiner Kennung ein und gehe zu \texttt{Bedingte Anweisungen -- Übungen}.\\[0.25cm]
+		Programmiere den Roboter: Der Roboter möchte schwimmen gehen. Auf dem Weg zum See darf er die Straße nicht verlassen:
+		\begin{center}
+			\includegraphics[width=.42\textwidth]{contentn/jwinf38.png}
+		\end{center}
+		Dir stehen hierfür die Bausteine \baustein{snapLila}{drehe nach links}, \baustein{snapLila}{drehe nach rechts}, \baustein{snapLila}{gehe vorwärts}, \baustein{jwbedblau}{vor Hindernis}, \baustein{jwgruen}{falls x mache y} und \baustein{jwturkis}{wiederhole x mal} zur Verfügung.\\[0.25cm]
+		\tikz \draw[dotted] (0,0) grid[step=.5cm] (16,-1.5);\\
+		\tikz \draw[dotted] (0,0) grid[step=.5cm] (16,-5);\\[0.25cm]
+		Zu dieser Aufgabe gibt es auch noch eine \bfblau{3-Sterne-} und \bfblau{4-Sterne}-Version. Hier stehen dir zusätzlich noch die Bausteine \baustein{jwgruen}{nicht}, \baustein{jwgruen}{falls x mache y sonst z} zur Verfügung:
+		\begin{center}
+			\includegraphics[width=.45\textwidth]{contentn/jwinf39.png}\hspace*{.5cm}\includegraphics[width=.45\textwidth]{contentn/jwinf40.png}\\[0.25cm]
+		\end{center}
+		\tikz \draw[dotted] (0,0) grid[step=.5cm] (16,-9.5);
+	\end{arbeitsauftrag}
+
+	\begin{arbeitsauftrag}[Murmeln und Plattformen]
+		Logge dich auf der Seite \texttt{www.jwinf.de} mit deiner Kennung ein und gehe zu \texttt{Bedingte Anweisungen -- Übungen}.
+		 \begin{enumerate}
+			\item \textbf{2-Sterne Variante:}\\[0.15cm]
+			Programmiere den Roboter: Der Roboter soll das Holz im Kamin ablegen:
+			\begin{center}
+				\includegraphics[width=.45\textwidth]{contentn/jwinf41.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe vorwärts}, \baustein{snapLila}{spring hoch}, \baustein{snapLila}{Holz einsammeln},\\ \baustein{snapLila}{Holz ablegen}, \baustein{jwbedblau}{Plattform oben}, \baustein{jwturkis}{wiederhole x mal} und \baustein{jwgruen}{falls x mache y} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-9);\\[0.25cm]
+		%
+			\item \textbf{3-Sterne-Variante:}\\[0.15cm]
+			Programmiere den Roboter: Der Roboter soll das Holz im Kamin ablegen:
+			\begin{center}
+				\includegraphics[width=.45\textwidth]{contentn/jwinf42.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe vorwärts}, \baustein{snapLila}{drehe um}, \baustein{snapLila}{spring hoch},\\ \baustein{snapLila}{Holz einsammeln}, \baustein{snapLila}{Holz ablegen}, \baustein{jwbedblau}{beim Kamin}, \baustein{jwbedblau}{Plattform oben},\\ \baustein{jwbedblau}{vor Hindernis}, \baustein{jwturkis}{wiederhole x mal}, \baustein{jwgruen}{falls x mache y} und \baustein{jwgruen}{falls x mache y sonst z} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-14);
+			%
+			\item \textbf{4-Sterne-Variante:}\\[0.15cm]
+			Programmiere den Roboter: Der Roboter soll jedes Holz in einem Kamin ablegen:
+			\begin{center}
+				\includegraphics[width=.45\textwidth]{contentn/jwinf43.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe vorwärts}, \baustein{snapLila}{spring hoch}, \baustein{snapLila}{gehe rückwärts},\\ \baustein{snapLila}{drehe um}, \baustein{snapLila}{Holz einsammeln}, \baustein{snapLila}{Holz ablegen}, \baustein{jwbedblau}{beim Kamin}, \baustein{jwbedblau}{auf Holz},\\ \baustein{jwturkis}{wiederhole x mal}, \baustein{jwgruen}{falls x mache y} und \baustein{jwgruen}{falls x mache y sonst z} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-14);
+		\end{enumerate}
+	\end{arbeitsauftrag}
+	
+	\begin{arbeitsauftrag}[Alle Murmeln]
+	Logge dich auf der Seite \texttt{www.jwinf.de} mit deiner Kennung ein und gehe zu \texttt{Variablen und Logik -- Übungen}.\\[0.15cm]
+			Programmiere den Geister-Bot: Der Geister-Bot soll alle Murmeln jeweils in einem Loch ablegen. Die Anzahl der Murmeln steht im Feld neben dem Geister-Bot. Wenn er darauf steht, kann er die \glqq Zahl auf dem Feld\grqq\ lesen:
+			\begin{center}
+				\includegraphics[width=.65\textwidth]{contentn/jwinf30.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts}, \baustein{snapLila}{gehe nach links}, \baustein{snapLila}{gehe nach oben}, \baustein{snapLila}{gehe nach unten},\baustein{snapLila}{hebe Murmel auf}, \baustein{snapLila}{lege Murmel ab}, \baustein{jwbedblau}{Zahl auf dem Feld},\\ \baustein{jwturkis}{wiederhole x mal}, \baustein{jwpurple}{Anzahl Murmeln}, \baustein{jwpurple}{setze Anzahl Murmeln auf}  und\\ \baustein{jwpurple}{erhöhe Anzahl Murmeln um 1} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-7);\\[0.25cm]
+			Zu dieser Aufgabe gibt es auch noch folgende \bfblau{4-Sterne}-Version. Diese hat einen hohen Schwierigkeitsgrad! Versuche diese Aufgabe zu lösen und dokumentiere deine Programme hier im Skript:
+			\begin{center}
+				\includegraphics[width=.65\textwidth]{contentn/jwinf31.png}
+			\end{center}
+			Dir stehen hierfür die Bausteine \baustein{snapLila}{gehe nach rechts}, \baustein{snapLila}{gehe nach links}, \baustein{snapLila}{gehe nach oben}, \baustein{snapLila}{gehe nach unten},\baustein{snapLila}{hebe Murmel auf}, \baustein{snapLila}{lege Murmel ab}, \baustein{jwbedblau}{Zahl auf dem Feld},\\ \baustein{jwturkis}{wiederhole x mal}, \baustein{jwturkis}{wiederhole solange}, \baustein{jwpurple}{Anzahl Murmeln} \baustein{jwpurple}{setze Anzahl Murmeln auf}, \baustein{jwbedblau}{Ziffer} und \baustein{jwpurple}{erhöhe Anzahl Murmeln um x} zur Verfügung.\\[0.25cm]
+			\tikz \draw[dotted] (0,0) grid[step=.5cm] (15,-19);
+
+	\end{arbeitsauftrag} 
+
+	

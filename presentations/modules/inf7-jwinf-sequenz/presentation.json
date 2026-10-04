@@ -1,0 +1,91 @@
+{
+  "id": "inf7-jwinf-sequenz",
+  "outputHtml": "inf7/inf7-jwinf-sequenz.html",
+  "resources": {
+    "arbeitsheft": {
+      "url": "https://jwinf.de/contest/public/491/arbeitsheft",
+      "displayUrl": "jwinf.de/contest/public/491/arbeitsheft",
+      "qr": "qr/arbeitsheft.svg"
+    }
+  },
+  "sequence": ["Murmeln", "Plattformen", "Lichter anzünden"],
+  "repeatTasks": ["Murmeln", "Muster malen", "Mehr Wiederholungen", "Zick-Zack"],
+  "slides": [
+    {
+      "title": "Arbeitsheft öffnen",
+      "resources": ["arbeitsheft"]
+    },
+    {
+      "kind": "visual",
+      "title": "Login oben rechts",
+      "image": "assets/login-button.png",
+      "imageAlt": "Grüner Login-Button oben rechts auf der JwInf-Seite",
+      "visualStyle": "login-button"
+    },
+    {
+      "kind": "visual",
+      "title": "Code eingeben, dann Login",
+      "image": "assets/gruppencode-eingabe.png",
+      "imageAlt": "Eingabefeld für Gruppencode oder Logincode neben dem Login-Button",
+      "visualStyle": "login-form",
+      "reveal": {
+        "label": "Gruppencode",
+        "text": "giu492kX"
+      }
+    },
+    {
+      "kind": "visual",
+      "title": "Sequenz: Murmeln",
+      "image": "assets/sequenz-1.png",
+      "imageAlt": "Eintrag Sequenz: Murmeln in der JwInf-Aufgabenliste",
+      "visualStyle": "task",
+      "sequenceStep": 1
+    },
+    {
+      "kind": "visual",
+      "title": "Sequenz: Plattformen",
+      "image": "assets/sequenz-2.png",
+      "imageAlt": "Eintrag Sequenz: Plattformen in der JwInf-Aufgabenliste",
+      "visualStyle": "task",
+      "sequenceStep": 2
+    },
+    {
+      "kind": "visual",
+      "title": "Sequenz: Lichter anzünden",
+      "image": "assets/sequenz-3.png",
+      "imageAlt": "Eintrag Sequenz: Lichter anzünden in der JwInf-Aufgabenliste",
+      "visualStyle": "task",
+      "sequenceStep": 3
+    },
+    {
+      "kind": "repeat-example",
+      "title": "Viele gleiche Bausteine",
+      "image": "assets/wiederholung-murmeln.png"
+    },
+    {
+      "kind": "repeat-rule",
+      "title": "Wiederholung mit fester Anzahl",
+      "image": "assets/wiederholung-murmeln.png"
+    },
+    {
+      "kind": "repeat-task",
+      "title": "Wiederholung mit fester Anzahl: Murmeln",
+      "repeatTaskStep": 1
+    },
+    {
+      "kind": "repeat-task",
+      "title": "Wiederholung mit fester Anzahl: Muster malen",
+      "repeatTaskStep": 2
+    },
+    {
+      "kind": "repeat-task",
+      "title": "Wiederholung mit fester Anzahl: Mehr Wiederholungen",
+      "repeatTaskStep": 3
+    },
+    {
+      "kind": "repeat-task",
+      "title": "Wiederholung mit fester Anzahl: Zick-Zack",
+      "repeatTaskStep": 4
+    }
+  ]
+}

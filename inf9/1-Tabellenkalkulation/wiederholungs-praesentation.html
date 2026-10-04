@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WENN-Funktion: Wiederholung</title>
+  <style>
+    :root {
+      --scale: 1; --blue: #16639c; --ink: #19334b; --muted: #587287; --paper: #fffefb; --line: #c7d9e5;
+      --bed: #a35400; --bed-bg: #fdf0dc;
+      --dann: #2e7d32; --dann-bg: #e6f4e7;
+      --sonst: #7b3fa0; --sonst-bg: #f3e9f9;
+      --inner: #2f6fb0; --inner-bg: #e8f1fb;
+      --mono: Consolas, 'Courier New', monospace;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body { display: grid; place-items: center; overflow: hidden; background: #19334b; font-family: Arial, Helvetica, sans-serif; color: var(--ink); }
+    #shell { width: calc(1280px * var(--scale)); height: calc(720px * var(--scale)); }
+    #deck { position: relative; width: 1280px; height: 720px; transform: scale(var(--scale)); transform-origin: top left; overflow: hidden; background: var(--paper); }
+    .topline { height: 8px; background: var(--blue); }
+    .masthead { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 46px; border-bottom: 2px solid var(--line); }
+    .masthead h1 { margin: 0; font-size: 30px; }
+    .masthead span { color: var(--blue); font-size: 18px; font-weight: 700; letter-spacing: .05em; }
+
+    .slide { display: none; height: 578px; padding: 20px 46px 0; }
+    .slide.active { display: block; }
+    .kicker { margin: 0 0 6px; color: var(--blue); font-size: 17px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .prompt { margin: 0 0 18px; max-width: 1180px; font-size: 26px; line-height: 1.3; }
+    .op { color: var(--blue); font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+    .cols { display: grid; gap: 34px; align-items: start; }
+    .caption { margin: 0 0 8px; color: var(--muted); font-size: 19px; }
+    .card { border: 2px solid var(--line); border-radius: 10px; background: #f5f9fb; padding: 16px 20px; }
+    .hint { font-size: 24px; line-height: 1.4; color: #45647b; }
+    .hint b { display: block; margin-bottom: 4px; color: var(--blue); font-size: 16px; letter-spacing: .05em; text-transform: uppercase; }
+    .solution { border-left: 6px solid var(--blue); background: #fff; }
+    .solution > h2 { margin: 0 0 10px; color: var(--blue); font-size: 16px; letter-spacing: .05em; text-transform: uppercase; }
+    .note { margin: 12px 0 0; font-size: 20px; line-height: 1.35; color: #45647b; }
+    .note strong { color: var(--ink); }
+    [data-show]:not([hidden]) { animation: appear .35s ease; }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } }
+
+    /* Bereiche der WENN-Funktion */
+    .chip { display: inline-block; padding: 2px 8px; border: 2px solid; border-radius: 6px; font-family: var(--mono); font-weight: 700; white-space: nowrap; }
+    .bed { color: var(--bed); background: var(--bed-bg); border-color: var(--bed); }
+    .dann { color: var(--dann); background: var(--dann-bg); border-color: var(--dann); }
+    .sonst { color: var(--sonst); background: var(--sonst-bg); border-color: var(--sonst); }
+    .t-bed { color: var(--bed); } .t-dann { color: var(--dann); } .t-sonst { color: var(--sonst); } .t-inner { color: var(--inner); }
+    .parts { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 4px; font: 700 28px/1.3 var(--mono); }
+    .parts .kw { padding-top: 4px; }
+    .lb { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; }
+    .lb small { font: 700 13px Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+    .lb.bed, .lb.dann, .lb.sonst { background: none; border: 0; }
+
+    /* Tabellenblatt */
+    .sheet { border-collapse: collapse; background: #fff; font-size: 21px; }
+    .sheet th { padding: 5px 12px; border: 1px solid #c5ced6; background: #e9edf1; color: #5d6d7c; font-size: 16px; font-weight: 400; }
+    .sheet td { padding: 8px 14px; border: 1px solid #c5ced6; color: #1d2a36; white-space: nowrap; }
+    .sheet tr.head td { font-weight: 700; }
+    .sheet td.n { text-align: right; }
+    .sheet td.f { font-family: var(--mono); font-size: 19px; }
+    .carpets { font-size: 18px; } .carpets td { padding: 6px 12px; }
+    .sheet td.out { min-width: 120px; text-align: right; font-weight: 700; }
+    .sheet td.err { color: #b3261e; font-weight: 700; }
+    .fbar { display: flex; margin-bottom: 8px; border: 1px solid #c5ced6; background: #fff; font: 19px var(--mono); }
+    .fbar span:first-child { padding: 6px 10px; border-right: 1px solid #c5ced6; background: #e9edf1; color: #5d6d7c; font-style: italic; }
+    .fbar span:last-child { padding: 6px 12px; }
+
+    /* Titel */
+    .title-slide { padding-top: 70px; }
+    .title-slide h2 { margin: 0; font-size: 64px; }
+    .title-slide .sub { margin: 10px 0 46px; color: var(--muted); font-size: 26px; }
+    .topics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; max-width: 1100px; }
+    .topics div { padding: 18px; border: 2px solid var(--line); border-top: 6px solid var(--blue); border-radius: 8px; background: #f5f9fb; font-size: 21px; font-weight: 700; line-height: 1.3; }
+    .topics small { display: block; margin-bottom: 6px; color: var(--blue); font-size: 15px; letter-spacing: .05em; }
+    .title-slide .how { margin-top: 44px; color: var(--muted); font-size: 20px; }
+
+    /* Frage 1 */
+    .big-formula { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 6px 0 26px; font: 700 44px var(--mono); }
+    .slot { display: inline-flex; align-items: center; justify-content: center; min-width: 230px; height: 70px; padding: 0 14px; border: 3px dashed #9fb6c8; border-radius: 10px; color: #9fb6c8; font-size: 36px; }
+    .slot .q { font: 40px Arial, sans-serif; }
+    .slot .a { display: none; }
+    .slide[data-state="1"] .slot { border-style: solid; }
+    .slide[data-state="1"] .slot .q { display: none; }
+    .slide[data-state="1"] .slot .a { display: inline; }
+    .slide[data-state="1"] .slot.s-bed { color: var(--bed); background: var(--bed-bg); border-color: var(--bed); }
+    .slide[data-state="1"] .slot.s-dann { color: var(--dann); background: var(--dann-bg); border-color: var(--dann); }
+    .slide[data-state="1"] .slot.s-sonst { color: var(--sonst); background: var(--sonst-bg); border-color: var(--sonst); }
+    .q1-sol { display: grid; grid-template-columns: 600px 1fr; gap: 30px; align-items: center; }
+    .q1-sol ul { margin: 0; padding-left: 22px; font-size: 20px; line-height: 1.5; }
+
+    /* Frage 2 */
+    .result-table { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 21px; }
+    .result-table th { padding: 4px 8px; border-bottom: 2px solid var(--line); color: var(--muted); font-size: 15px; text-align: left; text-transform: uppercase; letter-spacing: .04em; }
+    .result-table td { padding: 7px 8px; border-bottom: 1px solid #e1eaf1; }
+    .result-table td:first-child { font-family: var(--mono); font-weight: 700; }
+
+    /* Frage 3 */
+    .translate { width: 100%; border-collapse: collapse; font-size: 23px; }
+    .translate td { padding: 11px 12px; border-bottom: 1px solid #dbe5ec; }
+    .translate td:first-child { width: 36px; color: var(--muted); font-weight: 700; }
+    .translate td.c { width: 190px; font: 700 25px var(--mono); }
+    .translate td.c .q { color: #9fb6c8; }
+    .ops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ops div { display: flex; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 6px; background: #f1f6fa; font-size: 20px; }
+    .ops code { min-width: 40px; color: var(--blue); font: 700 24px var(--mono); text-align: center; }
+
+    /* Frage 4 und 5 */
+    .rule { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .rule div { padding: 10px 12px; border-radius: 8px; background: #f1f6fa; font-size: 19px; line-height: 1.45; }
+    .rule b { display: block; margin-bottom: 2px; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); }
+    .rule code { font: 700 19px var(--mono); }
+
+    /* Frage 6: Verschachtelung */
+    .nest { font: 700 21px/1.3 var(--mono); }
+    .nest .row { display: flex; align-items: flex-start; gap: 0 4px; }
+    .nest .kw { padding-top: 4px; }
+    .nest .chip { font-size: 20px; }
+    .inner-box { position: relative; display: inline-flex; align-items: flex-start; gap: 0 4px; margin: 14px 0 0 44px; padding: 16px 12px 8px; border: 3px dashed var(--inner); border-radius: 10px; background: var(--inner-bg); }
+    .inner-box .tag { position: absolute; top: -12px; left: 12px; padding: 1px 8px; border-radius: 4px; background: var(--inner); color: #fff; font: 700 13px Arial, sans-serif; letter-spacing: .04em; white-space: nowrap; }
+    .inner-box .kw { color: var(--inner); }
+    .tree { display: block; width: 100%; max-width: 600px; margin: 8px auto 0; }
+    .tree text { font-family: Arial, sans-serif; }
+    .tree .mono { font-family: var(--mono); font-weight: 700; }
+    .tree [data-k] { transition: opacity .25s; }
+    .tree .dim { opacity: .18; }
+    .tree .hl rect, .tree .hl polygon { stroke-width: 4; }
+    .tree path.hl { stroke-width: 5; }
+    .carpets tr.pick td { cursor: default; }
+    .slide[data-state="2"] .carpets tr.pick { cursor: pointer; }
+    .slide[data-state="2"] .carpets tr.pick:hover td { background: #f1f6fa; }
+    .carpets tr.sel td { background: #fff4c7 !important; }
+    .tap { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+
+    .footer { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 46px; border-top: 2px solid var(--line); background: var(--paper); }
+    .source { margin: 0; color: var(--muted); font-size: 16px; }
+    .dots { display: flex; gap: 8px; }
+    .dots span { width: 12px; height: 12px; border-radius: 50%; background: #d3e0ea; }
+    .dots span.done { background: #87b1ce; }
+    .dots span.now { background: var(--blue); transform: scale(1.25); }
+    .controls { display: flex; align-items: center; gap: 12px; }
+    .next-hint { min-width: 150px; color: var(--muted); font-size: 16px; text-align: right; }
+    button { min-height: 46px; padding: 7px 18px; border: 2px solid var(--blue); border-radius: 5px; background: #fff; color: var(--blue); font: bold 18px Arial, sans-serif; cursor: pointer; }
+    button:hover, button:focus-visible { background: #e7f3fa; }
+    button:disabled { opacity: .35; cursor: default; }
+    button.primary { min-width: 150px; background: var(--blue); color: #fff; }
+    button.primary:hover, button.primary:focus-visible { background: #0d4f80; }
+
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { width: auto; height: auto; display: block; overflow: visible; background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      #shell, #deck { width: 1280px; height: auto; transform: none; overflow: visible; }
+      .slide { display: block; height: 650px; break-after: page; page-break-after: always; }
+      .footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div id="shell"><main id="deck" aria-label="Wiederholung: Die WENN-Funktion">
+  <div class="topline"></div>
+  <header class="masthead"><h1>Tabellenkalkulation · Die WENN-Funktion</h1><span>WIEDERHOLUNG</span></header>
+
+  <!-- 0 · Titel -->
+  <section class="slide title-slide" data-steps="0" aria-label="Titel">
+    <h2>Die WENN-Funktion</h2>
+    <p class="sub">Wiederholung zum Sicherungsblatt · Aufgabe 4–4c</p>
+    <div class="topics">
+      <div><small>FRAGE 1–2</small>Aufbau: drei Bereiche</div>
+      <div><small>FRAGE 3</small>Vergleichs&shy;operatoren</div>
+      <div><small>FRAGE 4–5</small>Texte und Rechnungen</div>
+      <div><small>FRAGE 6</small>Verschachtelung</div>
+    </div>
+    <p class="how">Überlege zuerst selbst. Die Lösung erscheint erst mit „Weiter“.</p>
+  </section>
+
+  <!-- 1 · Aufbau -->
+  <section class="slide" data-steps="1" aria-label="Frage 1: Aufbau">
+    <p class="kicker">Frage 1 · Aufbau der WENN-Funktion</p>
+    <p class="prompt"><span class="op">Nenne</span> die drei Bereiche der WENN-Funktion und <span class="op">beschreibe</span>, wann welcher Bereich das Ergebnis der Zelle bestimmt.</p>
+    <div class="big-formula" aria-label="=WENN( Bereich 1 ; Bereich 2 ; Bereich 3 )">
+      <span>=WENN(</span>
+      <span class="slot s-bed"><span class="q">①</span><span class="a">Bedingung</span></span><span>;</span>
+      <span class="slot s-dann"><span class="q">②</span><span class="a">Dann</span></span><span>;</span>
+      <span class="slot s-sonst"><span class="q">③</span><span class="a">Sonst</span></span><span>)</span>
+    </div>
+    <div class="card hint" data-hide="1" style="max-width: 900px; margin: 0 auto;">
+      <b>Denkanstoß</b>Die WENN-Funktion trifft eine Entscheidung. Was wird geprüft? Und was passiert in den beiden möglichen Fällen?
+    </div>
+    <div class="card solution q1-sol" data-show="1">
+      <svg viewBox="0 0 600 190" role="img" aria-label="Bedingung WAHR führt zum Dann-Wert, Bedingung FALSCH zum Sonst-Wert">
+        <defs>
+          <marker id="m-dann" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+          <marker id="m-sonst" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b3fa0"/></marker>
+        </defs>
+        <polygon points="10,95 115,35 220,95 115,155" fill="#fdf0dc" stroke="#a35400" stroke-width="3"/>
+        <text x="115" y="91" text-anchor="middle" font-size="19" font-weight="700" fill="#a35400">Bedingung</text>
+        <text x="115" y="114" text-anchor="middle" font-size="15" fill="#a35400">erfüllt?</text>
+        <path d="M220,95 H262 V50 H316" fill="none" stroke="#2e7d32" stroke-width="3" marker-end="url(#m-dann)"/>
+        <path d="M262,95 V140 H316" fill="none" stroke="#7b3fa0" stroke-width="3" marker-end="url(#m-sonst)"/>
+        <text x="255" y="72" text-anchor="end" font-size="16" font-weight="700" fill="#2e7d32">WAHR</text>
+        <text x="255" y="128" text-anchor="end" font-size="16" font-weight="700" fill="#7b3fa0">FALSCH</text>
+        <rect x="320" y="20" width="268" height="60" rx="8" fill="#e6f4e7" stroke="#2e7d32" stroke-width="3"/>
+        <text x="454" y="46" text-anchor="middle" font-size="19" font-weight="700" fill="#2e7d32">Dann-Fall</text>
+        <text x="454" y="68" text-anchor="middle" font-size="15" fill="#2e7d32">wird in der Zelle angezeigt</text>
+        <rect x="320" y="110" width="268" height="60" rx="8" fill="#f3e9f9" stroke="#7b3fa0" stroke-width="3"/>
+        <text x="454" y="136" text-anchor="middle" font-size="19" font-weight="700" fill="#7b3fa0">Sonst-Fall</text>
+        <text x="454" y="158" text-anchor="middle" font-size="15" fill="#7b3fa0">wird in der Zelle angezeigt</text>
+      </svg>
+      <ul>
+        <li><b class="t-bed">Bedingung:</b> ein Vergleich, der WAHR oder FALSCH ergibt</li>
+        <li><b class="t-dann">Dann:</b> Wert oder Rechnung bei WAHR</li>
+        <li><b class="t-sonst">Sonst:</b> Wert oder Rechnung bei FALSCH</li>
+        <li>Die Bereiche werden durch <b>Semikolon ;</b> getrennt.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2 · Formel zerlegen -->
+  <section class="slide" data-steps="1" aria-label="Frage 2: Formel zerlegen">
+    <p class="kicker">Frage 2 · Bereiche erkennen</p>
+    <p class="prompt"><span class="op">Ordne</span> den Teilen der Formel in D5 die drei Bereiche <span class="op">zu</span> und <span class="op">gib</span> die Werte <span class="op">an</span>, die in D5 bis D7 angezeigt werden.</p>
+    <div class="cols" style="grid-template-columns: 520px 1fr;">
+      <div>
+        <p class="caption">Aufgabe 4: Note besser als 2 → 5 € Notengeld, sonst 0 €</p>
+        <table class="sheet">
+          <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+          <tr class="head"><th>4</th><td></td><td>Note</td><td></td><td>Notengeld</td></tr>
+          <tr><th>5</th><td>Informatik</td><td class="n">2</td><td></td><td class="f">=WENN(B5&lt;2;5;0)</td></tr>
+          <tr><th>6</th><td>Deutsch</td><td class="n">3</td><td></td><td class="f">=WENN(B6&lt;2;5;0)</td></tr>
+          <tr><th>7</th><td>Mathematik</td><td class="n">1</td><td></td><td class="f">=WENN(B7&lt;2;5;0)</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="card hint" data-hide="1"><b>Denkanstoß</b>Lies die Bedingung als Frage: „Ist B5 kleiner als 2?“ Welcher Fall tritt dann ein?</div>
+        <div class="card solution" data-show="1">
+          <h2>Lösung</h2>
+          <div class="parts">
+            <span class="kw">=WENN(</span>
+            <span class="lb bed"><span class="chip bed">B5&lt;2</span><small>Bedingung</small></span><span class="kw">;</span>
+            <span class="lb dann"><span class="chip dann">5</span><small>Dann</small></span><span class="kw">;</span>
+            <span class="lb sonst"><span class="chip sonst">0</span><small>Sonst</small></span><span class="kw">)</span>
+          </div>
+          <table class="result-table">
+            <tr><th>Zelle</th><th>Prüfung</th><th>Anzeige</th></tr>
+            <tr><td>D5</td><td>2 &lt; 2 → <b class="t-sonst">FALSCH</b></td><td>0,00 € <span class="t-sonst">(Sonst)</span></td></tr>
+            <tr><td>D6</td><td>3 &lt; 2 → <b class="t-sonst">FALSCH</b></td><td>0,00 € <span class="t-sonst">(Sonst)</span></td></tr>
+            <tr><td>D7</td><td>1 &lt; 2 → <b class="t-dann">WAHR</b></td><td>5,00 € <span class="t-dann">(Dann)</span></td></tr>
+          </table>
+          <p class="note"><strong>Achtung:</strong> 2 ist nicht kleiner als 2 – eine 2 ist nicht „besser als 2“.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Vergleichsoperatoren -->
+  <section class="slide" data-steps="1" aria-label="Frage 3: Vergleichsoperatoren">
+    <p class="kicker">Frage 3 · Vergleichsoperatoren</p>
+    <p class="prompt"><span class="op">Übersetze</span> jede Aussage in eine Bedingung für die WENN-Funktion.</p>
+    <div class="cols" style="grid-template-columns: 680px 1fr;">
+      <table class="translate">
+        <tr><td>a)</td><td>Die Note in B5 ist besser als 2.</td><td class="c"><span class="q" data-hide="1">?</span><span class="t-bed" data-show="1">B5&lt;2</span></td></tr>
+        <tr><td>b)</td><td>Der Preis in C5 beträgt ab 500 €.</td><td class="c"><span class="q" data-hide="1">?</span><span class="t-bed" data-show="1">C5&gt;=500</span></td></tr>
+        <tr><td>c)</td><td>Die Note in B5 ist schlechter als 4.</td><td class="c"><span class="q" data-hide="1">?</span><span class="t-bed" data-show="1">B5&gt;4</span></td></tr>
+        <tr><td>d)</td><td>In E5 steht „ja“.</td><td class="c"><span class="q" data-hide="1">?</span><span class="t-bed" data-show="1">E5="ja"</span></td></tr>
+        <tr><td>e)</td><td>Die Punktzahl in A2 ist nicht 0.</td><td class="c"><span class="q" data-hide="1">?</span><span class="t-bed" data-show="1">A2&lt;&gt;0</span></td></tr>
+        <tr><td>f)</td><td>Die Note in B5 ist höchstens 3.</td><td class="c"><span class="q" data-hide="1">?</span><span class="t-bed" data-show="1">B5&lt;=3</span></td></tr>
+      </table>
+      <div>
+        <div class="card hint" data-hide="1"><b>Denkanstoß</b>Bei Noten bedeutet „besser“ eine kleinere Zahl. Gehört die Grenze selbst dazu („ab“, „höchstens“) oder nicht?</div>
+        <div class="card solution" data-show="1">
+          <h2>Die sechs Vergleichsoperatoren</h2>
+          <div class="ops">
+            <div><code>=</code>gleich</div><div><code>&lt;&gt;</code>ungleich</div>
+            <div><code>&lt;</code>kleiner</div><div><code>&lt;=</code>kleiner gleich</div>
+            <div><code>&gt;</code>größer</div><div><code>&gt;=</code>größer gleich</div>
+          </div>
+          <p class="note"><strong>„ab“ und „höchstens“</strong> schließen die Grenze ein: <code>&gt;=</code> bzw. <code>&lt;=</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Texte -->
+  <section class="slide" data-steps="1" aria-label="Frage 4: Texte">
+    <p class="kicker">Frage 4 · Texte in der WENN-Funktion</p>
+    <p class="prompt">In B2 soll „bestanden“ stehen, wenn A2 mindestens 5 Punkte enthält, sonst „nicht bestanden“. <span class="op">Erkläre</span>, warum die Formel nicht funktioniert, und <span class="op">korrigiere</span> sie.</p>
+    <div class="cols" style="grid-template-columns: 560px 1fr;">
+      <div>
+        <div class="fbar" data-hide="1"><span>fx</span><span>=WENN(A2&gt;=5;bestanden;nicht bestanden)</span></div>
+        <div class="fbar" data-show="1"><span>fx</span><span>=WENN(A2&gt;=5;"bestanden";"nicht bestanden")</span></div>
+        <table class="sheet">
+          <tr><th></th><th>A</th><th>B</th></tr>
+          <tr class="head"><th>1</th><td>Punkte</td><td style="min-width: 220px;">Ergebnis</td></tr>
+          <tr><th>2</th><td class="n">7</td><td class="err" data-hide="1">Fehler (#NAME?)</td><td data-show="1"><b>bestanden</b></td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="card hint" data-hide="1"><b>Denkanstoß</b>Woran erkennt das Tabellenkalkulationssystem, ob <code>bestanden</code> ein Text, eine Zahl oder ein Zellbezug ist?</div>
+        <div class="card solution" data-show="1">
+          <h2>Lösung</h2>
+          <p class="note" style="margin-top: 0;"><strong>Texte müssen in Anführungszeichen stehen.</strong> Ohne Anführungszeichen hält das TK-System <code>bestanden</code> für einen Namen oder Bezug und meldet einen Fehler.</p>
+          <div class="parts" style="margin-top: 14px; font-size: 19px;">
+            <span class="kw">=WENN(</span>
+            <span class="lb bed"><span class="chip bed">A2&gt;=5</span><small>Bedingung</small></span><span class="kw">;</span>
+            <span class="lb dann"><span class="chip dann">"bestanden"</span><small>Dann</small></span><span class="kw">;</span>
+            <span class="lb sonst"><span class="chip sonst">"nicht bestanden"</span><small>Sonst</small></span><span class="kw">)</span>
+          </div>
+          <div class="rule">
+            <div><b>mit „ “</b>Texte: <code>"ja"</code>, <code>"bestanden"</code></div>
+            <div><b>ohne „ “</b>Zahlen <code>5</code>, Zellbezüge <code>A2</code>, Rechnungen <code>D5*0,97</code></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Rechnungen -->
+  <section class="slide" data-steps="1" aria-label="Frage 5: Rechnungen">
+    <p class="kicker">Frage 5 · Rechnungen in der WENN-Funktion</p>
+    <p class="prompt">Bei Barzahlung („ja“ in E5) gibt es 3 % Rabatt auf den Preis in D5, sonst bleibt der Preis gleich. <span class="op">Stelle</span> die Formel für F5 <span class="op">auf</span> und <span class="op">berechne</span> beide Endpreise.</p>
+    <div class="cols" style="grid-template-columns: 520px 1fr;">
+      <div>
+        <p class="caption">Aufgabe 4b: Rabatt bei Barzahlung</p>
+        <table class="sheet">
+          <tr><th></th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+          <tr class="head"><th>4</th><td>Artikel</td><td>Preis</td><td>Barzahlung</td><td>Endpreis</td></tr>
+          <tr><th>5</th><td>Fahrrad</td><td class="n">200,00 €</td><td>ja</td><td class="out"><span data-hide="1">?</span><span class="t-dann" data-show="1">194,00 €</span></td></tr>
+          <tr><th>6</th><td>Helm</td><td class="n">80,00 €</td><td>nein</td><td class="out"><span data-hide="1">?</span><span class="t-sonst" data-show="1">80,00 €</span></td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="card hint" data-hide="1"><b>Denkanstoß</b>Was wird geprüft? Was soll im Dann-Bereich berechnet werden, was steht im Sonst-Bereich? Wie viel Prozent des Preises bleiben nach 3 % Rabatt?</div>
+        <div class="card solution" data-show="1">
+          <h2>Lösung für F5</h2>
+          <div class="parts">
+            <span class="kw">=WENN(</span>
+            <span class="lb bed"><span class="chip bed">E5="ja"</span><small>Bedingung</small></span><span class="kw">;</span>
+            <span class="lb dann"><span class="chip dann">D5*0,97</span><small>Dann</small></span><span class="kw">;</span>
+            <span class="lb sonst"><span class="chip sonst">D5</span><small>Sonst</small></span><span class="kw">)</span>
+          </div>
+          <p class="note"><strong>3 % Rabatt:</strong> Es bleiben 97 % → <code>D5*0,97</code>.<br>
+            Fahrrad: „ja“ → <span class="t-dann">WAHR</span> → 200 € · 0,97 = <strong>194,00 €</strong><br>
+            Helm: „nein“ → <span class="t-sonst">FALSCH</span> → <strong>80,00 €</strong></p>
+          <p class="note">Dann- und Sonst-Bereich dürfen Zahlen, Zellbezüge oder Rechnungen enthalten.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Verschachtelung -->
+  <section class="slide" data-steps="2" data-label1="Lösung: Formel" data-label2="Entscheidungsbaum" aria-label="Frage 6: Verschachtelung">
+    <p class="kicker">Frage 6 · Verschachtelte WENN-Funktion</p>
+    <p class="prompt"><span class="op">Begründe</span>, warum hier eine einzelne WENN-Funktion nicht ausreicht, und <span class="op">stelle</span> eine Formel für D5 <span class="op">auf</span>, die alle drei Fälle unterscheidet.</p>
+    <div class="cols" style="grid-template-columns: 450px 1fr; gap: 30px;">
+      <div>
+        <p class="caption" style="margin-bottom: 2px;">Teppichaktion (Aufgabe 4b)</p>
+        <svg viewBox="0 0 450 132" role="img" aria-label="Preisbereiche: unter 500 Euro kein Rabatt, ab 500 Euro 30 Prozent, ab 1000 Euro 50 Prozent">
+          <rect x="15" y="40" width="165" height="34" fill="#e3ebf1"/>
+          <rect x="180" y="40" width="150" height="34" fill="#c8d9e7"/>
+          <rect x="330" y="40" width="105" height="34" fill="#a9c4da"/>
+          <text x="97" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#19334b">kein Rabatt</text>
+          <text x="255" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#19334b">30 % Rabatt</text>
+          <text x="382" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#19334b">50 % Rabatt</text>
+          <path d="M15,74 V84 M180,34 V84 M330,34 V84" stroke="#19334b" stroke-width="2"/>
+          <text x="15" y="102" font-size="14" fill="#587287">0 €</text>
+          <text x="180" y="102" text-anchor="middle" font-size="14" fill="#587287">ab 500 €</text>
+          <text x="330" y="102" text-anchor="middle" font-size="14" fill="#587287">ab 1000 €</text>
+          <g font-size="13" font-weight="700" fill="#16639c" text-anchor="middle">
+            <path d="M119,36 l-6,-10 h12 z M253,36 l-6,-10 h12 z M393,36 l-6,-10 h12 z" fill="#16639c"/>
+            <text x="119" y="20">T2</text><text x="253" y="20">T3</text><text x="393" y="20">T1</text>
+          </g>
+          <text x="15" y="126" font-size="13" fill="#587287">T1–T3: Teppiche aus der Tabelle</text>
+        </svg>
+        <table class="sheet carpets" style="margin-top: 8px;">
+          <tr><th></th><th>B</th><th>C</th><th>D</th></tr>
+          <tr class="head"><th>4</th><td>Teppiche</td><td>Preis</td><td>Preis nach Rabatt</td></tr>
+          <tr class="pick" data-path="1"><th>5</th><td>Teppich 1</td><td class="n">1148,84</td><td class="out"><span data-hide="2">?</span><span data-show="2">574,42 €</span></td></tr>
+          <tr class="pick" data-path="3"><th>6</th><td>Teppich 2</td><td class="n">315,14</td><td class="out"><span data-hide="2">?</span><span data-show="2">315,14 €</span></td></tr>
+          <tr class="pick" data-path="2"><th>7</th><td>Teppich 3</td><td class="n">720,00</td><td class="out"><span data-hide="2">?</span><span data-show="2">504,00 €</span></td></tr>
+        </table>
+        <p class="tap" data-show="2">Tipp: Klicke auf eine Zeile, um ihren Weg im Baum zu sehen.</p>
+        <p class="note" data-show="2" style="font-size: 18px;"><strong>Reihenfolge:</strong> Zuerst die höhere Grenze prüfen – sonst bekäme Teppich 1 nur 30 % Rabatt.</p>
+      </div>
+      <div>
+        <div class="card hint" data-hide="1"><b>Denkanstoß</b>Wie viele Fälle gibt es? Wie viele Ausgänge hat eine WENN-Funktion? Wo könnte eine zweite Entscheidung „hineinpassen“?</div>
+        <div class="card solution" data-show="1" style="padding: 14px 18px;">
+          <div class="nest" aria-label="=WENN(C5>=1000;C5*0,5;WENN(C5>=500;C5*0,7;C5))">
+            <div class="row">
+              <span class="kw">=WENN(</span>
+              <span class="lb bed"><span class="chip bed">C5&gt;=1000</span><small>Bedingung</small></span><span class="kw">;</span>
+              <span class="lb dann"><span class="chip dann">C5*0,5</span><small>Dann</small></span><span class="kw">;</span>
+            </div>
+            <div class="row">
+              <div class="inner-box">
+                <span class="tag">Sonst = innere WENN-Funktion</span>
+                <span class="kw">WENN(</span>
+                <span class="lb bed"><span class="chip bed">C5&gt;=500</span><small>Bedingung</small></span><span class="kw">;</span>
+                <span class="lb dann"><span class="chip dann">C5*0,7</span><small>Dann</small></span><span class="kw">;</span>
+                <span class="lb sonst"><span class="chip sonst">C5</span><small>Sonst</small></span><span class="kw">)</span>
+              </div>
+              <span class="kw" style="padding-top: 22px;">)</span>
+            </div>
+          </div>
+          <p class="note" data-hide="2"><strong>Begründung:</strong> Es gibt drei Fälle, eine WENN-Funktion hat aber nur zwei Ausgänge (Dann und Sonst). Deshalb steht im Sonst-Bereich eine zweite WENN-Funktion. Sie prüft nur, wenn die erste Bedingung FALSCH ist.</p>
+          <svg class="tree" data-show="2" viewBox="0 0 680 262" role="img" aria-label="Entscheidungsbaum: C5>=1000 wahr ergibt C5*0,5; falsch führt zur inneren Prüfung C5>=500: wahr ergibt C5*0,7, falsch ergibt C5">
+            <defs>
+              <marker id="t-dann" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+              <marker id="t-sonst" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b3fa0"/></marker>
+            </defs>
+            <g data-k="2 3">
+              <rect x="258" y="4" width="418" height="254" rx="12" fill="#e8f1fb" stroke="#2f6fb0" stroke-width="3" stroke-dasharray="9 6"/>
+              <text x="464" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6fb0">innere WENN-Funktion = Sonst-Bereich der äußeren</text>
+            </g>
+            <g data-k="1 2 3">
+              <polygon points="12,62 102,18 192,62 102,106" fill="#fdf0dc" stroke="#a35400" stroke-width="3"/>
+              <text class="mono" x="102" y="68" text-anchor="middle" font-size="17" fill="#a35400">C5&gt;=1000</text>
+            </g>
+            <path data-k="1" d="M102,106 V170" stroke="#2e7d32" stroke-width="3" fill="none" marker-end="url(#t-dann)"/>
+            <text data-k="1" x="110" y="144" font-size="14" font-weight="700" fill="#2e7d32">WAHR</text>
+            <g data-k="1">
+              <rect x="27" y="174" width="150" height="56" rx="8" fill="#e6f4e7" stroke="#2e7d32" stroke-width="3"/>
+              <text class="mono" x="102" y="198" text-anchor="middle" font-size="18" fill="#2e7d32">C5*0,5</text>
+              <text x="102" y="219" text-anchor="middle" font-size="13" fill="#2e7d32">50 % Rabatt</text>
+            </g>
+            <path data-k="2 3" d="M192,62 H284" stroke="#7b3fa0" stroke-width="3" fill="none" marker-end="url(#t-sonst)"/>
+            <text data-k="2 3" x="196" y="52" font-size="13" font-weight="700" fill="#7b3fa0">FALSCH</text>
+            <g data-k="2 3">
+              <polygon points="288,62 378,18 468,62 378,106" fill="#fdf0dc" stroke="#a35400" stroke-width="3"/>
+              <text class="mono" x="378" y="68" text-anchor="middle" font-size="17" fill="#a35400">C5&gt;=500</text>
+            </g>
+            <path data-k="2" d="M378,106 V170" stroke="#2e7d32" stroke-width="3" fill="none" marker-end="url(#t-dann)"/>
+            <text data-k="2" x="386" y="144" font-size="14" font-weight="700" fill="#2e7d32">WAHR</text>
+            <g data-k="2">
+              <rect x="303" y="174" width="150" height="56" rx="8" fill="#e6f4e7" stroke="#2e7d32" stroke-width="3"/>
+              <text class="mono" x="378" y="198" text-anchor="middle" font-size="18" fill="#2e7d32">C5*0,7</text>
+              <text x="378" y="219" text-anchor="middle" font-size="13" fill="#2e7d32">30 % Rabatt</text>
+            </g>
+            <path data-k="3" d="M468,62 H532" stroke="#7b3fa0" stroke-width="3" fill="none" marker-end="url(#t-sonst)"/>
+            <text data-k="3" x="474" y="52" font-size="14" font-weight="700" fill="#7b3fa0">FALSCH</text>
+            <g data-k="3">
+              <rect x="536" y="34" width="126" height="56" rx="8" fill="#f3e9f9" stroke="#7b3fa0" stroke-width="3"/>
+              <text class="mono" x="599" y="58" text-anchor="middle" font-size="18" fill="#7b3fa0">C5</text>
+              <text x="599" y="79" text-anchor="middle" font-size="13" fill="#7b3fa0">kein Rabatt</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p class="source">Klasse 9 · Sicherungsblatt Aufgabe 4–4c</p>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="controls">
+      <span class="next-hint" id="next-hint" aria-live="polite"></span>
+      <button type="button" id="back" aria-label="Zurück">←</button>
+      <button type="button" id="next" class="primary">Weiter →</button>
+    </div>
+  </footer>
+</main></div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const back = document.getElementById('back');
+  const next = document.getElementById('next');
+  const nextHint = document.getElementById('next-hint');
+  const dots = document.getElementById('dots');
+  const tree = document.querySelector('.tree');
+  const carpetRows = [...document.querySelectorAll('.carpets tr.pick')];
+  slides.forEach(() => dots.appendChild(document.createElement('span')));
+  let current = 0, step = 0;
+  const steps = slide => Number(slide.dataset.steps || 0);
+
+  function fit() { document.documentElement.style.setProperty('--scale', Math.min(innerWidth / 1280, innerHeight / 720)); }
+
+  function pickPath(path) {
+    tree.querySelectorAll('[data-k]').forEach(el => {
+      const on = el.dataset.k.split(' ').includes(path);
+      el.classList.toggle('dim', Boolean(path) && !on);
+      el.classList.toggle('hl', Boolean(path) && on);
+    });
+    carpetRows.forEach(row => row.classList.toggle('sel', row.dataset.path === path));
+  }
+
+  function render() {
+    const slide = slides[current];
+    slides.forEach((s, i) => { s.classList.toggle('active', i === current); s.setAttribute('aria-hidden', String(i !== current)); });
+    slide.querySelectorAll('[data-show]').forEach(el => el.toggleAttribute('hidden', step < Number(el.dataset.show)));
+    slide.querySelectorAll('[data-hide]').forEach(el => el.toggleAttribute('hidden', step >= Number(el.dataset.hide)));
+    slide.dataset.state = step;
+    pickPath('');
+    const atEnd = current === slides.length - 1 && step === steps(slide);
+    back.disabled = current === 0 && step === 0;
+    next.disabled = atEnd;
+    nextHint.textContent = atEnd ? 'Ende der Wiederholung'
+      : step < steps(slide) ? 'Als Nächstes: ' + (slide.dataset['label' + (step + 1)] || 'Lösung')
+      : current === 0 ? 'Als Nächstes: Frage 1' : 'Als Nächstes: neue Frage';
+    [...dots.children].forEach((dot, i) => { dot.className = i === current ? 'now' : i < current ? 'done' : ''; });
+    history.replaceState(null, '', `#folie-${current}`);
+  }
+
+  function forward() {
+    if (step < steps(slides[current])) step++;
+    else if (current < slides.length - 1) { current++; step = 0; }
+    render();
+  }
+  function backward() {
+    if (step > 0) step--;
+    else if (current > 0) { current--; step = steps(slides[current]); }
+    render();
+  }
+
+  next.addEventListener('click', forward);
+  back.addEventListener('click', backward);
+  carpetRows.forEach(row => row.addEventListener('click', () => {
+    if (step < 2) return;
+    pickPath(row.classList.contains('sel') ? '' : row.dataset.path);
+  }));
+  addEventListener('keydown', event => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(event.key)) { event.preventDefault(); if (!next.disabled) forward(); }
+    if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); if (!back.disabled) backward(); }
+  });
+  addEventListener('resize', fit);
+  addEventListener('beforeprint', () => {
+    document.querySelectorAll('[data-show]').forEach(el => el.removeAttribute('hidden'));
+    document.querySelectorAll('[data-hide]').forEach(el => el.setAttribute('hidden', ''));
+  });
+  addEventListener('afterprint', render);
+  fit();
+  current = Math.min(slides.length - 1, Number(location.hash.match(/^#folie-(\d+)$/)?.[1] || 0));
+  render();
+</script>
+</body>
+</html>

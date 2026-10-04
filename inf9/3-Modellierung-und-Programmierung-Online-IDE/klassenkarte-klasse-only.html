@@ -10,6 +10,16 @@
     content="width=device-width, initial-scale=1.0">
 
   <title>Klassenkarte</title>
+
+  <style>
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+      background: #f8fafc;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+  </style>
 </head>
 
 <body>
@@ -31,8 +41,8 @@
     var canvas;
     var ctx;
 
-    var classfillcolor = 'rgb(222,235,247)';
-    var classstrokecolor = 'rgb(46,117,182)';
+    var classfillcolor = 'rgb(236,253,245)';
+    var classstrokecolor = 'rgb(5,150,105)';
     var objectfillcolor = 'orange';
     var rhombfillcolor = 'rgb(153, 204, 0)';
     var erattributfillcolor = 'rgb(249,194,55)';
@@ -68,7 +78,7 @@
       canvasElement.style.zIndex =
         1;
       canvasElement.style.backgroundColor =
-        'lightyellow';
+        '#f8fafc';
       canvasElement.style.touchAction =
         'manipulation';
       canvasElement.id =
