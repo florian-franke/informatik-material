@@ -1,0 +1,15 @@
+{
+  "id": "inf9-datenbanken",
+  "outputHtml": "inf9/2-Datenbanken/inf9-datenbanken.html",
+  "teacherCodeSource": "../../../../unterricht/lehrercodes-dekodierung.pdf",
+  "resources": {
+    "aufgabe1": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/2-Datenbanken/aufgabe1.html", "qr": "../../../inf9/Inf9.svg" },
+    "aufgabe2": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/2-Datenbanken/aufgabe2.html", "qr": "../../../inf9/Inf9.svg", "teacherCode": "M6QR-4TP7", "codeLabel": "Lehrercode für Sicherungsblatt 2" },
+    "aufgabe3": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/2-Datenbanken/aufgabe3.html", "qr": "../../../inf9/Inf9.svg" }
+  },
+  "slides": [
+    { "kind": "module", "title": "Aufgabe 1: Warum Datenbanken?", "resources": ["aufgabe1"], "instruction": "Klicke auf Aufgabe 1." },
+    { "kind": "module", "title": "Aufgabe 2: Struktur und Anwendung von SQL-Abfragen", "resources": ["aufgabe2"], "instruction": "Klicke auf Aufgabe 2.", "speakerNote": "Die Schülerinnen und Schüler öffnen die externe SQL-Anwendung über den Button in Aufgabe 2 und probieren dort ihre Abfragen aus." },
+    { "kind": "module", "title": "Aufgabe 3: Erste SQL-Abfragen", "resources": ["aufgabe3"], "instruction": "Klicke auf Aufgabe 3." }
+  ]
+}

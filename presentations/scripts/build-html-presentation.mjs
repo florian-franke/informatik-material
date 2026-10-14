@@ -323,7 +323,7 @@ async function renderSlide(slide, index) {
       content += `<p class="module-instruction">${escapeHtml(slide.instruction)}</p>`;
     }
   }
-  return `<section class="slide${slideClass}${index === 0 ? ' active' : ''}" id="folie-${index + 1}" aria-label="Folie ${index + 1}: ${escapeHtml(slide.title)}" ${index === 0 ? '' : 'aria-hidden="true"'}>
+  return `<section class="slide${slideClass}${index === 0 ? ' active' : ''}" id="folie-${index + 1}" aria-label="Folie ${index + 1}: ${escapeHtml(slide.title)}"${slide.speakerNote ? ` data-speaker-note="${escapeHtml(slide.speakerNote)}"` : ''} ${index === 0 ? '' : 'aria-hidden="true"'}>
     <header>${escapeHtml(slide.title)}</header>
     ${content}
   </section>`;
@@ -559,6 +559,8 @@ const html = `<!doctype html>
     .presenter-toolbar button:disabled { opacity: .4; cursor: default; }
     .presenter-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; }
     .presenter-panel { min-width: 0; }
+    .presenter-notes { grid-column: 1 / -1; padding: 14px 18px; border-left: 4px solid #70b7ff; background: #26364a; font-size: 18px; line-height: 1.45; }
+    .presenter-notes[hidden] { display: none; }
     .presenter-panel h2 { margin: 0 0 10px; font-size: 20px; font-weight: normal; }
     .presenter-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #26364a; box-shadow: 0 8px 24px #0006; }
     .presenter-stage .slide { display: block; width: 1280px; height: 720px; inset: 0 auto auto 0; transform-origin: top left; }
@@ -604,6 +606,7 @@ const html = `<!doctype html>
         <h2>Nächste Folie</h2>
         <div class="presenter-stage" id="presenter-next-stage"></div>
       </section>
+      <section class="presenter-notes" id="presenter-notes" aria-label="Sprechernotiz" hidden></section>
     </div>
   </div>
   <script>
@@ -692,12 +695,16 @@ const html = `<!doctype html>
       const currentStage = document.getElementById('presenter-current-stage');
       const nextStage = document.getElementById('presenter-next-stage');
       const status = document.getElementById('presenter-status');
+      const notes = document.getElementById('presenter-notes');
       const presenterPrevious = document.getElementById('presenter-previous');
       const presenterNext = document.getElementById('presenter-next');
       presenterPrevious.disabled = true;
       presenterNext.disabled = true;
       function renderPresenter(index, step) {
         showPresenterSlide(currentStage, index, step);
+        const note = slides[index].dataset.speakerNote;
+        notes.hidden = !note;
+        notes.textContent = note ?? '';
         const total = stepCount(index);
         if (step < total) showPresenterSlide(nextStage, index, step + 1);
         else showPresenterSlide(nextStage, index + 1, 0);
