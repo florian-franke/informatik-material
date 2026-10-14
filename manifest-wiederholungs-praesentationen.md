@@ -5,6 +5,10 @@ Dieses Manifest gilt für neue und überarbeitete Wiederholungspräsentationen i
 oder aus einer `presentation.json` erzeugt wird. Für den Generator gelten
 zusätzlich die technischen Angaben in
 [`presentations/MANIFEST-PRAESENTATION.md`](presentations/MANIFEST-PRAESENTATION.md).
+Für Informatik 7 legt zusätzlich
+[`inf7/MANIFEST-PRAESENTATIONEN.md`](inf7/MANIFEST-PRAESENTATIONEN.md)
+den Stundenaufbau aus Wiederholung, Einführung und abschließendem Arbeitsauftrag
+sowie die fortlaufende Nummer der Zusatzlinks fest.
 
 ## Ablage und Name
 
@@ -63,8 +67,15 @@ derselben Aufgabennummer.
   `kind: "question"`, `question`, optional `lead` und `solution`. Der vorhandene
   Generator unterstützt `solution.kind: "bullets"` mit `items` sowie
   `solution.kind: "class-diagram"` mit `left`, `right`, `leftMultiplicity` und
-  `rightMultiplicity`. Die Frage ist sofort sichtbar; `solution` ist der erste
-  Weiter-Schritt. Bei direkt geschriebenem HTML gilt dieselbe Klickfolge.
+  `rightMultiplicity`. Für Baumaufgaben gibt es `context.kind: "tree-paths"`
+  sowie `solution.kind: "tree-diagram"`; Tabellenschemata können mit
+  `solution.kind: "schema"` dargestellt werden. Tabellenaufgaben verwenden
+  `context.kind: "fill-table"` und `solution.kind: "table-fill"`; fehlende
+  Werte und Korrekturen erscheinen gemeinsam beim Lösungsklick. SQL-Abfragen
+  verwenden `context.kind: "sql"` oder `solution.kind: "sql"` mit `lines`.
+  Die Frage ist
+  sofort sichtbar; `solution` ist der erste Weiter-Schritt. Bei direkt
+  geschriebenem HTML gilt dieselbe Klickfolge.
 - Die Aufgaben und Lösungen werden mit dem zugrunde liegenden
   Unterrichtsmaterial abgeglichen. Fachliche Angaben wie Fremdschlüssel,
   Reihenfolgen und Multiplizitäten werden vor der Ausgabe geprüft.

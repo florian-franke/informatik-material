@@ -1,0 +1,112 @@
+{
+  "id": "inf11-aufgabe-3a-entscheidungsbaum-fische",
+  "outputHtml": "inf11/1-Kuenstliche-Intelligenz/3a-Entscheidungsbaum-Fische/wiederholungs-praesentation.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/sicherungsblatt-aufgabe-3a-loesungen.tex",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "Fehler vor dem Aufteilen",
+      "lead": "9 Trainingsfische: 4 friedlich, 5 feindselig.",
+      "question": "Bestimme die Vorhersage der Gruppe und die Zahl der Fehlklassifikationen.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Die Mehrheit ist feindselig: Der Knoten sagt „feindselig“ voraus.",
+          "Die 4 friedlichen Fische sind Fehlklassifikationen."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Schuppenfarbe aufteilen",
+      "lead": "Vor dem Split: 4 Fehler. IG = Fehler vorher − Gesamtfehler nachher.",
+      "question": "Fülle die Fehlerspalte aus und berechne den Informationsgewinn.",
+      "context": {
+        "kind": "fill-table",
+        "headers": ["Schuppenfarbe", "friedlich", "feindselig", "Fehler"],
+        "rows": [
+          ["Blau", "3", "2", { "answer": "2" }],
+          ["Orange", "1", "3", { "answer": "1" }],
+          ["Gesamtfehler nachher", "", "", { "answer": "3" }]
+        ]
+      },
+      "solution": { "kind": "table-fill", "note": "Informationsgewinn: 4 − 3 = 1" }
+    },
+    {
+      "kind": "question",
+      "title": "Fehlerhafte Tabelle korrigieren",
+      "lead": "Vorher 4 Fehler; nach Schuppenfarbe: Blau 2 Fehler, Orange 1 Fehler.",
+      "question": "Korrigiere den Schuppenfarbe-Eintrag. Welches Attribut wird zur Wurzel?",
+      "context": {
+        "kind": "fill-table",
+        "headers": ["Attribut", "Fehler nachher", "IG"],
+        "rows": [
+          ["Schuppenfarbe", { "wrong": "2", "answer": "3" }, { "wrong": "2", "answer": "1" }],
+          ["Muster", "4", "0"],
+          ["Bauchfarbe", "4", "0"],
+          ["Flossenfarbe", "4", "0"]
+        ]
+      },
+      "solution": { "kind": "table-fill", "note": "Schuppenfarbe hat den größten IG (1) und wird die Wurzel." }
+    },
+    {
+      "kind": "question",
+      "title": "Gleichstand in der blauen Gruppe",
+      "lead": "Blaue Fische: 2 Fehler vor dem Split. Mit Muster oder Bauchfarbe bleibt jeweils 1 Fehler.",
+      "question": "Berechne beide Informationsgewinne. Welches Attribut darf gewählt werden?",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Muster: IG = 2 − 1 = 1. Bauchfarbe: IG = 2 − 1 = 1.",
+          "Beide sind gleich gut geeignet; im Beispiel wird Muster gewählt."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Blätter und weitere Knoten",
+      "lead": "Bei Blau folgt Muster. Für Blau mit Punkten und Orange hat Bauchfarbe jeweils IG 1.",
+      "question": "Ergänze für jede Teilmenge ein Blatt oder den nächsten Knoten.",
+      "context": {
+        "kind": "fill-table",
+        "headers": ["Teilmenge", "friedlich", "feindselig", "Nächster Schritt"],
+        "rows": [
+          ["Blau · ohne Punkte", "2", "0", { "answer": "Blatt: friedlich" }],
+          ["Blau · mit Punkten", "1", "2", { "answer": "Bauchfarbe?" }],
+          ["Orange", "1", "3", { "answer": "Bauchfarbe?" }]
+        ]
+      },
+      "solution": { "kind": "table-fill" }
+    },
+    {
+      "kind": "question",
+      "title": "Fischbaum skizzieren",
+      "lead": "Wurzel: Schuppenfarbe. Bei Blau folgt Muster, bei Orange Bauchfarbe. Blau/Ohne → friedlich. Blau/Punkte: Schwarz → feindselig, Weiß → friedlich. Orange: Schwarz → friedlich, Weiß → feindselig.",
+      "question": "Skizziere den vollständigen Entscheidungsbaum.",
+      "solution": {
+        "kind": "tree-diagram",
+        "nodes": [
+          { "id": "root", "label": "Schuppenfarbe?", "type": "decision", "x": 552, "y": 30, "width": 240 },
+          { "id": "blue-pattern", "label": "Muster?", "type": "decision", "x": 275, "y": 112, "width": 180 },
+          { "id": "orange-belly", "label": "Bauchfarbe?", "type": "decision", "x": 832, "y": 112, "width": 190 },
+          { "id": "blue-none", "label": "friedlich", "type": "leaf", "x": 125, "y": 205, "width": 150 },
+          { "id": "blue-belly", "label": "Bauchfarbe?", "type": "decision", "x": 430, "y": 205, "width": 190 },
+          { "id": "orange-black", "label": "friedlich", "type": "leaf", "x": 730, "y": 205, "width": 150 },
+          { "id": "orange-white", "label": "feindselig", "type": "leaf", "x": 1010, "y": 205, "width": 170 },
+          { "id": "blue-black", "label": "feindselig", "type": "leaf", "x": 340, "y": 305, "width": 170 },
+          { "id": "blue-white", "label": "friedlich", "type": "leaf", "x": 535, "y": 305, "width": 150 }
+        ],
+        "edges": [
+          { "from": "root", "to": "blue-pattern", "label": "Blau", "labelX": 395, "labelY": 73 },
+          { "from": "root", "to": "orange-belly", "label": "Orange", "labelX": 710, "labelY": 73 },
+          { "from": "blue-pattern", "to": "blue-none", "label": "Ohne", "labelX": 196, "labelY": 164 },
+          { "from": "blue-pattern", "to": "blue-belly", "label": "Punkte", "labelX": 356, "labelY": 164 },
+          { "from": "orange-belly", "to": "orange-black", "label": "Schwarz", "labelX": 768, "labelY": 164 },
+          { "from": "orange-belly", "to": "orange-white", "label": "Weiß", "labelX": 932, "labelY": 164 },
+          { "from": "blue-belly", "to": "blue-black", "label": "Schwarz", "labelX": 368, "labelY": 264 },
+          { "from": "blue-belly", "to": "blue-white", "label": "Weiß", "labelX": 512, "labelY": 264 }
+        ]
+      }
+    }
+  ]
+}

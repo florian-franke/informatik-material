@@ -1,0 +1,225 @@
+    <nav aria-label="Foliennavigation">
+      <button id="open-presenter" type="button" title="Referentenansicht in einem zweiten Fenster öffnen">Referentenansicht</button>
+      <button id="previous" type="button" aria-label="Vorheriger Schritt">Zurück</button>
+      <output id="counter" aria-live="polite"></output>
+      <button id="next" type="button" aria-label="Nächster Schritt">Weiter</button>
+    </nav>
+  </main></div>
+  <div id="presenter-shell">
+    <div class="presenter-toolbar">
+      <h1>Referentenansicht</h1>
+      <output id="presenter-status" aria-live="polite"></output>
+      <button id="presenter-previous" type="button">Zurück</button>
+      <button id="presenter-next" type="button">Weiter</button>
+    </div>
+    <div class="presenter-grid">
+      <section class="presenter-panel" aria-label="Aktuelle Folie">
+        <h2>Aktuelle Folie</h2>
+        <div class="presenter-stage" id="presenter-current-stage"></div>
+      </section>
+      <section class="presenter-panel" aria-label="Nächste Folie">
+        <h2>Nächste Folie</h2>
+        <div class="presenter-stage" id="presenter-next-stage"></div>
+      </section>
+    </div>
+    <div class="presenter-notes" id="presenter-notes"></div>
+  </div>
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const presenterMode = new URLSearchParams(location.search).get('presenter') === '1';
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const counter = document.getElementById('counter');
+    let current = 0;
+    let revealed = 0;
+    let presenterWindow = null;
+    const stepCount = index => Math.max(0, ...[...slides[index].querySelectorAll('.reveal-step')].map(item => Number(item.dataset.step)));
+    const morphFrames = new WeakMap();
+    function syncMorph(slide, step, animate = false) {
+      slide.querySelectorAll('svg[data-morph-from-m]').forEach(svg => {
+        cancelAnimationFrame(morphFrames.get(svg));
+        const d=svg.dataset, fromM=Number(d.morphFromM), fromB=Number(d.morphFromB);
+        const toM=step ? Number(d.morphToM) : fromM, toB=step ? Number(d.morphToB) : fromB;
+        const startM=Number(d.currentM ?? fromM), startB=Number(d.currentB ?? fromB);
+        const left=Number(d.plotLeft), bottom=Number(d.plotBottom), scale=Number(d.plotScale);
+        const xMax=Number(d.xMax), yMax=Number(d.yMax), px=x=>left+x*scale, py=y=>bottom-y*scale;
+        const fmt=n=>String(Math.round(n*1000)/1000).replace('.',',');
+        function draw(t) {
+          const m=startM+(toM-startM)*t, b=startB+(toB-startB)*t, end=Math.min(xMax,(yMax-b)/m);
+          const line=svg.querySelector('.boundary');
+          line.setAttribute('y1',py(b));line.setAttribute('x2',px(end));line.setAttribute('y2',py(m*end+b));
+          line.dataset.m=m;line.dataset.b=b;
+          const input=[[0,0],[xMax,0],[xMax,yMax],[0,yMax]], result=[], distance=p=>p[1]-m*p[0]-b;
+          for(let i=0;i<input.length;i++) {
+            const a=input[i], c=input[(i+1)%input.length], da=distance(a), dc=distance(c);
+            if(da>=0)result.push(a);
+            if((da<0)!==(dc<0)) {
+              const f=da/(da-dc);result.push([a[0]+f*(c[0]-a[0]),a[1]+f*(c[1]-a[1])]);
+            }
+          }
+          const area=svg.querySelector('.fire-area');
+          area.setAttribute('points',result.map(([x,y])=>`${px(x)},${py(y)}`).join(' '));
+          area.dataset.areaM=m;area.dataset.areaB=b;
+          svg.querySelector('.area-label').setAttribute('x',px(.65+(1-m)*4.5));
+          svg.querySelector('.intercept').setAttribute('cy',py(b));
+          const tick=svg.querySelector('.intercept-tick');tick.setAttribute('y1',py(b));tick.setAttribute('y2',py(b));
+          const interceptLabel=svg.querySelector('.intercept-label');interceptLabel.setAttribute('y',py(b)+7);interceptLabel.textContent=fmt(b);
+          svg.querySelector('.slope-triangle').setAttribute('d',`M ${left},${py(b)} L ${px(2)},${py(b)} L ${px(2)},${py(2*m+b)}`);
+          const deltaY=svg.querySelectorAll('.triangle-label')[1];deltaY.setAttribute('y',py(b+m)+7);deltaY.textContent=`Δy = ${fmt(2*m)}`;
+          d.currentM=m;d.currentB=b;
+          if(t===1)svg.querySelector('desc').textContent=`Trenngerade mit Steigung ${fmt(m)} und Achsenabschnitt ${fmt(b)}. Die Fläche oberhalb zeigt Ausgabe 1.`;
+        }
+        const moving=animate && (startM!==toM || startB!==toB) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        d.animating=String(moving);
+        if(!moving){draw(1);return;}
+        const started=performance.now();
+        function frame(now) {
+          const t=Math.min(1,(now-started)/500), eased=t*t*(3-2*t);draw(eased);
+          if(t<1)morphFrames.set(svg,requestAnimationFrame(frame));
+          else d.animating='false';
+        }
+        morphFrames.set(svg,requestAnimationFrame(frame));
+      });
+    }
+    addEventListener('beforeprint', () => slides.forEach(s => syncMorph(s, 1)));
+    addEventListener('afterprint', () => show(current, revealed, false));
+    function fit() {
+      const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+      document.documentElement.style.setProperty('--scale', Math.max(0.1, scale));
+    }
+    function sendPresenterState() {
+      if (presenterWindow && !presenterWindow.closed) {
+        presenterWindow.postMessage({ channel: 'module-presentation', type: 'state', index: current, revealed }, '*');
+      }
+    }
+    function show(index, step = 0, updateHash = true) {
+      const oldIndex=current;
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      revealed = Math.max(0, Math.min(stepCount(current), step));
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === current);
+        slide.classList.toggle('solved', i === current && revealed > 0);
+        slide.dataset.revealed = i === current ? revealed : 0;
+        slide.setAttribute('aria-hidden', String(i !== current));
+        slide.querySelectorAll('.reveal-step').forEach(item => {
+          item.setAttribute('aria-hidden', String(!(i === current && Number(item.dataset.step) <= revealed)));
+          item.classList.toggle('revealed', i === current && Number(item.dataset.step) <= revealed);
+        });
+        syncMorph(slide, i === current ? revealed : 0, updateHash && i === current && oldIndex === current);
+      });
+      counter.value = (current + 1) + ' / ' + slides.length;
+      previous.disabled = current === 0 && revealed === 0;
+      next.disabled = current === slides.length - 1 && revealed === stepCount(current);
+      if (updateHash) history.replaceState(null, '', '#folie-' + (current + 1) + (revealed ? '-schritt-' + revealed : ''));
+      sendPresenterState();
+    }
+    function advance() {
+      if (revealed < stepCount(current)) show(current, revealed + 1);
+      else if (current < slides.length - 1) show(current + 1);
+    }
+    function back() {
+      if (revealed > 0) show(current, revealed - 1);
+      else if (current > 0) show(current - 1, stepCount(current - 1));
+    }
+    function scalePresenterSlides() {
+      document.querySelectorAll('.presenter-stage').forEach(stage => {
+        const slide = stage.querySelector('.slide');
+        if (slide) slide.style.transform = 'scale(' + stage.clientWidth / 1280 + ')';
+      });
+    }
+    function showPresenterSlide(stage, index, step) {
+      if (index >= slides.length) {
+        const empty = document.createElement('div');
+        empty.className = 'presenter-empty';
+        empty.textContent = 'Keine weitere Folie';
+        stage.replaceChildren(empty);
+        return;
+      }
+      const clone = slides[index].cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.add('active');
+      clone.classList.toggle('solved', step > 0);
+      clone.dataset.revealed = step;
+      clone.setAttribute('aria-hidden', 'false');
+      clone.querySelectorAll('.reveal-step').forEach(item => {
+        item.setAttribute('aria-hidden', String(Number(item.dataset.step) > step));
+        item.classList.toggle('revealed', Number(item.dataset.step) <= step);
+      });
+      syncMorph(clone, step);
+      stage.replaceChildren(clone);
+      scalePresenterSlides();
+    }
+    if (presenterMode) {
+      document.body.classList.add('presenter-mode');
+      const currentStage = document.getElementById('presenter-current-stage');
+      const nextStage = document.getElementById('presenter-next-stage');
+      const status = document.getElementById('presenter-status');
+      const presenterPrevious = document.getElementById('presenter-previous');
+      const presenterNext = document.getElementById('presenter-next');
+      presenterPrevious.disabled = true;
+      presenterNext.disabled = true;
+      function renderPresenter(index, step) {
+        showPresenterSlide(currentStage, index, step);
+        const total = stepCount(index);
+        if (step < total) showPresenterSlide(nextStage, index, step + 1);
+        else showPresenterSlide(nextStage, index + 1, 0);
+        document.getElementById('presenter-notes').textContent = slides[index].dataset.notes;
+        status.value = 'Folie ' + (index + 1) + ' / ' + slides.length + ' · ' + (step ? 'Lösung' + (total > 1 ? ' ' + step + ' / ' + total : '') : 'Aufgabe');
+        presenterPrevious.disabled = index === 0 && step === 0;
+        presenterNext.disabled = index === slides.length - 1 && step === total;
+      }
+      addEventListener('message', event => {
+        if (event.source !== window.opener || event.data?.channel !== 'module-presentation' || event.data.type !== 'state') return;
+        renderPresenter(event.data.index, event.data.revealed);
+      });
+      presenterPrevious.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'back' }, '*'));
+      presenterNext.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'advance' }, '*'));
+      addEventListener('keydown', event => {
+        const command = ['ArrowRight', 'PageDown', ' '].includes(event.key) ? 'advance' : ['ArrowLeft', 'PageUp'].includes(event.key) ? 'back' : null;
+        if (command) {
+          event.preventDefault();
+          window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command }, '*');
+        }
+      });
+      new ResizeObserver(scalePresenterSlides).observe(currentStage);
+      new ResizeObserver(scalePresenterSlides).observe(nextStage);
+      window.opener?.postMessage({ channel: 'module-presentation', type: 'ready' }, '*');
+    } else {
+      previous.addEventListener('click', back);
+      next.addEventListener('click', advance);
+      document.getElementById('open-presenter').addEventListener('click', () => {
+        if (presenterWindow && !presenterWindow.closed) {
+          presenterWindow.focus();
+          sendPresenterState();
+          return;
+        }
+        const presenterUrl = new URL(location.href);
+        presenterUrl.searchParams.set('presenter', '1');
+        presenterUrl.hash = '';
+        presenterWindow = window.open(presenterUrl.href, 'module-presenter', 'width=1400,height=850');
+        if (presenterWindow) presenterWindow.focus();
+      });
+      addEventListener('message', event => {
+        if (event.source !== presenterWindow || event.data?.channel !== 'module-presentation') return;
+        if (event.data.type === 'ready') sendPresenterState();
+        if (event.data.type === 'command' && event.data.command === 'advance') advance();
+        if (event.data.type === 'command' && event.data.command === 'back') back();
+      });
+      addEventListener('keydown', event => {
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); advance(); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); back(); }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1, stepCount(slides.length - 1));
+      });
+      addEventListener('hashchange', () => {
+        const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+        if (match) show(Number(match[1]) - 1, Number(match[2] ?? 0), false);
+      });
+      addEventListener('resize', fit);
+      fit();
+      const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+      show(match ? Number(match[1]) - 1 : 0, match ? Number(match[2] ?? 0) : 0, false);
+    }
+  </script>
+</body>
+</html>

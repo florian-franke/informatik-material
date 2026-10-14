@@ -1,0 +1,47 @@
+{
+  "id": "inf11-aufgabe-2-2-baeume-vergleichen",
+  "outputHtml": "inf11/1-Kuenstliche-Intelligenz/2-2-Baeume-vergleichen/wiederholungs-praesentation.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/sicherungsblatt-aufgabe-2-loesungen.tex, Seiten 1–2",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "Trainings- und Testdaten",
+      "question": "Beschreibe den Unterschied zwischen Trainingsdaten und Testdaten. Warum müssen sich diese unterscheiden?",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Trainingsdaten: gelabelte Beispiele zum Erstellen des Modells.",
+          "Testdaten: andere, beim Training unbekannte gelabelte Beispiele zur Prüfung.",
+          "Nur getrennte Beispiele zeigen, ob der Baum auch für neue Daten verlässliche Vorhersagen macht."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Zwei Bäume vergleichen",
+      "lead": "Training: A und B je 12 von 12 richtig. Dieselben acht Testäffchen: A 8 von 8, B 7 von 8 richtig.",
+      "question": "Beschreibe, was der Vergleich über die Vorhersagen zeigt.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Beide Bäume passen vollständig zu den Trainingsdaten.",
+          "Bei dieser Testgruppe sagt A zuverlässiger voraus als B.",
+          "Gleiche Trainingsergebnisse garantieren keine gleichen Testergebnisse."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "KI-Aussage bewerten",
+      "question": "Bewerte folgende Aussage: \"OpenAI's neustes Modell GPT-6 Astra ist nahezu perfekt und macht keine Fehler mehr.\"",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Die Aussage ist nicht haltbar: Auch GPT-6 Astra kann Fehler machen.",
+          "Die Leistung muss an unbekannten Testdaten und passenden Aufgaben geprüft werden.",
+          "Gute Testergebnisse garantieren keine Fehlerfreiheit in jeder Situation."
+        ]
+      }
+    }
+  ]
+}

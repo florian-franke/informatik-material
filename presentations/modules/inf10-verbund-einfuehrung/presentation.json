@@ -1,0 +1,1611 @@
+{
+  "id": "inf10-verbund-einfuehrung",
+  "title": "Der Verbund – gemeinsam erarbeiten · Informatik 10",
+  "outputHtml": "inf10/1-Datenbanken/7-Verbund/einfuehrungs-praesentation.html",
+  "sources": [
+    "../unterricht/faecher/informatik/klasse-10/1-Datenbanken/aufgabe7.html",
+    "../unterricht/faecher/informatik/klasse-10/1-Datenbanken/song-verbund-daten.mjs",
+    "../unterricht/faecher/informatik/klasse-10/1-Datenbanken/sql-lab.js",
+    "../unterricht/faecher/informatik/klasse-10/1-Datenbanken/sicherungsblatt-aufgabe-7-loesungen.tex"
+  ],
+  "resource": {
+    "url": "https://bycs.link/Inf-10",
+    "displayUrl": "bycs.link/Inf-10",
+    "qr": "inf10/1-Datenbanken/Inf-10.svg"
+  },
+  "tables": {
+    "Song": {
+      "columns": [
+        {
+          "name": "id",
+          "width": 160,
+          "relation": "song",
+          "role": "pk"
+        },
+        {
+          "name": "titel"
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "Gaslighter"
+        ],
+        [
+          "2",
+          "Wavin‘ Flag"
+        ],
+        [
+          "3",
+          "Try"
+        ],
+        [
+          "4",
+          "’54, ’74, ’90, 2006"
+        ]
+      ]
+    },
+    "Song_in_Playlist": {
+      "columns": [
+        {
+          "name": "song_id",
+          "width": 170,
+          "relation": "song",
+          "role": "fk"
+        },
+        {
+          "name": "playlist_id",
+          "width": 170,
+          "relation": "playlist",
+          "role": "fk"
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ],
+        [
+          "3",
+          "1"
+        ],
+        [
+          "4",
+          "2"
+        ]
+      ]
+    },
+    "Playlist": {
+      "columns": [
+        {
+          "name": "id",
+          "width": 160,
+          "relation": "playlist",
+          "role": "pk"
+        },
+        {
+          "name": "titel"
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "Good Oldies"
+        ],
+        [
+          "2",
+          "Fussballhits"
+        ]
+      ]
+    }
+  },
+  "slides": [
+    {
+      "title": "Welche Songs gehören zu welcher Playlist?",
+      "notes": "Einstieg: Für die Playlist Good Oldies suchen wir die Songtitel. Gemeinsam prüfen: Reichen die beiden Tabellen aus?\nVor dem Klick Vermutungen sammeln. Die gleichen Nummern in verschiedenen Tabellen bedeuten nicht automatisch eine Zuordnung. Die Schlüsselbegriffe werden im Verlauf erklärt.",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "Wir suchen die Songs in „Good Oldies“.",
+          "x": 50,
+          "y": 145,
+          "w": 1180,
+          "size": 34,
+          "step": 0,
+          "class": "prompt"
+        },
+        {
+          "kind": "table",
+          "source": "Song",
+          "x": 90,
+          "y": 245,
+          "w": 520
+        },
+        {
+          "kind": "table",
+          "source": "Playlist",
+          "x": 710,
+          "y": 245,
+          "w": 470
+        },
+        {
+          "kind": "text",
+          "text": "Wo steht, welcher Song zu welcher Playlist gehört?",
+          "x": 90,
+          "y": 585,
+          "w": 1100,
+          "size": 34,
+          "step": 1,
+          "class": "rule"
+        }
+      ],
+      "footnote": "Tabellenausschnitte aus Aufgabe 7. Song zeigt hier nur id und titel."
+    },
+    {
+      "title": "Eine Zeile speichert eine Zuordnung",
+      "notes": "Gemeinsam die dritte Zuordnungszeile lesen: song_id = 3, playlist_id = 1.\nKlick 1: Die 3 führt zum Song Try. Klick 2: Die 1 führt zu Good Oldies. Klick 3: Die vollständige Zuordnung aussprechen.\nDie Zuordnung richtet sich nach Schlüsselwerten, nicht nach der Zeilenposition. Begriffe und Farben auf den nächsten Folien erläutern.",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "Was bedeutet die Zeile (3, 1) in der mittleren Tabelle?",
+          "x": 50,
+          "y": 145,
+          "w": 1180,
+          "size": 32,
+          "step": 0,
+          "class": "prompt"
+        },
+        {
+          "kind": "table",
+          "source": "Song",
+          "x": 50,
+          "y": 245,
+          "w": 420,
+          "highlights": [
+            {
+              "row": 2,
+              "column": 0,
+              "step": 1
+            },
+            {
+              "row": 2,
+              "column": 1,
+              "step": 1
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "source": "Song_in_Playlist",
+          "x": 490,
+          "y": 245,
+          "w": 340,
+          "highlights": [
+            {
+              "row": 2,
+              "column": 0,
+              "step": 0
+            },
+            {
+              "row": 2,
+              "column": 1,
+              "step": 0
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "source": "Playlist",
+          "x": 850,
+          "y": 245,
+          "w": 380,
+          "highlights": [
+            {
+              "row": 0,
+              "column": 0,
+              "step": 2
+            },
+            {
+              "row": 0,
+              "column": 1,
+              "step": 2
+            }
+          ]
+        },
+        {
+          "kind": "connection",
+          "relation": "song",
+          "step": 1,
+          "label": "Song.id ist mit Song_in_Playlist.song_id verknüpft.",
+          "path": "M 130 551 V 578 H 575 V 551",
+          "start": [
+            130,
+            551
+          ],
+          "end": [
+            575,
+            551
+          ]
+        },
+        {
+          "kind": "connection",
+          "relation": "playlist",
+          "step": 2,
+          "label": "Playlist.id ist mit Song_in_Playlist.playlist_id verknüpft.",
+          "path": "M 745 551 V 596 H 930 V 455",
+          "start": [
+            745,
+            551
+          ],
+          "end": [
+            930,
+            455
+          ]
+        },
+        {
+          "kind": "text",
+          "text": [
+            {
+              "text": "3 = Try",
+              "class": "song strong"
+            },
+            " und ",
+            {
+              "text": "1 = Good Oldies",
+              "class": "playlist strong"
+            }
+          ],
+          "x": 50,
+          "y": 612,
+          "w": 1180,
+          "size": 32,
+          "step": 3,
+          "class": ""
+        },
+        {
+          "kind": "text",
+          "text": "Die Zeile ordnet Try der Playlist Good Oldies zu.",
+          "x": 50,
+          "y": 656,
+          "w": 1180,
+          "size": 27,
+          "step": 3,
+          "class": ""
+        }
+      ],
+      "footnote": "Blau: Song-Nummern. Gelb: Playlist-Nummern. Song: Ausschnitt id, titel."
+    },
+    {
+      "title": "Primärschlüssel und Fremdschlüssel",
+      "notes": "Die Begriffe explizit entwickeln. Primärschlüssel: Eine Nummer identifiziert genau einen Datensatz in dieser Tabelle. Fremdschlüssel: Eine Nummer verweist auf den Primärschlüssel einer anderen Tabelle.\nKlick 1: Definition Primärschlüssel. Klick 2: Definition Fremdschlüssel. Klick 3: Die 1 kommt in playlist_id mehrfach vor. Dadurch gehören mehrere Songs zu derselben Playlist.\nKeine Behauptung über einen deklarierten zusammengesetzten Primärschlüssel in der Zuordnungstabelle: Das Lernmodul deklariert dort keinen.",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "Eine Nummer kann eine Zeile kennzeichnen oder auf sie verweisen.",
+          "x": 50,
+          "y": 145,
+          "w": 1180,
+          "size": 29,
+          "step": 0,
+          "class": ""
+        },
+        {
+          "kind": "table",
+          "source": "Playlist",
+          "x": 70,
+          "y": 235,
+          "w": 425,
+          "highlights": [
+            {
+              "row": 0,
+              "column": 0,
+              "step": 1
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "source": "Song_in_Playlist",
+          "x": 650,
+          "y": 235,
+          "w": 550,
+          "columns": [
+            {
+              "name": "song_id",
+              "width": 275,
+              "relation": "song",
+              "role": "fk"
+            },
+            {
+              "name": "playlist_id",
+              "width": 275,
+              "relation": "playlist",
+              "role": "fk"
+            }
+          ],
+          "highlights": [
+            {
+              "row": 0,
+              "column": 1,
+              "step": 3
+            },
+            {
+              "row": 2,
+              "column": 1,
+              "step": 3
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "text": [
+            {
+              "text": "Primärschlüssel:",
+              "class": "playlist strong"
+            },
+            " id ist hier eindeutig."
+          ],
+          "x": 70,
+          "y": 475,
+          "w": 505,
+          "size": 29,
+          "step": 1,
+          "class": ""
+        },
+        {
+          "kind": "text",
+          "text": [
+            {
+              "text": "Fremdschlüssel:",
+              "class": "playlist strong"
+            },
+            " playlist_id verweist auf Playlist.id."
+          ],
+          "x": 650,
+          "y": 550,
+          "w": 550,
+          "size": 29,
+          "step": 2,
+          "class": ""
+        },
+        {
+          "kind": "text",
+          "text": "Die Fremdschlüsselwerte dürfen sich wiederholen.",
+          "x": 70,
+          "y": 636,
+          "w": 1120,
+          "size": 30,
+          "step": 3,
+          "class": "strong"
+        }
+      ],
+      "footnote": "Durchgezogene Linie: Primärschlüssel. Gestrichelte Linie: Fremdschlüssel."
+    },
+    {
+      "title": "Die erste Verbindung: Song",
+      "notes": "Zunächst nur die blaue Verbindung herleiten. Welche zwei Spalten meinen dieselbe Song-Nummer?\nKlick 1: Die beiden Werte 3 und der Spaltenverbinder erscheinen. Die Klasse formuliert: Nur wenn diese beiden Werte gleich sind, passt der Song zur Zuordnungszeile.\nKlick 2: Gleichheitsvergleich als SQL. Klick 3: Begriff Join-Bedingung einführen. Tabelle.Spalte unterscheidet die Herkunft der Spalten.",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "Wann passt ein Song zu einer Zuordnungszeile?",
+          "x": 50,
+          "y": 145,
+          "w": 1180,
+          "size": 33,
+          "step": 0,
+          "class": "prompt"
+        },
+        {
+          "kind": "table",
+          "source": "Song",
+          "x": 50,
+          "y": 245,
+          "w": 420,
+          "highlights": [
+            {
+              "row": 2,
+              "column": 0,
+              "step": 1
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "source": "Song_in_Playlist",
+          "x": 490,
+          "y": 245,
+          "w": 340,
+          "highlights": [
+            {
+              "row": 2,
+              "column": 0,
+              "step": 1
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "source": "Playlist",
+          "x": 850,
+          "y": 245,
+          "w": 380
+        },
+        {
+          "kind": "connection",
+          "relation": "song",
+          "step": 1,
+          "label": "Song.id ist mit Song_in_Playlist.song_id verknüpft.",
+          "path": "M 130 551 V 578 H 575 V 551",
+          "start": [
+            130,
+            551
+          ],
+          "end": [
+            575,
+            551
+          ]
+        },
+        {
+          "kind": "text",
+          "text": [
+            {
+              "text": "Song.id",
+              "class": "song strong"
+            },
+            " = ",
+            {
+              "text": "Song_in_Playlist.song_id",
+              "class": "song strong"
+            }
+          ],
+          "x": 50,
+          "y": 608,
+          "w": 1180,
+          "size": 30,
+          "step": 2,
+          "class": "equation"
+        },
+        {
+          "kind": "text",
+          "text": "Eine Join-Bedingung prüft: Sind die passenden Schlüsselwerte gleich?",
+          "x": 50,
+          "y": 650,
+          "w": 1180,
+          "size": 27,
+          "step": 3,
+          "class": ""
+        }
+      ],
+      "footnote": "Tabellenausschnitte aus Aufgabe 7. Song zeigt hier nur id und titel."
+    },
+    {
+      "title": "Die zweite Verbindung: Playlist",
+      "notes": "Nun die gelbe Verbindung herleiten. Warum vergleicht man playlist_id gerade mit Playlist.id?\nKlick 1: Die beiden Werte 1 und der zweite Verbinder erscheinen. Klick 2: Die zweite Gleichheitsbedingung.\nSong.id und Playlist.id sind keine zusammengehörigen Schlüssel. Dass beide Tabellen eine id besitzen, begründet keine Verbindung.",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "Welche Playlist passt zu dieser Zuordnungszeile?",
+          "x": 50,
+          "y": 145,
+          "w": 1180,
+          "size": 33,
+          "step": 0,
+          "class": "prompt"
+        },
+        {
+          "kind": "table",
+          "source": "Song",
+          "x": 50,
+          "y": 245,
+          "w": 420
+        },
+        {
+          "kind": "table",
+          "source": "Song_in_Playlist",
+          "x": 490,
+          "y": 245,
+          "w": 340,
+          "highlights": [
+            {
+              "row": 2,
+              "column": 1,
+              "step": 1
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "source": "Playlist",
+          "x": 850,
+          "y": 245,
+          "w": 380,
+          "highlights": [
+            {
+              "row": 0,
+              "column": 0,
+              "step": 1
+            }
+          ]
+        },
+        {
+          "kind": "connection",
+          "relation": "playlist",
+          "step": 1,
+          "label": "Playlist.id ist mit Song_in_Playlist.playlist_id verknüpft.",
+          "path": "M 745 551 V 596 H 930 V 455",
+          "start": [
+            745,
+            551
+          ],
+          "end": [
+            930,
+            455
+          ]
+        },
+        {
+          "kind": "text",
+          "text": [
+            {
+              "text": "Playlist.id",
+              "class": "playlist strong"
+            },
+            " = ",
+            {
+              "text": "Song_in_Playlist.playlist_id",
+              "class": "playlist strong"
+            }
+          ],
+          "x": 50,
+          "y": 608,
+          "w": 1180,
+          "size": 30,
+          "step": 2,
+          "class": "equation"
+        },
+        {
+          "kind": "text",
+          "text": "playlist_id enthält die Nummer der zugehörigen Playlist.",
+          "x": 50,
+          "y": 650,
+          "w": 1180,
+          "size": 29,
+          "step": 2,
+          "class": ""
+        }
+      ],
+      "footnote": "Tabellenausschnitte aus Aufgabe 7. Song zeigt hier nur id und titel."
+    },
+    {
+      "title": "Eine Zuordnung, zwei Vergleiche",
+      "notes": "Partnergespräch: Die Klasse erklärt den Weg der Zuordnungszeile (3, 1) mit den neuen Begriffen.\nKlick 1: Song-Verbindung. Klick 2: Playlist-Verbindung. Klick 3: Ergebnis.\nBeide Verbindungen sind nötig, damit Song und Playlist zu derselben Zuordnungszeile passen.",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "Erklärt den Weg von (3, 1) zu den beiden Titeln.",
+          "x": 50,
+          "y": 145,
+          "w": 1180,
+          "size": 33,
+          "step": 0,
+          "class": "prompt"
+        },
+        {
+          "kind": "table",
+          "source": "Song",
+          "x": 50,
+          "y": 245,
+          "w": 420,
+          "highlights": [
+            {
+              "row": 2,
+              "column": 0,
+              "step": 1
+            },
+            {
+              "row": 2,
+              "column": 1,
+              "step": 1
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "source": "Song_in_Playlist",
+          "x": 490,
+          "y": 245,
+          "w": 340,
+          "highlights": [
+            {
+              "row": 2,
+              "column": 0,
+              "step": 0
+            },
+            {
+              "row": 2,
+              "column": 1,
+              "step": 0
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "source": "Playlist",
+          "x": 850,
+          "y": 245,
+          "w": 380,
+          "highlights": [
+            {
+              "row": 0,
+              "column": 0,
+              "step": 2
+            },
+            {
+              "row": 0,
+              "column": 1,
+              "step": 2
+            }
+          ]
+        },
+        {
+          "kind": "connection",
+          "relation": "song",
+          "step": 1,
+          "label": "Song.id ist mit Song_in_Playlist.song_id verknüpft.",
+          "path": "M 130 551 V 578 H 575 V 551",
+          "start": [
+            130,
+            551
+          ],
+          "end": [
+            575,
+            551
+          ]
+        },
+        {
+          "kind": "connection",
+          "relation": "playlist",
+          "step": 2,
+          "label": "Playlist.id ist mit Song_in_Playlist.playlist_id verknüpft.",
+          "path": "M 745 551 V 596 H 930 V 455",
+          "start": [
+            745,
+            551
+          ],
+          "end": [
+            930,
+            455
+          ]
+        },
+        {
+          "kind": "text",
+          "text": [
+            {
+              "text": "Try",
+              "class": "song strong"
+            },
+            " gehört zu ",
+            {
+              "text": "Good Oldies",
+              "class": "playlist strong"
+            },
+            "."
+          ],
+          "x": 50,
+          "y": 618,
+          "w": 1180,
+          "size": 38,
+          "step": 3,
+          "class": ""
+        }
+      ],
+      "footnote": "Tabellenausschnitte aus Aufgabe 7. Song zeigt hier nur id und titel."
+    },
+    {
+      "title": "Das Kreuzprodukt: alle Kombinationen",
+      "notes": "Bezug zu Schritt 2 im Lernmodul. SQL zeigt ohne WHERE jede Kombination aus einer Songzeile, einer Zuordnungszeile und einer Playlistzeile.\nVor dem Klick die Anzahl begründet vorhersagen lassen. 4 × 4 × 2 = 32.\nFür diese Zählung nutzt die Präsentation alle Datensätze aus dem Lernmodul, bei Song jedoch nur zwei der Spalten.",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "Wie viele Zeilen liefert diese Anfrage ohne Bedingung?",
+          "x": 50,
+          "y": 140,
+          "w": 1180,
+          "size": 31,
+          "step": 0,
+          "class": "prompt"
+        },
+        {
+          "kind": "sql",
+          "lines": [
+            {
+              "text": "SELECT *"
+            },
+            {
+              "text": "FROM Song, Song_in_Playlist, Playlist;"
+            }
+          ],
+          "x": 50,
+          "y": 197,
+          "w": 1180,
+          "size": 28,
+          "step": 0,
+          "class": "sql-flat"
+        },
+        {
+          "kind": "table",
+          "source": "Song",
+          "x": 50,
+          "y": 340,
+          "w": 420,
+          "size": 24
+        },
+        {
+          "kind": "table",
+          "source": "Song_in_Playlist",
+          "x": 490,
+          "y": 340,
+          "w": 340,
+          "size": 24
+        },
+        {
+          "kind": "table",
+          "source": "Playlist",
+          "x": 850,
+          "y": 340,
+          "w": 380,
+          "size": 24
+        },
+        {
+          "kind": "text",
+          "text": "4 Songs × 4 Zuordnungen × 2 Playlists = 32 Zeilen",
+          "x": 50,
+          "y": 651,
+          "w": 1180,
+          "size": 30,
+          "step": 1,
+          "class": "rule"
+        }
+      ],
+      "footnote": "Alle Zeilen des Lernmoduls sind abgebildet. Song zeigt nur id und titel."
+    },
+    {
+      "title": "Eine Bedingung: acht Zeilen bleiben übrig",
+      "notes": "Bezug zu Schritt 3. Hier erscheinen vier der acht Ergebniszeilen der ersten Bedingung.\nDie Klasse vergleicht Song.id und song_id: Sie stimmen in allen sichtbaren Zeilen überein.\nKlick 1: Passende blaue Werte hervorheben. Klick 2: 4 passende Song-Zuordnungen × 2 Playlists = 8 Zeilen. Playlist.id kann immer noch 1 oder 2 sein.",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "Song und Zuordnung passen. Welche Playlist gehört dazu?",
+          "x": 50,
+          "y": 142,
+          "w": 1180,
+          "size": 31,
+          "step": 0,
+          "class": "prompt"
+        },
+        {
+          "kind": "text",
+          "text": [
+            {
+              "text": "Song.id",
+              "class": "song strong"
+            },
+            " = ",
+            {
+              "text": "Song_in_Playlist.song_id",
+              "class": "song strong"
+            }
+          ],
+          "x": 50,
+          "y": 202,
+          "w": 1180,
+          "size": 30,
+          "step": 0,
+          "class": "equation"
+        },
+        {
+          "kind": "table",
+          "name": "Ergebnis der ersten Bedingung (Ausschnitt: 4 von 8 Zeilen)",
+          "x": 50,
+          "y": 285,
+          "w": 1180,
+          "columns": [
+            {
+              "name": "Song.id",
+              "label": [
+                "Song",
+                "\nid"
+              ],
+              "width": 110,
+              "relation": "song"
+            },
+            {
+              "name": "Song.titel",
+              "label": [
+                "Song",
+                "\ntitel"
+              ],
+              "width": 220
+            },
+            {
+              "name": "song_id",
+              "label": [
+                "Zuordnung",
+                "\nsong_id"
+              ],
+              "width": 180,
+              "relation": "song"
+            },
+            {
+              "name": "playlist_id",
+              "label": [
+                "Zuordnung",
+                "\nplaylist_id"
+              ],
+              "width": 180,
+              "relation": "playlist"
+            },
+            {
+              "name": "Playlist.id",
+              "label": [
+                "Playlist",
+                "\nid"
+              ],
+              "width": 120,
+              "relation": "playlist"
+            },
+            {
+              "name": "Playlist.titel",
+              "label": [
+                "Playlist",
+                "\ntitel"
+              ]
+            }
+          ],
+          "rows": [
+            [
+              "1",
+              "Gaslighter",
+              "1",
+              "1",
+              "1",
+              "Good Oldies"
+            ],
+            [
+              "1",
+              "Gaslighter",
+              "1",
+              "1",
+              "2",
+              "Fussballhits"
+            ],
+            [
+              "3",
+              "Try",
+              "3",
+              "1",
+              "1",
+              "Good Oldies"
+            ],
+            [
+              "3",
+              "Try",
+              "3",
+              "1",
+              "2",
+              "Fussballhits"
+            ]
+          ],
+          "size": 25,
+          "highlights": [
+            {
+              "row": 0,
+              "column": 0,
+              "step": 1
+            },
+            {
+              "row": 0,
+              "column": 2,
+              "step": 1
+            },
+            {
+              "row": 1,
+              "column": 0,
+              "step": 1
+            },
+            {
+              "row": 1,
+              "column": 2,
+              "step": 1
+            },
+            {
+              "row": 2,
+              "column": 0,
+              "step": 1
+            },
+            {
+              "row": 2,
+              "column": 2,
+              "step": 1
+            },
+            {
+              "row": 3,
+              "column": 0,
+              "step": 1
+            },
+            {
+              "row": 3,
+              "column": 2,
+              "step": 1
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "4 passende Song-Zuordnungen × 2 Playlists = 8 Zeilen",
+          "x": 50,
+          "y": 612,
+          "w": 1180,
+          "size": 31,
+          "step": 2,
+          "class": "rule"
+        },
+        {
+          "kind": "text",
+          "text": "Die erste Bedingung prüft die Playlist-Nummer noch nicht.",
+          "x": 50,
+          "y": 656,
+          "w": 1180,
+          "size": 27,
+          "step": 2,
+          "class": ""
+        }
+      ],
+      "footnote": "Zuordnung bezeichnet hier die Spalten aus Song_in_Playlist."
+    },
+    {
+      "title": "Die zweite Bedingung: vier Zeilen bleiben übrig",
+      "notes": "Bezug zu Schritt 4. Dieselben vier Beispielzeilen wie zuvor. Vor dem Klick begründet entscheiden, welche Zeilen ausscheiden.\nKlick 1: playlist_id und Playlist.id vergleichen. Klick 2: Zwei unpassende Zeilen streichen. Im vollständigen Ergebnis bleiben vier Zuordnungen.\nDie erste Bedingung gilt weiterhin. Die zweite kommt hinzu.",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "Zusätzlich müssen die Playlist-Nummern übereinstimmen.",
+          "x": 50,
+          "y": 142,
+          "w": 1180,
+          "size": 31,
+          "step": 0,
+          "class": "prompt"
+        },
+        {
+          "kind": "text",
+          "text": [
+            {
+              "text": "Playlist.id",
+              "class": "playlist strong"
+            },
+            " = ",
+            {
+              "text": "Song_in_Playlist.playlist_id",
+              "class": "playlist strong"
+            }
+          ],
+          "x": 50,
+          "y": 202,
+          "w": 1180,
+          "size": 30,
+          "step": 0,
+          "class": "equation"
+        },
+        {
+          "kind": "table",
+          "name": "Dieselben vier Beispielzeilen aus dem Ergebnis mit einer Bedingung",
+          "x": 50,
+          "y": 285,
+          "w": 1180,
+          "columns": [
+            {
+              "name": "Song.id",
+              "label": [
+                "Song",
+                "\nid"
+              ],
+              "width": 110,
+              "relation": "song"
+            },
+            {
+              "name": "Song.titel",
+              "label": [
+                "Song",
+                "\ntitel"
+              ],
+              "width": 220
+            },
+            {
+              "name": "song_id",
+              "label": [
+                "Zuordnung",
+                "\nsong_id"
+              ],
+              "width": 180,
+              "relation": "song"
+            },
+            {
+              "name": "playlist_id",
+              "label": [
+                "Zuordnung",
+                "\nplaylist_id"
+              ],
+              "width": 180,
+              "relation": "playlist"
+            },
+            {
+              "name": "Playlist.id",
+              "label": [
+                "Playlist",
+                "\nid"
+              ],
+              "width": 120,
+              "relation": "playlist"
+            },
+            {
+              "name": "Playlist.titel",
+              "label": [
+                "Playlist",
+                "\ntitel"
+              ]
+            }
+          ],
+          "rows": [
+            [
+              "1",
+              "Gaslighter",
+              "1",
+              "1",
+              "1",
+              "Good Oldies"
+            ],
+            [
+              "1",
+              "Gaslighter",
+              "1",
+              "1",
+              "2",
+              "Fussballhits"
+            ],
+            [
+              "3",
+              "Try",
+              "3",
+              "1",
+              "1",
+              "Good Oldies"
+            ],
+            [
+              "3",
+              "Try",
+              "3",
+              "1",
+              "2",
+              "Fussballhits"
+            ]
+          ],
+          "size": 25,
+          "highlights": [
+            {
+              "row": 0,
+              "column": 3,
+              "step": 1
+            },
+            {
+              "row": 0,
+              "column": 4,
+              "step": 1
+            },
+            {
+              "row": 1,
+              "column": 3,
+              "step": 1
+            },
+            {
+              "row": 1,
+              "column": 4,
+              "step": 1
+            },
+            {
+              "row": 2,
+              "column": 3,
+              "step": 1
+            },
+            {
+              "row": 2,
+              "column": 4,
+              "step": 1
+            },
+            {
+              "row": 3,
+              "column": 3,
+              "step": 1
+            },
+            {
+              "row": 3,
+              "column": 4,
+              "step": 1
+            }
+          ],
+          "rejectRows": [
+            1,
+            3
+          ],
+          "rejectStep": 2
+        },
+        {
+          "kind": "text",
+          "text": "Jede Zuordnung passt jetzt zu genau einer Playlist.",
+          "x": 50,
+          "y": 612,
+          "w": 1180,
+          "size": 31,
+          "step": 2,
+          "class": "rule"
+        },
+        {
+          "kind": "text",
+          "text": "Im vollständigen Ergebnis bleiben 4 Zeilen übrig.",
+          "x": 50,
+          "y": 656,
+          "w": 1180,
+          "size": 27,
+          "step": 2,
+          "class": ""
+        }
+      ],
+      "footnote": "Ausschnitt: 4 von zuvor 8 Zeilen. Zuordnung bezeichnet Song_in_Playlist."
+    },
+    {
+      "title": "AND: beide Bedingungen gleichzeitig",
+      "notes": "Die Klasse prüft die absichtlich falsche Kombination Try / Zuordnung (3, 1) / Fussballhits.\nKlick 1: Song-Bedingung wahr, Playlist-Bedingung falsch. Klick 2: AND verlangt beide, die Zeile scheidet aus. Klick 3: OR würde diese Zeile behalten, weil bereits eine Bedingung wahr ist.\nDie Werte sind ein Ausschnitt aus dem Kreuzprodukt, kein neu erfundener Datensatz.",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "Soll diese Kombination im Ergebnis bleiben?",
+          "x": 50,
+          "y": 145,
+          "w": 1180,
+          "size": 33,
+          "step": 0,
+          "class": "prompt"
+        },
+        {
+          "kind": "table",
+          "name": "Eine Kombination aus dem Kreuzprodukt",
+          "x": 50,
+          "y": 225,
+          "w": 1180,
+          "columns": [
+            {
+              "name": "Song.id",
+              "label": [
+                "Song",
+                "\nid"
+              ],
+              "width": 110,
+              "relation": "song"
+            },
+            {
+              "name": "Song.titel",
+              "label": [
+                "Song",
+                "\ntitel"
+              ],
+              "width": 220
+            },
+            {
+              "name": "song_id",
+              "label": [
+                "Zuordnung",
+                "\nsong_id"
+              ],
+              "width": 180,
+              "relation": "song"
+            },
+            {
+              "name": "playlist_id",
+              "label": [
+                "Zuordnung",
+                "\nplaylist_id"
+              ],
+              "width": 180,
+              "relation": "playlist"
+            },
+            {
+              "name": "Playlist.id",
+              "label": [
+                "Playlist",
+                "\nid"
+              ],
+              "width": 120,
+              "relation": "playlist"
+            },
+            {
+              "name": "Playlist.titel",
+              "label": [
+                "Playlist",
+                "\ntitel"
+              ]
+            }
+          ],
+          "rows": [
+            [
+              "3",
+              "Try",
+              "3",
+              "1",
+              "2",
+              "Fussballhits"
+            ]
+          ],
+          "size": 26
+        },
+        {
+          "kind": "text",
+          "text": [
+            {
+              "text": "Song.id",
+              "class": "song strong"
+            },
+            " = ",
+            {
+              "text": "Song_in_Playlist.song_id",
+              "class": "song strong"
+            },
+            "     3 = 3: wahr"
+          ],
+          "x": 50,
+          "y": 415,
+          "w": 1180,
+          "size": 28,
+          "step": 1,
+          "class": "equation"
+        },
+        {
+          "kind": "text",
+          "text": [
+            {
+              "text": "Playlist.id",
+              "class": "playlist strong"
+            },
+            " = ",
+            {
+              "text": "Song_in_Playlist.playlist_id",
+              "class": "playlist strong"
+            },
+            "     1 = 2: falsch"
+          ],
+          "x": 50,
+          "y": 471,
+          "w": 1180,
+          "size": 28,
+          "step": 1,
+          "class": "equation"
+        },
+        {
+          "kind": "text",
+          "text": "AND verlangt beide Bedingungen. Diese Zeile fällt weg.",
+          "x": 50,
+          "y": 563,
+          "w": 1180,
+          "size": 31,
+          "step": 2,
+          "class": "rule"
+        },
+        {
+          "kind": "text",
+          "text": "OR würde sie behalten: Eine wahre Bedingung genügt.",
+          "x": 50,
+          "y": 628,
+          "w": 1180,
+          "size": 28,
+          "step": 3,
+          "class": ""
+        }
+      ],
+      "footnote": "Zuordnung bezeichnet hier die Spalten aus Song_in_Playlist."
+    },
+    {
+      "title": "Die vollständige SQL-Anfrage",
+      "notes": "Bezug zu Schritt 5. Den bereits bekannten Anfang SELECT und FROM gemeinsam lesen. Danach die WHERE-Klausel mit der Klasse formulieren.\nKlick 1: Song-Verbindung. Klick 2: AND und Playlist-Verbindung. Klick 3: Anzahl 32 / 8 / 4 begründen.\nSELECT * zeigt alle Spalten, also im echten Lernmodul auch genre und interpret aus Song. Die vorherigen Folien zeigten nur Ausschnitte. Keine Aliasse und kein INNER-JOIN-Syntaxwechsel.",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "Welche Bedingungen ergänzen wir nach FROM?",
+          "x": 50,
+          "y": 145,
+          "w": 1180,
+          "size": 33,
+          "step": 0,
+          "class": "prompt"
+        },
+        {
+          "kind": "sql",
+          "lines": [
+            {
+              "text": "SELECT *"
+            },
+            {
+              "text": "FROM Song, Song_in_Playlist, Playlist"
+            },
+            {
+              "text": [
+                "WHERE ",
+                {
+                  "text": "Song.id",
+                  "class": "song strong"
+                },
+                " = ",
+                {
+                  "text": "Song_in_Playlist.song_id",
+                  "class": "song strong"
+                }
+              ],
+              "step": 1
+            },
+            {
+              "text": [
+                "  AND ",
+                {
+                  "text": "Playlist.id",
+                  "class": "playlist strong"
+                },
+                " = ",
+                {
+                  "text": "Song_in_Playlist.playlist_id",
+                  "class": "playlist strong"
+                },
+                ";"
+              ],
+              "step": 2
+            }
+          ],
+          "x": 50,
+          "y": 250,
+          "w": 1180,
+          "size": 30,
+          "step": 0,
+          "class": "sql-flat"
+        },
+        {
+          "kind": "text",
+          "text": "Ohne Bedingung: 32 Zeilen",
+          "x": 50,
+          "y": 534,
+          "w": 1180,
+          "size": 30,
+          "step": 3,
+          "class": ""
+        },
+        {
+          "kind": "text",
+          "text": "Mit der Song-Bedingung: 8 Zeilen",
+          "x": 50,
+          "y": 581,
+          "w": 1180,
+          "size": 30,
+          "step": 3,
+          "class": ""
+        },
+        {
+          "kind": "text",
+          "text": "Mit beiden Bedingungen: 4 Zeilen",
+          "x": 50,
+          "y": 628,
+          "w": 1180,
+          "size": 32,
+          "step": 3,
+          "class": "strong"
+        }
+      ],
+      "footnote": "SELECT * zeigt im Lernmodul alle Spalten der drei Tabellen."
+    },
+    {
+      "title": "Das Ergebnis: Songtitel und Playlisttitel",
+      "notes": "SELECT auf die beiden gewünschten Titelspalten einschränken. Die Klasse sagt das Ergebnis voraus. Die Join-Bedingungen bleiben gleich.\nKlick 1: Alle vier passenden Paare. Die Reihenfolge einer SQL-Ausgabe ist ohne ORDER BY nicht festgelegt.\nOptionaler Transfer im Gespräch: Wie könnte WHERE zusätzlich auf Good Oldies eingeschränkt werden? Erwartung AND Playlist.titel = 'Good Oldies'. Das ist eine zusätzliche Auswahlbedingung und keine weitere Schlüsselverbindung.",
+      "elements": [
+        {
+          "kind": "sql",
+          "lines": [
+            {
+              "text": "SELECT Song.titel, Playlist.titel"
+            },
+            {
+              "text": "FROM Song, Song_in_Playlist, Playlist"
+            },
+            {
+              "text": [
+                "WHERE ",
+                {
+                  "text": "Song.id",
+                  "class": "song strong"
+                },
+                " = ",
+                {
+                  "text": "Song_in_Playlist.song_id",
+                  "class": "song strong"
+                }
+              ]
+            },
+            {
+              "text": [
+                "  AND ",
+                {
+                  "text": "Playlist.id",
+                  "class": "playlist strong"
+                },
+                " = ",
+                {
+                  "text": "Song_in_Playlist.playlist_id",
+                  "class": "playlist strong"
+                },
+                ";"
+              ]
+            }
+          ],
+          "x": 50,
+          "y": 150,
+          "w": 1180,
+          "size": 27,
+          "step": 0,
+          "class": "sql-flat"
+        },
+        {
+          "kind": "table",
+          "name": "Die vier passenden Paare",
+          "x": 50,
+          "y": 353,
+          "w": 1180,
+          "columns": [
+            {
+              "name": "Song.titel",
+              "width": 570
+            },
+            {
+              "name": "Playlist.titel"
+            }
+          ],
+          "rows": [
+            [
+              "Gaslighter",
+              "Good Oldies"
+            ],
+            [
+              "Wavin‘ Flag",
+              "Fussballhits"
+            ],
+            [
+              "Try",
+              "Good Oldies"
+            ],
+            [
+              "’54, ’74, ’90, 2006",
+              "Fussballhits"
+            ]
+          ],
+          "size": 29,
+          "step": 1,
+          "class": "reveal-step compact"
+        },
+        {
+          "kind": "text",
+          "text": "Die Bedingungen verbinden die Tabellen. SELECT wählt die Ausgabe.",
+          "x": 50,
+          "y": 649,
+          "w": 1180,
+          "size": 28,
+          "step": 1,
+          "class": ""
+        }
+      ],
+      "footnote": "Ohne ORDER BY ist die Reihenfolge der Ergebniszeilen nicht festgelegt."
+    },
+    {
+      "title": "Der Verbund in eigenen Worten",
+      "notes": "Bezug zur Sicherung und zum Abschlussquiz. Erst mündlich erklären lassen, dann den Merksatz in drei Teilen entwickeln.\nKlick 1: Passende Schlüssel vergleichen. Klick 2: Aus dem Kreuzprodukt bleiben nur passende Zeilen. Klick 3: Mehrere erforderliche Verbindungen mit AND.\nAnschließend begründen lassen, weshalb Song.id = Playlist.id ungeeignet ist. Diese Nummern identifizieren verschiedene Arten von Datensätzen und sind nicht durch einen Fremdschlüsselbezug verbunden.",
+      "elements": [
+        {
+          "kind": "text",
+          "text": "Wie findet SQL heraus, welche Tabellenzeilen zusammengehören?",
+          "x": 50,
+          "y": 153,
+          "w": 1180,
+          "size": 33,
+          "step": 0,
+          "class": "prompt"
+        },
+        {
+          "kind": "text",
+          "text": "Eine Join-Bedingung vergleicht hier einen Primärschlüssel mit dem passenden Fremdschlüssel.",
+          "x": 70,
+          "y": 267,
+          "w": 1140,
+          "size": 35,
+          "step": 1,
+          "class": "strong"
+        },
+        {
+          "kind": "text",
+          "text": "Der Verbund behält die Zeilen des Kreuzprodukts, in denen die zusammengehörigen Schlüsselwerte gleich sind.",
+          "x": 70,
+          "y": 400,
+          "w": 1140,
+          "size": 33,
+          "step": 2,
+          "class": ""
+        },
+        {
+          "kind": "text",
+          "text": "Mehrere erforderliche Join-Bedingungen verbinden wir mit AND.",
+          "x": 70,
+          "y": 553,
+          "w": 1140,
+          "size": 35,
+          "step": 3,
+          "class": "strong"
+        }
+      ],
+      "footnote": ""
+    },
+    {
+      "title": "Lernmodul Aufgabe 7: Der Verbund",
+      "notes": "Arbeitsphase: Den bereits im Kurs genutzten Kurzlink öffnen und Aufgabe 7 wählen.\nNach der gemeinsamen Einführung bearbeiten die Lernenden die sechs Schritte selbst. Bei Bedarf nur bis zur nächsten Verbindung arbeiten lassen und nochmals im Plenum begründen.\nDas Sicherungsblatt ist im Modul zugänglich. Die Präsentation enthält keinen Lehrercode.",
+      "elements": [
+        {
+          "kind": "link",
+          "x": 70,
+          "y": 195,
+          "w": 730,
+          "size": 61
+        },
+        {
+          "kind": "text",
+          "text": "Öffne Aufgabe 7: Der Verbund.",
+          "x": 70,
+          "y": 301,
+          "w": 720,
+          "size": 35,
+          "step": 0,
+          "class": "prompt"
+        },
+        {
+          "kind": "text",
+          "text": "Bearbeite die Schritte im Lernmodul und begründe die beiden Schlüsselvergleiche.",
+          "x": 70,
+          "y": 386,
+          "w": 710,
+          "size": 33,
+          "step": 0,
+          "class": ""
+        },
+        {
+          "kind": "qr",
+          "x": 875,
+          "y": 210,
+          "w": 310
+        },
+        {
+          "kind": "text",
+          "text": "Zum Abschluss: Quiz und Sicherungsblatt.",
+          "x": 70,
+          "y": 575,
+          "w": 1110,
+          "size": 33,
+          "step": 0,
+          "class": ""
+        }
+      ],
+      "footnote": "Informatik 10 · Datenbanken · Aufgabe 7"
+    }
+  ]
+}

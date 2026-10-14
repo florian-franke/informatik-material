@@ -5,13 +5,18 @@ Referentenansicht stehen in [MANIFEST-PRAESENTATION.md](MANIFEST-PRAESENTATION.m
 Für Wiederholungspräsentationen gilt außerdem das
 [Manifest im Wurzelordner](../manifest-wiederholungs-praesentationen.md).
 
-Die Präsentation `inf10-datenbanken` enthält je eine Folie für die sieben
-Datenbank-Aufgaben der Klasse 10. Jede Folie zeigt `bycs.link/Inf-10`, den
-QR-Code aus `inf10/1-Datenbanken/Inf-10.svg` und die Anweisung, die
-betreffende Aufgabe zu öffnen. Ihre Daten stehen in
+Die Präsentation `inf10-datenbanken` enthält je eine Folie für die neun
+Datenbank-Aufgaben der Klasse 10 und eine Folie zum Quiz zu Aufgabe 3. Jede
+Aufgabenfolie zeigt `bycs.link/Inf-10`, den QR-Code aus
+`inf10/1-Datenbanken/Inf-10.svg` und die Anweisung, die betreffende Aufgabe zu
+öffnen; die Quizfolie verwendet `bycs.link/Inf-10-A3-quiz`. Ihre Daten stehen in
 `modules/inf10-datenbanken/presentation.json`. Die Folien 12 bis 14 aus
 `inf10/1-Datenbanken/Inf10-Instahub-mit-Website.pptx` sind die gestalterische
 Vorlage.
+
+Anschließend folgen „Thema Programmierung“ und sechs Aufgabenfolien zu
+Wiederholung, Roboter, Vererbung und erweiterter Klassenkarte. Auch diese
+Folien verwenden den Kurzlink zur Klassenübersicht `bycs.link/Inf-10`.
 
 Die `inf10-abfrage-aufgabe-3-beziehungen` zeigt die Fragen 2 bis 6 der Abfrage
 zu Aufgabe 3. Jede Frage ist sofort sichtbar; der nächste Klick zeigt die Lösung.
@@ -23,11 +28,49 @@ Wiederholungspräsentationen heißen in ihrem jeweiligen Fachordner stets
 
 Weitere Aufgabenpräsentationen folgen demselben Aufbau:
 
+Die Einführung `inf10-verbund-einfuehrung` entwickelt die Join-Bedingung in
+14 Folien gemeinsam mit der Klasse. Sie zeigt die Originaltabellen aus Aufgabe 7
+mit markierten Primär- und Fremdschlüsselspalten, grafischen Verbindungen und
+schrittweisen Einblendungen. Gesprächsimpulse stehen in der Referentenansicht.
+Die Ausgabe liegt unter `inf10/1-Datenbanken/7-Verbund/einfuehrungs-praesentation.html`.
+Quelldaten, Bauanleitung und Prüfhinweise stehen im
+[Modulordner](modules/inf10-verbund-einfuehrung/README.md).
+
+Die Wiederholung `inf10-aufgabe-7-verbund` umfasst acht Aufgaben zu Lernmodul
+Aufgabe 7 und dem Sicherungsblatt. Sie nutzt die Song-Playlist-Daten für
+Schlüsselzuordnungen, die Schritte mit 32, 8 und 4 Ergebniszeilen, SQL-Lücken,
+die Beurteilung von OR sowie eine eigene SQL-Abfrage für Good Oldies.
+Die Quelldaten liegen unter `modules/inf10-aufgabe-7-verbund/presentation.json`,
+die eigenständige HTML-Datei unter
+`inf10/1-Datenbanken/7-Verbund/wiederholungs-praesentation.html`.
+Ein Weiter-Klick zeigt jeweils die vollständige Lösung, bei der Paarzuordnung
+als Ergebnistabelle.
+
+Die Wiederholung `inf10-aufgabe-6-kreuzprodukt` umfasst sechs Aufgaben mit den
+Mensa-Daten aus Lernmodul Aufgabe 6. Sie zeigt die drei Ausgangstabellen samt
+Datensätzen, zwei SQL-Lückenaufgaben sowie WHERE-Filter für Salat und Pizza.
+Die Quelldaten liegen unter `modules/inf10-aufgabe-6-kreuzprodukt/presentation.json`,
+die eigenständige HTML-Datei unter
+`inf10/1-Datenbanken/4-Kreuzprodukt/wiederholungs-praesentation.html`.
+Ein Weiter-Klick zeigt jeweils die vollständige Lösung.
+
+Die Wiederholung `inf9-aufgabe-5b-dfd-wenn` umfasst sieben Fragen zu
+Aussagefunktionen, den drei Eingängen von WENN, Notengeld und dem Fehler
+„größer gleich“ statt „größer“ im Gewinnspiel. Die Quelldaten liegen unter
+`modules/inf9-aufgabe-5b-dfd-wenn/presentation.json`, die eigenständige HTML-Datei
+unter `inf9/1-Tabellenkalkulation/5b-DFD-mit-WENN/wiederholungs-praesentation.html`.
+Ein Weiter-Klick zeigt die gesamte Lösung, einschließlich DFD und Term.
+
 | Modul | Umfang | Kurzlink und QR-Datei |
 | --- | --- | --- |
 | `inf9-tabellenkalkulation` | 12 Aufgaben, darunter 6 mit Sicherungsblatt | `bycs.link/Inf9`, `inf9/Inf9.svg` |
-| `inf11-ki` | KI-Aufgaben 1 bis 3c mit Quiz zu 3a, darunter 4 mit Sicherungsblatt | `bycs.link/Inf-11`, `inf11/Inf-11.svg` |
-| `phy11-kreisbewegungen` | 7 Aufgaben, darunter 6 mit Sicherungsblatt | `bycs.link/Phy11`, `phy11/Phy11.svg` |
+| `inf11-ki` | Aktuelle KI-Kacheln einschließlich 3b (Testdaten), 3c (Entropie), 5.1, 5.2, 6.0 und 6.1; zwei Quizfolien sowie Codierung und Verschlüsselung mit Aufgabe 1 | `bycs.link/Inf-11`, `modules/inf11-ki/qr/Inf-11.svg` |
+| `phy11-kreisbewegungen` | 7 Aufgaben und 3 Quiz-/Wiederholungsfolien; Wiederholung zu Aufgabe 4 unmittelbar nach der Aufgabenfolie | `bycs.link/Phy11`, `modules/phy11-kreisbewegungen/qr/Phy11.svg`; `bycs.link/Phy11-Wdh4`, `modules/phy11-kreisbewegungen/qr/Phy11-Wdh4.svg` |
+
+`Phy11-Wdh4` führt zum Quiz zu Aufgabe 4 und Experiment. Der beigefügte
+QR-Code ist unverändert im Modulordner gespeichert und in die HTML-Ausgabe
+eingebettet. Die bestehenden Quizfolien stehen ebenfalls in den JSON-Daten,
+damit sie beim erneuten Erzeugen der Präsentationen erhalten bleiben.
 
 Die Lehrercodes stammen aus `../unterricht/lehrercodes-dekodierung.pdf`.
 Für Aufgaben ohne Sicherungsblatt gibt es keinen Code-Einblendschritt.
@@ -48,6 +91,24 @@ sind hinter einer Anmeldung und werden nicht gezeigt oder gelöst.
 
 ## Weiteres Lernmodul hinzufügen
 
+Die Wiederholung `inf11-aufgabe-5-1-perzeptron-grafisch` umfasst sechs Aufgaben zu
+Aufgabe 5.1 und dem Sicherungsblatt: Geradengleichung, offene Feuerhalbebene,
+Geradenkorrektur und Neuronparameter. Die Korrektur
+bewegt Gerade und Fläche im selben Koordinatensystem. Die Umformung zur Neuronform
+zeigt jeden Rechenschritt einzeln. Die Ausgabe liegt
+unter `inf11/1-Kuenstliche-Intelligenz/5-1-Perzeptron-grafisch/wiederholungs-praesentation.html`.
+Der eigene Generator `scripts/build-inf11-perzeptron-grafisch.mjs` erstellt die
+Koordinatensysteme als eingebettete SVG-Grafiken. Quelldaten und Bauanleitung stehen
+in `modules/inf11-aufgabe-5-1-perzeptron-grafisch/`.
+
+Die Wiederholungspräsentation für Informatik 7 zur festen Anzahl liegt unter
+`inf7/wiederholung-mit-fester-anzahl/wiederholungs-praesentation.html`.
+Ihre Daten und eingebetteten Aufgabenbilder stehen in
+`modules/inf7-wiederholung-feste-anzahl/`. Zu jeder der vier Aufgaben erscheint
+beim ersten Weiter-Klick ein vollständiges Struktogramm. Drei weitere Folien
+führen die bedingte Anweisung am Beispiel markierter Felder ein. Die letzte
+Folie zeigt den JwInf-Kurzlink und einen einblendbaren Zusatzlink.
+
 1. Unter `modules/` einen Ordner für das Modul anlegen.
 2. Dort `presentation.json` nach einem passenden Beispiel anlegen. Unter
    `resources` Kurzlink (oder volle HTTPS-Adresse), QR-Datei und gegebenenfalls
@@ -64,8 +125,8 @@ Eine Ressourcenfolie enthält ein oder zwei Links. Bei zwei Links folgt die
 Anordnung der Referenzfolie: oben und unten ein Link mit QR-Code rechts. Bildfolien
 können einen Screenshot, einen Einblendtext und eine dreiteilige Aufgabenfolge
 zeigen. Die Lehrercodes der Datenbank-Präsentation gehören zu den
-Sicherungsblättern der Aufgaben 1 bis 6. Für Aufgabe 7 steht in der
-Lehrercode-PDF kein Code.
+Sicherungsblättern der Aufgaben 1 bis 9. Auch Aufgabe 7 zeigt den Lehrercode
+beim ersten Weiter-Klick.
 
 **Empfohlene Ausgabe:** Den fachlich passenden HTML-Pfad in `outputHtml` der
 `presentation.json` eintragen, zum Beispiel `inf7/inf7-jwinf-sequenz.html`.

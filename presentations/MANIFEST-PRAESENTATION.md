@@ -6,6 +6,8 @@ Präsentationen. Es gilt für neue Lernmodule, die mit den Skripten in
 stehen jeweils in `presentations/modules/<modul-id>/presentation.json`.
 Für Wiederholungspräsentationen gilt zusätzlich
 [`manifest-wiederholungs-praesentationen.md`](../manifest-wiederholungs-praesentationen.md).
+Für Informatik 7 gilt außerdem das
+[Manifest für Stundenpräsentationen](../inf7/MANIFEST-PRAESENTATIONEN.md).
 
 ## Ziel und Ausgabe
 
@@ -46,7 +48,14 @@ Einstiegslink; `inf7-jwinf-sequenz` zeigt bildgestützte Anleitungsfolien.
 | `slides` | Mindestens eine Folie mit `title`. Ohne `kind` ist sie eine Ressourcenfolie mit `resources` aus genau einem oder zwei Ressourcennamen in Anzeigereihenfolge. |
 | `slides[].kind: "module"` | Aufgabenfolie mit genau einer Ressource und `instruction`. Zeigt den Link, QR-Code, die Klickanweisung und gegebenenfalls den einblendbaren Lehrercode. |
 | `slides[].kind: "question"` | Fragefolie mit `question`, optionalem `lead` und optionaler `solution`; eine Ressource ist nicht nötig. Mit `solution` ist die Frage sofort sichtbar und die Lösung erscheint beim ersten Weiter-Klick. Ohne `solution` erscheint der Fragetext erst beim ersten Klick. |
-| `slides[].solution` | Für Fragefolien: `kind: "bullets"` mit `items` für Stichpunkte oder `kind: "class-diagram"` mit `left`, `right`, `leftMultiplicity` und `rightMultiplicity` für eine Klassendiagramm-Skizze. |
+| `slides[].solution` | Für Fragefolien: `kind: "bullets"` mit `items`, `kind: "class-diagram"` mit Klassen und Multiplizitäten, `kind: "tree-diagram"` mit `nodes` und `edges`, `kind: "schema"` mit Tabellenname und Spalten, `kind: "sql"` mit `lines` oder `kind: "table-fill"` zur Auflösung einer Ausfülltabelle. |
+| `slides[].context` | Optional `kind: "tree-paths"` mit zwei Entscheidungswegen, `kind: "fill-table"` mit `headers` und `rows` oder `kind: "sql"` mit `lines`. Tabellenzellen mit `answer` sind zunächst leer; Zellen mit `wrong` und `answer` zeigen eine zu korrigierende Angabe. |
+| `slides[].context.kind: "tables"` | Eine bis drei Ausgangstabellen nebeneinander. `tables` enthält je Tabelle `name`, `headers` und `rows` aus Zeichenketten. Alle Datensätze sind sofort sichtbar; die Lösung erscheint beim Weiter-Klick. |
+| `slides[].solution.kind: "table"` | Ergebnistabelle mit `name`, `headers` und `rows` aus Zeichenketten. Beim Lösungsklick ersetzt sie die Ausgangstabellen; die Frage bleibt sichtbar. |
+| `slides[].context.kind: "robot-board"` | Aufgabenbild mit `image` (relativ zum Modulordner) und `alt`; Lösung als Struktogramm oder Stichpunkte. Das Bild bleibt beim Lösungsklick sichtbar. |
+| `slides[].context.kind: "conditional-rule"` | Falls-Baustein mit `image`, `alt` und kurzen Erläuterungen in `items`; Lösung als Struktogramm. |
+| `slides[].solution.kind: "struktogram"` | `nodes` enthält Befehle als Zeichenketten, Wiederholungen als `{ "repeat": 3, "body": [...] }` und Bedingungen als `{ "condition": "Bedingung?", "then": [...] }`. Ohne optionales `else` ist der Falsch-Zweig leer (∅). Die Elemente dürfen verschachtelt sein. Das vollständige Struktogramm erscheint bei einem Weiter-Klick. |
+| `slides[].kind: "link-summary"` | Schlussfolie mit `link` und `additionalLink` (je `url`, `text`; zusätzlich `additionalLink.label`). Optional stehen `instruction` und eine geordnete Liste `tasks` unter dem Hauptlink. Hauptlink und Arbeitsauftrag sind sofort sichtbar, der Zusatzlink erscheint bei Weiter. |
 | `slides[].kind: "visual"` | Bildgestützte Anleitungsfolie. Benötigt `image` (relativer Bildpfad im Modulordner) und `visualStyle` (`login-button`, `login-form` oder `task`). Das Bild wird in die HTML-Datei eingebettet. |
 | `slides[].kind: "repeat-example"` / `"repeat-rule"` | Einführungsfolien: vier gleiche Bewegungsbefehle und der entsprechende Wiederholungsblock. |
 | `repeatTasks`, `slides[].kind: "repeat-task"`, `repeatTaskStep` | Vier Aufgaben zur Wiederholung mit fester Anzahl in fester Reihenfolge; `repeatTaskStep` (1–4) hebt die aktuelle Aufgabe hervor. |
@@ -61,11 +70,22 @@ zugehörige AB-Code verwendet werden, wenn die Beschriftung das klarstellt.
 
 ## Folienaufbau
 
+Für DFD-Aufgaben unterstützt `slides[].context` zusätzlich `kind: "data-flow"`
+mit den Textfeldern `input`, `threshold`, `comparison` und `output`. Die optionalen
+Felder `yes` und `no` ergänzen eine WENN-Funktion mit den Eingängen Wahrheitswert,
+Ja-Fall und Nein-Fall in dieser Reihenfolge. `numberedInputs: true` nummeriert
+diese Eingänge. Als `solution.kind: "data-flow"` verwendet die Darstellung dieselben
+Felder und zusätzlich `term` für den WENN-Term. Diagramm und Term erscheinen
+gemeinsam beim ersten Weiter-Klick. Die Darstellung nutzt die DFD-Notation des
+Lernmoduls Informatik 9, Aufgabe 5b.
+
 - Format: 16:9 mit einer Grundfläche von 1280 × 720 Pixeln. Die HTML-Ansicht
   skaliert auf die verfügbare Bildschirmfläche.
 - Ressourcenfolien zeigen ihren Titel sowie pro Ressource einen anklickbaren
   Link und einen anklickbaren QR-Code. Der Lehrercode steht unter dem
-  zugehörigen Link.
+  zugehörigen Link: die Beschriftung in normaler Schrift, darunter der Code
+  selbst groß, fett und in Festbreitenschrift auf weißem Kasten, damit er auch
+  aus den hinteren Reihen lesbar ist.
 - Bei einer Ressource steht der Link links und ein großer QR-Code rechts. Bei
   zwei Ressourcen erscheinen sie oben und unten, jeweils mit QR-Code rechts.
 - Die Reihenfolge in `slides[].resources` bestimmt die Position und die

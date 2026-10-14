@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Der Verbund – gemeinsam erarbeiten · Informatik 10</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--scale:1;--ink:#152f4b;--blue:#225ec7;--gold:#845800}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}body{display:grid;place-items:center;overflow:hidden;background:#142235;font-family:Arial,sans-serif;color:var(--ink)}#shell{width:calc(1280px * var(--scale));height:calc(720px * var(--scale))}#deck{position:relative;width:1280px;height:720px;transform:scale(var(--scale));transform-origin:top left}.slide{display:none;position:absolute;inset:0;overflow:hidden;background:#f7fbff}.slide.active{display:block}header{position:absolute;left:0;top:0;right:0;height:105px;background:#225ec7;color:white;padding:25px 50px}h1{margin:0;font-size:40px;line-height:1.15;letter-spacing:-.02em}p,pre{position:absolute;margin:0;font-size:30px;line-height:1.3}.prompt{font-weight:bold}.muted{color:#51657b}.song{color:var(--blue)}.playlist{color:var(--gold)}.strong{font-weight:bold}.rule{font-weight:bold;font-size:34px}.table-figure{position:absolute;margin:0}table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;line-height:1.15}caption{height:38px;text-align:left;font-size:27px;font-weight:bold;color:var(--ink)}th,td{border:1.5px solid #9bb1c9;text-align:left;padding:9px 12px;overflow-wrap:normal}th{height:66px;background:#eaf0f6;font-size:23px}td{height:48px}th small{display:block;font-size:18px;margin-top:5px;font-weight:normal}th.song,td.song{background:#e5efff;color:#174997}th.playlist,td.playlist{background:#fff0c9;color:#704a00}th.pk{border-bottom:4px solid currentColor}th.fk{border-bottom:4px dashed currentColor}td.highlighted{box-shadow:inset 0 0 0 4px currentColor;font-weight:bold}tr.rejected td{opacity:.34;text-decoration:line-through}figcaption{font-size:21px;line-height:1.25;color:#51657b;margin-top:12px}.reveal-step,[data-step]{visibility:hidden}.revealed{visibility:visible!important}pre{font:28px/1.5 Consolas,'Courier New',monospace;white-space:pre;margin:0}pre>span{display:block;line-height:1.45}pre>span+span{margin-top:-.7em}.sql-flat{padding:17px 22px;border-left:5px solid #9bb1c9;background:#fff}.equation{font:29px/1.3 Consolas,'Courier New',monospace}.footnote{left:50px;bottom:47px;font-size:19px;color:#51657b}.qr img{display:block;width:100%;height:auto}.qr{position:absolute}a{color:var(--blue);text-underline-offset:6px}nav{position:absolute;bottom:5px;right:20px;display:flex;align-items:center;gap:9px;padding:4px 8px;background:#f7fbff;font-size:16px}nav button,.toolbar button{border:1px solid #8b9db0;background:#fff;border-radius:4px;padding:6px 12px;color:var(--ink);font:16px Arial;cursor:pointer}button:disabled{opacity:.4;cursor:default}#counter{min-width:118px;text-align:center}#presenter-shell{display:none}.presenter-mode{display:block;overflow:auto;color:white}.presenter-mode #shell{display:none}.presenter-mode #presenter-shell{display:block;padding:22px}.toolbar{display:flex;gap:20px;align-items:center;margin-bottom:20px}.toolbar h2{font-size:24px;margin:0 auto 0 0}.presenter-grid{display:grid;grid-template-columns:2fr 1fr;gap:22px}.panel h2{font-size:20px;font-weight:normal}.stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#263b51}.stage .slide{display:block;width:1280px;height:720px;inset:0 auto auto 0;transform-origin:top left}.notes{max-width:1100px;font-size:22px;line-height:1.5;white-space:pre-line}.empty{display:grid;place-items:center;height:100%}@media(max-width:850px){.presenter-grid{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}}@media print{@page{size:13.333in 7.5in;margin:0}html,body{display:block;width:auto;height:auto;overflow:visible;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#shell,#deck{width:1280px;height:auto;transform:none}.slide,.slide.active{display:block;position:relative;width:1280px;height:720px;break-after:page}.slide:last-of-type{break-after:auto}[data-step]{visibility:visible}nav,#presenter-shell{display:none!important}}
+.slide{color:var(--ink)}th{height:76px;white-space:pre-line}pre>span+span{margin-top:0}.compact th{height:54px}.compact td{padding:6px 12px}.footnote{bottom:7px;width:790px;font-size:17px;line-height:1.2}
+</style></head><body><div id="shell"><main id="deck"><section class="slide" id="folie-1" aria-label="Welche Songs gehören zu welcher Playlist?" data-notes="Einstieg: Für die Playlist Good Oldies suchen wir die Songtitel. Gemeinsam prüfen: Reichen die beiden Tabellen aus?
+Vor dem Klick Vermutungen sammeln. Die gleichen Nummern in verschiedenen Tabellen bedeuten nicht automatisch eine Zuordnung. Die Schlüsselbegriffe werden im Verlauf erklärt."><header><h1>Welche Songs gehören zu welcher Playlist?</h1></header><p  class="prompt" style="left:50px;top:145px;width:1180px;font-size:34px;">Wir suchen die Songs in „Good Oldies“.</p>
+<figure class="table-figure " style="left:90px;top:245px;width:520px;">
+    <table style="font-size:25px" data-source="Song">
+      <caption>Song</caption>
+      <colgroup><col style="width:160px"><col></colgroup>
+      <thead><tr><th scope="col" class="song pk">id<small>Primärschlüssel</small></th><th scope="col" class=" ">titel</th></tr></thead>
+      <tbody><tr><td class="song pk">1</td><td class=" ">Gaslighter</td></tr><tr><td class="song pk">2</td><td class=" ">Wavin‘ Flag</td></tr><tr><td class="song pk">3</td><td class=" ">Try</td></tr><tr><td class="song pk">4</td><td class=" ">’54, ’74, ’90, 2006</td></tr></tbody>
+    </table>
+    
+  </figure>
+<figure class="table-figure " style="left:710px;top:245px;width:470px;">
+    <table style="font-size:25px" data-source="Playlist">
+      <caption>Playlist</caption>
+      <colgroup><col style="width:160px"><col></colgroup>
+      <thead><tr><th scope="col" class="playlist pk">id<small>Primärschlüssel</small></th><th scope="col" class=" ">titel</th></tr></thead>
+      <tbody><tr><td class="playlist pk">1</td><td class=" ">Good Oldies</td></tr><tr><td class="playlist pk">2</td><td class=" ">Fussballhits</td></tr></tbody>
+    </table>
+    
+  </figure>
+<p  data-step="1" class="reveal-step rule" style="left:90px;top:585px;width:1100px;font-size:34px;">Wo steht, welcher Song zu welcher Playlist gehört?</p><p class="footnote">Tabellenausschnitte aus Aufgabe 7. Song zeigt hier nur id und titel.</p></section>
+<section class="slide" id="folie-2" aria-label="Eine Zeile speichert eine Zuordnung" data-notes="Gemeinsam die dritte Zuordnungszeile lesen: song_id = 3, playlist_id = 1.
+Klick 1: Die 3 führt zum Song Try. Klick 2: Die 1 führt zu Good Oldies. Klick 3: Die vollständige Zuordnung aussprechen.
+Die Zuordnung richtet sich nach Schlüsselwerten, nicht nach der Zeilenposition. Begriffe und Farben auf den nächsten Folien erläutern."><header><h1>Eine Zeile speichert eine Zuordnung</h1></header><p  class="prompt" style="left:50px;top:145px;width:1180px;font-size:32px;">Was bedeutet die Zeile (3, 1) in der mittleren Tabelle?</p>
+<figure class="table-figure " style="left:50px;top:245px;width:420px;">
+    <table style="font-size:25px" data-source="Song">
+      <caption>Song</caption>
+      <colgroup><col style="width:160px"><col></colgroup>
+      <thead><tr><th scope="col" class="song pk">id<small>Primärschlüssel</small></th><th scope="col" class=" ">titel</th></tr></thead>
+      <tbody><tr><td class="song pk">1</td><td class=" ">Gaslighter</td></tr><tr><td class="song pk">2</td><td class=" ">Wavin‘ Flag</td></tr><tr><td class="song pk" data-highlight-step="1">3</td><td class=" " data-highlight-step="1">Try</td></tr><tr><td class="song pk">4</td><td class=" ">’54, ’74, ’90, 2006</td></tr></tbody>
+    </table>
+    
+  </figure>
+<figure class="table-figure " style="left:490px;top:245px;width:340px;">
+    <table style="font-size:25px" data-source="Song_in_Playlist">
+      <caption>Song_in_Playlist</caption>
+      <colgroup><col style="width:170px"><col style="width:170px"></colgroup>
+      <thead><tr><th scope="col" class="song fk">song_id<small>Fremdschlüssel</small></th><th scope="col" class="playlist fk">playlist_id<small>Fremdschlüssel</small></th></tr></thead>
+      <tbody><tr><td class="song fk">1</td><td class="playlist fk">1</td></tr><tr><td class="song fk">2</td><td class="playlist fk">2</td></tr><tr><td class="song fk" data-highlight-step="0">3</td><td class="playlist fk" data-highlight-step="0">1</td></tr><tr><td class="song fk">4</td><td class="playlist fk">2</td></tr></tbody>
+    </table>
+    
+  </figure>
+<figure class="table-figure " style="left:850px;top:245px;width:380px;">
+    <table style="font-size:25px" data-source="Playlist">
+      <caption>Playlist</caption>
+      <colgroup><col style="width:160px"><col></colgroup>
+      <thead><tr><th scope="col" class="playlist pk">id<small>Primärschlüssel</small></th><th scope="col" class=" ">titel</th></tr></thead>
+      <tbody><tr><td class="playlist pk" data-highlight-step="2">1</td><td class=" " data-highlight-step="2">Good Oldies</td></tr><tr><td class="playlist pk">2</td><td class=" ">Fussballhits</td></tr></tbody>
+    </table>
+    
+  </figure>
+<svg  data-step="1" class="reveal-step " style="position:absolute;inset:0;width:1280px;height:720px;pointer-events:none" viewBox="0 0 1280 720" role="img" aria-label="Song.id ist mit Song_in_Playlist.song_id verknüpft."><path d="M 130 551 V 578 H 575 V 551" fill="none" stroke="#225ec7" stroke-width="4" stroke-linejoin="round"/><circle cx="130" cy="551" r="5" fill="#225ec7"/><circle cx="575" cy="551" r="5" fill="#225ec7"/></svg>
+<svg  data-step="2" class="reveal-step " style="position:absolute;inset:0;width:1280px;height:720px;pointer-events:none" viewBox="0 0 1280 720" role="img" aria-label="Playlist.id ist mit Song_in_Playlist.playlist_id verknüpft."><path d="M 745 551 V 596 H 930 V 455" fill="none" stroke="#946300" stroke-width="4" stroke-linejoin="round"/><circle cx="745" cy="551" r="5" fill="#946300"/><circle cx="930" cy="455" r="5" fill="#946300"/></svg>
+<p  data-step="3" class="reveal-step " style="left:50px;top:612px;width:1180px;font-size:32px;"><span class="song strong">3 = Try</span> und <span class="playlist strong">1 = Good Oldies</span></p>
+<p  data-step="3" class="reveal-step " style="left:50px;top:656px;width:1180px;font-size:27px;">Die Zeile ordnet Try der Playlist Good Oldies zu.</p><p class="footnote">Blau: Song-Nummern. Gelb: Playlist-Nummern. Song: Ausschnitt id, titel.</p></section>
+<section class="slide" id="folie-3" aria-label="Primärschlüssel und Fremdschlüssel" data-notes="Die Begriffe explizit entwickeln. Primärschlüssel: Eine Nummer identifiziert genau einen Datensatz in dieser Tabelle. Fremdschlüssel: Eine Nummer verweist auf den Primärschlüssel einer anderen Tabelle.
+Klick 1: Definition Primärschlüssel. Klick 2: Definition Fremdschlüssel. Klick 3: Die 1 kommt in playlist_id mehrfach vor. Dadurch gehören mehrere Songs zu derselben Playlist.
+Keine Behauptung über einen deklarierten zusammengesetzten Primärschlüssel in der Zuordnungstabelle: Das Lernmodul deklariert dort keinen."><header><h1>Primärschlüssel und Fremdschlüssel</h1></header><p  class="" style="left:50px;top:145px;width:1180px;font-size:29px;">Eine Nummer kann eine Zeile kennzeichnen oder auf sie verweisen.</p>
+<figure class="table-figure " style="left:70px;top:235px;width:425px;">
+    <table style="font-size:25px" data-source="Playlist">
+      <caption>Playlist</caption>
+      <colgroup><col style="width:160px"><col></colgroup>
+      <thead><tr><th scope="col" class="playlist pk">id<small>Primärschlüssel</small></th><th scope="col" class=" ">titel</th></tr></thead>
+      <tbody><tr><td class="playlist pk" data-highlight-step="1">1</td><td class=" ">Good Oldies</td></tr><tr><td class="playlist pk">2</td><td class=" ">Fussballhits</td></tr></tbody>
+    </table>
+    
+  </figure>
+<figure class="table-figure " style="left:650px;top:235px;width:550px;">
+    <table style="font-size:25px" data-source="Song_in_Playlist">
+      <caption>Song_in_Playlist</caption>
+      <colgroup><col style="width:275px"><col style="width:275px"></colgroup>
+      <thead><tr><th scope="col" class="song fk">song_id<small>Fremdschlüssel</small></th><th scope="col" class="playlist fk">playlist_id<small>Fremdschlüssel</small></th></tr></thead>
+      <tbody><tr><td class="song fk">1</td><td class="playlist fk" data-highlight-step="3">1</td></tr><tr><td class="song fk">2</td><td class="playlist fk">2</td></tr><tr><td class="song fk">3</td><td class="playlist fk" data-highlight-step="3">1</td></tr><tr><td class="song fk">4</td><td class="playlist fk">2</td></tr></tbody>
+    </table>
+    
+  </figure>
+<p  data-step="1" class="reveal-step " style="left:70px;top:475px;width:505px;font-size:29px;"><span class="playlist strong">Primärschlüssel:</span> id ist hier eindeutig.</p>
+<p  data-step="2" class="reveal-step " style="left:650px;top:550px;width:550px;font-size:29px;"><span class="playlist strong">Fremdschlüssel:</span> playlist_id verweist auf Playlist.id.</p>
+<p  data-step="3" class="reveal-step strong" style="left:70px;top:636px;width:1120px;font-size:30px;">Die Fremdschlüsselwerte dürfen sich wiederholen.</p><p class="footnote">Durchgezogene Linie: Primärschlüssel. Gestrichelte Linie: Fremdschlüssel.</p></section>
+<section class="slide" id="folie-4" aria-label="Die erste Verbindung: Song" data-notes="Zunächst nur die blaue Verbindung herleiten. Welche zwei Spalten meinen dieselbe Song-Nummer?
+Klick 1: Die beiden Werte 3 und der Spaltenverbinder erscheinen. Die Klasse formuliert: Nur wenn diese beiden Werte gleich sind, passt der Song zur Zuordnungszeile.
+Klick 2: Gleichheitsvergleich als SQL. Klick 3: Begriff Join-Bedingung einführen. Tabelle.Spalte unterscheidet die Herkunft der Spalten."><header><h1>Die erste Verbindung: Song</h1></header><p  class="prompt" style="left:50px;top:145px;width:1180px;font-size:33px;">Wann passt ein Song zu einer Zuordnungszeile?</p>
+<figure class="table-figure " style="left:50px;top:245px;width:420px;">
+    <table style="font-size:25px" data-source="Song">
+      <caption>Song</caption>
+      <colgroup><col style="width:160px"><col></colgroup>
+      <thead><tr><th scope="col" class="song pk">id<small>Primärschlüssel</small></th><th scope="col" class=" ">titel</th></tr></thead>
+      <tbody><tr><td class="song pk">1</td><td class=" ">Gaslighter</td></tr><tr><td class="song pk">2</td><td class=" ">Wavin‘ Flag</td></tr><tr><td class="song pk" data-highlight-step="1">3</td><td class=" ">Try</td></tr><tr><td class="song pk">4</td><td class=" ">’54, ’74, ’90, 2006</td></tr></tbody>
+    </table>
+    
+  </figure>
+<figure class="table-figure " style="left:490px;top:245px;width:340px;">
+    <table style="font-size:25px" data-source="Song_in_Playlist">
+      <caption>Song_in_Playlist</caption>
+      <colgroup><col style="width:170px"><col style="width:170px"></colgroup>
+      <thead><tr><th scope="col" class="song fk">song_id<small>Fremdschlüssel</small></th><th scope="col" class="playlist fk">playlist_id<small>Fremdschlüssel</small></th></tr></thead>
+      <tbody><tr><td class="song fk">1</td><td class="playlist fk">1</td></tr><tr><td class="song fk">2</td><td class="playlist fk">2</td></tr><tr><td class="song fk" data-highlight-step="1">3</td><td class="playlist fk">1</td></tr><tr><td class="song fk">4</td><td class="playlist fk">2</td></tr></tbody>
+    </table>
+    
+  </figure>
+<figure class="table-figure " style="left:850px;top:245px;width:380px;">
+    <table style="font-size:25px" data-source="Playlist">
+      <caption>Playlist</caption>
+      <colgroup><col style="width:160px"><col></colgroup>
+      <thead><tr><th scope="col" class="playlist pk">id<small>Primärschlüssel</small></th><th scope="col" class=" ">titel</th></tr></thead>
+      <tbody><tr><td class="playlist pk">1</td><td class=" ">Good Oldies</td></tr><tr><td class="playlist pk">2</td><td class=" ">Fussballhits</td></tr></tbody>
+    </table>
+    
+  </figure>
+<svg  data-step="1" class="reveal-step " style="position:absolute;inset:0;width:1280px;height:720px;pointer-events:none" viewBox="0 0 1280 720" role="img" aria-label="Song.id ist mit Song_in_Playlist.song_id verknüpft."><path d="M 130 551 V 578 H 575 V 551" fill="none" stroke="#225ec7" stroke-width="4" stroke-linejoin="round"/><circle cx="130" cy="551" r="5" fill="#225ec7"/><circle cx="575" cy="551" r="5" fill="#225ec7"/></svg>
+<p  data-step="2" class="reveal-step equation" style="left:50px;top:608px;width:1180px;font-size:30px;"><span class="song strong">Song.id</span> = <span class="song strong">Song_in_Playlist.song_id</span></p>
+<p  data-step="3" class="reveal-step " style="left:50px;top:650px;width:1180px;font-size:27px;">Eine Join-Bedingung prüft: Sind die passenden Schlüsselwerte gleich?</p><p class="footnote">Tabellenausschnitte aus Aufgabe 7. Song zeigt hier nur id und titel.</p></section>
+<section class="slide" id="folie-5" aria-label="Die zweite Verbindung: Playlist" data-notes="Nun die gelbe Verbindung herleiten. Warum vergleicht man playlist_id gerade mit Playlist.id?
+Klick 1: Die beiden Werte 1 und der zweite Verbinder erscheinen. Klick 2: Die zweite Gleichheitsbedingung.
+Song.id und Playlist.id sind keine zusammengehörigen Schlüssel. Dass beide Tabellen eine id besitzen, begründet keine Verbindung."><header><h1>Die zweite Verbindung: Playlist</h1></header><p  class="prompt" style="left:50px;top:145px;width:1180px;font-size:33px;">Welche Playlist passt zu dieser Zuordnungszeile?</p>
+<figure class="table-figure " style="left:50px;top:245px;width:420px;">
+    <table style="font-size:25px" data-source="Song">
+      <caption>Song</caption>
+      <colgroup><col style="width:160px"><col></colgroup>
+      <thead><tr><th scope="col" class="song pk">id<small>Primärschlüssel</small></th><th scope="col" class=" ">titel</th></tr></thead>
+      <tbody><tr><td class="song pk">1</td><td class=" ">Gaslighter</td></tr><tr><td class="song pk">2</td><td class=" ">Wavin‘ Flag</td></tr><tr><td class="song pk">3</td><td class=" ">Try</td></tr><tr><td class="song pk">4</td><td class=" ">’54, ’74, ’90, 2006</td></tr></tbody>
+    </table>
+    
+  </figure>
+<figure class="table-figure " style="left:490px;top:245px;width:340px;">
+    <table style="font-size:25px" data-source="Song_in_Playlist">
+      <caption>Song_in_Playlist</caption>
+      <colgroup><col style="width:170px"><col style="width:170px"></colgroup>
+      <thead><tr><th scope="col" class="song fk">song_id<small>Fremdschlüssel</small></th><th scope="col" class="playlist fk">playlist_id<small>Fremdschlüssel</small></th></tr></thead>
+      <tbody><tr><td class="song fk">1</td><td class="playlist fk">1</td></tr><tr><td class="song fk">2</td><td class="playlist fk">2</td></tr><tr><td class="song fk">3</td><td class="playlist fk" data-highlight-step="1">1</td></tr><tr><td class="song fk">4</td><td class="playlist fk">2</td></tr></tbody>
+    </table>
+    
+  </figure>
+<figure class="table-figure " style="left:850px;top:245px;width:380px;">
+    <table style="font-size:25px" data-source="Playlist">
+      <caption>Playlist</caption>
+      <colgroup><col style="width:160px"><col></colgroup>
+      <thead><tr><th scope="col" class="playlist pk">id<small>Primärschlüssel</small></th><th scope="col" class=" ">titel</th></tr></thead>
+      <tbody><tr><td class="playlist pk" data-highlight-step="1">1</td><td class=" ">Good Oldies</td></tr><tr><td class="playlist pk">2</td><td class=" ">Fussballhits</td></tr></tbody>
+    </table>
+    
+  </figure>
+<svg  data-step="1" class="reveal-step " style="position:absolute;inset:0;width:1280px;height:720px;pointer-events:none" viewBox="0 0 1280 720" role="img" aria-label="Playlist.id ist mit Song_in_Playlist.playlist_id verknüpft."><path d="M 745 551 V 596 H 930 V 455" fill="none" stroke="#946300" stroke-width="4" stroke-linejoin="round"/><circle cx="745" cy="551" r="5" fill="#946300"/><circle cx="930" cy="455" r="5" fill="#946300"/></svg>
+<p  data-step="2" class="reveal-step equation" style="left:50px;top:608px;width:1180px;font-size:30px;"><span class="playlist strong">Playlist.id</span> = <span class="playlist strong">Song_in_Playlist.playlist_id</span></p>
+<p  data-step="2" class="reveal-step " style="left:50px;top:650px;width:1180px;font-size:29px;">playlist_id enthält die Nummer der zugehörigen Playlist.</p><p class="footnote">Tabellenausschnitte aus Aufgabe 7. Song zeigt hier nur id und titel.</p></section>
+<section class="slide" id="folie-6" aria-label="Eine Zuordnung, zwei Vergleiche" data-notes="Partnergespräch: Die Klasse erklärt den Weg der Zuordnungszeile (3, 1) mit den neuen Begriffen.
+Klick 1: Song-Verbindung. Klick 2: Playlist-Verbindung. Klick 3: Ergebnis.
+Beide Verbindungen sind nötig, damit Song und Playlist zu derselben Zuordnungszeile passen."><header><h1>Eine Zuordnung, zwei Vergleiche</h1></header><p  class="prompt" style="left:50px;top:145px;width:1180px;font-size:33px;">Erklärt den Weg von (3, 1) zu den beiden Titeln.</p>
+<figure class="table-figure " style="left:50px;top:245px;width:420px;">
+    <table style="font-size:25px" data-source="Song">
+      <caption>Song</caption>
+      <colgroup><col style="width:160px"><col></colgroup>
+      <thead><tr><th scope="col" class="song pk">id<small>Primärschlüssel</small></th><th scope="col" class=" ">titel</th></tr></thead>
+      <tbody><tr><td class="song pk">1</td><td class=" ">Gaslighter</td></tr><tr><td class="song pk">2</td><td class=" ">Wavin‘ Flag</td></tr><tr><td class="song pk" data-highlight-step="1">3</td><td class=" " data-highlight-step="1">Try</td></tr><tr><td class="song pk">4</td><td class=" ">’54, ’74, ’90, 2006</td></tr></tbody>
+    </table>
+    
+  </figure>
+<figure class="table-figure " style="left:490px;top:245px;width:340px;">
+    <table style="font-size:25px" data-source="Song_in_Playlist">
+      <caption>Song_in_Playlist</caption>
+      <colgroup><col style="width:170px"><col style="width:170px"></colgroup>
+      <thead><tr><th scope="col" class="song fk">song_id<small>Fremdschlüssel</small></th><th scope="col" class="playlist fk">playlist_id<small>Fremdschlüssel</small></th></tr></thead>
+      <tbody><tr><td class="song fk">1</td><td class="playlist fk">1</td></tr><tr><td class="song fk">2</td><td class="playlist fk">2</td></tr><tr><td class="song fk" data-highlight-step="0">3</td><td class="playlist fk" data-highlight-step="0">1</td></tr><tr><td class="song fk">4</td><td class="playlist fk">2</td></tr></tbody>
+    </table>
+    
+  </figure>
+<figure class="table-figure " style="left:850px;top:245px;width:380px;">
+    <table style="font-size:25px" data-source="Playlist">
+      <caption>Playlist</caption>
+      <colgroup><col style="width:160px"><col></colgroup>
+      <thead><tr><th scope="col" class="playlist pk">id<small>Primärschlüssel</small></th><th scope="col" class=" ">titel</th></tr></thead>
+      <tbody><tr><td class="playlist pk" data-highlight-step="2">1</td><td class=" " data-highlight-step="2">Good Oldies</td></tr><tr><td class="playlist pk">2</td><td class=" ">Fussballhits</td></tr></tbody>
+    </table>
+    
+  </figure>
+<svg  data-step="1" class="reveal-step " style="position:absolute;inset:0;width:1280px;height:720px;pointer-events:none" viewBox="0 0 1280 720" role="img" aria-label="Song.id ist mit Song_in_Playlist.song_id verknüpft."><path d="M 130 551 V 578 H 575 V 551" fill="none" stroke="#225ec7" stroke-width="4" stroke-linejoin="round"/><circle cx="130" cy="551" r="5" fill="#225ec7"/><circle cx="575" cy="551" r="5" fill="#225ec7"/></svg>
+<svg  data-step="2" class="reveal-step " style="position:absolute;inset:0;width:1280px;height:720px;pointer-events:none" viewBox="0 0 1280 720" role="img" aria-label="Playlist.id ist mit Song_in_Playlist.playlist_id verknüpft."><path d="M 745 551 V 596 H 930 V 455" fill="none" stroke="#946300" stroke-width="4" stroke-linejoin="round"/><circle cx="745" cy="551" r="5" fill="#946300"/><circle cx="930" cy="455" r="5" fill="#946300"/></svg>
+<p  data-step="3" class="reveal-step " style="left:50px;top:618px;width:1180px;font-size:38px;"><span class="song strong">Try</span> gehört zu <span class="playlist strong">Good Oldies</span>.</p><p class="footnote">Tabellenausschnitte aus Aufgabe 7. Song zeigt hier nur id und titel.</p></section>
+<section class="slide" id="folie-7" aria-label="Das Kreuzprodukt: alle Kombinationen" data-notes="Bezug zu Schritt 2 im Lernmodul. SQL zeigt ohne WHERE jede Kombination aus einer Songzeile, einer Zuordnungszeile und einer Playlistzeile.
+Vor dem Klick die Anzahl begründet vorhersagen lassen. 4 × 4 × 2 = 32.
+Für diese Zählung nutzt die Präsentation alle Datensätze aus dem Lernmodul, bei Song jedoch nur zwei der Spalten."><header><h1>Das Kreuzprodukt: alle Kombinationen</h1></header><p  class="prompt" style="left:50px;top:140px;width:1180px;font-size:31px;">Wie viele Zeilen liefert diese Anfrage ohne Bedingung?</p>
+<pre  class="sql-flat" style="left:50px;top:197px;width:1180px;font-size:28px;"><span  class="">SELECT *</span><span  class="">FROM Song, Song_in_Playlist, Playlist;</span></pre>
+<figure class="table-figure " style="left:50px;top:340px;width:420px;font-size:24px;">
+    <table style="font-size:24px" data-source="Song">
+      <caption>Song</caption>
+      <colgroup><col style="width:160px"><col></colgroup>
+      <thead><tr><th scope="col" class="song pk">id<small>Primärschlüssel</small></th><th scope="col" class=" ">titel</th></tr></thead>
+      <tbody><tr><td class="song pk">1</td><td class=" ">Gaslighter</td></tr><tr><td class="song pk">2</td><td class=" ">Wavin‘ Flag</td></tr><tr><td class="song pk">3</td><td class=" ">Try</td></tr><tr><td class="song pk">4</td><td class=" ">’54, ’74, ’90, 2006</td></tr></tbody>
+    </table>
+    
+  </figure>
+<figure class="table-figure " style="left:490px;top:340px;width:340px;font-size:24px;">
+    <table style="font-size:24px" data-source="Song_in_Playlist">
+      <caption>Song_in_Playlist</caption>
+      <colgroup><col style="width:170px"><col style="width:170px"></colgroup>
+      <thead><tr><th scope="col" class="song fk">song_id<small>Fremdschlüssel</small></th><th scope="col" class="playlist fk">playlist_id<small>Fremdschlüssel</small></th></tr></thead>
+      <tbody><tr><td class="song fk">1</td><td class="playlist fk">1</td></tr><tr><td class="song fk">2</td><td class="playlist fk">2</td></tr><tr><td class="song fk">3</td><td class="playlist fk">1</td></tr><tr><td class="song fk">4</td><td class="playlist fk">2</td></tr></tbody>
+    </table>
+    
+  </figure>
+<figure class="table-figure " style="left:850px;top:340px;width:380px;font-size:24px;">
+    <table style="font-size:24px" data-source="Playlist">
+      <caption>Playlist</caption>
+      <colgroup><col style="width:160px"><col></colgroup>
+      <thead><tr><th scope="col" class="playlist pk">id<small>Primärschlüssel</small></th><th scope="col" class=" ">titel</th></tr></thead>
+      <tbody><tr><td class="playlist pk">1</td><td class=" ">Good Oldies</td></tr><tr><td class="playlist pk">2</td><td class=" ">Fussballhits</td></tr></tbody>
+    </table>
+    
+  </figure>
+<p  data-step="1" class="reveal-step rule" style="left:50px;top:651px;width:1180px;font-size:30px;">4 Songs × 4 Zuordnungen × 2 Playlists = 32 Zeilen</p><p class="footnote">Alle Zeilen des Lernmoduls sind abgebildet. Song zeigt nur id und titel.</p></section>
+<section class="slide" id="folie-8" aria-label="Eine Bedingung: acht Zeilen bleiben übrig" data-notes="Bezug zu Schritt 3. Hier erscheinen vier der acht Ergebniszeilen der ersten Bedingung.
+Die Klasse vergleicht Song.id und song_id: Sie stimmen in allen sichtbaren Zeilen überein.
+Klick 1: Passende blaue Werte hervorheben. Klick 2: 4 passende Song-Zuordnungen × 2 Playlists = 8 Zeilen. Playlist.id kann immer noch 1 oder 2 sein."><header><h1>Eine Bedingung: acht Zeilen bleiben übrig</h1></header><p  class="prompt" style="left:50px;top:142px;width:1180px;font-size:31px;">Song und Zuordnung passen. Welche Playlist gehört dazu?</p>
+<p  class="equation" style="left:50px;top:202px;width:1180px;font-size:30px;"><span class="song strong">Song.id</span> = <span class="song strong">Song_in_Playlist.song_id</span></p>
+<figure class="table-figure " style="left:50px;top:285px;width:1180px;font-size:25px;">
+    <table style="font-size:25px" data-source="result">
+      <caption>Ergebnis der ersten Bedingung (Ausschnitt: 4 von 8 Zeilen)</caption>
+      <colgroup><col style="width:110px"><col style="width:220px"><col style="width:180px"><col style="width:180px"><col style="width:120px"><col></colgroup>
+      <thead><tr><th scope="col" class="song ">Song
+id</th><th scope="col" class=" ">Song
+titel</th><th scope="col" class="song ">Zuordnung
+song_id</th><th scope="col" class="playlist ">Zuordnung
+playlist_id</th><th scope="col" class="playlist ">Playlist
+id</th><th scope="col" class=" ">Playlist
+titel</th></tr></thead>
+      <tbody><tr><td class="song " data-highlight-step="1">1</td><td class=" ">Gaslighter</td><td class="song " data-highlight-step="1">1</td><td class="playlist ">1</td><td class="playlist ">1</td><td class=" ">Good Oldies</td></tr><tr><td class="song " data-highlight-step="1">1</td><td class=" ">Gaslighter</td><td class="song " data-highlight-step="1">1</td><td class="playlist ">1</td><td class="playlist ">2</td><td class=" ">Fussballhits</td></tr><tr><td class="song " data-highlight-step="1">3</td><td class=" ">Try</td><td class="song " data-highlight-step="1">3</td><td class="playlist ">1</td><td class="playlist ">1</td><td class=" ">Good Oldies</td></tr><tr><td class="song " data-highlight-step="1">3</td><td class=" ">Try</td><td class="song " data-highlight-step="1">3</td><td class="playlist ">1</td><td class="playlist ">2</td><td class=" ">Fussballhits</td></tr></tbody>
+    </table>
+    
+  </figure>
+<p  data-step="2" class="reveal-step rule" style="left:50px;top:612px;width:1180px;font-size:31px;">4 passende Song-Zuordnungen × 2 Playlists = 8 Zeilen</p>
+<p  data-step="2" class="reveal-step " style="left:50px;top:656px;width:1180px;font-size:27px;">Die erste Bedingung prüft die Playlist-Nummer noch nicht.</p><p class="footnote">Zuordnung bezeichnet hier die Spalten aus Song_in_Playlist.</p></section>
+<section class="slide" id="folie-9" aria-label="Die zweite Bedingung: vier Zeilen bleiben übrig" data-notes="Bezug zu Schritt 4. Dieselben vier Beispielzeilen wie zuvor. Vor dem Klick begründet entscheiden, welche Zeilen ausscheiden.
+Klick 1: playlist_id und Playlist.id vergleichen. Klick 2: Zwei unpassende Zeilen streichen. Im vollständigen Ergebnis bleiben vier Zuordnungen.
+Die erste Bedingung gilt weiterhin. Die zweite kommt hinzu."><header><h1>Die zweite Bedingung: vier Zeilen bleiben übrig</h1></header><p  class="prompt" style="left:50px;top:142px;width:1180px;font-size:31px;">Zusätzlich müssen die Playlist-Nummern übereinstimmen.</p>
+<p  class="equation" style="left:50px;top:202px;width:1180px;font-size:30px;"><span class="playlist strong">Playlist.id</span> = <span class="playlist strong">Song_in_Playlist.playlist_id</span></p>
+<figure class="table-figure " style="left:50px;top:285px;width:1180px;font-size:25px;">
+    <table style="font-size:25px" data-source="result">
+      <caption>Dieselben vier Beispielzeilen aus dem Ergebnis mit einer Bedingung</caption>
+      <colgroup><col style="width:110px"><col style="width:220px"><col style="width:180px"><col style="width:180px"><col style="width:120px"><col></colgroup>
+      <thead><tr><th scope="col" class="song ">Song
+id</th><th scope="col" class=" ">Song
+titel</th><th scope="col" class="song ">Zuordnung
+song_id</th><th scope="col" class="playlist ">Zuordnung
+playlist_id</th><th scope="col" class="playlist ">Playlist
+id</th><th scope="col" class=" ">Playlist
+titel</th></tr></thead>
+      <tbody><tr><td class="song ">1</td><td class=" ">Gaslighter</td><td class="song ">1</td><td class="playlist " data-highlight-step="1">1</td><td class="playlist " data-highlight-step="1">1</td><td class=" ">Good Oldies</td></tr><tr data-reject-step="2"><td class="song ">1</td><td class=" ">Gaslighter</td><td class="song ">1</td><td class="playlist " data-highlight-step="1">1</td><td class="playlist " data-highlight-step="1">2</td><td class=" ">Fussballhits</td></tr><tr><td class="song ">3</td><td class=" ">Try</td><td class="song ">3</td><td class="playlist " data-highlight-step="1">1</td><td class="playlist " data-highlight-step="1">1</td><td class=" ">Good Oldies</td></tr><tr data-reject-step="2"><td class="song ">3</td><td class=" ">Try</td><td class="song ">3</td><td class="playlist " data-highlight-step="1">1</td><td class="playlist " data-highlight-step="1">2</td><td class=" ">Fussballhits</td></tr></tbody>
+    </table>
+    
+  </figure>
+<p  data-step="2" class="reveal-step rule" style="left:50px;top:612px;width:1180px;font-size:31px;">Jede Zuordnung passt jetzt zu genau einer Playlist.</p>
+<p  data-step="2" class="reveal-step " style="left:50px;top:656px;width:1180px;font-size:27px;">Im vollständigen Ergebnis bleiben 4 Zeilen übrig.</p><p class="footnote">Ausschnitt: 4 von zuvor 8 Zeilen. Zuordnung bezeichnet Song_in_Playlist.</p></section>
+<section class="slide" id="folie-10" aria-label="AND: beide Bedingungen gleichzeitig" data-notes="Die Klasse prüft die absichtlich falsche Kombination Try / Zuordnung (3, 1) / Fussballhits.
+Klick 1: Song-Bedingung wahr, Playlist-Bedingung falsch. Klick 2: AND verlangt beide, die Zeile scheidet aus. Klick 3: OR würde diese Zeile behalten, weil bereits eine Bedingung wahr ist.
+Die Werte sind ein Ausschnitt aus dem Kreuzprodukt, kein neu erfundener Datensatz."><header><h1>AND: beide Bedingungen gleichzeitig</h1></header><p  class="prompt" style="left:50px;top:145px;width:1180px;font-size:33px;">Soll diese Kombination im Ergebnis bleiben?</p>
+<figure class="table-figure " style="left:50px;top:225px;width:1180px;font-size:26px;">
+    <table style="font-size:26px" data-source="result">
+      <caption>Eine Kombination aus dem Kreuzprodukt</caption>
+      <colgroup><col style="width:110px"><col style="width:220px"><col style="width:180px"><col style="width:180px"><col style="width:120px"><col></colgroup>
+      <thead><tr><th scope="col" class="song ">Song
+id</th><th scope="col" class=" ">Song
+titel</th><th scope="col" class="song ">Zuordnung
+song_id</th><th scope="col" class="playlist ">Zuordnung
+playlist_id</th><th scope="col" class="playlist ">Playlist
+id</th><th scope="col" class=" ">Playlist
+titel</th></tr></thead>
+      <tbody><tr><td class="song ">3</td><td class=" ">Try</td><td class="song ">3</td><td class="playlist ">1</td><td class="playlist ">2</td><td class=" ">Fussballhits</td></tr></tbody>
+    </table>
+    
+  </figure>
+<p  data-step="1" class="reveal-step equation" style="left:50px;top:415px;width:1180px;font-size:28px;"><span class="song strong">Song.id</span> = <span class="song strong">Song_in_Playlist.song_id</span>     3 = 3: wahr</p>
+<p  data-step="1" class="reveal-step equation" style="left:50px;top:471px;width:1180px;font-size:28px;"><span class="playlist strong">Playlist.id</span> = <span class="playlist strong">Song_in_Playlist.playlist_id</span>     1 = 2: falsch</p>
+<p  data-step="2" class="reveal-step rule" style="left:50px;top:563px;width:1180px;font-size:31px;">AND verlangt beide Bedingungen. Diese Zeile fällt weg.</p>
+<p  data-step="3" class="reveal-step " style="left:50px;top:628px;width:1180px;font-size:28px;">OR würde sie behalten: Eine wahre Bedingung genügt.</p><p class="footnote">Zuordnung bezeichnet hier die Spalten aus Song_in_Playlist.</p></section>
+<section class="slide" id="folie-11" aria-label="Die vollständige SQL-Anfrage" data-notes="Bezug zu Schritt 5. Den bereits bekannten Anfang SELECT und FROM gemeinsam lesen. Danach die WHERE-Klausel mit der Klasse formulieren.
+Klick 1: Song-Verbindung. Klick 2: AND und Playlist-Verbindung. Klick 3: Anzahl 32 / 8 / 4 begründen.
+SELECT * zeigt alle Spalten, also im echten Lernmodul auch genre und interpret aus Song. Die vorherigen Folien zeigten nur Ausschnitte. Keine Aliasse und kein INNER-JOIN-Syntaxwechsel."><header><h1>Die vollständige SQL-Anfrage</h1></header><p  class="prompt" style="left:50px;top:145px;width:1180px;font-size:33px;">Welche Bedingungen ergänzen wir nach FROM?</p>
+<pre  class="sql-flat" style="left:50px;top:250px;width:1180px;font-size:30px;"><span  class="">SELECT *</span><span  class="">FROM Song, Song_in_Playlist, Playlist</span><span  data-step="1" class="reveal-step ">WHERE <span class="song strong">Song.id</span> = <span class="song strong">Song_in_Playlist.song_id</span></span><span  data-step="2" class="reveal-step ">  AND <span class="playlist strong">Playlist.id</span> = <span class="playlist strong">Song_in_Playlist.playlist_id</span>;</span></pre>
+<p  data-step="3" class="reveal-step " style="left:50px;top:534px;width:1180px;font-size:30px;">Ohne Bedingung: 32 Zeilen</p>
+<p  data-step="3" class="reveal-step " style="left:50px;top:581px;width:1180px;font-size:30px;">Mit der Song-Bedingung: 8 Zeilen</p>
+<p  data-step="3" class="reveal-step strong" style="left:50px;top:628px;width:1180px;font-size:32px;">Mit beiden Bedingungen: 4 Zeilen</p><p class="footnote">SELECT * zeigt im Lernmodul alle Spalten der drei Tabellen.</p></section>
+<section class="slide" id="folie-12" aria-label="Das Ergebnis: Songtitel und Playlisttitel" data-notes="SELECT auf die beiden gewünschten Titelspalten einschränken. Die Klasse sagt das Ergebnis voraus. Die Join-Bedingungen bleiben gleich.
+Klick 1: Alle vier passenden Paare. Die Reihenfolge einer SQL-Ausgabe ist ohne ORDER BY nicht festgelegt.
+Optionaler Transfer im Gespräch: Wie könnte WHERE zusätzlich auf Good Oldies eingeschränkt werden? Erwartung AND Playlist.titel = &#39;Good Oldies&#39;. Das ist eine zusätzliche Auswahlbedingung und keine weitere Schlüsselverbindung."><header><h1>Das Ergebnis: Songtitel und Playlisttitel</h1></header><pre  class="sql-flat" style="left:50px;top:150px;width:1180px;font-size:27px;"><span  class="">SELECT Song.titel, Playlist.titel</span><span  class="">FROM Song, Song_in_Playlist, Playlist</span><span  class="">WHERE <span class="song strong">Song.id</span> = <span class="song strong">Song_in_Playlist.song_id</span></span><span  class="">  AND <span class="playlist strong">Playlist.id</span> = <span class="playlist strong">Song_in_Playlist.playlist_id</span>;</span></pre>
+<figure class="table-figure reveal-step compact" style="left:50px;top:353px;width:1180px;font-size:29px;" data-step="1">
+    <table style="font-size:29px" data-source="result">
+      <caption>Die vier passenden Paare</caption>
+      <colgroup><col style="width:570px"><col></colgroup>
+      <thead><tr><th scope="col" class=" ">Song.titel</th><th scope="col" class=" ">Playlist.titel</th></tr></thead>
+      <tbody><tr><td class=" ">Gaslighter</td><td class=" ">Good Oldies</td></tr><tr><td class=" ">Wavin‘ Flag</td><td class=" ">Fussballhits</td></tr><tr><td class=" ">Try</td><td class=" ">Good Oldies</td></tr><tr><td class=" ">’54, ’74, ’90, 2006</td><td class=" ">Fussballhits</td></tr></tbody>
+    </table>
+    
+  </figure>
+<p  data-step="1" class="reveal-step " style="left:50px;top:649px;width:1180px;font-size:28px;">Die Bedingungen verbinden die Tabellen. SELECT wählt die Ausgabe.</p><p class="footnote">Ohne ORDER BY ist die Reihenfolge der Ergebniszeilen nicht festgelegt.</p></section>
+<section class="slide" id="folie-13" aria-label="Der Verbund in eigenen Worten" data-notes="Bezug zur Sicherung und zum Abschlussquiz. Erst mündlich erklären lassen, dann den Merksatz in drei Teilen entwickeln.
+Klick 1: Passende Schlüssel vergleichen. Klick 2: Aus dem Kreuzprodukt bleiben nur passende Zeilen. Klick 3: Mehrere erforderliche Verbindungen mit AND.
+Anschließend begründen lassen, weshalb Song.id = Playlist.id ungeeignet ist. Diese Nummern identifizieren verschiedene Arten von Datensätzen und sind nicht durch einen Fremdschlüsselbezug verbunden."><header><h1>Der Verbund in eigenen Worten</h1></header><p  class="prompt" style="left:50px;top:153px;width:1180px;font-size:33px;">Wie findet SQL heraus, welche Tabellenzeilen zusammengehören?</p>
+<p  data-step="1" class="reveal-step strong" style="left:70px;top:267px;width:1140px;font-size:35px;">Eine Join-Bedingung vergleicht hier einen Primärschlüssel mit dem passenden Fremdschlüssel.</p>
+<p  data-step="2" class="reveal-step " style="left:70px;top:400px;width:1140px;font-size:33px;">Der Verbund behält die Zeilen des Kreuzprodukts, in denen die zusammengehörigen Schlüsselwerte gleich sind.</p>
+<p  data-step="3" class="reveal-step strong" style="left:70px;top:553px;width:1140px;font-size:35px;">Mehrere erforderliche Join-Bedingungen verbinden wir mit AND.</p><p class="footnote"></p></section>
+<section class="slide" id="folie-14" aria-label="Lernmodul Aufgabe 7: Der Verbund" data-notes="Arbeitsphase: Den bereits im Kurs genutzten Kurzlink öffnen und Aufgabe 7 wählen.
+Nach der gemeinsamen Einführung bearbeiten die Lernenden die sechs Schritte selbst. Bei Bedarf nur bis zur nächsten Verbindung arbeiten lassen und nochmals im Plenum begründen.
+Das Sicherungsblatt ist im Modul zugänglich. Die Präsentation enthält keinen Lehrercode."><header><h1>Lernmodul Aufgabe 7: Der Verbund</h1></header><p  class="" style="left:70px;top:195px;width:730px;font-size:61px;"><a href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer">bycs.link/Inf-10</a></p>
+<p  class="prompt" style="left:70px;top:301px;width:720px;font-size:35px;">Öffne Aufgabe 7: Der Verbund.</p>
+<p  class="" style="left:70px;top:386px;width:710px;font-size:33px;">Bearbeite die Schritte im Lernmodul und begründe die beiden Schlüsselvergleiche.</p>
+<a class="qr" style="left:875px;top:210px;width:310px;" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNTI4IiBoZWlnaHQ9IjUyOCIgY2xhc3M9InNlZ25vIj48ZyB0cmFuc2Zvcm09InNjYWxlKDE2KSI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgzM3YzM2gtMzN6Ii8+PHBhdGggY2xhc3M9InFybGluZSIgc3Ryb2tlPSIjMDAwIiBkPSJNNCA0LjVoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMjUgMWgxbTUgMGgxbTEgMGgybTIgMGgxbTMgMGgxbTEgMGgxbTUgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDJtMyAwaDJtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTI1IDFoMW0xIDBoM20xIDBoMW0yIDBoMm0xIDBoMW0yIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMjUgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGg1bTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0yNSAxaDFtNSAwaDFtMiAwaDJtMSAwaDFtMyAwaDFtMSAwaDFtNSAwaDFtLTI1IDFoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMTQgMWgzbTEgMGgybS0xNyAxaDFtMiAwaDZtMSAwaDFtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtLTI1IDFoMW00IDBoMW0xIDBoM20yIDBoNG0xIDBoMW0xIDBoNW0tMjQgMWgybTEgMGg0bTMgMGgybTEgMGgxbTEgMGgzbTMgMGgxbTIgMGgxbS0yNSAxaDFtMSAwaDFtMSAwaDFtMyAwaDNtNSAwaDFtMSAwaDFtMiAwaDRtLTIzIDFoMW0zIDBoMW0yIDBoNG0zIDBoMW0xIDBoMm00IDBoMW0tMjUgMWgybTIgMGgxbTIgMGgzbTMgMGg0bTMgMGgxbTIgMGgxbS0yNCAxaDJtNCAwaDNtMiAwaDJtMSAwaDNtMSAwaDFtMSAwaDVtLTI1IDFoMW0xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMm0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0tMjUgMWgxbTEgMGg3bTMgMGgzbTEgMGg1bTEgMGgybS0xNiAxaDZtMiAwaDFtMyAwaDFtMSAwaDJtLTI0IDFoN20xIDBoMW0xIDBoNG0yIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0tMjUgMWgxbTUgMGgxbTEgMGgxbTMgMGgybTEgMGgybTMgMGgxbTMgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDZtLTIxIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW00IDBoMm00IDBoMm0tMjUgMWgxbTEgMGgzbTEgMGgxbTIgMGg0bTEgMGgxbTEgMGgxbTMgMGg1bS0yNSAxaDFtNSAwaDFtMyAwaDNtMSAwaDFtMiAwaDRtMSAwaDNtLTI1IDFoN20xIDBoNG0yIDBoM200IDBoMW0yIDBoMSIvPjwvZz48L3N2Zz4NCg==" alt="QR-Code für bycs.link/Inf-10"></a>
+<p  class="" style="left:70px;top:575px;width:1110px;font-size:33px;">Zum Abschluss: Quiz und Sicherungsblatt.</p><p class="footnote">Informatik 10 · Datenbanken · Aufgabe 7</p></section><nav aria-label="Foliennavigation"><button id="open-presenter">Referentenansicht</button><button id="previous" aria-label="Zurück">‹</button><output id="counter" aria-live="polite"></output><button id="next" aria-label="Weiter">›</button></nav></main></div>
+<div id="presenter-shell"><div class="toolbar"><h2>Referentenansicht</h2><output id="presenter-status"></output><button id="presenter-previous">Zurück</button><button id="presenter-next">Weiter</button></div><div class="presenter-grid"><section class="panel"><h2>Aktuelle Folie</h2><div class="stage" id="presenter-current-stage"></div></section><section class="panel"><h2>Nächster Klick</h2><div class="stage" id="presenter-next-stage"></div></section></div><h2>Gesprächsimpulse und Hinweise</h2><div class="notes" id="presenter-notes"></div></div>
+<script>
+const slides=[...document.querySelectorAll('#deck>.slide')];let current=0,step=0,presenter=null;
+const previous=document.querySelector('#previous'),next=document.querySelector('#next'),counter=document.querySelector('#counter');
+const total=i=>Math.max(0,...[...slides[i].querySelectorAll('[data-step],[data-highlight-step],[data-reject-step]')].map(e=>Number(e.dataset.step??e.dataset.highlightStep??e.dataset.rejectStep)));
+function paint(slide,s){slide.querySelectorAll('[data-step]').forEach(e=>{const visible=Number(e.dataset.step)<=s;e.classList.toggle('revealed',visible);e.setAttribute('aria-hidden',String(!visible))});slide.querySelectorAll('[data-highlight-step]').forEach(e=>e.classList.toggle('highlighted',Number(e.dataset.highlightStep)<=s));slide.querySelectorAll('[data-reject-step]').forEach(e=>e.classList.toggle('rejected',Number(e.dataset.rejectStep)<=s));}
+function fit(){document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1280,innerHeight/720));document.querySelectorAll('.stage').forEach(stage=>{if(stage.firstElementChild?.classList.contains('slide'))stage.firstElementChild.style.transform='scale('+stage.clientWidth/1280+')'})}
+function send(){if(presenter&&!presenter.closed)presenter.postMessage({channel:'verbund-intro',type:'state',index:current,step},'*')}
+function show(i,s=0,hash=true){current=Math.max(0,Math.min(slides.length-1,i));step=Math.max(0,Math.min(total(current),s));slides.forEach((slide,n)=>{slide.classList.toggle('active',n===current);slide.setAttribute('aria-hidden',String(n!==current));paint(slide,n===current?step:0)});counter.value=(current+1)+' / '+slides.length+' · '+step+'/'+total(current);previous.disabled=current===0&&step===0;next.disabled=current===slides.length-1&&step===total(current);if(hash)history.replaceState(null,'','#folie-'+(current+1)+'-schritt-'+step);send()}
+function advance(){if(step<total(current))show(current,step+1);else if(current<slides.length-1)show(current+1)}function back(){if(step>0)show(current,step-1);else if(current>0)show(current-1,total(current-1))}
+const isPresenter=new URLSearchParams(location.search).get('presenter')==='1';
+function cloneTo(stage,i,s){if(i>=slides.length){stage.innerHTML='<div class="empty">Keine weitere Folie</div>';return}const clone=slides[i].cloneNode(true);clone.removeAttribute('id');clone.classList.add('active');clone.setAttribute('aria-hidden','false');paint(clone,s);stage.replaceChildren(clone);fit()}
+function renderPresenter(i,s){cloneTo(document.querySelector('#presenter-current-stage'),i,s);cloneTo(document.querySelector('#presenter-next-stage'),s<total(i)?i:i+1,s<total(i)?s+1:0);document.querySelector('#presenter-status').value='Folie '+(i+1)+' / '+slides.length+' · Schritt '+s+' / '+total(i);document.querySelector('#presenter-notes').textContent=slides[i].dataset.notes;document.querySelector('#presenter-previous').disabled=i===0&&s===0;document.querySelector('#presenter-next').disabled=i===slides.length-1&&s===total(i)}
+function fromHash(){const m=location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);show(m?Number(m[1])-1:0,m?Number(m[2]??0):0,false)}
+addEventListener('beforeprint',()=>slides.forEach((slide,i)=>paint(slide,total(i))));addEventListener('afterprint',()=>show(current,step,false));
+if(isPresenter){document.body.classList.add('presenter-mode');fromHash();renderPresenter(current,step);document.querySelector('#presenter-previous').onclick=()=>window.opener?.postMessage({channel:'verbund-intro',type:'command',command:'back'},'*');document.querySelector('#presenter-next').onclick=()=>window.opener?.postMessage({channel:'verbund-intro',type:'command',command:'advance'},'*');window.opener?.postMessage({channel:'verbund-intro',type:'ready'},'*');new ResizeObserver(fit).observe(document.querySelector('#presenter-current-stage'));}
+else{previous.onclick=back;next.onclick=advance;document.querySelector('#open-presenter').onclick=()=>{if(presenter&&!presenter.closed){presenter.focus();send();return}const url=new URL(location.href);url.searchParams.set('presenter','1');presenter=window.open(url.href,'verbund-intro-presenter','width=1450,height=950')};addEventListener('hashchange',fromHash);fromHash();fit()}
+addEventListener('resize',fit);addEventListener('message',event=>{const d=event.data;if(d?.channel!=='verbund-intro')return;if(isPresenter&&event.source===window.opener&&d.type==='state')renderPresenter(d.index,d.step);else if(!isPresenter&&event.source===presenter){if(d.type==='ready')send();if(d.type==='command'){if(d.command==='advance')advance();if(d.command==='back')back();if(d.command==='home')show(0);if(d.command==='end')show(slides.length-1,total(slides.length-1))}}});
+addEventListener('keydown',event=>{if(event.target.closest('a,input,textarea,select')||(['Enter',' '].includes(event.key)&&event.target.closest('button')))return;const command=['ArrowRight','PageDown',' '].includes(event.key)?'advance':['ArrowLeft','PageUp'].includes(event.key)?'back':event.key==='Home'?'home':event.key==='End'?'end':null;if(!command)return;event.preventDefault();if(isPresenter)window.opener?.postMessage({channel:'verbund-intro',type:'command',command},'*');else if(command==='advance')advance();else if(command==='back')back();else if(command==='home')show(0);else show(slides.length-1,total(slides.length-1))});
+</script></body></html>

@@ -1,0 +1,85 @@
+{
+  "id": "inf7-wiederholung-feste-anzahl",
+  "outputHtml": "inf7/wiederholung-mit-fester-anzahl/wiederholungs-praesentation.html",
+  "sourceUrl": "https://jwinf.de/contest/public/491/arbeitsheft",
+  "sourceWorkbook": "inf7/06_JWInf-Arbeitsheft/06_JWInf-Arbeitsheft/algorithmik.tex",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "Struktogramm: eine Sequenz",
+      "lead": "Jedes Rechteck enthält eine Anweisung.",
+      "question": "Die Anweisungen werden von oben nach unten ausgeführt.",
+      "context": { "kind": "robot-board", "image": "assets/sequenz-fahne.png", "alt": "Roboter im Wald: Ein Schritt nach rechts, ein Schritt nach oben und ein Schritt nach rechts führen zur Fahne" },
+      "solution": { "kind": "struktogram", "nodes": ["gehe nach rechts", "gehe nach oben", "gehe nach rechts"] }
+    },
+    {
+      "kind": "question",
+      "title": "Muster malen",
+      "lead": "Färbe alle neun markierten Felder.",
+      "question": "Skizziere ein Struktogramm mit einer Wiederholung.",
+      "context": { "kind": "robot-board", "image": "assets/muster-malen.png", "alt": "Roboter links vor neun markierten Feldern in einer waagerechten Reihe" },
+      "solution": { "kind": "struktogram", "nodes": [{ "repeat": 9, "body": ["gehe nach rechts", "färbe das Feld"] }] }
+    },
+    {
+      "kind": "question",
+      "title": "Murmeln",
+      "lead": "Bringe die Murmel ins Loch. Ein Bewegungsbefehl führt ein Feld weiter.",
+      "question": "Skizziere ein Struktogramm mit einer Wiederholung.",
+      "context": { "kind": "robot-board", "image": "assets/murmeln.png", "alt": "Roboter und Murmel links, Loch zehn Felder rechts von der Murmel" },
+      "solution": { "kind": "struktogram", "nodes": ["gehe nach rechts", "hebe Murmel auf", { "repeat": 10, "body": ["gehe nach rechts"] }, "lege Murmel ab"] }
+    },
+    {
+      "kind": "question",
+      "title": "Mehr Wiederholungen",
+      "lead": "Liefere alle vier Fische ab. Der Roboter trägt höchstens einen Fisch.",
+      "question": "Skizziere ein Struktogramm mit einer Wiederholung.",
+      "context": { "kind": "robot-board", "image": "assets/fische.png", "alt": "Roboter links, danach viermal ein Fisch und direkt daneben eine Insel; dazwischen jeweils ein freies Feld" },
+      "solution": { "kind": "struktogram", "nodes": [{ "repeat": 4, "body": ["gehe nach rechts", "fange Fisch", "gehe nach rechts", "liefere Fisch ab", "gehe nach rechts"] }] }
+    },
+    {
+      "kind": "question",
+      "title": "Zick-Zack",
+      "lead": "Erreiche die Fahne, ohne gegen Bäume zu laufen.",
+      "question": "Skizziere ein Struktogramm mit Wiederholungen.",
+      "context": { "kind": "robot-board", "image": "assets/zick-zack.png", "alt": "Roboter links und Fahne rechts in einem Zick-Zack-Parcours mit drei gleichen Wegabschnitten" },
+      "solution": { "kind": "struktogram", "nodes": [{ "repeat": 3, "body": ["gehe nach rechts", "gehe nach oben", { "repeat": 2, "body": ["gehe nach rechts"] }, "gehe nach unten", "gehe nach rechts"] }] }
+    },
+    {
+      "kind": "question",
+      "title": "Nur markierte Felder färben",
+      "lead": "Der Roboter soll nur die markierten Felder färben.",
+      "question": "Was passiert, wenn er nach jedem Schritt das Feld färbt?",
+      "context": { "kind": "robot-board", "image": "assets/bedingte-anweisung.png", "alt": "Roboter links vor einer Reihe mit markierten und unmarkierten Feldern" },
+      "solution": { "kind": "bullets", "items": ["Er färbt auch unmarkierte Felder.", "Vor dem Färben muss er prüfen: Ist das Feld markiert?"] }
+    },
+    {
+      "kind": "question",
+      "title": "Bedingte Anweisung",
+      "lead": "Eine bedingte Anweisung prüft eine Bedingung.",
+      "question": "Falls die Bedingung wahr ist, wird die Anweisung ausgeführt.",
+      "context": {
+        "kind": "conditional-rule",
+        "image": "assets/falls-baustein.png",
+        "alt": "JwInf-Baustein: falls Bedingung, mache Anweisung",
+        "items": ["wahr: färbe das Feld.", "falsch: keine Anweisung (∅).", "Danach geht das Programm in beiden Fällen weiter."]
+      },
+      "solution": { "kind": "struktogram", "nodes": [{ "condition": "auf markiertem Feld?", "then": ["färbe das Feld"] }] }
+    },
+    {
+      "kind": "question",
+      "title": "Bedingung und Wiederholung",
+      "lead": "Färbe nur die markierten Felder. Die übrigen bleiben ungefärbt.",
+      "question": "Skizziere ein Struktogramm mit einer bedingten Anweisung.",
+      "context": { "kind": "robot-board", "image": "assets/bedingte-anweisung.png", "alt": "Roboter auf dem ersten von sechzehn Feldern; Markierungen auf den Feldern 4, 7, 8, 9, 12, 13 und 15" },
+      "solution": { "kind": "struktogram", "nodes": [{ "repeat": 15, "body": ["gehe nach rechts", { "condition": "auf markiertem Feld?", "then": ["färbe das Feld"] }] }] }
+    },
+    {
+      "kind": "link-summary",
+      "title": "Jugendwettbewerb Informatik",
+      "link": { "url": "https://bycs.link/Inf7", "text": "bycs.link/Inf7" },
+      "instruction": "Bearbeitet zur bedingten Anweisung nacheinander:",
+      "tasks": ["Bedingte Anweisung (markierte Felder färben)", "Labyrinth", "Fischen", "Haus malen"],
+      "additionalLink": { "label": "Für die Schnellen", "url": "https://bycs.link/Inf7-Wdh3", "text": "bycs.link/Inf7-Wdh3" }
+    }
+  ]
+}

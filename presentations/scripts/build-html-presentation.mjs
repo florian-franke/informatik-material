@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderDataFlow } from './data-flow-diagram.mjs';
+import { renderStruktogram } from './struktogram.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const workspaceDir = path.resolve(scriptDir, '../..');
@@ -49,12 +51,14 @@ function renderResource(id, placement, single) {
   const resource = resources.get(id);
   if (!resource) throw new Error(`Unbekannte Ressource: ${id}`);
   const displayUrl = resource.displayUrl ?? resource.url;
-  const size = single ? (displayUrl.length > 38 ? 34 : 61) : displayUrl.length > 34 ? 43 : 55;
+  const longLink = displayUrl.length > 38;
+  const size = single ? (longLink ? 24 : displayUrl.length > 18 ? 44 : 61) : displayUrl.length > 34 ? 43 : 55;
+  const linkStyle = longLink ? ' style="white-space:normal;overflow-wrap:anywhere;line-height:1.15"' : '';
   const code = resource.teacherCode
-    ? `<p class="code reveal-step" data-step="1">${escapeHtml(resource.codeLabel ?? 'Lehrercode')}: ${escapeHtml(resource.teacherCode)}</p>`
+    ? `<p class="code reveal-step" data-step="1"><span class="code-label">${escapeHtml(resource.codeLabel ?? 'Lehrercode')}:</span> <strong class="code-value">${escapeHtml(resource.teacherCode)}</strong></p>`
     : '';
   return `<div class="resource ${single ? 'single' : placement}" style="--link-size:${size}px">
-    <a class="resource-link" href="${escapeHtml(resource.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(displayUrl)}</a>
+    <a class="resource-link" href="${escapeHtml(resource.url)}" target="_blank" rel="noopener noreferrer"${linkStyle}>${escapeHtml(displayUrl)}</a>
     ${code}
     <a class="qr-link" href="${escapeHtml(resource.url)}" target="_blank" rel="noopener noreferrer" aria-label="QR-Code: ${escapeHtml(resource.url)}">
       <img src="${resource.qrSrc}" alt="QR-Code für ${escapeHtml(resource.url)}">
@@ -72,6 +76,14 @@ async function embedVisual(relativePath, slideNumber) {
 }
 
 function renderQuestionSolution(solution, slideNumber) {
+  if (solution.kind === 'table') return renderSourceTables({ tables: [solution] }, slideNumber);
+  if (solution.kind === 'struktogram') return renderStruktogram(solution.nodes, slideNumber);
+  if (solution.kind === 'data-flow') {
+    if (typeof solution.term !== 'string' || !solution.term.trim()) {
+      throw new Error(`Folie ${slideNumber}: Termdarstellung erforderlich`);
+    }
+    return `${renderDataFlow(solution, slideNumber, 'solution')}<pre class="dfd-term"><code>${escapeHtml(solution.term)}</code></pre>`;
+  }
   if (solution.kind === 'bullets' && Array.isArray(solution.items) &&
       solution.items.length > 0 && solution.items.every(item => typeof item === 'string' && item.trim())) {
     return `<ul>${solution.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
@@ -84,7 +96,80 @@ function renderQuestionSolution(solution, slideNumber) {
       <div class="class-box">${escapeHtml(solution.right)}</div>
     </div>`;
   }
+  if (solution.kind === 'schema' && typeof solution.name === 'string' && solution.name.trim() &&
+      Array.isArray(solution.columns) && solution.columns.length > 0 &&
+      solution.columns.every(column => typeof column.name === 'string' && column.name.trim() &&
+        typeof column.type === 'string' && column.type.trim())) {
+    const columns = solution.columns.map(column =>
+      `  ${escapeHtml(column.name)}: ${escapeHtml(column.type)}`
+    ).join('\n');
+    const note = solution.note ? `<p class="schema-note">${escapeHtml(solution.note)}</p>` : '';
+    return `<pre class="schema-code"><code>${escapeHtml(solution.name)} (\n${columns}\n)</code></pre>${note}`;
+  }
+  if (solution.kind === 'sql' && Array.isArray(solution.lines) && solution.lines.length > 0 &&
+      solution.lines.every(line => typeof line === 'string' && line.trim())) {
+    const note = solution.note ? `<p class="sql-note">${escapeHtml(solution.note)}</p>` : '';
+    return `<pre class="sql-code"><code>${solution.lines.map(escapeHtml).join('\n')}</code></pre>${note}`;
+  }
+  if (solution.kind === 'tree-diagram' && Array.isArray(solution.nodes) && Array.isArray(solution.edges)) {
+    const nodes = new Map(solution.nodes.map(node => [node.id, node]));
+    if (nodes.size !== solution.nodes.length || !solution.nodes.every(node =>
+        typeof node.id === 'string' && typeof node.label === 'string' &&
+        ['decision', 'leaf'].includes(node.type) &&
+        [node.x, node.y, node.width].every(Number.isFinite)) ||
+        !solution.edges.every(edge => nodes.has(edge.from) && nodes.has(edge.to) &&
+          typeof edge.label === 'string' && [edge.labelX, edge.labelY].every(Number.isFinite))) {
+      throw new Error(`Folie ${slideNumber}: Ungültiges Baumdiagramm`);
+    }
+    const edges = solution.edges.map(edge => {
+      const from = nodes.get(edge.from);
+      const to = nodes.get(edge.to);
+      return `<line x1="${from.x}" y1="${from.y + 25}" x2="${to.x}" y2="${to.y - 25}"/><text class="edge-label" x="${edge.labelX}" y="${edge.labelY}">${escapeHtml(edge.label)}</text>`;
+    }).join('');
+    const boxes = solution.nodes.map(node =>
+      `<g class="${node.type}"><rect x="${node.x - node.width / 2}" y="${node.y - 25}" width="${node.width}" height="50" rx="7"/><text x="${node.x}" y="${node.y + 8}">${escapeHtml(node.label)}</text></g>`
+    ).join('');
+    return `<svg class="fish-tree-svg" viewBox="0 0 1104 360" role="img" aria-label="Vollständiger Entscheidungsbaum für die neun Trainingsfische">${edges}${boxes}</svg>`;
+  }
   throw new Error(`Folie ${slideNumber}: Ungültige Lösung`);
+}
+
+function renderFillTable(context, solution, slideNumber) {
+  if (!Array.isArray(context.headers) || context.headers.length < 2 ||
+      !Array.isArray(context.rows) || context.rows.length === 0 ||
+      !context.rows.every(row => Array.isArray(row) && row.length === context.headers.length) ||
+      solution.kind !== 'table-fill') {
+    throw new Error(`Folie ${slideNumber}: Ungültige Ausfülltabelle`);
+  }
+  const cell = item => {
+    if (typeof item === 'string') return `<td>${escapeHtml(item)}</td>`;
+    if (!item || typeof item.answer !== 'string' || !item.answer.trim()) {
+      throw new Error(`Folie ${slideNumber}: Ungültige Tabellenzelle`);
+    }
+    if (item.wrong !== undefined) {
+      if (typeof item.wrong !== 'string' || !item.wrong.trim()) throw new Error(`Folie ${slideNumber}: Ungültiger Fehlerwert`);
+      return `<td class="correction-cell"><span class="wrong">${escapeHtml(item.wrong)}</span><strong class="corrected reveal-step" data-step="1"> → ${escapeHtml(item.answer)}</strong></td>`;
+    }
+    return `<td class="answer-cell"><span class="blank-slot" aria-hidden="true">___</span><strong class="filled reveal-step" data-step="1">${escapeHtml(item.answer)}</strong></td>`;
+  };
+  const note = solution.note ? `<p class="table-note reveal-step" data-step="1">${escapeHtml(solution.note)}</p>` : '';
+  return `<div class="fill-table-wrap"><table class="fill-table"><thead><tr>${context.headers.map(header => `<th scope="col">${escapeHtml(header)}</th>`).join('')}</tr></thead><tbody>${context.rows.map(row => `<tr>${row.map(cell).join('')}</tr>`).join('')}</tbody></table>${note}</div>`;
+}
+
+function renderSourceTables(context, slideNumber) {
+  if (!Array.isArray(context.tables) || context.tables.length < 1 || context.tables.length > 3 ||
+      !context.tables.every(table => typeof table.name === 'string' && table.name.trim() &&
+        Array.isArray(table.headers) && table.headers.length > 0 &&
+        table.headers.every(header => typeof header === 'string' && header.trim()) &&
+        Array.isArray(table.rows) && table.rows.length > 0 &&
+        table.rows.every(row => Array.isArray(row) && row.length === table.headers.length &&
+          row.every(cell => typeof cell === 'string')))) {
+    throw new Error(`Folie ${slideNumber}: Ungültige Ausgangstabellen`);
+  }
+  return `<div class="source-tables" style="--table-count:${context.tables.length}">${context.tables.map(table => {
+    const cellClass = column => table.rows.every(row => /^-?\d+(?:[,.]\d+)?$/.test(row[column])) ? ' class="numeric-cell"' : '';
+    return `<table class="source-table"><caption>${escapeHtml(table.name)}</caption><thead><tr>${table.headers.map((header, column) => `<th scope="col"${cellClass(column)}>${escapeHtml(header)}</th>`).join('')}</tr></thead><tbody>${table.rows.map(row => `<tr>${row.map((cell, column) => `<td${cellClass(column)}>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }).join('')}</div>`;
 }
 
 async function renderSlide(slide, index) {
@@ -118,13 +203,71 @@ async function renderSlide(slide, index) {
         (slide.lead !== undefined && (typeof slide.lead !== 'string' || !slide.lead.trim()))) {
       throw new Error(`Folie ${index + 1}: Fragetext erforderlich`);
     }
-    slideClass = ' question-slide';
+    const paths = slide.context?.kind === 'tree-paths' ? slide.context.paths : null;
+    const fillTable = slide.context?.kind === 'fill-table' ? slide.context : null;
+    const sqlContext = slide.context?.kind === 'sql' ? slide.context : null;
+    const sourceTables = slide.context?.kind === 'tables' ? slide.context : null;
+    const dataFlow = slide.context?.kind === 'data-flow' ? slide.context : null;
+    const robotBoard = slide.context?.kind === 'robot-board' ? slide.context : null;
+    const conditionalRule = slide.context?.kind === 'conditional-rule' ? slide.context : null;
+    if (robotBoard && (typeof robotBoard.alt !== 'string' || !robotBoard.alt.trim() || !['struktogram', 'bullets'].includes(slide.solution?.kind))) {
+      throw new Error(`Folie ${index + 1}: Aufgabenbild und Lösung erforderlich`);
+    }
+    if (conditionalRule && (typeof conditionalRule.alt !== 'string' || !conditionalRule.alt.trim() ||
+        !Array.isArray(conditionalRule.items) || !conditionalRule.items.every(item => typeof item === 'string' && item.trim()) ||
+        slide.solution?.kind !== 'struktogram')) {
+      throw new Error(`Folie ${index + 1}: Erläuterung und Struktogramm zur Bedingung erforderlich`);
+    }
+    if (sqlContext && (!Array.isArray(sqlContext.lines) || sqlContext.lines.length === 0 ||
+        !sqlContext.lines.every(line => typeof line === 'string' && line.trim()))) {
+      throw new Error(`Folie ${index + 1}: Ungültiger SQL-Kontext`);
+    }
+    if (slide.context !== undefined && !fillTable && !sqlContext && !sourceTables && !dataFlow && !robotBoard && !conditionalRule &&
+        (!Array.isArray(paths) || paths.length !== 2 ||
+         !paths.every(path => ['name', 'test', 'answer', 'result'].every(key => typeof path[key] === 'string' && path[key].trim())))) {
+      throw new Error(`Folie ${index + 1}: Ungültige Baum-Pfade`);
+    }
+    slideClass = ` question-slide${paths ? ' with-tree-paths' : ''}${fillTable ? ' with-fill-table' : ''}${sqlContext ? ' with-sql-context' : ''}${slide.solution?.kind === 'tree-diagram' ? ' with-fish-tree' : ''}${slide.solution?.kind === 'schema' ? ' with-schema' : ''}${slide.solution?.kind === 'sql' ? ' with-sql-solution' : ''}`;
+    if (dataFlow) slideClass += ' with-data-flow';
+    if (slide.solution?.kind === 'data-flow') slideClass += ' with-data-flow-solution';
+    if (robotBoard) slideClass += ' with-robot-board';
+    if (conditionalRule) slideClass += ' with-robot-board with-conditional-rule';
+    if (sourceTables) slideClass += ' with-source-tables';
+    if (slide.solution?.kind === 'table') slideClass += ' with-table-solution';
     const hasSolution = slide.solution !== undefined;
     content = `<div class="question-text${hasSolution ? '' : ' reveal-step'}"${hasSolution ? '' : ' data-step="1"'}>${slide.lead ? `<p class="question-lead">${escapeHtml(slide.lead)}</p>` : ''}
       <p class="question-prompt">${escapeHtml(slide.question)}</p></div>`;
-    if (hasSolution) {
-      content += `<div class="question-solution reveal-step" data-step="1"><h2>Lösung</h2>${renderQuestionSolution(slide.solution, index + 1)}</div>`;
+    if (paths) {
+      content += `<div class="tree-paths" aria-label="Entscheidungswege der beiden Bäume">${paths.map(path =>
+        `<div class="tree-path"><strong>${escapeHtml(path.name)}</strong><span class="tree-test">${escapeHtml(path.test)}</span><span class="tree-answer">${escapeHtml(path.answer)}</span><span class="tree-result">${escapeHtml(path.result)}</span></div>`
+      ).join('')}</div>`;
     }
+    if (sqlContext) content += `<pre class="sql-context"><code>${sqlContext.lines.map(escapeHtml).join('\n')}</code></pre>`;
+    if (sourceTables) content += renderSourceTables(sourceTables, index + 1);
+    if (dataFlow) content += `<figure class="dfd-context">${renderDataFlow(dataFlow, index + 1, 'context')}</figure>`;
+    if (robotBoard) content += `<figure class="robot-review-board"><img src="${await embedVisual(robotBoard.image, index + 1)}" alt="${escapeHtml(robotBoard.alt)}"></figure>`;
+    if (conditionalRule) content += `<div class="conditional-rule"><img src="${await embedVisual(conditionalRule.image, index + 1)}" alt="${escapeHtml(conditionalRule.alt)}"><ul>${conditionalRule.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`;
+    if (fillTable) content += renderFillTable(fillTable, slide.solution, index + 1);
+    if (hasSolution && slide.solution.kind !== 'table-fill') {
+      content += `<div class="question-solution reveal-step" data-step="1"><h2>${conditionalRule ? 'Struktogramm' : 'Lösung'}</h2>${renderQuestionSolution(slide.solution, index + 1)}</div>`;
+    }
+  } else if (slide.kind === 'link-summary') {
+    for (const link of [slide.link, slide.additionalLink]) {
+      if (!link || typeof link.text !== 'string' || !link.text.trim() || new URL(link.url).protocol !== 'https:') {
+        throw new Error(`Folie ${index + 1}: HTTPS-Link mit Beschriftung erforderlich`);
+      }
+    }
+    if (typeof slide.additionalLink.label !== 'string' || !slide.additionalLink.label.trim()) {
+      throw new Error(`Folie ${index + 1}: Beschriftung für zusätzlichen Link erforderlich`);
+    }
+    if (slide.tasks !== undefined && (!Array.isArray(slide.tasks) || !slide.tasks.length ||
+        !slide.tasks.every(task => typeof task === 'string' && task.trim()) ||
+        typeof slide.instruction !== 'string' || !slide.instruction.trim())) {
+      throw new Error(`Folie ${index + 1}: Aufgabenliste mit Arbeitsauftrag erforderlich`);
+    }
+    slideClass = ` link-summary-slide${slide.tasks ? ' with-summary-tasks' : ''}`;
+    const tasks = slide.tasks ? `<div class="summary-tasks"><p>${escapeHtml(slide.instruction)}</p><ol>${slide.tasks.map(task => `<li>${escapeHtml(task)}</li>`).join('')}</ol></div>` : '';
+    content = `<p class="summary-main-link"><a href="${escapeHtml(slide.link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(slide.link.text)}</a></p>${tasks}<p class="summary-extra-link reveal-step" data-step="1">${escapeHtml(slide.additionalLink.label)}: <a href="${escapeHtml(slide.additionalLink.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(slide.additionalLink.text)}</a>.</p>`;
   } else if (slide.kind === 'repeat-example') {
     slideClass = ' repeat-slide repeat-example';
     const board = await embedVisual(slide.image, index + 1);
@@ -213,18 +356,22 @@ const html = `<!doctype html>
     .qr-link { position: absolute; display: block; }
     .qr-link img { display: block; width: 100%; height: 100%; }
     .resource.single .resource-link { left: 10px; top: 335px; width: 734px; height: 88px; }
-    .resource.single .code { left: 20px; top: 434px; font-size: 56px; }
+    .resource.single .code { left: 20px; top: 434px; font-size: 40px; }
     .resource.single .qr-link { left: 752px; top: 96px; width: 512px; height: 512px; }
     .resource.top .resource-link { left: 72px; top: 167px; width: 758px; }
-    .resource.top .code { left: 95px; top: 259px; }
+    .resource.top .code { left: 95px; top: 259px; font-size: 30px; }
     .resource.top .qr-link { left: 912px; top: 95px; width: 250px; height: 250px; }
     .resource.bottom .resource-link { left: 72px; top: 486px; width: 758px; }
-    .resource.bottom .code { left: 95px; top: 577px; }
+    .resource.bottom .code { left: 95px; top: 572px; font-size: 30px; }
     .resource.bottom .qr-link { left: 910px; top: 382px; width: 300px; height: 300px; }
     .module-slide .resource.single .resource-link { left: 72px; top: 228px; width: 730px; }
     .module-slide .resource.single .qr-link { left: 880px; top: 170px; width: 320px; height: 320px; }
     .module-instruction { position: absolute; left: 88px; top: 354px; margin: 0; font: 48px/1.2 Arial, sans-serif; }
-    .module-slide .resource.single .code { left: 88px; top: 520px; font: 34px/1.2 Arial, sans-serif; }
+    .module-slide .resource.single .code { left: 88px; top: 436px; font: 34px/1.2 Arial, sans-serif; }
+    .code-label, .code-value { display: block; }
+    .code-value { width: fit-content; margin-top: 8px; padding: 2px 20px; border: 3px solid #000; background: #fff; font: 700 76px/1.05 Consolas, 'Courier New', monospace; letter-spacing: 4px; }
+    .resource.single .code-value { font-size: 104px; }
+    .module-slide .resource.single .code-value { font-size: 120px; }
     .visual-figure { position: absolute; margin: 0; }
     .visual-figure img { display: block; width: 100%; height: auto; }
     .visual-slide.login-button .visual-figure { left: 380px; top: 235px; width: 520px; }
@@ -240,6 +387,128 @@ const html = `<!doctype html>
     .question-solution h2 { margin: 0 0 15px; font-size: 26px; color: #2e62ed; }
     .question-solution ul { margin: 0; padding-left: 36px; }
     .question-solution li + li { margin-top: 10px; }
+    .with-robot-board { background: #fffefb; }
+    .with-robot-board .question-text { left: 60px; right: 60px; top: 108px; font-size: 34px; }
+    .with-robot-board .question-lead { font-size: 29px; margin-bottom: 14px; font-weight: normal; }
+    .robot-review-board { position: absolute; left: 50px; top: 260px; width: 590px; height: 365px; margin: 0; display: flex; align-items: center; }
+    .robot-review-board img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .with-robot-board .question-solution { left: 695px; right: 50px; top: 248px; padding: 0; border: 0; background: transparent; box-shadow: none; min-height: 0; }
+    .with-robot-board .question-solution h2 { font-size: 25px; margin: 0 0 12px; }
+    .struktogram { border: 2px solid #19334b; background: #fff; font: 28px/1.15 Arial, sans-serif; color: #19334b; }
+    .ns-node + .ns-node { border-top: 2px solid #19334b; }
+    .ns-command, .ns-loop-head { padding: 10px 17px; }
+    .ns-loop-head { background: #d8f1f0; }
+    .ns-loop-body { margin-left: 25px; border-left: 2px solid #19334b; border-top: 2px solid #19334b; }
+    .ns-if-head { position: relative; height: 106px; background: #edf4fb; }
+    .ns-if-head svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ns-if-head path { fill: none; stroke: #19334b; stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .ns-condition { position: absolute; top: 10px; left: 10px; right: 10px; text-align: center; font-size: 26px; }
+    .ns-true, .ns-false { position: absolute; bottom: 9px; font-size: 24px; }
+    .ns-true { left: 25px; }
+    .ns-false { right: 25px; }
+    .ns-branches { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid #19334b; }
+    .ns-branches > div + div { border-left: 2px solid #19334b; }
+    .ns-branches .ns-command { padding: 12px 13px; font-size: 26px; }
+    .ns-empty { text-align: center; }
+    .conditional-rule { position: absolute; left: 60px; top: 280px; width: 550px; font: 29px/1.3 Arial, sans-serif; }
+    .conditional-rule img { width: 330px; height: auto; display: block; margin-bottom: 32px; }
+    .conditional-rule ul { margin: 0; padding-left: 28px; }
+    .conditional-rule li + li { margin-top: 16px; }
+    .with-conditional-rule .question-solution { top: 300px; }
+    .link-summary-slide { background: #fffefb; color: #102f53; font-family: Arial, sans-serif; }
+    .link-summary-slide a { color: #16639c; text-underline-offset: 8px; }
+    .summary-main-link { position: absolute; left: 95px; top: 230px; margin: 0; font-size: 78px; font-weight: bold; }
+    .summary-extra-link { position: absolute; left: 95px; top: 435px; margin: 0; font-size: 40px; }
+    .with-summary-tasks .summary-main-link { top: 118px; font-size: 72px; }
+    .summary-tasks { position: absolute; left: 95px; right: 95px; top: 245px; font-size: 32px; line-height: 1.25; }
+    .summary-tasks p { margin: 0 0 15px; }
+    .summary-tasks ol { margin: 0; padding-left: 43px; }
+    .summary-tasks li + li { margin-top: 7px; }
+    .with-summary-tasks .summary-extra-link { top: 575px; }
+    .with-data-flow .question-text, .with-data-flow-solution .question-text { top: 105px; font-size: 35px; }
+    .with-data-flow .question-lead, .with-data-flow-solution .question-lead { margin-bottom: 14px; font-size: 29px; }
+    .dfd-context { position: absolute; left: 70px; top: 258px; width: 610px; height: 420px; margin: 0; }
+    .dfd-svg { display: block; width: 100%; height: 100%; overflow: visible; font: 27px Arial, sans-serif; fill: #102f53; }
+    .dfd-svg ellipse { fill: #fff; stroke: #193653; stroke-width: 2.5; }
+    .dfd-edge { fill: none; stroke: #193653; stroke-width: 2.5; }
+    .dfd-number { fill: #2e62ed; font-weight: bold; }
+    .with-data-flow .question-solution { left: 710px; right: 65px; top: 270px; min-height: 0; padding: 20px 24px; font-size: 29px; }
+    .with-data-flow .question-solution li + li { margin-top: 17px; }
+    .with-data-flow-solution .question-solution { left: 70px; right: 65px; top: 258px; height: 420px; padding: 0; border: 0; background: none; box-shadow: none; }
+    .with-data-flow-solution .question-solution h2 { display: none; }
+    .with-data-flow-solution .dfd-svg { width: 610px; }
+    .dfd-term { position: absolute; left: 645px; right: 0; top: 90px; margin: 0; padding: 20px 14px; background: #fff; font: 27px/1.6 Consolas, 'Courier New', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .with-tree-paths .question-text { top: 115px; font-size: 36px; }
+    .with-tree-paths .question-lead { margin-bottom: 14px; }
+    .tree-paths { position: absolute; left: 88px; right: 88px; top: 306px; display: grid; gap: 18px; font: 27px/1.1 Arial, sans-serif; }
+    .tree-path { display: grid; grid-template-columns: 135px 360px 105px 1fr; gap: 20px; align-items: center; }
+    .tree-path strong { color: #102f53; font-size: 30px; }
+    .tree-test, .tree-result { display: grid; place-items: center; min-height: 62px; padding: 8px 12px; border: 2px solid #193653; background: #fff; text-align: center; }
+    .tree-answer { color: #193653; font-weight: bold; text-align: center; }
+    .tree-answer::after { content: '→'; margin-left: 6px; }
+    .with-tree-paths .question-solution { top: 510px; min-height: 170px; padding: 17px 28px; font-size: 26px; }
+    .with-tree-paths .question-solution h2 { margin-bottom: 7px; font-size: 23px; }
+    .with-tree-paths .question-solution li + li { margin-top: 3px; }
+    .with-fill-table .question-text { top: 108px; font-size: 35px; }
+    .with-fill-table .question-lead { margin-bottom: 12px; font-size: 28px; }
+    .fill-table-wrap { position: absolute; left: 88px; right: 88px; top: 315px; font: 27px/1.15 Arial, sans-serif; }
+    .fill-table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 6px 18px #0b4a7540; }
+    .fill-table th, .fill-table td { height: 54px; padding: 6px 15px; border: 2px solid #97b5cc; text-align: center; }
+    .fill-table th { background: #eaf3f7; color: #102f53; font-size: 25px; }
+    .fill-table th:first-child, .fill-table td:first-child { width: 38%; text-align: left; }
+    .fill-table .answer-cell { position: relative; }
+    .fill-table .blank-slot { color: #6c8193; }
+    .fill-table .filled { position: absolute; inset: 0; display: grid; place-items: center; background: #fff; color: #143b60; }
+    .fill-table .corrected { color: #143b60; }
+    .fill-table .correction-cell:has(.corrected.revealed) .wrong { text-decoration: line-through; color: #8b4850; }
+    .table-note { margin: 14px 0 0; font-size: 28px; font-weight: bold; }
+    .with-fish-tree .question-text { top: 92px; font-size: 32px; }
+    .with-fish-tree .question-lead { margin-bottom: 12px; font-size: 26px; }
+    .with-fish-tree .question-solution { top: 300px; min-height: 382px; padding: 8px 15px; }
+    .with-fish-tree .question-solution h2 { margin: 0; font-size: 23px; }
+    .fish-tree-svg { display: block; width: 100%; height: 340px; overflow: visible; font-family: Arial, sans-serif; }
+    .fish-tree-svg line { stroke: #193653; stroke-width: 2.5; }
+    .fish-tree-svg .decision rect { fill: #eaf3f7; stroke: #193653; stroke-width: 2.5; }
+    .fish-tree-svg .leaf rect { fill: #f2f3f4; stroke: #66727a; stroke-width: 2.5; }
+    .fish-tree-svg g text { fill: #102f53; font-size: 23px; font-weight: bold; text-anchor: middle; }
+    .fish-tree-svg .edge-label { fill: #102f53; font-size: 19px; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5; stroke-linejoin: round; }
+    .with-schema .question-text { top: 105px; font-size: 35px; }
+    .with-schema .question-lead { margin-bottom: 14px; font-size: 29px; }
+    .with-schema .question-solution { top: 300px; min-height: 370px; padding: 15px 32px; }
+    .with-schema .question-solution h2 { margin-bottom: 7px; font-size: 24px; }
+    .schema-code { margin: 0; font: 29px/1.18 Consolas, 'Courier New', monospace; white-space: pre; }
+    .schema-note { margin: 9px 0 0; font-size: 26px; font-weight: bold; }
+    .with-sql-context .question-text { top: 118px; font-size: 38px; }
+    .sql-context { position: absolute; left: 88px; right: 88px; top: 285px; margin: 0; padding: 20px 28px; background: #fff; box-shadow: 0 6px 18px #0b4a7540; color: #102f53; font: 31px/1.24 Consolas, 'Courier New', monospace; }
+    .with-sql-context .question-solution { top: 485px; min-height: 190px; padding: 16px 28px; font-size: 27px; }
+    .with-sql-context .question-solution h2 { margin-bottom: 8px; font-size: 23px; }
+    .with-sql-context .question-solution li + li { margin-top: 5px; }
+    .with-sql-solution .question-text { top: 135px; font-size: 38px; }
+    .with-sql-solution .question-lead { margin-bottom: 15px; font-size: 30px; }
+    .with-sql-solution .question-solution { top: 335px; min-height: 305px; padding: 20px 30px; }
+    .with-sql-solution .question-solution h2 { margin-bottom: 12px; font-size: 24px; }
+    .sql-code { margin: 0; color: #102f53; font: 31px/1.25 Consolas, 'Courier New', monospace; white-space: pre; }
+    .with-sql-context.with-sql-solution .question-text { top: 118px; }
+    .with-sql-context.with-sql-solution .question-solution { top: 485px; min-height: 190px; padding: 16px 28px; }
+    .with-sql-context.with-sql-solution .question-solution h2 { margin-bottom: 8px; font-size: 23px; }
+    .with-sql-context.with-sql-solution .sql-code { font-size: 27px; line-height: 1.24; }
+    .sql-note { margin: 16px 0 0; font-size: 27px; }
+    .with-source-tables .question-text { top: 105px; font-size: 35px; }
+    .with-source-tables .question-lead { margin-bottom: 10px; font-size: 27px; }
+    .source-tables { position: absolute; left: 70px; right: 70px; top: 250px; display: grid; grid-template-columns: repeat(var(--table-count), minmax(0, 1fr)); gap: 24px; align-items: start; }
+    .source-table { width: 100%; border-collapse: collapse; background: #fff; font: 26px/1.15 Arial, sans-serif; }
+    .source-table caption { padding: 0 0 12px; color: #102f53; text-align: left; font-size: 29px; font-weight: bold; }
+    .source-table th, .source-table td { height: 42px; padding: 5px 10px; border: 2px solid #97b5cc; text-align: left; white-space: nowrap; }
+    .source-table th { background: #eaf3f7; font-size: 24px; }
+    .source-table .numeric-cell { text-align: right; }
+    .with-source-tables .question-solution { top: 520px; min-height: 0; padding: 16px 28px; font-size: 28px; }
+    .with-source-tables .question-solution h2 { margin-bottom: 8px; font-size: 23px; }
+    .with-source-tables .question-solution li + li { margin-top: 5px; }
+    .with-table-solution .question-solution { top: 235px; min-height: 0; }
+    .with-table-solution .question-solution .source-tables { position: static; }
+    .with-table-solution .question-solution .source-table caption { font-size: 26px; }
+    .with-table-solution .question-solution .source-table th, .with-table-solution .question-solution .source-table td { height: 49px; text-align: left; }
+    .with-table-solution:has(.question-solution.revealed) > .source-tables { visibility: hidden; }
     .class-diagram { display: flex; align-items: center; justify-content: center; margin: 12px 0 0; }
     .class-box { display: grid; place-items: center; width: 255px; height: 105px; border: 3px solid #193653; background: #f5faff; font-weight: bold; text-align: center; }
     .class-relation { display: flex; align-items: center; justify-content: space-between; width: 250px; height: 3px; background: #193653; }
@@ -302,6 +571,9 @@ const html = `<!doctype html>
       .slide, .slide.active { display: block; position: relative; width: 1280px; height: 720px; break-after: page; page-break-after: always; }
       .slide:last-child { break-after: auto; page-break-after: auto; }
       .reveal-step { visibility: visible; }
+      .with-table-solution > .source-tables { visibility: hidden; }
+      .fill-table .blank-slot { visibility: hidden; }
+      .fill-table .wrong { text-decoration: line-through; }
       nav { display: none; }
       #presenter-shell { display: none !important; }
     }
@@ -393,6 +665,20 @@ const html = `<!doctype html>
       }
       const clone = slides[index].cloneNode(true);
       clone.removeAttribute('id');
+      // SVG references must point to this preview, not to the hidden main deck.
+      const svgIds = new Map();
+      clone.querySelectorAll('svg [id]').forEach(element => {
+        const originalId = element.id;
+        element.id = stage.id + '-' + originalId;
+        svgIds.set(originalId, element.id);
+      });
+      clone.querySelectorAll('svg, svg *').forEach(element => {
+        [...element.attributes].forEach(attribute => {
+          const value = attribute.value.replace(/url\\(#([^)]+)\\)/g, (match, id) =>
+            svgIds.has(id) ? 'url(#' + svgIds.get(id) + ')' : match);
+          if (value !== attribute.value) element.setAttribute(attribute.name, value);
+        });
+      });
       clone.classList.add('active');
       clone.setAttribute('aria-hidden', 'false');
       clone.querySelectorAll('.reveal-step').forEach(item => {
@@ -415,7 +701,7 @@ const html = `<!doctype html>
         const total = stepCount(index);
         if (step < total) showPresenterSlide(nextStage, index, step + 1);
         else showPresenterSlide(nextStage, index + 1, 0);
-        const stepLabel = slides[index].classList.contains('question-slide') ? 'Frage' : slides[index].classList.contains('repeat-slide') ? 'Einblendungen' : 'Lehrercodes';
+        const stepLabel = slides[index].classList.contains('question-slide') ? 'Frage' : slides[index].classList.contains('repeat-slide') || slides[index].classList.contains('link-summary-slide') ? 'Einblendungen' : 'Lehrercodes';
         status.value = 'Folie ' + (index + 1) + ' / ' + slides.length + ' · ' + stepLabel + ' ' + step + ' / ' + total;
         presenterPrevious.disabled = index === 0 && step === 0;
         presenterNext.disabled = index === slides.length - 1 && step === total;
@@ -477,5 +763,5 @@ const html = `<!doctype html>
 </html>`;
 
 await fs.mkdir(path.dirname(outputPath), { recursive: true });
-await fs.writeFile(outputPath, html, { flag: process.argv.includes('--overwrite') ? 'w' : 'wx' });
+await fs.writeFile(outputPath, html.replace(/^[ \t]+$/gm, ''), { flag: process.argv.includes('--overwrite') ? 'w' : 'wx' });
 console.log(outputPath);

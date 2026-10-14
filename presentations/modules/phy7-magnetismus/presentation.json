@@ -1,0 +1,80 @@
+{
+  "id": "phy7-magnetismus",
+  "outputHtml": "phy7/1-Spielregeln-Natur/Material/1-Experiment-Magnetismus/wiederholungs-praesentation.html",
+  "sourceMaterials": [
+    "phy7/1-Spielregeln-Natur/Material/1-Experiment-Magnetismus/02 Exp-Zirkel Magnete.docx",
+    "phy7/1-Spielregeln-Natur/Material/1-Experiment-Magnetismus/02 Exp-Zirkel Magnete Laufzettel-vSchön.docx"
+  ],
+  "slides": [
+    {
+      "kind": "question",
+      "title": "Magnetismus: Stärke",
+      "sourceStation": "Station 1: Stärke eines Magneten",
+      "question": "Beschreibe, wo die Wirkung eines Stabmagneten am stärksten ist und woran du das im Versuch mit den Nagelketten erkennst.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "An den beiden Polen ist die Wirkung am stärksten. Dort halten die längsten Nagelketten.",
+          "In der Mitte ist die Wirkung schwächer. Dort halten weniger oder keine Nägel."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Magnetismus: Reichweite",
+      "sourceStation": "Station 2: Reichweite von Magneten",
+      "question": "Erläutere anhand des Büroklammerversuchs, wie ein Magnet ohne Berührung wirkt und wie seine Wirkung vom Abstand abhängt.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Die Büroklammer bewegt sich zum Magneten, bevor er sie berührt. Die magnetische Kraft wirkt auf Abstand.",
+          "Mit größerem Abstand wird die Anziehung schwächer.",
+          "Bei zu großem Abstand bewegt sich die Büroklammer im Versuch nicht mehr erkennbar."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Magnetismus: Zwei Magnete",
+      "sourceStation": "Station 3: Wirkungen zweier Magneten",
+      "question": "Beschreibe, was beim Annähern zweier Stabmagnete geschieht, wenn sich gleichnamige oder ungleichnamige Pole gegenüberstehen.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Gleichnamige Pole stoßen sich ab: Nord–Nord und Süd–Süd.",
+          "Ungleichnamige Pole ziehen sich an: Nord–Süd.",
+          "Der Magnet auf den Stiften rollt entsprechend weg oder auf den anderen Magneten zu."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Magnetismus: Materialien",
+      "sourceStation": "Station 4: Magnetische Wirkung oder nicht?",
+      "lead": "Behauptung: „Ein Magnet zieht alle Metalle an.“",
+      "question": "Beurteile die Behauptung und begründe dein Urteil mit einem Gegenbeispiel.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Die Behauptung ist falsch.",
+          "Ein Magnet zieht Eisen an, zum Beispiel einen Eisennagel.",
+          "Kupfer oder Aluminium sind Gegenbeispiele: Ein Magnet zieht diese Metalle nicht an."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Zusatzfrage: Magnete zusammenfügen",
+      "sourceStation": "Zusatzstation: Zusammenfügen von Magneten",
+      "question": "Beschreibe, wo Nägel besonders gut haften, wenn du zwei Stabmagnete am Nordpol des einen und am Südpol des anderen zusammenfügst.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Die Nägel haften besonders gut an den beiden äußeren Enden.",
+          "An der Verbindungsstelle ist die Anziehung deutlich schwächer.",
+          "Der zusammengesetzte Magnet hat außen einen Nordpol und einen Südpol."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "inf11-aufgabe-3c-testdaten",
+  "outputHtml": "inf11/1-Kuenstliche-Intelligenz/3c-Klassifikation-Testdaten/wiederholungs-praesentation.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3c.html; ../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/sicherungsblatt-aufgabe-3c-loesungen.tex",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "Trainingsdaten und Testdaten",
+      "question": "Wozu dienen die neun Trainingsfische und die fünf Testfische? Warum dürfen die Testfische beim Erstellen des Baums nicht verwendet werden?",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Die neun Trainingsfische dienen zum Erstellen des Baums.",
+          "Die fünf anderen, gelabelten Fische prüfen seine Vorhersagen.",
+          "Sie bleiben beim Erstellen unbekannt, damit der Test aussagekräftig ist."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Testfisch T4 klassifizieren",
+      "lead": "T4: orange Schuppen, schwarzer Bauch; tatsächlich feindselig. Im Fischbaum führt Orange zu „Bauchfarbe?“ und Schwarz zum Blatt „friedlich“.",
+      "question": "Nenne die Vorhersage und ordne den Fehler ein. „Friedlich“ ist die positive Klasse.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Der Baum sagt für T4 „friedlich“ voraus.",
+          "T4 ist tatsächlich feindselig. Die Vorhersage ist falsch.",
+          "Das ist ein falsch positives Ergebnis: feindselig erwartet, friedlich berechnet."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Konfusionsmatrix der Testfische",
+      "lead": "T1, T3 und T5: friedlich erwartet und berechnet. T2: feindselig erwartet und berechnet. T4: feindselig erwartet, friedlich berechnet.",
+      "question": "Fülle die Konfusionsmatrix aus. Lies zuerst das tatsächliche, dann das berechnete Label.",
+      "context": {
+        "kind": "fill-table",
+        "headers": ["Tatsächlich / Berechnet", "friedlich", "feindselig", "Summe"],
+        "rows": [
+          ["friedlich", { "answer": "3" }, { "answer": "0" }, { "answer": "3" }],
+          ["feindselig", { "answer": "1" }, { "answer": "1" }, { "answer": "2" }],
+          ["Summe", { "answer": "4" }, { "answer": "1" }, { "answer": "5" }]
+        ]
+      },
+      "solution": { "kind": "table-fill", "note": "Diagonale: 3 richtig positiv und 1 richtig negativ. T4 ist falsch positiv." }
+    },
+    {
+      "kind": "question",
+      "title": "Genauigkeit berechnen",
+      "lead": "Konfusionsmatrix: 3 richtig positiv, 0 falsch negativ, 1 falsch positiv, 1 richtig negativ.",
+      "question": "Berechne die Genauigkeit des Baums für diese fünf Testfische.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Richtig klassifiziert: 3 + 1 = 4 Fische.",
+          "Insgesamt getestet: 3 + 0 + 1 + 1 = 5 Fische.",
+          "Genauigkeit = 4 / 5 = 80 %."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Testergebnis deuten",
+      "lead": "Der Baum klassifiziert vier von fünf Testfischen richtig.",
+      "question": "Bewerte die Aussage: „Der Baum wird auch künftig immer 80 % aller Fische richtig klassifizieren.“",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "80 % beschreibt nur das Ergebnis bei diesen fünf Testfischen.",
+          "Andere, bislang unbekannte Fische können zu einem anderen Ergebnis führen.",
+          "Die Testgenauigkeit ist keine Garantie für künftige Vorhersagen."
+        ]
+      }
+    }
+  ]
+}

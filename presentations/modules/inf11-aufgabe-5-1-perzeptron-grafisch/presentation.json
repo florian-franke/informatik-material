@@ -1,0 +1,183 @@
+{
+  "id": "inf11-aufgabe-5-1-perzeptron-grafisch",
+  "title": "Das Perzeptron – grafisch · Wiederholung Inf11 KI 5.1",
+  "outputHtml": "inf11/1-Kuenstliche-Intelligenz/5-1-Perzeptron-grafisch/wiederholungs-praesentation.html",
+  "sources": [
+    "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe5-1-grafisch.html",
+    "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/perzeptron/ui/task5-1-grafisch.mjs",
+    "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/sicherungsblatt-aufgabe-5-1-loesungen.tex"
+  ],
+  "training": [
+    {
+      "name": "U1",
+      "x": 0,
+      "y": 4,
+      "target": 1
+    },
+    {
+      "name": "U2",
+      "x": 2,
+      "y": 2,
+      "target": 1
+    },
+    {
+      "name": "G1",
+      "x": 4,
+      "y": 1,
+      "target": 0
+    },
+    {
+      "name": "G2",
+      "x": 6,
+      "y": 2,
+      "target": 0
+    }
+  ],
+  "slides": [
+    {
+      "kind": "question",
+      "type": "read-line",
+      "title": "Geradengleichung ablesen",
+      "question": "Bestimme Steigung m, y-Achsenabschnitt b und Geradengleichung.",
+      "graph": {
+        "m": 0.5,
+        "b": 0.5,
+        "points": "training",
+        "readPoints": true,
+        "triangle": "reveal"
+      },
+      "lead": "Allgemeine Form: y = m · x + b",
+      "solution": {
+        "items": [
+          "b = 0,5",
+          "m = Δy / Δx = 1 / 2 = 0,5",
+          "y = 0,5x + 0,5"
+        ]
+      },
+      "notes": "Aufgabe 5.1, Schritt 4.1: die Gerade durch (0|0,5) und (2|1,5). Ein halbes Raster und markierte Geradenpunkte erleichtern das Ablesen. Im Steigungsdreieck geht man 2 Einheiten nach rechts und 1 nach oben. Steigung als Verhältnis der Koordinatenänderungen bestimmen."
+    },
+    {
+      "kind": "question",
+      "type": "inequality",
+      "title": "Gleichung und Ungleichung",
+      "question": "Erkläre die Notwendigkeit einer Ungleichung. Gib die Bedingung für Ausgabe 1 an.",
+      "graph": {
+        "m": 0.5,
+        "b": 0.5,
+        "points": "training",
+        "shade": "reveal",
+        "strict": true
+      },
+      "lead": "Trenngerade: y = 0,5x + 0,5",
+      "solution": {
+        "items": [
+          "Die Gleichung beschreibt nur die Grenze.",
+          "Die Ungleichung wählt den ganzen Bereich oberhalb aus.",
+          "Ausgabe 1: y > 0,5x + 0,5",
+          "Auf und unter der Grenze: Ausgabe 0."
+        ]
+      },
+      "notes": "Sicherungsblatt Abschnitt 2 und Aufgabe 5.1, Schritt 4.2. Die Fläche erscheint zusammen mit der vollständigen Lösung beim ersten Weiter-Klick. Eine strenge Ungleichung beschreibt eine offene Halbebene. Die gestrichelte Grenzlinie gehört nicht zur Seite mit Ausgabe 1. U1/U2 müssen Ausgabe 1 erhalten."
+    },
+    {
+      "kind": "question",
+      "type": "correction",
+      "title": "Eine passende Korrektur",
+      "question": "Korrigiere die Gerade und ihre Ungleichung, sodass alle vier Sollklassen stimmen.",
+      "solution": {
+        "items": [
+          "Mögliche Korrektur: y > 0,5x + 0,5",
+          "m = 0,5, b = 0,5",
+          "U2 liegt jetzt oberhalb: Ausgabe 1.",
+          "Alle vier Sollklassen stimmen."
+        ]
+      },
+      "notes": "Sicherungsblatt Abschnitt 3. Das gemeinsame Koordinatensystem zeigt zunächst y > x + 0,25. Beim Weiter-Klick bewegen sich Trenngerade, Feuerhalbebene, Achsenmarkierung und Steigungsdreieck zusammen zur möglichen Korrektur y > 0,5x + 0,5. Start: m = 1, b = 0,25. Korrektur: m = 0,5, b = 0,5. U2 erhält nun 1. Andere passende Trennungen sind ebenfalls zulässig.",
+      "graph": {
+        "m": 1,
+        "b": 0.25,
+        "points": "training",
+        "shade": "always",
+        "strict": true,
+        "intercept": true,
+        "triangle": "always",
+        "to": {
+          "m": 0.5,
+          "b": 0.5
+        }
+      },
+      "lead": "Startentwurf: y > x + 0,25\nm = 1, b = 0,25"
+    },
+    {
+      "kind": "question",
+      "type": "parameters",
+      "title": "Von der Geraden zum Neuron",
+      "question": "Forme die Ungleichung zur Neuronform um. Bestimme w₁, w₂ und s.",
+      "graph": {
+        "m": 0.5,
+        "b": 0.5,
+        "points": "training",
+        "shade": "always",
+        "strict": true
+      },
+      "lead": "y > 0,5x + 0,5\nx = x₁, y = x₂\nNeuronform: w₁ · x₁ + w₂ · x₂ > s",
+      "solution": {
+        "items": [
+          "x₂ > 0,5x₁ + 0,5",
+          "2x₂ > x₁ + 1",
+          "−x₁ + 2x₂ > 1",
+          "w₁ = −1, w₂ = 2, s = 1"
+        ],
+        "progressive": true
+      },
+      "notes": "Sicherungsblatt Abschnitt 4 und Aufgabe 5.1, Schritte 4.3–4.4. Multiplikation mit der positiven Zahl 2 erhält die Richtung des Ungleichheitszeichens. Die Zahlen vor den Eingängen sind die Gewichte, die Zahl rechts ist die Schwelle. Auch w₁ = −0,5, w₂ = 1, s = 0,5 ist gleichwertig."
+    },
+    {
+      "kind": "question",
+      "type": "neuron-check",
+      "title": "Die Neuronentscheidung prüfen",
+      "question": "Berechne die gewichtete Summe a und bestimme jeweils die Ausgabe.",
+      "graph": {
+        "m": 0.5,
+        "b": 0.5,
+        "points": "training",
+        "shade": "always",
+        "strict": true
+      },
+      "lead": "a = −x₁ + 2x₂, s = 1\nAusgabe 1 bei a > 1, sonst Ausgabe 0.",
+      "solution": {
+        "items": [
+          "Die Neuronform liefert dieselben Klassen wie die Ungleichung im Diagramm."
+        ]
+      },
+      "notes": "Aufgabe 5.1, Schritt 4.5 und Sicherungsblatt Abschnitt 4: U1 a=8, U2 a=2, G1 a=−2, G2 a=−2. U1/U2 erhalten 1, G1/G2 erhalten 0. Gewichte und Schwelle beschreiben dieselbe Feuerseite wie y > 0,5x + 0,5."
+    },
+    {
+      "kind": "question",
+      "type": "scale",
+      "title": "Gleichwertige Parameter",
+      "question": "Untersuche die Wirkung des Faktors 2 auf die Trenngerade. Begründe dein Ergebnis.",
+      "graph": {
+        "m": 0.5,
+        "b": 0.5,
+        "points": "training",
+        "shade": "always",
+        "strict": true,
+        "overlay": {
+          "m": 0.5,
+          "b": 0.5
+        }
+      },
+      "lead": "Vorher: −x₁ + 2x₂ = 1\nFaktor 2: −2x₁ + 4x₂ = 2",
+      "solution": {
+        "items": [
+          "4x₂ = 2x₁ + 2",
+          "x₂ = 0,5x₁ + 0,5",
+          "m = 0,5 und b = 0,5 bleiben gleich.",
+          "Die Trenngeraden sind deckungsgleich."
+        ]
+      },
+      "notes": "Sicherungsblatt Abschnitt 4: Die Multiplikation beider Gewichte und der Schwelle mit dem gemeinsamen positiven Faktor 2 verändert die Trenngerade nicht. −2x₁ + 4x₂ = 2 ergibt dieselbe Geradengleichung x₂ = 0,5x₁ + 0,5. Die zusätzliche Linie liegt nach dem Lösungsklick genau auf der ursprünglichen. Auch die Feuerseite bleibt gleich. Nur die Gewichte zu verdoppeln und s gleich zu lassen wäre eine andere Aufgabe."
+    }
+  ]
+}

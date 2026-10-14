@@ -1,0 +1,134 @@
+{
+  "id": "inf10-aufgabe-5-sql-wiederholung-mit-aggregatfunktionen",
+  "outputHtml": "inf10/1-Datenbanken/5-SQL-Wiederholung-mit-Aggregatfunktionen/wiederholungs-praesentation.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/1-Datenbanken/sicherungsblatt-aufgabe-5-loesungen.tex",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "SELECT, FROM und WHERE",
+      "question": "Beschreibe Ergebnisspalten, Tabelle und Bedingung dieser Abfrage.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "SELECT username, birthday",
+          "FROM users",
+          "WHERE city != 'Berlin';"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "SELECT: username und birthday erscheinen im Ergebnis.",
+          "FROM: Die Daten stammen aus users.",
+          "WHERE: city muss ungleich 'Berlin' sein."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Zwei Bedingungen mit AND",
+      "lead": "Gib alle weiblichen Mitglieder aus, die in Leipzig wohnen. Nutze die Spalten gender und city.",
+      "question": "Schreibe die SQL-Abfrage.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT *",
+          "FROM users",
+          "WHERE gender = 'female'",
+          "  AND city = 'Leipzig';"
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Namen mit B finden",
+      "lead": "Tabelle users: Zeige name, wenn der Name mit B beginnt. % steht für beliebig viele weitere Zeichen.",
+      "question": "Schreibe die Abfrage mit LIKE.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT name",
+          "FROM users",
+          "WHERE name LIKE 'B%';"
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Bedingungsgruppen mit OR",
+      "lead": "Tabelle users: Zeige name für Männer über 165 cm oder Frauen über 160 cm. Werte für gender: 'male', 'female'.",
+      "question": "Schreibe die SQL-Abfrage mit geklammerten Bedingungsgruppen.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT name",
+          "FROM users",
+          "WHERE (gender = 'male' AND centimeters > 165)",
+          "   OR (gender = 'female' AND centimeters > 160);"
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Aggregatfunktionen und AS",
+      "question": "Ergänze die Bedeutung der SQL-Ausdrücke.",
+      "context": {
+        "kind": "fill-table",
+        "headers": ["SQL-Ausdruck", "Bedeutung"],
+        "rows": [
+          ["COUNT(*)", { "answer": "Anzahl der Datensätze" }],
+          ["MIN(attribut)", { "answer": "kleinster Wert" }],
+          ["MAX(attribut)", { "answer": "größter Wert" }],
+          ["AVG(attribut)", { "answer": "Mittelwert" }],
+          ["SUM(attribut)", { "answer": "Summe" }],
+          ["AS", { "answer": "Ergebnisspalte benennen" }]
+        ]
+      },
+      "solution": { "kind": "table-fill" }
+    },
+    {
+      "kind": "question",
+      "title": "Nutzer aus München zählen",
+      "lead": "Tabelle users: Zähle die Datensätze mit city = 'München'. Die Ergebnisspalte soll anzahl heißen.",
+      "question": "Schreibe die SQL-Abfrage mit COUNT(*) und AS.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT COUNT(*) AS anzahl",
+          "FROM users",
+          "WHERE city = 'München';"
+        ],
+        "note": "Ergebnis im Sicherungsblatt: anzahl = 24"
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Kleinste Körpergröße",
+      "lead": "Tabelle users: Gesucht ist der kleinste Wert von centimeters. Die Ergebnisspalte soll kleinste_groesse heißen.",
+      "question": "Schreibe die SQL-Abfrage mit MIN und AS.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT MIN(centimeters) AS kleinste_groesse",
+          "FROM users;"
+        ],
+        "note": "Ergebnis im Sicherungsblatt: kleinste_groesse = 152"
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Neueste Registrierung",
+      "lead": "Tabelle users, Zeitspalte created_at: Zeige alle Spalten des zuletzt registrierten Datensatzes.",
+      "question": "Schreibe die Abfrage mit ORDER BY und LIMIT.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT *",
+          "FROM users",
+          "ORDER BY created_at DESC",
+          "LIMIT 1;"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "id": "inf11-aufgabe-4-baumtiefe",
+  "title": "Baumtiefe und Genauigkeit – Wiederholung Inf11 KI",
+  "outputHtml": "inf11/1-Kuenstliche-Intelligenz/4-Baumtiefe-Genauigkeit/wiederholungs-praesentation.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe4.html; ../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/sicherungsblatt-aufgabe-4-loesungen.tex",
+  "generator": "presentations/scripts/build-inf11-baumtiefe.mjs",
+  "sourceImages": [
+    "assets/baum-tiefe-1.png",
+    "assets/knoten-blau.png",
+    "assets/knoten-orange.png",
+    "assets/baum-tiefe-2.png",
+    "assets/knoten-blau-punkte.png",
+    "assets/baum-tiefe-3.png"
+  ],
+  "resultHeaders": [
+    "Maximale Baumtiefe",
+    "Anzahl falsch klassifizierter Trainingsdaten",
+    "Genauigkeit des Entscheidungsbaums nach Testphase"
+  ],
+  "training": [
+    {
+      "id": "F1",
+      "pattern": "Ohne",
+      "belly": "Weiß",
+      "scales": "Orange",
+      "fins": "Gelb",
+      "label": "feindselig"
+    },
+    {
+      "id": "F2",
+      "pattern": "Ohne",
+      "belly": "Weiß",
+      "scales": "Orange",
+      "fins": "Rot",
+      "label": "feindselig"
+    },
+    {
+      "id": "F3",
+      "pattern": "Ohne",
+      "belly": "Schwarz",
+      "scales": "Blau",
+      "fins": "Gelb",
+      "label": "friedlich"
+    },
+    {
+      "id": "F4",
+      "pattern": "Ohne",
+      "belly": "Weiß",
+      "scales": "Blau",
+      "fins": "Gelb",
+      "label": "friedlich"
+    },
+    {
+      "id": "F5",
+      "pattern": "Punkte",
+      "belly": "Schwarz",
+      "scales": "Blau",
+      "fins": "Rot",
+      "label": "feindselig"
+    },
+    {
+      "id": "F6",
+      "pattern": "Punkte",
+      "belly": "Schwarz",
+      "scales": "Blau",
+      "fins": "Gelb",
+      "label": "feindselig"
+    },
+    {
+      "id": "F7",
+      "pattern": "Punkte",
+      "belly": "Weiß",
+      "scales": "Orange",
+      "fins": "Gelb",
+      "label": "feindselig"
+    },
+    {
+      "id": "F8",
+      "pattern": "Punkte",
+      "belly": "Weiß",
+      "scales": "Blau",
+      "fins": "Rot",
+      "label": "friedlich"
+    },
+    {
+      "id": "F9",
+      "pattern": "Punkte",
+      "belly": "Schwarz",
+      "scales": "Orange",
+      "fins": "Rot",
+      "label": "friedlich"
+    }
+  ],
+  "test": [
+    {
+      "id": "T1",
+      "pattern": "Ohne",
+      "belly": "Schwarz",
+      "scales": "Blau",
+      "fins": "Rot",
+      "label": "friedlich"
+    },
+    {
+      "id": "T2",
+      "pattern": "Punkte",
+      "belly": "Weiß",
+      "scales": "Orange",
+      "fins": "Rot",
+      "label": "feindselig"
+    },
+    {
+      "id": "T3",
+      "pattern": "Ohne",
+      "belly": "Schwarz",
+      "scales": "Orange",
+      "fins": "Gelb",
+      "label": "friedlich"
+    },
+    {
+      "id": "T4",
+      "pattern": "Punkte",
+      "belly": "Schwarz",
+      "scales": "Orange",
+      "fins": "Gelb",
+      "label": "feindselig"
+    },
+    {
+      "id": "T5",
+      "pattern": "Ohne",
+      "belly": "Weiß",
+      "scales": "Blau",
+      "fins": "Rot",
+      "label": "friedlich"
+    }
+  ],
+  "slides": [
+    {
+      "kind": "training",
+      "title": "Tiefe 1: blaue Trainingsfische",
+      "depth": 1,
+      "focus": "Blau",
+      "question": "Bestimme die falsch klassifizierten Fische im blauen Blatt.",
+      "errorsKnown": 0,
+      "testKnown": 0,
+      "solution": [
+        "F5 und F6: Label „feindselig“, Vorhersage „friedlich“. 2 Fehler."
+      ],
+      "notes": "Die Prozentzahl im Blatt beschreibt den Anteil des Mehrheitslabels unter den Trainingsfischen. 60 % bedeutet 3 von 5. Sie ist keine Testgenauigkeit. Die F-Nummern bezeichnen die Zeilen der Trainingsdatei."
+    },
+    {
+      "kind": "training",
+      "title": "Tiefe 1: orange Trainingsfische",
+      "depth": 1,
+      "focus": "Orange",
+      "question": "Bestimme die Fehler im orangen Blatt und die Gesamtzahl bei Tiefe 1.",
+      "errorsKnown": 0,
+      "errorReveal": 1,
+      "testKnown": 0,
+      "solution": [
+        "F9: Label „friedlich“, Vorhersage „feindselig“. Insgesamt: 2 + 1 = 3 Fehler."
+      ],
+      "notes": "Rückbezug zum blauen Blatt: 2 Fehler. Jetzt erscheint der erste Tabellenwert. Die orange Gruppe enthält F1, F2, F7 und F9."
+    },
+    {
+      "kind": "training",
+      "title": "Tiefe 2: Trainingsfehler",
+      "depth": 2,
+      "question": "Bestimme die Trainingsfehler. Vergleiche in jedem Blatt Vorhersage und Label.",
+      "errorsKnown": 1,
+      "errorReveal": 2,
+      "testKnown": 0,
+      "solution": [
+        "Nur F8 im Blatt B ist falsch klassifiziert. Insgesamt: 1 Trainingsfehler."
+      ],
+      "notes": "A: Blau, Ohne. B: Blau, Punkte. C: Orange, Schwarz. D: Orange, Weiß. Nur B ist gemischt: 2 feindselig, 1 friedlich. 67 % ist gerundet."
+    },
+    {
+      "kind": "training",
+      "title": "Tiefe 3: Trainingsfehler",
+      "depth": 3,
+      "question": "Bestimme die Trainingsfehler nach der zusätzlichen Aufteilung von Blatt B.",
+      "errorsKnown": 2,
+      "errorReveal": 3,
+      "testKnown": 0,
+      "solution": [
+        "Alle Blätter sind rein. Insgesamt: 0 Trainingsfehler."
+      ],
+      "notes": "Die maximale Tiefe ist 3. Die reinen Zweige enden bereits auf Tiefe 2. 100 % in allen Trainingsblättern erlaubt noch keine Aussage über die Genauigkeit bei unbekannten Fischen."
+    },
+    {
+      "kind": "test",
+      "title": "Tiefe 1: Testphase",
+      "depth": 1,
+      "question": "Berechne anhand der Vorhersagen die Testgenauigkeit des Baums der Tiefe 1.",
+      "errorsKnown": 3,
+      "testKnown": 0,
+      "testReveal": 1,
+      "solution": [
+        "T3 ist friedlich. Der Baum sagt wegen der orangen Schuppen „feindselig“ voraus.",
+        "4 von 5 richtig: Genauigkeit = 4 ÷ 5 · 100 % = 80 %."
+      ],
+      "notes": "Die Testfische dienen ausschließlich der Prüfung. Der Baum bleibt unverändert. Bei Tiefe 1 ist T3 falsch, bei Tiefe 2 und 3 T4. Gleiche Genauigkeit bedeutet hier nicht identische Vorhersagen."
+    },
+    {
+      "kind": "test",
+      "title": "Tiefe 2: Testphase",
+      "depth": 2,
+      "question": "Berechne anhand der Vorhersagen die Testgenauigkeit des Baums der Tiefe 2.",
+      "errorsKnown": 3,
+      "testKnown": 1,
+      "testReveal": 2,
+      "solution": [
+        "T4 ist feindselig. Der Baum sagt wegen Orange und schwarzem Bauch „friedlich“ voraus.",
+        "4 von 5 richtig: Genauigkeit = 4 ÷ 5 · 100 % = 80 %."
+      ],
+      "notes": "Die Testfische dienen ausschließlich der Prüfung. Der Baum bleibt unverändert. Bei Tiefe 1 ist T3 falsch, bei Tiefe 2 und 3 T4. Gleiche Genauigkeit bedeutet hier nicht identische Vorhersagen."
+    },
+    {
+      "kind": "test",
+      "title": "Tiefe 3: Testphase",
+      "depth": 3,
+      "question": "Berechne anhand der Vorhersagen die Testgenauigkeit des Baums der Tiefe 3.",
+      "errorsKnown": 3,
+      "testKnown": 2,
+      "testReveal": 3,
+      "solution": [
+        "T4 ist feindselig. Der Baum sagt wegen Orange und schwarzem Bauch „friedlich“ voraus.",
+        "4 von 5 richtig: Genauigkeit = 4 ÷ 5 · 100 % = 80 %."
+      ],
+      "notes": "Die Testfische dienen ausschließlich der Prüfung. Der Baum bleibt unverändert. Bei Tiefe 1 ist T3 falsch, bei Tiefe 2 und 3 T4. Gleiche Genauigkeit bedeutet hier nicht identische Vorhersagen."
+    },
+    {
+      "kind": "reflection",
+      "title": "Trainingsfehler im Vergleich",
+      "question": "Beschreibe die Veränderung der Trainingsfehler von Tiefe 1 bis 3.",
+      "statement": "Mit zunehmender Tiefe sinkt die Zahl der Trainingsfehler von 3 auf 0.",
+      "errorsKnown": 3,
+      "testKnown": 3,
+      "solution": [
+        "Die Trainingsfehler sinken von 3 über 1 auf 0.",
+        "Die Aussage stimmt. Die tieferen Bäume passen besser zu den Trainingsdaten."
+      ],
+      "notes": "Erste Aussage des MC-Blocks direkt unter der Tabelle in Aufgabe 4.2, als Operatorenauftrag. Keine Bewertung der unbekannten Daten aus dieser Spalte ableiten."
+    },
+    {
+      "kind": "reflection",
+      "title": "Testgenauigkeit im Vergleich",
+      "question": "Vergleiche die drei Testgenauigkeiten und überprüfe die Aussage.",
+      "statement": "Alle drei Bäume klassifizieren 4 von 5 Testfischen richtig.",
+      "errorsKnown": 3,
+      "testKnown": 3,
+      "solution": [
+        "Alle drei erreichen 80 %: jeweils vier richtige und eine falsche Vorhersage.",
+        "Die Aussage stimmt. Die zusätzliche Tiefe bringt hier keinen Zugewinn."
+      ],
+      "notes": "Zweite Aussage des MC-Blocks. Testgenauigkeit unverändert trotz sinkender Trainingsfehler."
+    },
+    {
+      "kind": "reflection",
+      "title": "Zusätzliche Tiefe und Testgenauigkeit",
+      "question": "Beurteile die Aussage anhand der Tabelle. Begründe dein Urteil.",
+      "statement": "Der Baum der Tiefe 3 erreicht bei den Testfischen eine höhere Genauigkeit als Tiefe 1.",
+      "errorsKnown": 3,
+      "testKnown": 3,
+      "solution": [
+        "Die Aussage ist falsch: Tiefe 1 und Tiefe 3 erreichen beide 80 %.",
+        "Der Rückgang von 3 auf 0 Trainingsfehler verbessert dieses Testergebnis nicht."
+      ],
+      "notes": "Dritte Aussage des MC-Blocks. Urteil mit beiden Ergebnisspalten begründen. Trainingsverbesserung allein genügt nicht, um ein Modell für neue Daten besser zu nennen."
+    },
+    {
+      "kind": "reflection",
+      "title": "Trainingserfolg und neue Fische",
+      "question": "Beurteile die Schlussfolgerung. Erkläre die Bedeutung der Testphase.",
+      "statement": "Weil Tiefe 3 alle Trainingsfische richtig einordnet, wird er auch neue Fische sicher besser einordnen.",
+      "errorsKnown": 3,
+      "testKnown": 3,
+      "solution": [
+        "Die Schlussfolgerung ist falsch. Fehlerfreies Training garantiert keine besseren Vorhersagen bei neuen Daten.",
+        "Die Testphase prüft unbekannte Fische. Hier bleibt die Genauigkeit bei 80 %."
+      ],
+      "notes": "Vierte Aussage des MC-Blocks. Die Daten zeigen keinen Testzugewinn. Sie beweisen auch nicht, dass Tiefe 3 bei neuen Daten schlechter ist. Nicht als bewiesene Überanpassung bezeichnen."
+    },
+    {
+      "kind": "reflection",
+      "title": "Eine vorläufige Modellwahl",
+      "question": "Begründe eine vorläufige Wahl der Baumtiefe. Erläutere, wie du sie verlässlicher prüfst.",
+      "errorsKnown": 3,
+      "testKnown": 3,
+      "solution": [
+        "Tiefe 1 ist vorläufig begründbar: gleiche Testgenauigkeit bei geringerem Aufwand.",
+        "Vergleiche mit mehr bisher unbenutzten Fischen. Prüfe den gewählten Baum abschließend mit weiteren, bei der Auswahl unbenutzten Fischen."
+      ],
+      "notes": "Fünf Testfische sind eine kleine Grundlage. Bei gleichem Testergebnis kann Einfachheit für Tiefe 1 sprechen. Daraus folgt keine sichere Aussage über alle künftigen Fische. Die Daten zum Tiefenvergleich dienen faktisch der Modellwahl, weitere unabhängige Daten sichern die abschließende Prüfung."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "inf10-aufgabe-5-sql-wiederholung",
+  "outputHtml": "inf10/1-Datenbanken/5-SQL-Wiederholung/wiederholungs-praesentation.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/1-Datenbanken/aufgabe5.html, sql-lab.js und sicherungsblatt-aufgabe-5-loesungen.tex (einfache SQL-Abfragen)",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "SELECT, FROM und WHERE",
+      "question": "Beschreibe, welche Daten diese InstaHub-Abfrage ausgibt.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "SELECT username, birthday",
+          "FROM users",
+          "WHERE city != 'Berlin';"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Benutzernamen und Geburtsdaten von Mitgliedern, die nicht in Berlin wohnen.",
+          "Die Daten stammen aus der Tabelle users."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Mitglieder aus Deutschland",
+      "lead": "InstaHub-Tabelle users: Zeige alle Daten der Mitglieder aus Deutschland. Das Land steht in country.",
+      "question": "Schreibe die SQL-Abfrage.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT *",
+          "FROM users",
+          "WHERE country = 'Deutschland';"
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Lücken in einer SQL-Anweisung",
+      "lead": "InstaHub-Tabelle users: Zeige alle Daten weiblicher Mitglieder.",
+      "question": "Ergänze die drei Lücken.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "_____ *",
+          "_____ users",
+          "_____ gender = 'female';"
+        ]
+      },
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT *",
+          "FROM users",
+          "WHERE gender = 'female';"
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Körpergröße filtern",
+      "lead": "InstaHub-Tabelle users: Zeige die Benutzernamen aller Mitglieder unter 1,80 m. Spalten: username, centimeters.",
+      "question": "Schreibe die SQL-Abfrage.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT username",
+          "FROM users",
+          "WHERE centimeters < 180;"
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Namen mit B finden",
+      "lead": "InstaHub-Tabelle users: Zeige die Namen aus name, die mit B beginnen. % steht für beliebig viele weitere Zeichen.",
+      "question": "Schreibe die Abfrage mit LIKE.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT name",
+          "FROM users",
+          "WHERE name LIKE 'B%';"
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Neueste Registrierung",
+      "question": "Beschreibe diese InstaHub-Abfrage. created_at enthält den Registrierungszeitpunkt.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "SELECT *",
+          "FROM users",
+          "ORDER BY created_at DESC",
+          "LIMIT 1;"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Alle Daten des zuletzt registrierten Mitglieds aus users.",
+          "DESC: neueste Registrierung zuerst. LIMIT 1: nur die erste Zeile."
+        ]
+      }
+    }
+  ]
+}

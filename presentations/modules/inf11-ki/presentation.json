@@ -3,19 +3,263 @@
   "outputHtml": "inf11/inf11-ki.html",
   "teacherCodeSource": "../../../../unterricht/lehrercodes-dekodierung.pdf",
   "resources": {
-    "aufgabe1": { "url": "https://bycs.link/Inf-11", "displayUrl": "bycs.link/Inf-11", "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe1.html", "qr": "../../../inf11/Inf-11.svg", "teacherCode": "M4RX-DK2P", "codeLabel": "Lehrercode für Sicherungsblatt KI 1" },
-    "aufgabe2": { "url": "https://bycs.link/Inf-11", "displayUrl": "bycs.link/Inf-11", "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe2.html", "qr": "../../../inf11/Inf-11.svg", "teacherCode": "M6BW-DJPR", "codeLabel": "Lehrercode für Sicherungsblatt KI 2" },
-    "aufgabe3a": { "url": "https://bycs.link/Inf-11", "displayUrl": "bycs.link/Inf-11", "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3.html", "qr": "../../../inf11/Inf-11.svg", "teacherCode": "M2HV-DNMF", "codeLabel": "Lehrercode für Sicherungsblatt KI 3a" },
-    "aufgabe3a-quiz": { "url": "https://www.florian-franke.org/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3a-quiz.html", "displayUrl": "www.florian-franke.org/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3a-quiz.html", "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3a-quiz.html", "qr": "../../../inf11/inf11-aufgabe3a-quiz.svg" },
-    "aufgabe3b": { "url": "https://bycs.link/Inf-11", "displayUrl": "bycs.link/Inf-11", "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3.html", "qr": "../../../inf11/Inf-11.svg" },
-    "aufgabe3c": { "url": "https://bycs.link/Inf-11", "displayUrl": "bycs.link/Inf-11", "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3c.html", "qr": "../../../inf11/Inf-11.svg", "teacherCode": "M8KT-DWMR", "codeLabel": "Lehrercode für Sicherungsblatt KI 3c" }
+    "aufgabe0": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe0.html",
+      "qr": "qr/Inf-11.svg"
+    },
+    "aufgabe1": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe1.html",
+      "qr": "qr/Inf-11.svg",
+      "teacherCode": "M4RX-DK2P",
+      "codeLabel": "Lehrercode für Sicherungsblatt KI 1"
+    },
+    "aufgabe2": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe2.html",
+      "qr": "qr/Inf-11.svg",
+      "teacherCode": "M6BW-DJPR",
+      "codeLabel": "Lehrercode für Sicherungsblatt KI 2"
+    },
+    "aufgabe3a": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3.html",
+      "qr": "qr/Inf-11.svg",
+      "teacherCode": "M2HV-DNMF",
+      "codeLabel": "Lehrercode für Sicherungsblatt KI 3a"
+    },
+    "aufgabe3a-quiz": {
+      "url": "https://www.florian-franke.org/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3a-quiz.html",
+      "displayUrl": "www.florian-franke.org/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3a-quiz.html",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3a-quiz.html",
+      "qr": "qr/aufgabe3a-quiz.svg"
+    },
+    "aufgabe3b": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3b.html",
+      "qr": "qr/Inf-11.svg",
+      "teacherCode": "M8KT-DWMR",
+      "codeLabel": "Lehrercode für Sicherungsblatt KI 3b"
+    },
+    "aufgabe3c": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe3.html",
+      "qr": "qr/Inf-11.svg"
+    },
+    "aufgabe4": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe4.html",
+      "qr": "qr/Inf-11.svg",
+      "teacherCode": "M8TR-DP7H",
+      "codeLabel": "Lehrercode für Sicherungsblatt KI 4"
+    },
+    "aufgabe6": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe6.html",
+      "qr": "qr/Inf-11.svg",
+      "teacherCode": "M6QS-D4B7",
+      "codeLabel": "Lehrercode für Sicherungsblatt KI 6.1"
+    },
+    "aufgabe7": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe7.html",
+      "qr": "qr/Inf-11.svg",
+      "teacherCode": "M7KP-D9G4",
+      "codeLabel": "Lehrercode für Sicherungsblatt KI 7"
+    },
+    "aufgabe8": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe8.html",
+      "qr": "qr/Inf-11.svg"
+    },
+    "aufgabe5-1": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "qr": "qr/Inf-11.svg",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe5-1-grafisch.html",
+      "teacherCode": "M5NP-DQX6",
+      "codeLabel": "Lehrercode für Sicherungsblatt KI 5.1"
+    },
+    "aufgabe5-2": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "qr": "qr/Inf-11.svg",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe5-2.html",
+      "teacherCode": "M7HR-DBX4",
+      "codeLabel": "Lehrercode für Sicherungsblatt KI 5.2"
+    },
+    "aufgabe6-0": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "qr": "qr/Inf-11.svg",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe6-0.html"
+    },
+    "aufgabe5-quiz": {
+      "url": "https://www.florian-franke.org/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe5-quiz.html",
+      "displayUrl": "www.florian-franke.org/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe5-quiz.html",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe5-quiz.html",
+      "qr": "../../../inf11/inf11-aufgabe5-quiz.svg"
+    },
+    "codierung": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "qr": "qr/Inf-11.svg",
+      "websitePath": "faecher/informatik/klasse-11/index.html"
+    },
+    "codierung-aufgabe1": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "qr": "qr/Inf-11.svg",
+      "websitePath": "faecher/informatik/klasse-11/2-Codierung-und-Verschluesselung/aufgabe1.html"
+    }
   },
   "slides": [
-    { "kind": "module", "title": "Aufgabe 1: Entscheidungsbäume", "resources": ["aufgabe1"], "instruction": "Klicke auf Aufgabe 1." },
-    { "kind": "module", "title": "Aufgabe 2.2: Zwei Bäume im Vergleich", "resources": ["aufgabe2"], "instruction": "Klicke auf Aufgabe 2.2." },
-    { "kind": "module", "title": "Aufgabe 3a: Entscheidungsbaum mit Fischdaten", "resources": ["aufgabe3a"], "instruction": "Klicke auf Aufgabe 3a." },
-    { "kind": "module", "title": "Quiz zu Aufgabe 3a: Entscheidungsbaum mit Fischdaten", "resources": ["aufgabe3a-quiz"], "instruction": "Bearbeite das Quiz zu Aufgabe 3a." },
-    { "kind": "module", "title": "Aufgabe 3b (optional): Entropie als Splitkriterium", "resources": ["aufgabe3b"], "instruction": "Klicke auf Aufgabe 3b · optional." },
-    { "kind": "module", "title": "Aufgabe 3c: Klassifikation der Testdaten", "resources": ["aufgabe3c"], "instruction": "Klicke auf Aufgabe 3c." }
+    {
+      "kind": "module",
+      "title": "Aufgabe 0: Was ist KI?",
+      "resources": [
+        "aufgabe0"
+      ],
+      "instruction": "Klicke auf Aufgabe 0."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 1: Entscheidungsbäume",
+      "resources": [
+        "aufgabe1"
+      ],
+      "instruction": "Klicke auf Aufgabe 1."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 2.2: Zwei Bäume im Vergleich",
+      "resources": [
+        "aufgabe2"
+      ],
+      "instruction": "Klicke auf Aufgabe 2.2."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 3a: Entscheidungsbaum mit Fischdaten",
+      "resources": [
+        "aufgabe3a"
+      ],
+      "instruction": "Klicke auf Aufgabe 3a."
+    },
+    {
+      "kind": "module",
+      "title": "Quiz zu Aufgabe 3a: Entscheidungsbaum mit Fischdaten",
+      "resources": [
+        "aufgabe3a-quiz"
+      ],
+      "instruction": "Bearbeite das Quiz zu Aufgabe 3a."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 3b: Klassifikation der Testdaten",
+      "resources": [
+        "aufgabe3b"
+      ],
+      "instruction": "Klicke auf Aufgabe 3b."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 3c (optional): Entropie",
+      "resources": [
+        "aufgabe3c"
+      ],
+      "instruction": "Klicke auf Aufgabe 3c · optional."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 4: Entscheidungsbäume untersuchen",
+      "resources": [
+        "aufgabe4"
+      ],
+      "instruction": "Klicke auf Aufgabe 4."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 5.1: Das Perzeptron – grafisch",
+      "resources": [
+        "aufgabe5-1"
+      ],
+      "instruction": "Klicke auf Aufgabe 5.1."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 5.2: Das Perzeptron genauer betrachtet",
+      "resources": [
+        "aufgabe5-2"
+      ],
+      "instruction": "Klicke auf Aufgabe 5.2."
+    },
+    {
+      "kind": "module",
+      "title": "Quiz zum Perzeptron",
+      "resources": [
+        "aufgabe5-quiz"
+      ],
+      "instruction": "Bearbeite das Quiz zum Perzeptron."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 6.0: Programmierung wiederholen",
+      "resources": [
+        "aufgabe6-0"
+      ],
+      "instruction": "Klicke auf Aufgabe 6.0."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 6.1: Perzeptron implementieren",
+      "resources": [
+        "aufgabe6"
+      ],
+      "instruction": "Klicke auf Aufgabe 6.1."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 7: k-nächste Nachbarn – Idee und Abstand",
+      "resources": [
+        "aufgabe7"
+      ],
+      "instruction": "Klicke auf Aufgabe 7."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 8: k-nächste Nachbarn – k wählen und testen",
+      "resources": [
+        "aufgabe8"
+      ],
+      "instruction": "Klicke auf Aufgabe 8."
+    },
+    {
+      "kind": "module",
+      "title": "Thema Codierung und Verschlüsselung",
+      "resources": [
+        "codierung"
+      ],
+      "instruction": "Öffne das Thema Codierung."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 1: Binärzahlen und Zeichencodierung",
+      "resources": [
+        "codierung-aufgabe1"
+      ],
+      "instruction": "Klicke auf Aufgabe 1."
+    }
   ]
 }

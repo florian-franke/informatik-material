@@ -1,0 +1,11 @@
+import {chromium} from 'file:///C:/Users/ffran/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+import assert from 'node:assert/strict';
+const b=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const c=await b.newContext({viewport:{width:1400,height:850}});const main=await c.newPage();
+await main.goto('file:///C:/Users/ffran/Documents/git/informatik-material/inf11/1-Kuenstliche-Intelligenz/4-Baumtiefe-Genauigkeit/wiederholungs-praesentation.html');
+const popup=c.waitForEvent('page');await main.click('#open-presenter');const p=await popup;
+await p.waitForFunction(()=>document.querySelector('#presenter-status').value.includes('Folie 1 / 12'));
+assert.equal(await p.locator('#presenter-current-stage .prompt').evaluate(e=>getComputedStyle(e).color),'rgb(16, 47, 83)');
+assert.equal(await p.locator('#presenter-next-stage .solution.revealed').count(),1);
+await p.screenshot({path:'tmp/inf11-baumtiefe-check/presenter-final.png'});
+await b.close();console.log('Presenter text contrast and next-click preview passed');

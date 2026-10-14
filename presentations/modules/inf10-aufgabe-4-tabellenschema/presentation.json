@@ -1,0 +1,85 @@
+{
+  "id": "inf10-aufgabe-4-tabellenschema",
+  "outputHtml": "inf10/1-Datenbanken/4-Tabellenschema/wiederholungs-praesentation.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/1-Datenbanken/sicherungsblatt-aufgabe-4-loesungen.tex",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "Datentypen zuordnen",
+      "lead": "Zur Auswahl: int (ganze Zahl), varchar(255) (Text), date (Datum).",
+      "question": "Ergänze die Datentypen für die Spalten von users.",
+      "context": {
+        "kind": "fill-table",
+        "headers": ["Attribut", "Datentyp"],
+        "rows": [
+          ["id", { "answer": "int" }],
+          ["username", { "answer": "varchar(255)" }],
+          ["created_at", { "answer": "date" }],
+          ["updated_at", { "answer": "date" }]
+        ]
+      },
+      "solution": { "kind": "table-fill" }
+    },
+    {
+      "kind": "question",
+      "title": "Klassenkarte users umwandeln",
+      "lead": "users: id, username, created_at, updated_at. id: ganze Zahl; username: Text bis 255 Zeichen; created_at/updated_at: Datum.",
+      "question": "Schreibe das vollständige Tabellenschema.",
+      "solution": {
+        "kind": "schema",
+        "name": "users",
+        "columns": [
+          { "name": "id", "type": "int" },
+          { "name": "username", "type": "varchar(255)" },
+          { "name": "created_at", "type": "date" },
+          { "name": "updated_at", "type": "date" }
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Tabellenschema photos",
+      "lead": "photos: id, user_id, description, url, created_at, updated_at. IDs: int; description/url: varchar(255); created_at/updated_at: date.",
+      "question": "Schreibe das Tabellenschema und benenne den Fremdschlüssel.",
+      "solution": {
+        "kind": "schema",
+        "name": "photos",
+        "columns": [
+          { "name": "id", "type": "int" },
+          { "name": "user_id", "type": "int" },
+          { "name": "description", "type": "varchar(255)" },
+          { "name": "url", "type": "varchar(255)" },
+          { "name": "created_at", "type": "date" },
+          { "name": "updated_at", "type": "date" }
+        ],
+        "note": "Fremdschlüssel: photos.user_id → users.id"
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Vom Schema zum Klassendiagramm",
+      "lead": "Im Tabellenschema verweist photos.user_id auf users.id.",
+      "question": "Beschreibe, was aus Datentypen und Fremdschlüssel wird.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Die Datentypen entfallen in den Klassenkarten.",
+          "photos.user_id entfällt als Klassenattribut; die Beziehung wird mit 1 und n gezeigt."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "1:n-Beziehung skizzieren",
+      "lead": "Ein Benutzer kann mehrere Fotos hochladen; jedes Foto gehört genau einem Benutzer. photos.user_id verweist auf users.id.",
+      "question": "Skizziere das Klassendiagramm mit den Kardinalitäten.",
+      "solution": {
+        "kind": "class-diagram",
+        "left": "users",
+        "right": "photos",
+        "leftMultiplicity": "1",
+        "rightMultiplicity": "n"
+      }
+    }
+  ]
+}

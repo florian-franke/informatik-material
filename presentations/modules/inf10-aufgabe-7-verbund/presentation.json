@@ -1,0 +1,449 @@
+{
+  "id": "inf10-aufgabe-7-verbund",
+  "outputHtml": "inf10/1-Datenbanken/7-Verbund/wiederholungs-praesentation.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/1-Datenbanken/aufgabe7.html, song-verbund-daten.mjs, sql-lab.js und sicherungsblatt-aufgabe-7-loesungen.tex",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "Die Zuordnungstabelle",
+      "lead": "Tabellenausschnitt: Song zeigt hier nur id und titel.",
+      "question": "Beschreibe die Aufgabe der Tabelle Song_in_Playlist.",
+      "context": {
+        "kind": "tables",
+        "tables": [
+          {
+            "name": "Song",
+            "headers": [
+              "id",
+              "titel"
+            ],
+            "rows": [
+              [
+                "1",
+                "Gaslighter"
+              ],
+              [
+                "2",
+                "Wavin‘ Flag"
+              ],
+              [
+                "3",
+                "Try"
+              ],
+              [
+                "4",
+                "’54, ’74, ’90, 2006"
+              ]
+            ]
+          },
+          {
+            "name": "Song_in_Playlist",
+            "headers": [
+              "song_id",
+              "playlist_id"
+            ],
+            "rows": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "2",
+                "2"
+              ],
+              [
+                "3",
+                "1"
+              ],
+              [
+                "4",
+                "2"
+              ]
+            ]
+          },
+          {
+            "name": "Playlist",
+            "headers": [
+              "id",
+              "titel"
+            ],
+            "rows": [
+              [
+                "1",
+                "Good Oldies"
+              ],
+              [
+                "2",
+                "Fussballhits"
+              ]
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Jede Zeile ordnet einen Song einer Playlist zu.",
+          "song_id verweist auf Song.id, playlist_id auf Playlist.id."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Kreuzprodukt als Ausgangspunkt",
+      "lead": "Tabellenausschnitt: Song zeigt hier nur id und titel.",
+      "question": "Berechne die Anzahl der Datensätze im Kreuzprodukt dieser drei Tabellen.",
+      "context": {
+        "kind": "tables",
+        "tables": [
+          {
+            "name": "Song",
+            "headers": [
+              "id",
+              "titel"
+            ],
+            "rows": [
+              [
+                "1",
+                "Gaslighter"
+              ],
+              [
+                "2",
+                "Wavin‘ Flag"
+              ],
+              [
+                "3",
+                "Try"
+              ],
+              [
+                "4",
+                "’54, ’74, ’90, 2006"
+              ]
+            ]
+          },
+          {
+            "name": "Song_in_Playlist",
+            "headers": [
+              "song_id",
+              "playlist_id"
+            ],
+            "rows": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "2",
+                "2"
+              ],
+              [
+                "3",
+                "1"
+              ],
+              [
+                "4",
+                "2"
+              ]
+            ]
+          },
+          {
+            "name": "Playlist",
+            "headers": [
+              "id",
+              "titel"
+            ],
+            "rows": [
+              [
+                "1",
+                "Good Oldies"
+              ],
+              [
+                "2",
+                "Fussballhits"
+              ]
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "4 × 4 × 2 = 32 Datensätze.",
+          "Das Kreuzprodukt enthält auch unpassende Song-Playlist-Kombinationen."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Zusammengehörige Schlüssel",
+      "lead": "Tabellenausschnitt: Song zeigt hier nur id und titel.",
+      "question": "Ordne jedem Fremdschlüssel den passenden Primärschlüssel zu.",
+      "context": {
+        "kind": "tables",
+        "tables": [
+          {
+            "name": "Song",
+            "headers": [
+              "id",
+              "titel"
+            ],
+            "rows": [
+              [
+                "1",
+                "Gaslighter"
+              ],
+              [
+                "2",
+                "Wavin‘ Flag"
+              ],
+              [
+                "3",
+                "Try"
+              ],
+              [
+                "4",
+                "’54, ’74, ’90, 2006"
+              ]
+            ]
+          },
+          {
+            "name": "Song_in_Playlist",
+            "headers": [
+              "song_id",
+              "playlist_id"
+            ],
+            "rows": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "2",
+                "2"
+              ],
+              [
+                "3",
+                "1"
+              ],
+              [
+                "4",
+                "2"
+              ]
+            ]
+          },
+          {
+            "name": "Playlist",
+            "headers": [
+              "id",
+              "titel"
+            ],
+            "rows": [
+              [
+                "1",
+                "Good Oldies"
+              ],
+              [
+                "2",
+                "Fussballhits"
+              ]
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Song_in_Playlist.song_id gehört zu Song.id.",
+          "Song_in_Playlist.playlist_id gehört zu Playlist.id."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "SQL-Lücken zum Verbund",
+      "lead": "Die Abfrage soll genau die passenden Song-Playlist-Zuordnungen ausgeben.",
+      "question": "Ergänze die drei Lücken.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "SELECT *",
+          "FROM Song, Song_in_Playlist, Playlist",
+          "WHERE Song.id = Song_in_Playlist._______",
+          "  ___ Playlist.id = Song_in_Playlist.___________;"
+        ]
+      },
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT *",
+          "FROM Song, Song_in_Playlist, Playlist",
+          "WHERE Song.id = Song_in_Playlist.song_id",
+          "  AND Playlist.id = Song_in_Playlist.playlist_id;"
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Die erste Verbindung",
+      "lead": "Song_in_Playlist enthält vier Zuordnungen, Playlist zwei Datensätze.",
+      "question": "Begründe, warum diese Abfrage noch acht Datensätze liefert.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "SELECT *",
+          "FROM Song, Song_in_Playlist, Playlist",
+          "WHERE Song.id = Song_in_Playlist.song_id;"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Vier Song-Zuordnungen erfüllen die Bedingung.",
+          "Die Playlist-Bedingung fehlt: Jede Zuordnung erscheint zweimal. 4 × 2 = 8."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "AND oder OR?",
+      "question": "Beurteile: Liefert OR ebenfalls nur passende Zuordnungen? Begründe.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "SELECT *",
+          "FROM Song, Song_in_Playlist, Playlist",
+          "WHERE Song.id = Song_in_Playlist.song_id",
+          "  OR Playlist.id = Song_in_Playlist.playlist_id;"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Nein. Bei OR genügt eine passende Verbindung. Bei AND müssen beide stimmen.",
+          "Mit OR bleibt z. B. Gaslighter mit Fussballhits erhalten, wenn nur die Song-ID passt."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Ergebnis des Verbunds",
+      "lead": "Tabellenausschnitt: Song zeigt hier nur id und titel.",
+      "question": "Bestimme die vier passenden Song-Playlist-Paare.",
+      "context": {
+        "kind": "tables",
+        "tables": [
+          {
+            "name": "Song",
+            "headers": [
+              "id",
+              "titel"
+            ],
+            "rows": [
+              [
+                "1",
+                "Gaslighter"
+              ],
+              [
+                "2",
+                "Wavin‘ Flag"
+              ],
+              [
+                "3",
+                "Try"
+              ],
+              [
+                "4",
+                "’54, ’74, ’90, 2006"
+              ]
+            ]
+          },
+          {
+            "name": "Song_in_Playlist",
+            "headers": [
+              "song_id",
+              "playlist_id"
+            ],
+            "rows": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "2",
+                "2"
+              ],
+              [
+                "3",
+                "1"
+              ],
+              [
+                "4",
+                "2"
+              ]
+            ]
+          },
+          {
+            "name": "Playlist",
+            "headers": [
+              "id",
+              "titel"
+            ],
+            "rows": [
+              [
+                "1",
+                "Good Oldies"
+              ],
+              [
+                "2",
+                "Fussballhits"
+              ]
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "table",
+        "name": "Vier passende Zuordnungen",
+        "headers": [
+          "Song.titel",
+          "Playlist.titel"
+        ],
+        "rows": [
+          [
+            "Gaslighter",
+            "Good Oldies"
+          ],
+          [
+            "Wavin‘ Flag",
+            "Fussballhits"
+          ],
+          [
+            "Try",
+            "Good Oldies"
+          ],
+          [
+            "’54, ’74, ’90, 2006",
+            "Fussballhits"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "SQL selbst formulieren",
+      "lead": "Nutze Song, Song_in_Playlist und Playlist.",
+      "question": "Formuliere eine SQL-Abfrage, die nur Song- und Playlist-Titel für Good Oldies ausgibt.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT Song.titel, Playlist.titel",
+          "FROM Song, Song_in_Playlist, Playlist",
+          "WHERE Song.id = Song_in_Playlist.song_id",
+          "  AND Playlist.id = Song_in_Playlist.playlist_id",
+          "  AND Playlist.titel = 'Good Oldies';"
+        ],
+        "note": "Ergebnis: Gaslighter und Try, jeweils in Good Oldies."
+      }
+    }
+  ]
+}

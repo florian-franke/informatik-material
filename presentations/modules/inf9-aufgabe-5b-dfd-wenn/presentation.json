@@ -1,0 +1,117 @@
+{
+  "id": "inf9-aufgabe-5b-dfd-wenn",
+  "outputHtml": "inf9/1-Tabellenkalkulation/5b-DFD-mit-WENN/wiederholungs-praesentation.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe5b.html; ../unterricht/faecher/informatik/klasse-9/1-Tabellenkalkulation/sicherungsblatt-aufgabe-5b-loesungen.pdf; ../unterricht/faecher/informatik/klasse-9/1-Tabellenkalkulation/sicherungsblatt-aufgabe-5b-loesungen-version2.tex",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "Die Aussagefunktion",
+      "question": "Beschreibe die Funktion „kleiner“ und benenne die möglichen Ergebnisse.",
+      "context": {
+        "kind": "data-flow", "input": "Note", "threshold": "2",
+        "comparison": "kleiner", "output": "Ergebnis"
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "„kleiner“ prüft, ob die Note kleiner als 2 ist.",
+          "Sie ist eine Aussagefunktion.",
+          "Ihr Ergebnis ist ein Wahrheitswert: WAHR oder FALSCH."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Die drei Eingänge von WENN",
+      "question": "Benenne die Eingänge 1, 2 und 3. Erkläre, welchen Wert WENN ausgibt.",
+      "context": {
+        "kind": "data-flow", "input": "Note", "threshold": "2",
+        "comparison": "kleiner", "yes": "\"5€\"", "no": "\"0€\"",
+        "output": "Notengeld", "numberedInputs": true
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "1: Wahrheitswert aus „kleiner“.",
+          "2: Ja-Fall, hier „5€“.",
+          "3: Nein-Fall, hier „0€“.",
+          "Bei WAHR: Ja-Fall. Bei FALSCH: Nein-Fall."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Notengeld berechnen",
+      "lead": "Bei einer Note besser als 2 gibt es 5 €, sonst 0 €.",
+      "question": "Ergänze den Wahrheitswert und das Notengeld für jede Note.",
+      "context": {
+        "kind": "fill-table",
+        "headers": ["Note", "Note < 2", "Notengeld"],
+        "rows": [
+          ["1", { "answer": "WAHR" }, { "answer": "5 €" }],
+          ["2", { "answer": "FALSCH" }, { "answer": "0 €" }],
+          ["3", { "answer": "FALSCH" }, { "answer": "0 €" }]
+        ]
+      },
+      "solution": { "kind": "table-fill", "note": "Auch bei Note 2 ist die Bedingung FALSCH: 2 ist nicht kleiner als 2." }
+    },
+    {
+      "kind": "question",
+      "title": "DFD und Term zum Notengeld",
+      "lead": "Eingabe: Note. Bei einer Note besser als 2 gibt es 5 €, sonst 0 €.",
+      "question": "Skizziere das Datenflussdiagramm und gib den WENN-Term an.",
+      "solution": {
+        "kind": "data-flow", "input": "Note", "threshold": "2",
+        "comparison": "kleiner", "yes": "\"5€\"", "no": "\"0€\"",
+        "output": "Notengeld", "term": "=WENN(Note<2;\n  \"5€\";\n  \"0€\")"
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Fehler im Gewinnspiel",
+      "lead": "10 € Gewinn gibt es nur bei einer Losnummer größer als 70, sonst 0 €.",
+      "question": "Beschreibe den Fehler, seine Auswirkung bei Losnummer 70 und die Korrektur.",
+      "context": {
+        "kind": "data-flow", "input": "Losnummer", "threshold": "70",
+        "comparison": "größer gleich", "yes": "\"10€\"", "no": "\"0€\"",
+        "output": "Losgewinn"
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Fehler: „größer gleich“ prüft Losnummer >= 70.",
+          "Bei 70 gibt das Diagramm 10 € aus. Richtig wären 0 €.",
+          "Korrektur: Der Vergleichsknoten muss „größer“ heißen."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Der Grenzwert 70",
+      "lead": "Die Regel lautet: 10 € nur bei Losnummer > 70, sonst 0 €.",
+      "question": "Vergleiche beide Varianten. Bei welcher Losnummer unterscheiden sie sich?",
+      "context": {
+        "kind": "fill-table",
+        "headers": ["Losnummer", "Mit >= 70", "Mit > 70"],
+        "rows": [
+          ["69", { "answer": "0 €" }, { "answer": "0 €" }],
+          ["70", { "answer": "10 €" }, { "answer": "0 €" }],
+          ["71", { "answer": "10 €" }, { "answer": "10 €" }],
+          ["90", { "answer": "10 €" }, { "answer": "10 €" }]
+        ]
+      },
+      "solution": { "kind": "table-fill", "note": "Nur bei 70 unterscheiden sich die Ergebnisse." }
+    },
+    {
+      "kind": "question",
+      "title": "Das korrigierte Gewinnspiel",
+      "lead": "Eingabe: Losnummer. 10 € gibt es nur bei Losnummer > 70, sonst 0 €.",
+      "question": "Skizziere das richtige Datenflussdiagramm und gib den WENN-Term an.",
+      "solution": {
+        "kind": "data-flow", "input": "Losnummer", "threshold": "70",
+        "comparison": "größer", "yes": "\"10€\"", "no": "\"0€\"",
+        "output": "Losgewinn", "term": "=WENN(Losnummer>70;\n  \"10€\";\n  \"0€\")"
+      }
+    }
+  ]
+}
