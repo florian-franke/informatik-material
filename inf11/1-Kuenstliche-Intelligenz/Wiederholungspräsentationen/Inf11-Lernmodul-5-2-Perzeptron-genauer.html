@@ -1,0 +1,347 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Das Perzeptron genauer betrachtet · Wiederholung Inf11 KI 5.2</title><style>
+:root{--scale:1;--ink:#102f53;--blue:#2e62ed}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%}body{display:grid;place-items:center;overflow:hidden;background:#142235;font-family:Arial,sans-serif;color:var(--ink)}#shell{width:calc(1280px * var(--scale));height:calc(720px * var(--scale))}#deck{position:relative;width:1280px;height:720px;transform:scale(var(--scale));transform-origin:top left}.slide{display:none;position:absolute;inset:0;overflow:hidden;background:#f7fbff}.slide.active{display:block}header{height:65px;padding:11px 30px 0;background:var(--blue);color:white;font-size:35px;line-height:1.2}.prompt{position:absolute;left:30px;right:30px;top:86px;margin:0;font-size:29px;font-weight:bold;line-height:1.22}.graph-main{position:absolute;left:20px;top:176px;width:660px;height:510px}.plot{display:block;width:100%;height:auto}.plot text{fill:var(--ink);font-family:Arial,sans-serif;font-size:22px}.plot .axis-label{font-size:24px}.grid .minor{stroke:#e3eaf2;stroke-width:1}.grid .major{stroke:#bfcddb;stroke-width:1.3}.axes,.ticks line{stroke:#193653;fill:none;stroke-width:2.2}.boundary{stroke:#2456b8;stroke-width:4;fill:none}.boundary.strict{stroke-dasharray:10 7}.fire-area{fill:#badbd0;fill-opacity:.52}.plot .area-label{font-size:24px;fill:#175541;font-weight:bold;paint-order:stroke;stroke:#f7fbff;stroke-width:4}.safe-point{fill:#d9f5e7;stroke:#177048;stroke-width:3}.danger-point{fill:#ffe0c9;stroke:#ae5319;stroke-width:3}.neutral-point{fill:white;stroke:#174ea6;stroke-width:3}.plot .point-label{font-size:24px;font-weight:bold;paint-order:stroke;stroke:#f7fbff;stroke-width:5;stroke-linejoin:round}.reading-point,.intercept{fill:#2456b8;stroke:white;stroke-width:2}.intercept-tick{stroke:#2456b8;stroke-width:2}.plot .intercept-label{fill:#2456b8;font-weight:bold;font-size:22px}.slope-triangle{fill:none;stroke:#753a94;stroke-width:3}.plot .triangle-label{fill:#753a94;font-size:21px;font-weight:bold;paint-order:stroke;stroke:#f7fbff;stroke-width:4}.error-ring{fill:none;stroke:#bc2936;stroke-width:4}.side{position:absolute;left:712px;right:30px;top:188px}.lead{font-size:28px;line-height:1.3;margin-bottom:27px}.lead p{margin:0 0 12px}.legend{font-size:23px;line-height:1.55;margin-bottom:28px}.safe-symbol{color:#177048;font-size:27px}.danger-symbol{color:#ae5319;font-size:27px}.solution{font-size:28px;line-height:1.28;color:#174ea6}.solution p{margin:0 0 22px}.solution p:last-child{margin-bottom:0}.reveal-step{visibility:hidden}.reveal-step.revealed{visibility:visible}.read-line-slide .side{top:207px}.read-line-slide .solution{font-size:32px;margin-top:56px}.read-line-slide .solution p:last-child{margin-top:38px;font-weight:bold}.inequality-slide .solution{font-size:26px}.inequality-slide .solution p{margin-bottom:22px}.boundary-slide .side{top:190px}.boundary-slide .lead{font-size:26px}.boundary-slide .solution{font-size:26px}.boundary-slide .solution p{margin-bottom:26px}.error-slide .boundary{stroke:#ad601c}.error-slide .solution{margin-top:38px}.parameters-slide .lead{font-size:27px;margin-bottom:18px}.parameters-slide .legend{margin-bottom:22px}.parameters-slide .solution{font-size:28px}.parameters-slide .solution p{margin-bottom:14px}.parameters-slide .solution p:last-child{font-weight:bold;margin-top:26px}.paired{position:absolute;left:25px;right:25px;top:161px;display:flex;gap:50px}.graph-column{width:590px}.graph-column h2{font-size:24px;font-weight:normal;margin:0 0 3px;text-align:center}.paired .plot{height:436px}.paired .graph-column:first-child .boundary{stroke:#ad601c}.paired .graph-column:first-child .intercept{fill:#ad601c}.paired .graph-column:first-child .intercept-label{fill:#ad601c}.equation{font-size:29px;text-align:center;margin:0 0 8px;font-weight:bold}.parameters{font-size:24px;text-align:center;margin:0}.pair-legend{position:absolute;left:30px;bottom:8px;right:30px;text-align:center}.pair-legend .legend{font-size:20px;line-height:1.2;margin:0}.pair-legend .legend br{display:none}.pair-legend .danger-symbol{margin-left:38px}.check-table{width:100%;border-collapse:collapse;background:white;font-size:24px;table-layout:fixed;margin-bottom:27px}.check-table th,.check-table td{border:1px solid #9bb1c9;text-align:center;padding:12px 4px;height:79px}.check-table thead th{background:#e8eff8;font-size:21px;height:51px}.check-table th:nth-child(1){width:20%}.check-table th:nth-child(2){width:37%}.check-table th:nth-child(3){width:19%}.check-table th:nth-child(4){width:24%}.check-table small{display:block;font-size:19px;font-weight:normal;margin-top:7px}.check-table td{color:#174ea6}.check-table tbody tr:nth-child(even){background:#f3f6f9}.verify-slide .side{top:186px}.verify-slide .legend{margin-bottom:20px}.verify-slide .solution,.neuron-check-slide .solution{font-size:25px}.neuron-check-slide .lead{font-size:25px;margin-bottom:20px}.neuron-check-slide .legend{display:none}.neuron-table{font-size:23px}.neuron-table th:nth-child(1){width:19%}.neuron-table th:nth-child(2){width:41%}.neuron-table th:nth-child(3){width:18%}.neuron-table th:nth-child(4){width:22%}.scale-slide .lead{font-size:27px}.scale-slide .solution{font-size:27px}
+nav{position:absolute;right:18px;top:11px;display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;background:#ffffffeb;font:16px Arial}nav button{min-width:38px;height:34px;padding:0 9px;border:1px solid #8c99a8;border-radius:5px;background:white;color:#182737;font:16px Arial;cursor:pointer}nav output{min-width:62px;text-align:center}button:disabled{opacity:.4;cursor:default}#presenter-shell{display:none}body.presenter-mode{display:block;overflow:auto;color:white}body.presenter-mode #shell{display:none}body.presenter-mode #presenter-shell{display:block;width:100%;padding:20px 24px 28px}.presenter-toolbar{display:flex;align-items:center;gap:16px;margin-bottom:18px}.presenter-toolbar h1{margin:0 auto 0 0;font-size:24px}.presenter-toolbar button{padding:9px 14px;font:17px Arial}.presenter-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}.presenter-panel{min-width:0}.presenter-panel h2{font-size:20px;font-weight:normal}.presenter-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#26364a}.presenter-stage .slide{display:block;width:1280px;height:720px;inset:0 auto auto 0;transform-origin:top left;color:var(--ink)}.presenter-empty{display:grid;place-items:center;height:100%;color:#ccd6e1;font-size:20px}.presenter-notes{font-size:23px;line-height:1.45;margin-top:25px;max-width:1100px}@media(max-width:900px){.presenter-grid{grid-template-columns:1fr}.presenter-toolbar{flex-wrap:wrap}}@media print{@page{size:13.333in 7.5in;margin:0}html,body{width:auto;height:auto;overflow:visible;display:block;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#shell,#deck{width:1280px;height:auto;transform:none}.slide,.slide.active{display:block;position:relative;width:1280px;height:720px;break-after:page}.slide:last-of-type{break-after:auto}.reveal-step{visibility:visible}nav,#presenter-shell{display:none!important}}
+.check-table th,.check-table td{height:65px;padding:6px 4px;line-height:1.05}.check-table small{margin-top:4px}.check-table thead th{height:51px}.scaled-boundary{stroke:#b45a15;stroke-width:2;stroke-dasharray:10 7}.correction-slide .solution{font-size:27px}.correction-slide .solved .before-correction{display:none}.correction-slide.solved .correction-lead{display:none}.correction-slide:not(.solved) .boundary{stroke:#ad601c}
+.content{position:absolute;left:36px;right:36px;top:170px;bottom:25px;font-size:28px;line-height:1.3}
+.context-text{font-size:27px;margin:0 0 26px;max-width:1170px}
+.content .solution{font-size:29px;line-height:1.32}.content .solution p{margin:0 0 24px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.review-table{border-collapse:collapse;background:white;font-size:28px;line-height:1.2;width:max-content;max-width:100%;margin:0 auto 26px}
+.review-table th,.review-table td{border:1px solid #9bb1c9;padding:17px 23px;text-align:center;white-space:nowrap}
+.review-table thead th{background:#e8eff8;font-weight:bold}.review-table tbody th{font-weight:normal}
+.review-table tbody tr:nth-child(even){background:#f3f6f9}.review-table .reveal-step{color:#174ea6}
+.review-correction .content .solution{font-size:28px}.review-correction .review-table th,.review-correction .review-table td{padding:18px 17px}
+.review-calculate .context-text{font-size:25px;margin-bottom:6px}.review-calculate .neuron{width:900px;height:255px;margin:0 auto 5px}
+.neuron svg{display:block;width:100%;height:100%;font-family:Arial,sans-serif;color:#102f53}
+.neuron svg text{fill:#102f53;font-size:22px;text-anchor:middle}.neuron svg line{stroke:#174a63;stroke-width:3;marker-end:var(--neuron-arrow)}
+.neuron svg path{fill:#174a63}.neuron svg circle,.neuron svg rect{fill:#eaf3f7;stroke:#2e7698;stroke-width:2}
+.neuron svg [class*="-core"] line{marker-end:none}.neuron svg [class*="-weight"]{font-size:27px}
+.review-calculate .review-table{font-size:26px;margin-bottom:13px}.review-calculate .review-table th,.review-calculate .review-table td{padding:11px 27px}
+.review-calculate .content .solution{font-size:26px;text-align:center}
+.review-table+.solution{text-align:center}
+.review-table tbody td{min-width:85px}
+.review-algebra .solution{margin-top:30px}.review-algebra .solution p:nth-child(-n+2){font-size:37px;margin-bottom:16px}.review-algebra .solution p:last-child{margin-top:28px}
+.caution{font-size:24px;margin-top:29px;max-width:1150px;color:#664214}
+.formulas{font-size:31px}.formulas p{margin:15px 0 39px}.review-update .content .solution{font-size:28px}.review-update .content .solution p{margin-bottom:21px}
+.review-epoch .review-table{font-size:25px}.review-epoch .review-table th,.review-epoch .review-table td{padding:19px 18px}.review-epoch .review-table th:nth-child(1){min-width:95px}.review-epoch .solution{font-size:29px}
+.review-knowledge .solution{margin-top:35px;max-width:1120px;font-size:33px}.review-knowledge ul{margin:0;padding-left:37px}.review-knowledge li{margin:0 0 27px;padding-left:6px}
+.review-table .reveal-step[aria-hidden=true]{user-select:none}
+.review-zero .neuron{width:1100px;height:280px;margin:0 auto 15px}.review-zero .context-text{font-size:26px;margin-bottom:20px}
+.review-zero .content .solution{font-size:27px;text-align:center}.review-zero .content .solution p{margin-bottom:13px}
+.review-zero .neuron [data-decision="comparison"]{font-size:18px}
+.solution sub,.formulas sub{font-size:70%;line-height:0;vertical-align:sub}
+</style></head><body><div id="shell"><main id="deck"><section class="slide question-slide review-calculate" id="folie-1" data-notes="Lernmodul 5.2, Reiter 1 und 2; Sicherungsblatt Abschnitt 1. Hase (2|4): −2+8=6, Ausgabe 1. Hai (4|1): −4+2=−2, Ausgabe 0. Hier ist die Schwelle 3, anders als im grafischen Beispiel der Wiederholung 5.1." aria-label="So rechnet das Perzeptron"><header>So rechnet das Perzeptron</header><p class="prompt">Berechne für Hase und Hai die gewichteten Beiträge, die Summe a und die Ausgabe.</p><div class="content"><p class="context-text">Es gilt w₁ = −1, w₂ = 2 und s = θ = 3. Ausgabe 1 bedeutet ungefährlich, Ausgabe 0 gefährlich.</p><div class="neuron"><svg style="--neuron-arrow:url(#decision-0-arrowhead)" class="decision-0-svg" viewBox="0 0 900 310" role="img" aria-labelledby="decision-0-svg-title decision-0-svg-description">
+<title id="decision-0-svg-title">Rechenweg des Perzeptrons</title>
+<desc id="decision-0-svg-description">Eingaben x₁ und x₂ führen mit Gewichten −1 und 2 zur Summe a und zur Treppenfunktion. Die Schwelle ist θ = 3. Die Ausgabe ist gesucht.</desc>
+<defs>
+<marker id="decision-0-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z"/>
+</marker>
+</defs>
+<g class="decision-0-input">
+<circle cx="90" cy="78" r="45"/>
+<text x="90" y="72">x₁</text>
+<text x="90" y="94">Zahnlänge</text>
+</g>
+<g class="decision-0-input">
+<circle cx="90" cy="205" r="45"/>
+<text x="90" y="199">x₂</text>
+<text x="90" y="221">Augengröße</text>
+</g>
+<line x1="131" y1="96" x2="353" y2="133"/>
+<text class="decision-0-weight" x="225" y="98">w₁ = −1</text>
+<line x1="132" y1="190" x2="353" y2="153"/>
+<text class="decision-0-weight" x="225" y="205">w₂ = 2</text>
+<g class="decision-0-core">
+<circle cx="445" cy="143" r="92"/>
+<line x1="445" y1="52" x2="445" y2="234"/>
+<text x="400" y="119">Σ</text>
+<text data-decision="sum" x="400" y="149">a = ?</text>
+<text x="490" y="116">Treppen-</text>
+<text x="490" y="139">funktion</text>
+<text data-decision="comparison" x="490" y="168">a ? θ</text>
+</g>
+<line x1="445" y1="290" x2="445" y2="237"/>
+<text class="decision-0-threshold" x="445" y="306">θ = 3</text>
+<line x1="538" y1="143" x2="695" y2="143"/>
+<g class="decision-0-output">
+<rect x="698" y="88" width="176" height="110" rx="55"/>
+<text x="786" y="119">Ausgabe</text>
+<text data-decision="output" x="786" y="151">?</text>
+<text data-decision="class" x="786" y="177"></text>
+</g>
+</svg></div><table class="review-table"><thead><tr><th scope="col">Tier (x₁ | x₂)</th><th scope="col">w₁ · x₁</th><th scope="col">w₂ · x₂</th><th scope="col">Summe a</th><th scope="col">Ausgabe</th></tr></thead><tbody><tr data-row="0"><th scope="row">Hase (2 | 4)</th><td><span class="reveal-step" data-step="1">−2</span></td><td><span class="reveal-step" data-step="1">8</span></td><td><span class="reveal-step" data-step="1">6</span></td><td><span class="reveal-step" data-step="1">1</span></td></tr><tr data-row="1"><th scope="row">Hai (4 | 1)</th><td><span class="reveal-step" data-step="1">−4</span></td><td><span class="reveal-step" data-step="1">2</span></td><td><span class="reveal-step" data-step="1">−2</span></td><td><span class="reveal-step" data-step="1">0</span></td></tr></tbody></table><div class="solution reveal-step" data-step="1"><p>Nur bei a &gt; 3 entsteht die Ausgabe 1.</p></div></div></section>
+<section class="slide question-slide review-correction" id="folie-2" data-notes="Lernmodul 5.2, Reiter 3; task5-2.mjs: START.one und ROWS. Alle ursprünglichen Ausgaben sind 0. Die vorgeschlagene Korrektur liegt innerhalb der dortigen Einstellbereiche. Andere funktionierende Einstellungen zulassen. Eine reine Schwellenänderung ist unmöglich: (0|0) mit Soll 0 verlangt s ≥ 0, (1|1) mit a=−1 und Soll 1 verlangt s &lt; −1." aria-label="Fehlendes Feuer"><header>Fehlendes Feuer</header><p class="prompt">Erkläre die Fehlklassifikationen. Gib eine Einstellung an, bei der alle vier Sollwerte stimmen.</p><div class="content"><p class="context-text">Der Start ist w₁ = 1,5, w₂ = −2,5 und s = 3,9. Das Perzeptron feuert bei a &gt; s.</p><div class="columns"><div><table class="review-table"><thead><tr><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">Summe a</th><th scope="col">Soll</th><th scope="col">Ist</th></tr></thead><tbody><tr data-row="0"><th scope="row">0</th><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="1"><th scope="row">0</th><td>1</td><td>−2,5</td><td>0</td><td>0</td></tr><tr data-row="2"><th scope="row">1</th><td>0</td><td>1,5</td><td>1</td><td>0</td></tr><tr data-row="3"><th scope="row">1</th><td>1</td><td>−1</td><td>1</td><td>0</td></tr></tbody></table></div><div class="solution reveal-step" data-step="1"><p>Bei (1 | 0) und (1 | 1) fehlt die Ausgabe 1.</p><p>s = 1 allein genügt nicht: Bei (1 | 1) bleibt a = −1, also Ausgabe 0.</p><p>Eine mögliche Korrektur ist w₁ = 3, w₂ = 0 und s = 1. Die Ausgaben sind dann 0, 0, 1 und 1.</p></div></div></div></section>
+<section class="slide question-slide review-zero" id="folie-3" data-notes="Originalfolie 3, erste Teilfrage. Die Perzeptrongrafik erscheint zusammen mit der Lösung. Die Nulleingaben machen jeden gewichteten Beitrag zu 0, unabhängig von den Gewichten. Bei s=−0,5 feuert das Neuron weiterhin." aria-label="Die Eingabenkombination (0 | 0)"><header>Die Eingabenkombination (0 | 0)</header><p class="prompt">Erkläre, warum neue Gewichte allein bei der Eingabenkombination (0 | 0) nicht helfen.</p><div class="content"><p class="context-text">Der Schwellenwert ist s = −0,5. Das Perzeptron feuert bei a &gt; s und soll bei (0 | 0) die Ausgabe 0 liefern.</p><div class="neuron reveal-step" data-step="1"><svg style="--neuron-arrow:url(#decision-2-arrowhead)" class="decision-2-svg" viewBox="0 0 900 310" role="img" aria-labelledby="decision-2-svg-title decision-2-svg-description">
+<title id="decision-2-svg-title">Perzeptron bei zwei Nulleingaben</title>
+<desc id="decision-2-svg-description">Die Eingaben x₁=0 und x₂=0 liefern für beliebige Gewichte die Summe a=0. Bei s=−0,5 entsteht wegen 0 größer als −0,5 die Ausgabe 1.</desc>
+<defs>
+<marker id="decision-2-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 z"/>
+</marker>
+</defs>
+<g class="decision-2-input">
+<circle cx="90" cy="78" r="45"/>
+<text x="90" y="72">x₁ = 0</text>
+<text x="90" y="94"></text>
+</g>
+<g class="decision-2-input">
+<circle cx="90" cy="205" r="45"/>
+<text x="90" y="199">x₂ = 0</text>
+<text x="90" y="221"></text>
+</g>
+<line x1="131" y1="96" x2="353" y2="133"/>
+<text class="decision-2-weight" x="225" y="98">w₁</text>
+<line x1="132" y1="190" x2="353" y2="153"/>
+<text class="decision-2-weight" x="225" y="205">w₂</text>
+<g class="decision-2-core">
+<circle cx="445" cy="143" r="92"/>
+<line x1="445" y1="52" x2="445" y2="234"/>
+<text x="400" y="119">Σ</text>
+<text data-decision="sum" x="400" y="149">a = 0</text>
+<text x="490" y="116">Treppen-</text>
+<text x="490" y="139">funktion</text>
+<text data-decision="comparison" x="490" y="168">0 > −0,5</text>
+</g>
+<line x1="445" y1="290" x2="445" y2="237"/>
+<text class="decision-2-threshold" x="445" y="306">s = −0,5</text>
+<line x1="538" y1="143" x2="695" y2="143"/>
+<g class="decision-2-output">
+<rect x="698" y="88" width="176" height="110" rx="55"/>
+<text x="786" y="119">Ausgabe</text>
+<text data-decision="output" x="786" y="151">1</text>
+<text data-decision="class" x="786" y="177"></text>
+</g>
+</svg></div><div class="solution reveal-step" data-step="1"><p>w₁ · 0 + w₂ · 0 = 0 gilt für beliebige Gewichte.</p><p>Wegen 0 &gt; −0,5 entsteht immer Ausgabe 1. Die Schwelle muss sich ändern.</p></div></div></section>
+<section class="slide question-slide review-correction" id="folie-4" data-notes="Originalfolie 3, zweite Teilfrage; auf ausdrücklichen Nutzerwunsch abgewandelte Werte. Diese Daten sind eine Variante, nicht der Start des Lernmoduls. Die Gewichte und Schwelle liegen in dessen Einstellbereichen. Allein w₂=2 behebt den Fehler. Eine reine Schwellenänderung ist mathematisch ausgeschlossen." aria-label="Ein Gewicht korrigieren"><header>Ein Gewicht korrigieren</header><p class="prompt">Gib eine passende Gesamteinstellung an.</p><div class="content"><p class="context-text">Für diese Aufgabe gilt w₁ = 3, w₂ = 3,5 und s = 2. Das Perzeptron feuert bei a &gt; s.</p><div class="columns"><div><table class="review-table"><thead><tr><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">Summe a</th><th scope="col">Soll</th><th scope="col">Ist</th></tr></thead><tbody><tr data-row="0"><th scope="row">0</th><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr data-row="1"><th scope="row">0</th><td>1</td><td>3,5</td><td>0</td><td>1</td></tr><tr data-row="2"><th scope="row">1</th><td>0</td><td>3</td><td>1</td><td>1</td></tr><tr data-row="3"><th scope="row">1</th><td>1</td><td>6,5</td><td>1</td><td>1</td></tr></tbody></table></div><div class="solution reveal-step" data-step="1"><p>Senke nur w₂ von 3,5 auf 2. w₁ = 3 und s = 2 bleiben gleich.</p><p>Die Summen sind dann 0, 2, 3 und 5. Die Ausgaben sind 0, 0, 1 und 1.</p><p>Nur s zu ändern genügt hier nicht: (0 | 1) braucht s ≥ 3,5, aber (1 | 0) braucht s &lt; 3.</p></div></div></div></section>
+<section class="slide question-slide review-table-slide" id="folie-5" data-notes="Lernmodul 5.2, Reiter 5; task5-2.mjs: FIXED und ROWS. Die Reihenfolge A, D, B, C bleibt erhalten. Die Tabelle enthält keine zusätzliche Sollklassenspalte, damit die Ausgabe selbst bestimmt wird." aria-label="Vier Eingaben prüfen"><header>Vier Eingaben prüfen</header><p class="prompt">Berechne die gewichtete Summe a und bestimme für jede Eingabe die Ausgabe.</p><div class="content"><p class="context-text">Es gilt w₁ = 4, w₂ = 2 und s = 3. Das Perzeptron feuert nur bei a &gt; 3.</p><table class="review-table"><thead><tr><th scope="col">Punkt</th><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">Summe a</th><th scope="col">Ausgabe</th></tr></thead><tbody><tr data-row="0"><th scope="row">A</th><td>0</td><td>0</td><td><span class="reveal-step" data-step="1">0</span></td><td><span class="reveal-step" data-step="1">0</span></td></tr><tr data-row="1"><th scope="row">D</th><td>0</td><td>1</td><td><span class="reveal-step" data-step="2">2</span></td><td><span class="reveal-step" data-step="2">0</span></td></tr><tr data-row="2"><th scope="row">B</th><td>1</td><td>0</td><td><span class="reveal-step" data-step="3">4</span></td><td><span class="reveal-step" data-step="3">1</span></td></tr><tr data-row="3"><th scope="row">C</th><td>1</td><td>1</td><td><span class="reveal-step" data-step="4">6</span></td><td><span class="reveal-step" data-step="4">1</span></td></tr></tbody></table><div class="solution reveal-step" data-step="4"><p>Die Feuerbedingung lautet 4x₁ + 2x₂ &gt; 3.</p></div></div></section>
+<section class="slide question-slide review-table-slide" id="folie-6" data-notes="Lernmodul 5.2, Reiter 5; task5-2.mjs: PROBES. Es gilt 4·0,25=1. Bei x₂=0,5 ergibt sich a=2, bei x₂=1 a=3 und bei x₂=1,5 a=4. Gleichheit genügt nicht zum Feuern." aria-label="Der Grenzfall"><header>Der Grenzfall</header><p class="prompt">Bestimme die drei Ausgaben.</p><div class="content"><p class="context-text">Es gilt weiterhin w₁ = 4, w₂ = 2 und s = 3. Die Eingabe x₁ bleibt bei 0,25.</p><table class="review-table"><thead><tr><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">Summe a</th><th scope="col">Ausgabe</th></tr></thead><tbody><tr data-row="0"><th scope="row">0,25</th><td>0,5</td><td><span class="reveal-step" data-step="1">2</span></td><td><span class="reveal-step" data-step="1">0</span></td></tr><tr data-row="1"><th scope="row">0,25</th><td>1</td><td><span class="reveal-step" data-step="2">3</span></td><td><span class="reveal-step" data-step="2">0</span></td></tr><tr data-row="2"><th scope="row">0,25</th><td>1,5</td><td><span class="reveal-step" data-step="3">4</span></td><td><span class="reveal-step" data-step="3">1</span></td></tr></tbody></table><div class="solution reveal-step" data-step="3"><p>Bei a = s entsteht die Ausgabe 0.</p></div></div></section>
+<section class="slide question-slide review-table-slide" id="folie-7" data-notes="Lernmodul 5.2, Reiter 5; task5-2.mjs: PROBES. Es gilt 4·0,25=1. Bei x₂=0,5 ergibt sich a=2, bei x₂=1 a=3 und bei x₂=1,5 a=4. Gleichheit genügt nicht zum Feuern. Originalfolie 5, zweite Teilfrage: dieselbe Tabelle mit den zuvor ermittelten Ergebnissen. Beim Lösungsklick erscheinen die Bedingung für alle x₂ und der Gleichheitsfall." aria-label="Für welche Werte feuert es?"><header>Für welche Werte feuert es?</header><p class="prompt">Bestimme, für welche Werte von x₂ das Neuron bei x₁ = 0,25 feuert.</p><div class="content"><p class="context-text">Es gilt weiterhin w₁ = 4, w₂ = 2 und s = 3. Die Eingabe x₁ bleibt bei 0,25.</p><table class="review-table"><thead><tr><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">Summe a</th><th scope="col">Ausgabe</th></tr></thead><tbody><tr data-row="0"><th scope="row">0,25</th><td>0,5</td><td>2</td><td>0</td></tr><tr data-row="1"><th scope="row">0,25</th><td>1</td><td>3</td><td>0</td></tr><tr data-row="2"><th scope="row">0,25</th><td>1,5</td><td>4</td><td>1</td></tr></tbody></table><div class="solution reveal-step" data-step="1"><p>1 + 2x₂ &gt; 3 ergibt x₂ &gt; 1.</p><p>Bei x₂ = 1 gilt a = s. Das Neuron liefert deshalb 0.</p></div></div></section>
+<section class="slide question-slide review-algebra" id="folie-8" data-notes="Sicherungsblatt Abschnitte 2 und 3. Die Ungleichung beschreibt die Feuerhalbebene, die Gleichung nur deren Grenze. Beim Teilen durch negatives w₂ muss sich das Zeichen umkehren. Bei w₂=0 ist diese Division nicht möglich." aria-label="Vom Neuron zur Geraden"><header>Vom Neuron zur Geraden</header><p class="prompt">Forme die Feuerbedingung nach x₂ um. Bestimme Steigung und Achsenabschnitt der Trenngeraden.</p><div class="content"><p class="context-text">Die Feuerbedingung lautet 4x₁ + 2x₂ &gt; 3. Es gilt x = x₁ und y = x₂.</p><div class="solution"><p class="reveal-step" data-step="1">2x₂ &gt; 3 − 4x₁</p><p class="reveal-step" data-step="2">x₂ &gt; −2x₁ + 1,5</p><p class="reveal-step" data-step="3">Die Trenngerade ist y = −2x + 1,5. Es gilt m = −2 und b = 1,5.</p><p class="reveal-step" data-step="4">Allgemein gilt für w₂ &gt; 0: x₂ &gt; −(w₁ / w₂) · x₁ + s / w₂.</p></div><p class="caution reveal-step" data-step="4">Bei w₂ = 0 darf man nicht durch w₂ teilen.</p></div></section>
+<section class="slide question-slide review-update" id="folie-9" data-notes="Lernmodul 5.2, Reiter 6; Sicherungsblatt Abschnitt 4, zweites Trainingstier. Die Schwelle erhält das umgekehrte Vorzeichen gegenüber der Gewichtsänderung. Die Rechnung entspricht trainOne in perceptron.mjs." aria-label="Ein Schritt mit der Delta-Lernregel"><header>Ein Schritt mit der Delta-Lernregel</header><p class="prompt">Berechne a, f(a) und δ. Bestimme anschließend die neuen Gewichte und die neue Schwelle.</p><div class="content"><p class="context-text">Vorher gilt w₁ = 1, w₂ = 1, θ = 1 und α = 1. Das Trainingstier hat (x₁ | x₂) = (4 | 1) und den Zielwert t = 0.</p><div class="columns"><div class="formulas"><p>δ = t − f(a)</p><p>w<sub>i, neu</sub> = w<sub>i, alt</sub> + δ · α · xᵢ</p><p>θ<sub>neu</sub> = θ<sub>alt</sub> − δ · α</p></div><div class="solution reveal-step" data-step="1"><p>a = 1 · 4 + 1 · 1 = 5 und f(a) = 1</p><p>δ = 0 − 1 = −1</p><p>w<sub>1, neu</sub> = 1 + (−1) · 1 · 4 = −3</p><p>w<sub>2, neu</sub> = 1 + (−1) · 1 · 1 = 0</p><p>θ<sub>neu</sub> = 1 − (−1) · 1 = 2</p></div></div></div></section>
+<section class="slide question-slide review-knowledge" id="folie-10" data-notes="Lernmodul 5.2, Reiter 6: Kurz erklären; Sicherungsblatt Abschnitt 4 und Merksatz. Die Trainingsdaten ändern sich beim Parameterschritt nicht. α bestimmt die Größe der Anpassung. Gewichte und Schwelle speichern das Gelernte. Keine Aussage, dass ein Perzeptron nach genau einer Epoche grundsätzlich fertig lernt. Diese Begriffsfrage steht auf Nutzerwunsch vor der vollständigen Trainingsepoche. Deren Ergebnis wird deshalb hier noch nicht vorweggenommen." aria-label="Was hat das Perzeptron gelernt?"><header>Was hat das Perzeptron gelernt?</header><p class="prompt">Erkläre, was das Perzeptron beim Training verändert und wo es das Gelernte speichert.</p><div class="content"><p class="context-text">Das Perzeptron lernt aus Trainingsdaten mit bekannten Zielwerten t.</p><div class="solution reveal-step" data-step="1"><ul><li>Das Perzeptron passt die Gewichte und die Schwelle anhand des Fehlers δ = t − f(a) an.</li><li>Bei δ = 0 bleiben die Parameter unverändert.</li><li>Das Gelernte steckt in den Gewichten und der Schwelle.</li><li>Diese Parameter bestimmen die Entscheidungsgrenze w₁x₁ + w₂x₂ = θ.</li></ul></div></div></section>
+<section class="slide question-slide review-epoch" id="folie-11" data-notes="Lernmodul 5.2, Reiter 6; Sicherungsblatt Abschnitt 4; TRAINING_ROWS und runEpoch in perceptron.mjs. Alle vier Tiere einmal in der vorgegebenen Reihenfolge. Bei δ=0 bleiben alle Parameter unverändert. Eine Epoche garantiert allgemein noch keinen Trainingsabschluss." aria-label="Die erste Trainingsepoche"><header>Die erste Trainingsepoche</header><p class="prompt">Vervollständige die Tabelle. Verwende für jede Zeile die Parameter nach dem vorherigen Schritt.</p><div class="content"><p class="context-text">Der Start ist w₁ = 1, w₂ = 1, θ = 1 und α = 1. Die Ausgabe ist 1 bei a &gt; θ, sonst 0.</p><table class="review-table"><thead><tr><th scope="col">Schritt</th><th scope="col">(x₁, x₂; t)</th><th scope="col">Vorher<br>(w₁, w₂, θ)</th><th scope="col">a</th><th scope="col">f(a)</th><th scope="col">δ</th><th scope="col">Nachher<br>(w₁, w₂, θ)</th></tr></thead><tbody><tr data-row="0"><th scope="row">1</th><td>(2, 2; 1)</td><td>(1, 1, 1)</td><td><span class="reveal-step" data-step="1">4</span></td><td><span class="reveal-step" data-step="1">1</span></td><td><span class="reveal-step" data-step="1">0</span></td><td><span class="reveal-step" data-step="1">(1, 1, 1)</span></td></tr><tr data-row="1"><th scope="row">2</th><td>(4, 1; 0)</td><td><span class="reveal-step" data-step="1">(1, 1, 1)</span></td><td><span class="reveal-step" data-step="1">5</span></td><td><span class="reveal-step" data-step="1">1</span></td><td><span class="reveal-step" data-step="1">−1</span></td><td><span class="reveal-step" data-step="1">(−3, 0, 2)</span></td></tr><tr data-row="2"><th scope="row">3</th><td>(6, 2; 0)</td><td><span class="reveal-step" data-step="1">(−3, 0, 2)</span></td><td><span class="reveal-step" data-step="1">−18</span></td><td><span class="reveal-step" data-step="1">0</span></td><td><span class="reveal-step" data-step="1">0</span></td><td><span class="reveal-step" data-step="1">(−3, 0, 2)</span></td></tr><tr data-row="3"><th scope="row">4</th><td>(0, 4; 1)</td><td><span class="reveal-step" data-step="1">(−3, 0, 2)</span></td><td><span class="reveal-step" data-step="1">0</span></td><td><span class="reveal-step" data-step="1">0</span></td><td><span class="reveal-step" data-step="1">1</span></td><td><span class="reveal-step" data-step="1">(−3, 4, 1)</span></td></tr></tbody></table><div class="solution reveal-step" data-step="1"><p>Nach der ersten Epoche gilt w₁ = −3, w₂ = 4 und θ = 1.</p></div></div></section>    <nav aria-label="Foliennavigation">
+      <button id="open-presenter" type="button" title="Referentenansicht in einem zweiten Fenster öffnen">Referentenansicht</button>
+      <button id="previous" type="button" aria-label="Vorheriger Schritt">Zurück</button>
+      <output id="counter" aria-live="polite"></output>
+      <button id="next" type="button" aria-label="Nächster Schritt">Weiter</button>
+    </nav>
+  </main></div>
+  <div id="presenter-shell">
+    <div class="presenter-toolbar">
+      <h1>Referentenansicht</h1>
+      <output id="presenter-status" aria-live="polite"></output>
+      <button id="presenter-previous" type="button">Zurück</button>
+      <button id="presenter-next" type="button">Weiter</button>
+    </div>
+    <div class="presenter-grid">
+      <section class="presenter-panel" aria-label="Aktuelle Folie">
+        <h2>Aktuelle Folie</h2>
+        <div class="presenter-stage" id="presenter-current-stage"></div>
+      </section>
+      <section class="presenter-panel" aria-label="Nächste Folie">
+        <h2>Nächste Folie</h2>
+        <div class="presenter-stage" id="presenter-next-stage"></div>
+      </section>
+    </div>
+    <div class="presenter-notes" id="presenter-notes"></div>
+  </div>
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const presenterMode = new URLSearchParams(location.search).get('presenter') === '1';
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const counter = document.getElementById('counter');
+    let current = 0;
+    let revealed = 0;
+    let presenterWindow = null;
+    const stepCount = index => Math.max(0, ...[...slides[index].querySelectorAll('.reveal-step')].map(item => Number(item.dataset.step)));
+    const morphFrames = new WeakMap();
+    function syncMorph(slide, step, animate = false) {
+      slide.querySelectorAll('svg[data-morph-from-m]').forEach(svg => {
+        cancelAnimationFrame(morphFrames.get(svg));
+        const d=svg.dataset, fromM=Number(d.morphFromM), fromB=Number(d.morphFromB);
+        const toM=step ? Number(d.morphToM) : fromM, toB=step ? Number(d.morphToB) : fromB;
+        const startM=Number(d.currentM ?? fromM), startB=Number(d.currentB ?? fromB);
+        const left=Number(d.plotLeft), bottom=Number(d.plotBottom), scale=Number(d.plotScale);
+        const xMax=Number(d.xMax), yMax=Number(d.yMax), px=x=>left+x*scale, py=y=>bottom-y*scale;
+        const fmt=n=>String(Math.round(n*1000)/1000).replace('.',',');
+        function draw(t) {
+          const m=startM+(toM-startM)*t, b=startB+(toB-startB)*t, end=Math.min(xMax,(yMax-b)/m);
+          const line=svg.querySelector('.boundary');
+          line.setAttribute('y1',py(b));line.setAttribute('x2',px(end));line.setAttribute('y2',py(m*end+b));
+          line.dataset.m=m;line.dataset.b=b;
+          const input=[[0,0],[xMax,0],[xMax,yMax],[0,yMax]], result=[], distance=p=>p[1]-m*p[0]-b;
+          for(let i=0;i<input.length;i++) {
+            const a=input[i], c=input[(i+1)%input.length], da=distance(a), dc=distance(c);
+            if(da>=0)result.push(a);
+            if((da<0)!==(dc<0)) {
+              const f=da/(da-dc);result.push([a[0]+f*(c[0]-a[0]),a[1]+f*(c[1]-a[1])]);
+            }
+          }
+          const area=svg.querySelector('.fire-area');
+          area.setAttribute('points',result.map(([x,y])=>`${px(x)},${py(y)}`).join(' '));
+          area.dataset.areaM=m;area.dataset.areaB=b;
+          svg.querySelector('.area-label').setAttribute('x',px(.65+(1-m)*4.5));
+          svg.querySelector('.intercept').setAttribute('cy',py(b));
+          const tick=svg.querySelector('.intercept-tick');tick.setAttribute('y1',py(b));tick.setAttribute('y2',py(b));
+          const interceptLabel=svg.querySelector('.intercept-label');interceptLabel.setAttribute('y',py(b)+7);interceptLabel.textContent=fmt(b);
+          svg.querySelector('.slope-triangle').setAttribute('d',`M ${left},${py(b)} L ${px(2)},${py(b)} L ${px(2)},${py(2*m+b)}`);
+          const deltaY=svg.querySelectorAll('.triangle-label')[1];deltaY.setAttribute('y',py(b+m)+7);deltaY.textContent=`Δy = ${fmt(2*m)}`;
+          d.currentM=m;d.currentB=b;
+          if(t===1)svg.querySelector('desc').textContent=`Trenngerade mit Steigung ${fmt(m)} und Achsenabschnitt ${fmt(b)}. Die Fläche oberhalb zeigt Ausgabe 1.`;
+        }
+        const moving=animate && (startM!==toM || startB!==toB) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        d.animating=String(moving);
+        if(!moving){draw(1);return;}
+        const started=performance.now();
+        function frame(now) {
+          const t=Math.min(1,(now-started)/500), eased=t*t*(3-2*t);draw(eased);
+          if(t<1)morphFrames.set(svg,requestAnimationFrame(frame));
+          else d.animating='false';
+        }
+        morphFrames.set(svg,requestAnimationFrame(frame));
+      });
+    }
+    addEventListener('beforeprint', () => slides.forEach(s => syncMorph(s, 1)));
+    addEventListener('afterprint', () => show(current, revealed, false));
+    function fit() {
+      const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+      document.documentElement.style.setProperty('--scale', Math.max(0.1, scale));
+    }
+    function sendPresenterState() {
+      if (presenterWindow && !presenterWindow.closed) {
+        presenterWindow.postMessage({ channel: 'module-presentation', type: 'state', index: current, revealed }, '*');
+      }
+    }
+    function show(index, step = 0, updateHash = true) {
+      const oldIndex=current;
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      revealed = Math.max(0, Math.min(stepCount(current), step));
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === current);
+        slide.classList.toggle('solved', i === current && revealed > 0);
+        slide.dataset.revealed = i === current ? revealed : 0;
+        slide.setAttribute('aria-hidden', String(i !== current));
+        slide.querySelectorAll('.reveal-step').forEach(item => {
+          item.setAttribute('aria-hidden', String(!(i === current && Number(item.dataset.step) <= revealed)));
+          item.classList.toggle('revealed', i === current && Number(item.dataset.step) <= revealed);
+        });
+        syncMorph(slide, i === current ? revealed : 0, updateHash && i === current && oldIndex === current);
+      });
+      counter.value = (current + 1) + ' / ' + slides.length;
+      previous.disabled = current === 0 && revealed === 0;
+      next.disabled = current === slides.length - 1 && revealed === stepCount(current);
+      if (updateHash) history.replaceState(null, '', '#folie-' + (current + 1) + (revealed ? '-schritt-' + revealed : ''));
+      sendPresenterState();
+    }
+    function advance() {
+      if (revealed < stepCount(current)) show(current, revealed + 1);
+      else if (current < slides.length - 1) show(current + 1);
+    }
+    function back() {
+      if (revealed > 0) show(current, revealed - 1);
+      else if (current > 0) show(current - 1, stepCount(current - 1));
+    }
+    function scalePresenterSlides() {
+      document.querySelectorAll('.presenter-stage').forEach(stage => {
+        const slide = stage.querySelector('.slide');
+        if (slide) slide.style.transform = 'scale(' + stage.clientWidth / 1280 + ')';
+      });
+    }
+    function showPresenterSlide(stage, index, step) {
+      if (index >= slides.length) {
+        const empty = document.createElement('div');
+        empty.className = 'presenter-empty';
+        empty.textContent = 'Keine weitere Folie';
+        stage.replaceChildren(empty);
+        return;
+      }
+      const clone = slides[index].cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.add('active');
+      clone.classList.toggle('solved', step > 0);
+      clone.dataset.revealed = step;
+      clone.setAttribute('aria-hidden', 'false');
+      clone.querySelectorAll('.reveal-step').forEach(item => {
+        item.setAttribute('aria-hidden', String(Number(item.dataset.step) > step));
+        item.classList.toggle('revealed', Number(item.dataset.step) <= step);
+      });
+      syncMorph(clone, step);
+      stage.replaceChildren(clone);
+      scalePresenterSlides();
+    }
+    if (presenterMode) {
+      document.body.classList.add('presenter-mode');
+      const currentStage = document.getElementById('presenter-current-stage');
+      const nextStage = document.getElementById('presenter-next-stage');
+      const status = document.getElementById('presenter-status');
+      const presenterPrevious = document.getElementById('presenter-previous');
+      const presenterNext = document.getElementById('presenter-next');
+      presenterPrevious.disabled = true;
+      presenterNext.disabled = true;
+      function renderPresenter(index, step) {
+        showPresenterSlide(currentStage, index, step);
+        const total = stepCount(index);
+        if (step < total) showPresenterSlide(nextStage, index, step + 1);
+        else showPresenterSlide(nextStage, index + 1, 0);
+        document.getElementById('presenter-notes').textContent = slides[index].dataset.notes;
+        status.value = 'Folie ' + (index + 1) + ' / ' + slides.length + ' · ' + (step ? 'Lösung' + (total > 1 ? ' ' + step + ' / ' + total : '') : 'Aufgabe');
+        presenterPrevious.disabled = index === 0 && step === 0;
+        presenterNext.disabled = index === slides.length - 1 && step === total;
+      }
+      addEventListener('message', event => {
+        if (event.source !== window.opener || event.data?.channel !== 'module-presentation' || event.data.type !== 'state') return;
+        renderPresenter(event.data.index, event.data.revealed);
+      });
+      presenterPrevious.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'back' }, '*'));
+      presenterNext.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'advance' }, '*'));
+      addEventListener('keydown', event => {
+        const command = ['ArrowRight', 'PageDown', ' '].includes(event.key) ? 'advance' : ['ArrowLeft', 'PageUp'].includes(event.key) ? 'back' : null;
+        if (command) {
+          event.preventDefault();
+          window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command }, '*');
+        }
+      });
+      new ResizeObserver(scalePresenterSlides).observe(currentStage);
+      new ResizeObserver(scalePresenterSlides).observe(nextStage);
+      window.opener?.postMessage({ channel: 'module-presentation', type: 'ready' }, '*');
+    } else {
+      previous.addEventListener('click', back);
+      next.addEventListener('click', advance);
+      document.getElementById('open-presenter').addEventListener('click', () => {
+        if (presenterWindow && !presenterWindow.closed) {
+          presenterWindow.focus();
+          sendPresenterState();
+          return;
+        }
+        const presenterUrl = new URL(location.href);
+        presenterUrl.searchParams.set('presenter', '1');
+        presenterUrl.hash = '';
+        presenterWindow = window.open(presenterUrl.href, 'module-presenter', 'width=1400,height=850');
+        if (presenterWindow) presenterWindow.focus();
+      });
+      addEventListener('message', event => {
+        if (event.source !== presenterWindow || event.data?.channel !== 'module-presentation') return;
+        if (event.data.type === 'ready') sendPresenterState();
+        if (event.data.type === 'command' && event.data.command === 'advance') advance();
+        if (event.data.type === 'command' && event.data.command === 'back') back();
+      });
+      addEventListener('keydown', event => {
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); advance(); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); back(); }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1, stepCount(slides.length - 1));
+      });
+      addEventListener('hashchange', () => {
+        const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+        if (match) show(Number(match[1]) - 1, Number(match[2] ?? 0), false);
+      });
+      addEventListener('resize', fit);
+      fit();
+      const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+      show(match ? Number(match[1]) - 1 : 0, match ? Number(match[2] ?? 0) : 0, false);
+    }
+  </script>
+</body>
+</html>

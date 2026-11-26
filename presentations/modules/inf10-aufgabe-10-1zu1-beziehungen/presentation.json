@@ -1,0 +1,259 @@
+{
+  "id": "inf10-aufgabe-10-1zu1-beziehungen",
+  "outputHtml": "inf10/1-Datenbanken/Wiederholungspräsentationen/Inf10-Lernmodul-10-1zu1-Beziehungen.html",
+  "solutionReveal": "step-by-step",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/1-Datenbanken/aufgabe10.html, beziehungsarten-eins-zu-eins.js, beziehungsarten-daten.mjs und sicherungsblatt-aufgabe-10-loesungen.tex",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "Kardinalitäten",
+      "lead": "Für dieses Schulbeispiel gilt: Jede Klasse hat genau einen Klassenleiter, und jeder Klassenleiter leitet genau eine Klasse.",
+      "question": "Skizziere das Klassendiagramm von Klasse und Klassenleiter mit Kardinalitäten.",
+      "solution": {
+        "kind": "relationships",
+        "diagrams": [
+          {
+            "nodes": ["Klasse", "Klassenleiter"],
+            "relations": [
+              {
+                "leftMultiplicity": "1",
+                "rightMultiplicity": "1",
+                "label": "◁ leitet"
+              }
+            ]
+          }
+        ],
+        "items": [
+          "An beiden Enden steht eine 1. Das ist eine 1:1-Beziehung."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Wohin mit dem Fremdschlüssel?",
+      "lead": "Bei einer 1:n-Beziehung steht der Fremdschlüssel auf der n-Seite.",
+      "question": "Erkläre, in welcher Tabelle der Fremdschlüssel bei einer 1:1-\u2060Beziehung stehen kann.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Bei Klasse 1 ─── 1 Klassenleiter gibt es keine n-Seite.",
+          "Der Fremdschlüssel kann in klasse oder in klassenleiter stehen.",
+          "Er steht aber nur in einer der beiden Tabellen."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Schema A, B und C",
+      "question": "Beurteile, welche Schemata die 1:1-\u2060Beziehung richtig umsetzen.",
+      "context": {
+        "kind": "schemas",
+        "schemas": [
+          {
+            "title": "Schema A",
+            "tables": [
+              {
+                "name": "klasse",
+                "columns": [
+                  { "name": "id", "type": "int" },
+                  { "name": "name", "type": "varchar(255)" }
+                ]
+              },
+              {
+                "name": "klassenleiter",
+                "columns": [
+                  { "name": "id", "type": "int" },
+                  { "name": "kuerzel", "type": "varchar(255)" },
+                  { "name": "klasse_id[klasse]", "type": "int" }
+                ]
+              }
+            ],
+            "correct": true,
+            "verdict": "Richtig: Der Fremdschlüssel steht nur in klassenleiter."
+          },
+          {
+            "title": "Schema B",
+            "tables": [
+              {
+                "name": "klasse",
+                "columns": [
+                  { "name": "id", "type": "int" },
+                  { "name": "name", "type": "varchar(255)" },
+                  { "name": "klassenleiter_id[klassenleiter]", "type": "int" }
+                ]
+              },
+              {
+                "name": "klassenleiter",
+                "columns": [
+                  { "name": "id", "type": "int" },
+                  { "name": "kuerzel", "type": "varchar(255)" }
+                ]
+              }
+            ],
+            "correct": true,
+            "verdict": "Richtig: Der Fremdschlüssel steht nur in klasse."
+          },
+          {
+            "title": "Schema C",
+            "tables": [
+              {
+                "name": "klasse",
+                "columns": [
+                  { "name": "id", "type": "int" },
+                  { "name": "name", "type": "varchar(255)" },
+                  { "name": "klassenleiter_id[klassenleiter]", "type": "int" }
+                ]
+              },
+              {
+                "name": "klassenleiter",
+                "columns": [
+                  { "name": "id", "type": "int" },
+                  { "name": "kuerzel", "type": "varchar(255)" },
+                  { "name": "klasse_id[klasse]", "type": "int" }
+                ]
+              }
+            ],
+            "correct": false,
+            "verdict": "Falsch: Die Verbindung ist doppelt gespeichert."
+          }
+        ]
+      },
+      "solution": {
+        "kind": "schema-verdicts",
+        "note": "Ein Fremdschlüssel in einer der beiden Tabellen genügt."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Doppelt gespeichert",
+      "question": "Erkläre, welches Problem dieser Auszug aus Schema C zeigt.",
+      "context": {
+        "kind": "tables",
+        "compact": true,
+        "fitContent": true,
+        "tables": [
+          {
+            "name": "klasse",
+            "headers": ["id", "name", "klassenleiter_id"],
+            "rows": [
+              ["1", "10a", "3"]
+            ]
+          },
+          {
+            "name": "klassenleiter",
+            "headers": ["id", "kuerzel", "klasse_id"],
+            "rows": [
+              ["3", "KOH", "2"]
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Die Klasse 10a verweist auf den Klassenleiter mit id 3 (KOH).",
+          "KOH verweist aber auf die Klasse mit id 2.",
+          "Die Verbindung ist doppelt gespeichert und widersprüchlich, wie bei den Redundanzen aus Aufgabe 2."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Schlüssel und Schloss",
+      "lead": "Jeder Schlüssel öffnet genau ein Schloss, und zu jedem Schloss gehört genau ein Schlüssel.",
+      "question": "Entwerfe ein mögliches Tabellenschema für diese 1:1-\u2060Beziehung.",
+      "context": {
+        "kind": "schemas",
+        "schemas": [
+          {
+            "tables": [
+              {
+                "name": "schluessel",
+                "columns": [
+                  { "name": "id", "type": "int" },
+                  { "name": "nummer", "type": "int" },
+                  { "name": "besitzer", "type": "varchar(255)" }
+                ]
+              }
+            ]
+          },
+          {
+            "tables": [
+              {
+                "name": "schloss",
+                "columns": [
+                  { "name": "id", "type": "int" },
+                  { "name": "ort", "type": "varchar(255)" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "schemas",
+        "schemas": [
+          {
+            "title": "Möglichkeit A",
+            "tables": [
+              {
+                "name": "schluessel",
+                "columns": [
+                  { "name": "id", "type": "int" },
+                  { "name": "nummer", "type": "int" },
+                  { "name": "besitzer", "type": "varchar(255)" },
+                  { "name": "schloss_id[schloss]", "type": "int" }
+                ]
+              },
+              {
+                "name": "schloss",
+                "columns": [
+                  { "name": "id", "type": "int" },
+                  { "name": "ort", "type": "varchar(255)" }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Möglichkeit B",
+            "tables": [
+              {
+                "name": "schluessel",
+                "columns": [
+                  { "name": "id", "type": "int" },
+                  { "name": "nummer", "type": "int" },
+                  { "name": "besitzer", "type": "varchar(255)" }
+                ]
+              },
+              {
+                "name": "schloss",
+                "columns": [
+                  { "name": "id", "type": "int" },
+                  { "name": "ort", "type": "varchar(255)" },
+                  { "name": "schluessel_id[schluessel]", "type": "int" }
+                ]
+              }
+            ]
+          }
+        ],
+        "note": "Beide sind richtig: Der Fremdschlüssel steht nur in einer Tabelle."
+      }
+    },
+    {
+      "kind": "relationship-summary",
+      "title": "Merksatz: 1:1-Beziehung",
+      "diagram": {
+        "kind": "pair",
+        "nodes": ["Klasse", "Klassenleiter"],
+        "relation": {
+          "leftMultiplicity": "1",
+          "rightMultiplicity": "1",
+          "label": "◁ leitet"
+        }
+      },
+      "emphasis": "Zu jedem Datensatz der einen Tabelle gehört genau ein Datensatz der anderen Tabelle – und umgekehrt.",
+      "explanation": "Der Fremdschlüssel kann in einer der beiden Tabellen stehen, ",
+      "strongExplanation": "aber nicht in beiden gleichzeitig."
+    }
+  ]
+}

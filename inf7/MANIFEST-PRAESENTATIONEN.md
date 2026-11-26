@@ -74,11 +74,11 @@ behält deren Nummer.
 
 | Angabe | Nummer |
 | --- | --- |
-| Zuletzt verwendeter Zusatzlink | `bycs.link/Inf7-Wdh3` |
-| Zusatzlink für die nächste neue Stunde | `bycs.link/Inf7-Wdh4` |
+| Zuletzt verwendeter Zusatzlink | `bycs.link/Inf7-Wdh4` |
+| Zusatzlink für die nächste neue Stunde | `bycs.link/Inf7-Wdh5` |
 
 Der bisherige Stand gehört zur
-[Präsentation „Wiederholung mit fester Anzahl / Einführung bedingte Anweisung“](wiederholung-mit-fester-anzahl/wiederholungs-praesentation.html).
+[Präsentation „Einführung bedingte Wiederholung“](Wiederholungspräsentationen/Inf7-Lernmodul-5-Bedingte-Wiederholung.html).
 
 Beim Erstellen einer Präsentation für eine neue Stunde:
 
@@ -105,9 +105,14 @@ Aufgabennamen und die aktuelle Nummer ersetzen.
 
 ## Ablage und Prüfung
 
-Die fertige HTML-Datei heißt `wiederholungs-praesentation.html` und liegt in
-einem eigenen Themenordner unter `inf7/`. Quelldaten und Bilder für den
-Generator liegen unter `presentations/`. Bilder und Struktogramme werden in
+Die fertigen HTML-Dateien liegen gemeinsam unter
+`inf7/Wiederholungspräsentationen/`. Sie heißen nach dem Vorbild von Informatik 10
+`Inf7-Lernmodul-<Nummer>-<Thema>.html`, zum Beispiel
+`Inf7-Lernmodul-5-Bedingte-Wiederholung.html`. Neue Präsentationen erhalten die
+nächste freie Lernmodulnummer; Überarbeitungen behalten ihren Dateinamen.
+Die Lernmodulnummer ist unabhängig von der Nummer des Zusatzlinks.
+Quelldaten und Bilder für den Generator liegen unter `presentations/`.
+Bilder und Struktogramme werden in
 die HTML-Datei eingebettet, sodass die Folien offline funktionieren.
 
 Aufgaben, Schrittzahlen und Struktogramme mit dem Arbeitsheft abgleichen. Im

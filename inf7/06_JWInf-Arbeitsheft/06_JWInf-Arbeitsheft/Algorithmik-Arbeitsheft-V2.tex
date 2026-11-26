@@ -82,10 +82,6 @@
 
 %\usepackage[frame,width=213mm,height=303mm]{crop}
 \begin{document}
-	% ---- Schuelerfassung: Deckblatt, Impressum, Vorwort und Kapitelvorspann ----
-	% (ehemals Seiten 1-4) werden nicht gesetzt.
-	% Zum Reaktivieren das folgende \iffalse und das zugehoerige \fi entfernen.
-	\iffalse
 	\input{chapters/Deckblatt}
 	\clearpage
 	\thispagestyle{empty}
@@ -140,13 +136,6 @@
 
 	\section{Algorithmik -- Blockorientierte Programmierung}
 	\vspace*{.85cm}
-	\fi
-	% ---- Ende des ausgeblendeten Vorspanns ----
-	% Abschnittszaehler auf 2 (Kapitel Algorithmik), damit die Unterabschnitte
-	% weiterhin wie im vollstaendigen Heft mit 2.1, 2.2, ... nummeriert sind.
-	\setcounter{section}{2}
-	% Schalter fuer algorithmik.tex: unterdrueckt dort den Kapitelvorspann.
-	\def\schuelerfassung{}
 	\input{algorithmik}
 %	
 

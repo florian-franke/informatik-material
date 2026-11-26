@@ -1,0 +1,258 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage[a4paper,margin=2cm,top=2.4cm,headheight=15pt]{geometry}
+\usepackage{lmodern}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{fancyhdr}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+
+% ---------- Kopfzeile ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Physik 7 -- \textbf{Arbeitsauftrag: Die Masse}}
+\fancyhead[R]{\small\textbf{AB Vertretung}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Farben ----------
+\definecolor{holz}{RGB}{214,170,112}
+\definecolor{holzdunkel}{RGB}{160,112,60}
+\definecolor{lcd}{RGB}{170,235,255}
+
+% ---------- Aufgabenüberschrift ----------
+\newcounter{aufgabe}
+\newcommand{\aufgabe}[1]{%
+  \par\medskip
+  \stepcounter{aufgabe}%
+  {\large\textbf{Aufgabe \theaufgabe: #1}}\par\smallskip}
+
+% ---------- Foto, falls vorhanden, sonst Zeichnung ----------
+% #1 Dateiname, #2 Breite, #3 Ersatz (TikZ-Zeichnung)
+\newcommand{\bildoder}[3]{%
+  \IfFileExists{#1}{\includegraphics[width=#2]{#1}}{#3}}
+
+% ---------- Schreiblinien ----------
+\newcommand{\schreiblinien}[1]{%
+  \par
+  \foreach \i in {1,...,#1}{%
+    \vspace{0.95cm}\noindent\rule{\linewidth}{0.4pt}\par
+  }}
+
+% ---------- TikZ-Bausteine ----------
+\tikzset{
+  flasche/.pic={
+    % Körper
+    \draw[thick, fill=cyan!8, rounded corners=5pt]
+      (-0.6,0) -- (-0.6,2.6) -- (-0.3,3.1) -- (-0.3,3.4)
+      -- (0.3,3.4) -- (0.3,3.1) -- (0.6,2.6) -- (0.6,0) -- cycle;
+    % Wasser
+    \fill[cyan!30, rounded corners=4pt] (-0.55,0.05) rectangle (0.55,2.35);
+    % Etikett
+    \draw[fill=white] (-0.6,1.0) rectangle (0.6,1.6);
+    \node[font=\scriptsize\bfseries] at (0,1.3) {0,5\,l};
+    % Deckel
+    \draw[thick, fill=blue!55!black, rounded corners=1.5pt] (-0.36,3.4) rectangle (0.36,3.85);
+  }
+}
+
+\begin{document}
+
+% =====================================================================
+\aufgabe{Hefteintrag}
+
+Übernimm folgenden Hefteintrag in dein Heft:
+
+\begin{tcolorbox}[enhanced, colback=white, colframe=black, boxrule=0.8pt,
+  arc=0pt, title=Hefteintrag, coltitle=black, colbacktitle=gray!15,
+  fonttitle=\bfseries, left=8pt, right=8pt, top=6pt, bottom=8pt]
+
+2.\ \rule{9cm}{0.4pt}\ \ (Überschrift noch leer lassen)
+
+\medskip
+Die Masse ist eine zentrale Körpereigenschaft.
+
+\begin{center}
+\begin{tikzpicture}
+  \fill[blue!7, rounded corners=4pt] (-3.6,-2.0) rectangle (3.6,2.0);
+  \node[font=\Huge] (f) at (0,0) {$m = 5\ kg$};
+  % Bezugspunkte auf der Formel
+  \coordinate (mpos)  at (-1.42,0.42);
+  \coordinate (wpos)  at (0.38,-0.45);
+  \coordinate (kgpos) at (1.25,0.45);
+  % Formelzeichen
+  \node[font=\Large\rmfamily] (fz) at (-1.42,1.5) {Formelzeichen};
+  \draw[thick] (fz.south) -- (mpos);
+  % Einheit
+  \node[font=\Large\rmfamily] (eh) at (2.35,1.5) {Einheit};
+  \draw[thick] (eh.south) -- (kgpos);
+  % Wert
+  \node[font=\Large\rmfamily] (we) at (0.38,-1.55) {Wert};
+  \draw[thick] (we.north) -- (wpos);
+\end{tikzpicture}
+\end{center}
+
+Alternative Schreibweise: $[m] = 1\ kg$
+\end{tcolorbox}
+
+% =====================================================================
+\aufgabe{Zwei verschiedene Waagen}
+
+Dieselbe Trinkflasche wird auf zwei verschiedenen Waagen gewogen.
+
+\begin{center}
+\begin{minipage}[b]{0.47\textwidth}
+  \centering
+  \bildoder{personenwaage_flasche.jpg}{\linewidth}{%
+  \begin{tikzpicture}
+    % Personenwaage (Seitenansicht)
+    \draw[thick, fill=gray!15, rounded corners=4pt] (0,0) rectangle (6.4,0.95);
+    \draw[gray!60] (0.15,0.85) -- (6.25,0.85);
+    \fill[gray!60] (0.4,-0.12) rectangle (0.9,0);
+    \fill[gray!60] (5.5,-0.12) rectangle (6.0,0);
+    % Anzeige
+    \draw[fill=black!85, rounded corners=1.5pt] (2.15,0.13) rectangle (4.25,0.72);
+    \node[text=lcd, font=\small\ttfamily\bfseries] at (3.2,0.425) {0,0 kg};
+    % Flasche
+    \pic at (3.2,0.95) {flasche};
+  \end{tikzpicture}}%
+  \par\smallskip\textbf{Personenwaage}
+\end{minipage}%
+\hfill
+\begin{minipage}[b]{0.47\textwidth}
+  \centering
+  \bildoder{feinwaage_flasche.jpg}{\linewidth}{%
+  \begin{tikzpicture}
+    % Feinwaage
+    \draw[thick, fill=gray!10, rounded corners=4pt] (0,0) rectangle (4.0,1.05);
+    \draw[thick, fill=gray!45, rounded corners=1pt] (0.25,1.05) rectangle (3.75,1.2);
+    % Anzeige
+    \draw[fill=black!85, rounded corners=1.5pt] (0.75,0.22) rectangle (2.85,0.82);
+    \node[text=lcd, font=\small\ttfamily\bfseries] at (1.8,0.52) {563,4 g};
+    % Tasten
+    \draw[fill=gray!40] (3.25,0.62) circle (0.13);
+    \draw[fill=gray!40] (3.25,0.32) circle (0.13);
+    % Flasche
+    \pic at (2.0,1.2) {flasche};
+  \end{tikzpicture}}%
+  \par\smallskip\textbf{Feinwaage}
+\end{minipage}
+\end{center}
+
+\begin{enumerate}[label=\alph*), leftmargin=*, itemsep=0.8em]
+
+\item Überlege zunächst allein: Warum werden beim gleichen Körper je nach Waage unterschiedliche Werte angezeigt?
+
+\smallskip
+{\small\textit{Hilfen (nur bei Bedarf umdrehen und lesen):}}
+
+\smallskip
+\noindent\rotatebox{180}{%
+\begin{minipage}{\linewidth}
+\begin{tcbraster}[raster columns=3, raster equal height, raster column skip=6pt]
+  \begin{tcolorbox}[colback=yellow!10, colframe=orange!70!black, boxrule=0.6pt,
+      arc=2pt, title=Hilfe 1, fonttitle=\bfseries\small, fontupper=\small\raggedright,
+      left=4pt, right=4pt]
+    Schau dir die Anzeigen genau an: Welche Einheit und wie viele Nachkommastellen zeigt jede Waage?
+  \end{tcolorbox}
+  \begin{tcolorbox}[colback=yellow!10, colframe=orange!70!black, boxrule=0.6pt,
+      arc=2pt, title=Hilfe 2, fonttitle=\bfseries\small, fontupper=\small\raggedright,
+      left=4pt, right=4pt]
+    Eine Personenwaage ist für schwere Körper gebaut (z.\,B. bis 150\,kg). Viele Personenwaagen reagieren erst ab einigen Kilogramm.
+  \end{tcolorbox}
+  \begin{tcolorbox}[colback=yellow!10, colframe=orange!70!black, boxrule=0.6pt,
+      arc=2pt, title=Hilfe 3, fonttitle=\bfseries\small, fontupper=\small\raggedright,
+      left=4pt, right=4pt]
+    Jede Waage hat einen \emph{Messbereich} und eine \emph{Genauigkeit}. Eine Feinwaage misst kleine Massen sehr genau, eine Personenwaage nur große Massen grob.
+  \end{tcolorbox}
+\end{tcbraster}
+\end{minipage}}
+
+\item \textbf{Sprich dich kurz mit deiner Banknachbarin / deinem Banknachbarn ab.} Stelle zuerst fest, ob sie/er bereits bei Aufgabe 2b ist. Wenn nicht, überspringe diese Aufgabe.
+
+\item Notiere deine Überlegungen: Warum zeigen die Waagen unterschiedliche Werte?
+\schreiblinien{5}
+
+\end{enumerate}
+
+% =====================================================================
+\aufgabe{Massen schätzen}
+
+Schätze die Masse eines Schulbuchs und eines Holzklotzes.
+
+\begin{center}
+\begin{minipage}[b]{0.45\textwidth}
+  \centering
+  \bildoder{schulbuch.jpg}{0.8\linewidth}{%
+  \begin{tikzpicture}
+    % Seitenkanten (oben und rechts)
+    \draw[thick, fill=white] (0,4) -- (0.45,4.35) -- (3.45,4.35) -- (3,4) -- cycle;
+    \draw[thick, fill=white] (3,0) -- (3.45,0.35) -- (3.45,4.35) -- (3,4) -- cycle;
+    \foreach \t in {0.15,0.3}{
+      \draw[gray!60] (3+\t*1.5,0+\t*1.17) -- (3+\t*1.5,4+\t*1.17);
+    }
+    % Umschlag
+    \draw[thick, fill=red!65!black] (0,0) rectangle (3,4);
+    \fill[red!45!black] (0,0) rectangle (0.25,4);
+    \node[text=white, font=\Large\bfseries] at (1.6,3.1) {Physik};
+    \node[text=white, font=\huge\bfseries] at (1.6,2.2) {7};
+    \draw[white, thick] (0.6,1.4) -- (2.6,1.4);
+  \end{tikzpicture}}%
+  \par\smallskip\textbf{Schulbuch}
+\end{minipage}%
+\hfill
+\begin{minipage}[b]{0.45\textwidth}
+  \centering
+  \bildoder{holzklotz.jpg}{0.8\linewidth}{%
+  \begin{tikzpicture}
+    % Quader
+    \draw[thick, fill=holz!80!white] (0,1.6) -- (0.9,2.25) -- (4.3,2.25) -- (3.4,1.6) -- cycle;
+    \draw[thick, fill=holz!75!black] (3.4,0) -- (4.3,0.65) -- (4.3,2.25) -- (3.4,1.6) -- cycle;
+    \draw[thick, fill=holz] (0,0) rectangle (3.4,1.6);
+    % Maserung
+    \draw[holzdunkel] (0.05,0.35) .. controls (1.0,0.5) and (2.2,0.2) .. (3.35,0.4);
+    \draw[holzdunkel] (0.05,0.8) .. controls (1.2,0.95) and (2.1,0.65) .. (3.35,0.85);
+    \draw[holzdunkel] (0.05,1.25) .. controls (0.9,1.35) and (2.4,1.1) .. (3.35,1.3);
+    \draw[holzdunkel] (1.5,0.62) ellipse (0.35 and 0.1);
+    \draw[holzdunkel] (1.0,1.85) -- (3.9,1.85);
+    \draw[holzdunkel] (0.6,2.0) -- (3.6,2.0);
+  \end{tikzpicture}}%
+  \par\smallskip\textbf{Holzklotz}
+\end{minipage}
+\end{center}
+
+\medskip
+Notiere deine Schätzungen hier:
+
+\medskip
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\bfseries}p{3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{gray!15}\textbf{Körper} & \textbf{Meine Schätzung} & \textbf{Gemessener Wert (im Unterricht)} \\
+  \hline
+  Schulbuch \rule[-0.5cm]{0pt}{1.3cm} & & \\
+  \hline
+  Holzklotz \rule[-0.5cm]{0pt}{1.3cm} & & \\
+  \hline
+\end{tabularx}}
+
+\smallskip
+{\small Vergiss die Einheit nicht!}
+
+\bigskip
+\textit{Im Unterricht werden wir diese Körper nachmessen.}
+
+\end{document}

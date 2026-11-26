@@ -1,0 +1,481 @@
+{
+  "id": "inf10-aufgabe-8-nm-beziehungen",
+  "outputHtml": "inf10/1-Datenbanken/Wiederholungspräsentationen/Inf10-Lernmodul-8-nm-Beziehungen.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/1-Datenbanken/aufgabe8.html, beziehungsarten-nm.js, beziehungsarten-daten.mjs, song-verbund-daten.mjs und sicherungsblatt-aufgabe-8-loesungen.tex",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "Songs und Playlists",
+      "question": "Nenne die Playlists, in denen der Song Gaslighter enthalten ist. Nenne die Songs der Playlist Fussballhits.",
+      "context": {
+        "kind": "tables",
+        "compact": true,
+        "tables": [
+          {
+            "name": "Song (Auszug)",
+            "headers": [
+              "id",
+              "titel"
+            ],
+            "rows": [
+              [
+                "1",
+                "Gaslighter"
+              ],
+              [
+                "2",
+                "Wavin‘ Flag"
+              ],
+              [
+                "3",
+                "Try"
+              ],
+              [
+                "4",
+                "’54, ’74, ’90, 2006"
+              ]
+            ]
+          },
+          {
+            "name": "Song_in_Playlist",
+            "headers": [
+              "song_id",
+              "playlist_id"
+            ],
+            "rows": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "2",
+                "2"
+              ],
+              [
+                "3",
+                "1"
+              ],
+              [
+                "4",
+                "2"
+              ],
+              [
+                "1",
+                "2"
+              ]
+            ]
+          },
+          {
+            "name": "Playlist",
+            "headers": [
+              "id",
+              "titel"
+            ],
+            "rows": [
+              [
+                "1",
+                "Good Oldies"
+              ],
+              [
+                "2",
+                "Fussballhits"
+              ]
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Gaslighter: Good Oldies und Fussballhits.",
+          "Fussballhits: Gaslighter, Wavin‘ Flag und ’54, ’74, ’90, 2006."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Viele auf beiden Seiten",
+      "question": "Erkläre die Kardinalität n:m.",
+      "solution": {
+        "kind": "relationships",
+        "diagrams": [
+          {
+            "nodes": [
+              "Song",
+              "Playlist"
+            ],
+            "relations": [
+              {
+                "leftMultiplicity": "n",
+                "rightMultiplicity": "m",
+                "label": "ist enthalten in"
+              }
+            ]
+          }
+        ],
+        "items": [
+          "Ein Song kann in mehreren Playlists stehen. Eine Playlist kann mehrere Songs enthalten.",
+          "n und m stehen für voneinander unabhängige Anzahlen.",
+          "n:m und m:n bezeichnen denselben Beziehungstyp."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Ein Fremdschlüssel genügt?",
+      "lead": "Lina besucht Robotik und Theater. Robotik wird von Lina und Ben besucht.",
+      "question": "Beurteile, ob ein Fremdschlüssel in der Tabelle schueler oder in ag genügt.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Nein. Ein Schüler kann mehrere AGs besuchen, eine AG hat mehrere Schüler.",
+          "Ein einzelner Fremdschlüssel speichert nur eine ID pro Zelle.",
+          "Eine Beziehungstabelle speichert jede Anmeldung in einer eigenen Zeile."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Anmeldungen lesen",
+      "lead": "Jede Zeile in teilnahme ist eine Anmeldung.",
+      "question": "Bestimme Linas AGs und die Mitglieder der Theater-AG.",
+      "context": {
+        "kind": "tables",
+        "compact": true,
+        "tables": [
+          {
+            "name": "schueler",
+            "headers": [
+              "id",
+              "name"
+            ],
+            "rows": [
+              [
+                "1",
+                "Lina"
+              ],
+              [
+                "2",
+                "Ben"
+              ],
+              [
+                "3",
+                "Mia"
+              ]
+            ]
+          },
+          {
+            "name": "teilnahme",
+            "headers": [
+              "schueler_id",
+              "ag_id"
+            ],
+            "rows": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "1"
+              ],
+              [
+                "3",
+                "2"
+              ],
+              [
+                "3",
+                "3"
+              ]
+            ]
+          },
+          {
+            "name": "ag",
+            "headers": [
+              "id",
+              "name"
+            ],
+            "rows": [
+              [
+                "1",
+                "Robotik"
+              ],
+              [
+                "2",
+                "Theater"
+              ],
+              [
+                "3",
+                "Chor"
+              ]
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Lina (id 1): Robotik (id 1) und Theater (id 2).",
+          "Theater (id 2): Lina (id 1) und Mia (id 3)."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Eine Anmeldung ergänzen",
+      "lead": "Ben hat die id 2. Die Chor-AG hat die id 3.",
+      "question": "Ben meldet sich zusätzlich für den Chor an. Ergänze die neue Zeile.",
+      "context": {
+        "kind": "tables",
+        "compact": true,
+        "tables": [
+          {
+            "name": "teilnahme (bisher)",
+            "headers": [
+              "schueler_id",
+              "ag_id"
+            ],
+            "rows": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "1"
+              ],
+              [
+                "3",
+                "2"
+              ],
+              [
+                "3",
+                "3"
+              ]
+            ]
+          }
+        ],
+        "fitContent": true
+      },
+      "solution": {
+        "kind": "table",
+        "name": "Neue Zeile in teilnahme",
+        "headers": [
+          "schueler_id",
+          "ag_id"
+        ],
+        "rows": [
+          [
+            "2",
+            "3"
+          ]
+        ],
+        "fitContent": true
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Das Tabellenschema",
+      "lead": "teilnahme verbindet schueler und ag. Beide id-Spalten haben den Datentyp int.",
+      "question": "Gib das Tabellenschema von teilnahme mit den Fremdschlüsselverweisen an.",
+      "solution": {
+        "kind": "schema",
+        "name": "teilnahme",
+        "columns": [
+          {
+            "name": "schueler_id[schueler]",
+            "type": "int"
+          },
+          {
+            "name": "ag_id[ag]",
+            "type": "int"
+          }
+        ],
+        "note": "schueler_id verweist auf schueler.id. ag_id verweist auf ag.id."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Likes lesen",
+      "question": "Nenne die User, die Foto 14 geliked haben.",
+      "context": {
+        "kind": "tables",
+        "compact": true,
+        "tables": [
+          {
+            "name": "users",
+            "headers": [
+              "id",
+              "username"
+            ],
+            "rows": [
+              [
+                "15",
+                "reisewut_emil"
+              ],
+              [
+                "18",
+                "gamewut_jonas"
+              ]
+            ]
+          },
+          {
+            "name": "likes",
+            "headers": [
+              "user_id",
+              "photo_id"
+            ],
+            "rows": [
+              [
+                "15",
+                "12"
+              ],
+              [
+                "15",
+                "14"
+              ],
+              [
+                "18",
+                "14"
+              ]
+            ]
+          },
+          {
+            "name": "photos",
+            "headers": [
+              "id",
+              "user_id"
+            ],
+            "rows": [
+              [
+                "12",
+                "3"
+              ],
+              [
+                "14",
+                "4"
+              ]
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Foto 14 gefällt reisewut_emil und gamewut_jonas."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Hochladen und Liken",
+      "lead": "Jedes Foto hat eine hochladende Person. Viele Benutzer können dasselbe Foto liken.",
+      "question": "Vergleiche die Kardinalitäten der beiden Beziehungen im Klassendiagramm.",
+      "solution": {
+        "kind": "relationships",
+        "diagrams": [
+          {
+            "title": "Hochladen: 1:n",
+            "nodes": [
+              "users",
+              "photos"
+            ],
+            "relations": [
+              {
+                "leftMultiplicity": "1",
+                "rightMultiplicity": "n",
+                "label": "kann hochladen"
+              }
+            ]
+          },
+          {
+            "title": "Liken: n:m",
+            "nodes": [
+              "users",
+              "photos"
+            ],
+            "relations": [
+              {
+                "leftMultiplicity": "n",
+                "rightMultiplicity": "m",
+                "label": "kann liken"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Wer folgt wem?",
+      "lead": "follower_id gibt an, wer folgt. following_id gibt an, wem gefolgt wird.",
+      "question": "Beschreibe die Bedeutung der Zeile in follows. Erkläre, was geändert werden muss, damit sich die User gegenseitig folgen.",
+      "context": {
+        "kind": "tables",
+        "compact": true,
+        "tables": [
+          {
+            "name": "users (Auszug)",
+            "headers": [
+              "id",
+              "username"
+            ],
+            "rows": [
+              [
+                "52",
+                "oekosmasher"
+              ],
+              [
+                "138",
+                "wanderriese_taro"
+              ]
+            ]
+          },
+          {
+            "name": "follows (Fremdschlüssel)",
+            "headers": [
+              "following_id",
+              "follower_id"
+            ],
+            "rows": [
+              [
+                "52",
+                "138"
+              ]
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "wanderriese_taro folgt oekosmasher.",
+          "Ergänze eine Zeile mit following_id = 138 und follower_id = 52.",
+          "Beide Fremdschlüssel verweisen auf users.id."
+        ]
+      }
+    },
+    {
+      "kind": "relationship-summary",
+      "title": "Benutzer folgen Benutzern",
+      "diagram": {
+        "kind": "recursive",
+        "name": "users",
+        "label": "kann folgen",
+        "startMultiplicity": "n",
+        "endMultiplicity": "m"
+      },
+      "emphasis": "rekursive Beziehung",
+      "explanation": "eine Beziehung einer Klasse mit sich selbst - aber mit ",
+      "strongExplanation": "verschiedenen Objekten"
+    }
+  ]
+}

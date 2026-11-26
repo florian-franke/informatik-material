@@ -1,7 +1,7 @@
 {
   "id": "inf11-aufgabe-4-baumtiefe",
   "title": "Baumtiefe und Genauigkeit – Wiederholung Inf11 KI",
-  "outputHtml": "inf11/1-Kuenstliche-Intelligenz/4-Baumtiefe-Genauigkeit/wiederholungs-praesentation.html",
+  "outputHtml": "inf11/1-Kuenstliche-Intelligenz/Wiederholungspräsentationen/Inf11-Lernmodul-4-Baumtiefe-Genauigkeit.html",
   "sourcePresentation": "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe4.html; ../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/sicherungsblatt-aufgabe-4-loesungen.tex",
   "generator": "presentations/scripts/build-inf11-baumtiefe.mjs",
   "sourceImages": [

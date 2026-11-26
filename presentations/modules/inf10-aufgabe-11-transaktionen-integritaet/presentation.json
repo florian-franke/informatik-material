@@ -1,0 +1,144 @@
+{
+  "id": "inf10-aufgabe-11-transaktionen-integritaet",
+  "outputHtml": "inf10/1-Datenbanken/Wiederholungspräsentationen/Inf10-Lernmodul-11-Transaktionen-und-Integritaet.html",
+  "solutionReveal": "step-by-step",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/1-Datenbanken/aufgabe11.html, transaktionen.js, transaktionen-daten.mjs, beziehungsarten-daten.mjs und sicherungsblatt-aufgabe-11-loesungen.tex",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "Datenpflege",
+      "question": "Ordne jeder Situation den passenden SQL-Befehl zu.",
+      "context": {
+        "kind": "fill-table",
+        "firstColumnWidth": "62%",
+        "headers": ["Situation", "SQL-Befehl"],
+        "rows": [
+          ["zornlaeufer lädt ein neues Foto hoch.", { "answer": "INSERT" }],
+          ["Die App zeigt alle Fotos von nelefitmuse an.", { "answer": "SELECT" }],
+          ["nelefitmuse ändert die Beschreibung eines Fotos.", { "answer": "UPDATE" }],
+          ["zornlaeufer entfernt ein Foto aus seinem Profil.", { "answer": "DELETE" }]
+        ]
+      },
+      "solution": {
+        "kind": "table-fill",
+        "note": "Nur SELECT verändert den Datenbestand nicht."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Nele heißt jetzt anders",
+      "lead": "Nele Hohenstein heißt jetzt Nele Schweizer. In users_photos steht ihr Name bei drei Fotos.",
+      "question": "Beschreibe, welches Problem die Anweisung verursacht.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "UPDATE users_photos",
+          "SET name = 'Nele Schweizer'",
+          "WHERE description LIKE '%Park%'"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Nur die Zeile mit dem Park-Foto wird geändert.",
+          "Für nelefitmuse stehen jetzt zwei Namen: 1-mal Schweizer, 2-mal Hohenstein.",
+          "Die Daten sind inkonsistent: UPDATE-Anomalie."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Jannik räumt auf",
+      "lead": "Jannik Wegener möchte seine zwei Fotos loswerden. Sein Konto mit Name und Benutzername soll bleiben.",
+      "question": "Beschreibe, was danach noch über Jannik gespeichert ist.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "DELETE FROM users_photos",
+          "WHERE name LIKE 'Jannik%'"
+        ],
+        "tables": [
+          {
+            "name": "users_photos (Ausschnitt)",
+            "headers": ["name", "username", "url"],
+            "rows": [
+              ["Nele Hohenstein", "nelefitmuse", "storage/photos/2/1002.webp"],
+              ["Jannik Wegener", "zornlaeufer", "storage/photos/2/652.webp"],
+              ["Jannik Wegener", "zornlaeufer", "storage/photos/2/653.webp"]
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Beide Zeilen mit Janniks Fotos werden gelöscht.",
+          "Name und Benutzername standen nur in diesen Zeilen.",
+          "Über Jannik ist nichts mehr gespeichert: DELETE-Anomalie."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Ein Foto aus Florida",
+      "question": "Beschreibe, welches Problem die neue Zeile hat.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "INSERT INTO users_photos",
+          "  (name, username, url, description)",
+          "VALUES (NULL, NULL, '…/1480.webp',",
+          "  '#usa #florida #everglades')"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "In der neuen Zeile ist bei name und username kein Wert gespeichert.",
+          "Das Foto hat keinen Besitzer: INSERT-Anomalie.",
+          "Ursache aller drei Anomalien ist die Redundanz. Abhilfe: getrennte Tabellen users und photos mit user_id[users]."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Abgelehnte Anweisungen",
+      "lead": "In users gibt es nur die ids 143 und 214, birthday hat den Typ date. In photos gibt es die ids 652, 653 und 1000 bis 1002.",
+      "question": "Nenne die Integritätsbedingung, gegen die jede Anweisung verstößt.",
+      "context": {
+        "kind": "fill-table",
+        "firstColumnWidth": "62%",
+        "headers": ["Anweisung", "verletzte Integritätsbedingung"],
+        "rows": [
+          ["A: INSERT INTO photos (id, …, user_id) VALUES (1001, …, 143)", { "answer": "Entitätsintegrität" }],
+          ["B: UPDATE users SET birthday = 'Sommer 2008' WHERE id = 143", { "answer": "Wertebereichsintegrität" }],
+          ["C: INSERT INTO photos (id, …, user_id) VALUES (1480, …, 999)", { "answer": "referentielle Integrität" }]
+        ]
+      },
+      "solution": {
+        "kind": "table-fill",
+        "note": "Verstößt eine Anweisung gegen eine Integritätsbedingung, führt das Datenbanksystem sie nicht aus."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Anmeldungen für die AGs",
+      "lead": "In schueler und ag gibt es jeweils nur die ids 1 bis 3. Die Spalte plaetze in ag hat den Typ int.",
+      "question": "Beurteile, ob das Datenbanksystem jede Anweisung ausführt.",
+      "context": {
+        "kind": "fill-table",
+        "firstColumnWidth": "62%",
+        "headers": ["Anweisung", "verletzte Integritätsbedingung"],
+        "rows": [
+          ["INSERT INTO ag (id, name, plaetze) VALUES (3, 'Schach', 16)", { "answer": "Entitätsintegrität" }],
+          ["INSERT INTO teilnahme (schueler_id, ag_id) VALUES (2, 3)", { "answer": "keine: wird ausgeführt" }],
+          ["INSERT INTO teilnahme (schueler_id, ag_id) VALUES (2, 7)", { "answer": "referentielle Integrität" }],
+          ["UPDATE ag SET plaetze = 'viele' WHERE id = 2", { "answer": "Wertebereichsintegrität" }]
+        ]
+      },
+      "solution": {
+        "kind": "table-fill"
+      }
+    }
+  ]
+}

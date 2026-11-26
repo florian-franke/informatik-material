@@ -1,0 +1,152 @@
+\documentclass[10pt,a4paper]{article}
+
+% Die Loesungsfassung unterscheidet sich ausschliesslich durch \solutiontrue.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage[a4paper,margin=14mm]{geometry}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{graphicx}
+
+\newif\ifsolution
+\solutionfalse
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{Navy}{HTML}{17324D}
+\definecolor{Blue}{HTML}{3B6EA5}
+\definecolor{Gold}{HTML}{F3B33D}
+\definecolor{Ink}{HTML}{1E2935}
+\definecolor{Muted}{HTML}{617080}
+\definecolor{Line}{HTML}{D8E1E8}
+\color{Ink}
+
+\newcommand{\kopf}{%
+  \colorbox{Navy}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \vspace{1.3mm}\color{white}
+    \begin{tabularx}{\linewidth}{@{}Xr@{}}
+      {\small\bfseries PHYSIK · KLASSE 7} &
+      \colorbox{Gold}{\color{Navy}\small\bfseries\strut\smash{\ifsolution LÖSUNGEN\else TEST\fi}}
+    \end{tabularx}
+    \vspace{0.9mm}
+    {\fontsize{16}{19}\selectfont\bfseries Magnetisieren und Elementarmagnetmodell}\par
+    \vspace{0.3mm}{\small Wiederholungstest · Magnetismus}\vspace{1.1mm}
+  }}\par\vspace{2mm}}
+\newcommand{\frage}[2]{%
+  \vspace{0.3mm}{\color{Blue}\bfseries\normalsize #1 · #2}\par
+  \vspace{0.2mm}{\color{Blue}\rule{\linewidth}{0.55pt}}\par\vspace{0.4mm}}
+\newcommand{\wahl}[2]{%
+  \noindent\ifsolution\ifnum#1=1 $\boxtimes$\else $\square$\fi\else $\square$\fi\enspace #2\par}
+\newcommand{\antwortfeld}[2]{%
+  \vspace{0.7mm}%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (181.5,-7*#1);
+    \ifsolution
+      \node[anchor=north west,text width=179mm,inner sep=0pt,align=left,
+        font=\small,text=Blue] at (0,-1) {#2};
+    \else
+      \foreach \i in {1,...,#1}{\draw[Line,line width=.55pt] (0,-7*\i) -- (181.5,-7*\i);}
+    \fi
+  \end{tikzpicture}\par}
+\newcommand{\fuss}{%
+  \vfill{\color{Line}\rule{\linewidth}{0.5pt}}\par\vspace{1mm}
+  \begin{tabularx}{\linewidth}{@{}Xr@{}}
+    {\small\color{Muted}Klasse 7 · Physik · Spielregeln der Natur} &
+    {\small\color{Muted}\ifsolution Lösungen\else Test\fi{} · Seite \thepage{} von 2}
+  \end{tabularx}}
+
+
+\newcommand{\schreibkaro}[2]{%
+  \vspace{0.7mm}%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (181.5,-#1);
+    \draw[step=5mm,Line!65,line width=.25pt] (0,-#1) grid (181.5,0);
+    \draw[Line,line width=.55pt] (0,0) rectangle (181.5,-#1);
+    \ifsolution
+      \node[anchor=north west,text width=177mm,inner sep=0pt,align=left,
+        font=\small,text=Blue] at (2,-2) {#2};
+    \fi
+  \end{tikzpicture}\par}
+\newcommand{\zustandsfeld}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \path[use as bounding box] (0,0) rectangle (87,-7);
+    \ifsolution
+      \node[anchor=north west,text width=86mm,inner sep=0pt,align=left,
+        font=\small,text=Blue] at (0,-1.5) {#1};
+    \else
+      \draw[Line,line width=.55pt] (0,-6) -- (87,-6);
+    \fi
+  \end{tikzpicture}\par}
+
+\begin{document}
+\kopf
+
+\frage{1}{Zustände im Elementarmagnetmodell}
+\textbf{Benenne} unter jeder Abbildung den dargestellten Zustand des ferromagnetischen Materials.\par
+\vspace{1mm}
+\begin{minipage}[t]{87mm}
+  \textbf{A}\par\vspace{.6mm}
+  \makebox[87mm][c]{\includegraphics[width=75mm]{elementarmagnete-magnetisiert.png}}\par
+  \zustandsfeld{Magnetisierter Zustand}
+\end{minipage}\hfill
+\begin{minipage}[t]{87mm}
+  \textbf{B}\par\vspace{.6mm}
+  \makebox[87mm][c]{\includegraphics[width=75mm]{elementarmagnete-nicht-magnetisiert.png}}\par
+  \zustandsfeld{Nicht magnetisierter Zustand}
+\end{minipage}\par
+
+\frage{2}{Einen Nagel magnetisieren}
+\textbf{Beschreibe kurz}, wie du einen Eisennagel mithilfe eines Stabmagneten magnetisieren kannst.
+\textbf{Beschreibe kurz} auch, wie sich dabei die Elementarmagnete im Modell ausrichten.\par
+\schreibkaro{60}{Ich bringe den Eisennagel in die Nähe eines Stabmagneten. Im Modell richten sich die Elementarmagnete im Nagel in eine gemeinsame Richtung aus.}
+
+\frage{3}{Einen Nagel entmagnetisieren}
+\textbf{Beschreibe kurz}, wie du den magnetisierten Eisennagel durch Erschütterung wieder entmagnetisieren kannst.
+\textbf{Beschreibe kurz} auch die Veränderung im Elementarmagnetmodell.\par
+\schreibkaro{60}{Ich erschüttere den magnetisierten Eisennagel, zum Beispiel durch Klopfen. Im Modell zeigen die Elementarmagnete danach wieder in unterschiedliche Richtungen.}
+
+\fuss
+\newpage
+\kopf
+\vspace{1mm}
+\textbf{Kreuze} bei den Aufgaben 4 bis 7 alle richtigen Aussagen an.
+Es können mehrere Antworten richtig sein.\par
+
+\vspace{3mm}
+\frage{4}{Die Bedeutung eines Modells}
+\wahl{1}{Ein Modell ist eine vereinfachte Abbildung der Wirklichkeit.}
+\wahl{0}{Ein Modell zeigt immer alle Einzelheiten der Wirklichkeit.}
+\wahl{1}{Ein Modell kann helfen, Vorgänge in der Wirklichkeit zu erklären.}
+\wahl{0}{Ein Modell muss genauso groß sein wie der dargestellte Gegenstand.}
+
+\vspace{3mm}
+\frage{5}{Magnetisiertes Material im Elementarmagnetmodell}
+\wahl{0}{Beim Magnetisieren entstehen neue Elementarmagnete.}
+\wahl{1}{Die Elementarmagnete sind in eine gemeinsame Richtung ausgerichtet.}
+\wahl{1}{Ein Stabmagnet in der Nähe kann einen Eisennagel magnetisieren.}
+\wahl{0}{Die Elementarmagnete zeigen nach dem Magnetisieren in ungeordnete Richtungen.}
+
+\vspace{3mm}
+\frage{6}{Nicht magnetisiertes Material im Elementarmagnetmodell}
+\wahl{1}{Auch nicht magnetisiertes Eisen enthält im Modell Elementarmagnete.}
+\wahl{0}{Beim Entmagnetisieren verschwinden die Elementarmagnete.}
+\wahl{0}{Im nicht magnetisierten Zustand sind alle Elementarmagnete gleich ausgerichtet.}
+\wahl{1}{Die Elementarmagnete zeigen in unterschiedliche Richtungen.}
+
+\vspace{3mm}
+\frage{7}{Einen Magneten teilen}
+\wahl{0}{Beim Teilen lassen sich ein einzelner Nordpol und ein einzelner Südpol gewinnen.}
+\wahl{1}{Beim Teilen eines Magneten entstehen wieder Magnete mit Nord- und Südpol.}
+\wahl{0}{Ein abgetrenntes Stück besitzt immer nur einen magnetischen Pol.}
+\wahl{1}{Auch beim weiteren Teilen entstehen wieder Magnete mit beiden Polen.}
+
+\fuss
+\end{document}

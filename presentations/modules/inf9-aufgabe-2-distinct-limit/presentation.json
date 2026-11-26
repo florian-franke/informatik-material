@@ -1,0 +1,110 @@
+{
+  "id": "inf9-aufgabe-2-distinct-limit",
+  "solutionReveal": "step-by-step",
+  "outputHtml": "inf9/2-Datenbanken/Wiederholungspräsentationen/Inf9-Lernmodul-2-DISTINCT-und-LIMIT.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-9/2-Datenbanken/aufgabe2.html, aufgabe2.js, sicherungsblatt-aufgabe-2-loesungen.tex und ../../klasse-10/1-Datenbanken/users.csv",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "SELECT, FROM und ORDER BY",
+      "question": "Ergänze die fehlenden Wirkungen der SQL-Bausteine.",
+      "context": {
+        "kind": "fill-table",
+        "headers": ["SQL-Baustein", "Wirkung"],
+        "rows": [
+          ["SELECT *", { "answer": "alle Spalten auswählen" }],
+          ["FROM users", { "answer": "Tabelle users als Datenquelle" }],
+          ["ORDER BY birthday DESC", { "answer": "späteste Geburtsdaten zuerst" }]
+        ]
+      },
+      "solution": {
+        "kind": "table-fill",
+        "note": "DESC sortiert absteigend. ASC sortiert aufsteigend und kann entfallen."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "DISTINCT erklärt",
+      "lead": "In users enthält gender die Geschlechtsangabe.",
+      "question": "Beschreibe die Ausgabe und die Wirkung von DISTINCT.",
+      "context": {
+        "kind": "sql",
+        "lines": ["SELECT DISTINCT gender", "FROM users;"]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Jede unterschiedliche Geschlechtsangabe aus users genau einmal.",
+          "DISTINCT entfernt Dopplungen nur im Ergebnis. users bleibt unverändert.",
+          "DISTINCT steht direkt hinter SELECT."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Eine Abfrage mit DISTINCT",
+      "lead": "In der Tabelle users steht der Wohnort in der Spalte city.",
+      "question": "Formuliere eine SQL-Abfrage, die jeden unterschiedlichen Wohnort der Mitglieder genau einmal ausgibt.",
+      "solution": {
+        "kind": "sql",
+        "lines": ["SELECT DISTINCT city", "FROM users;"]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Fehlersuche bei DISTINCT",
+      "question": "Beschreibe den Fehler und nenne die überflüssige Spalte, wenn jedes Land nur einmal erscheinen soll.",
+      "context": {
+        "kind": "sql",
+        "lines": ["SELECT DISTINCT username, country", "FROM users;"]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Überflüssige Spalte: username.",
+          "DISTINCT vergleicht hier Kombinationen aus Benutzername und Land.",
+          "Verschiedene Benutzernamen lassen dasselbe Land mehrfach erscheinen."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "LIMIT erklärt",
+      "question": "Ergänze die Lücken zur Wirkung und Position von LIMIT.",
+      "context": {
+        "kind": "cloze",
+        "sentences": [
+          ["LIMIT 3 gibt höchstens ", { "answer": "drei Zeilen" }, " aus."],
+          ["LIMIT steht am ", { "answer": "Ende" }, " der Abfrage."],
+          ["ORDER BY steht ", { "answer": "vor" }, " LIMIT."]
+        ]
+      },
+      "solution": {
+        "kind": "cloze-fill",
+        "note": "Ohne ORDER BY ist keine bestimmte Reihenfolge garantiert."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Eine Abfrage mit LIMIT beschreiben",
+      "question": "Beschreibe, welche Daten diese Abfrage ausgibt und wie sie die Mitglieder auswählt.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "SELECT username, birthday",
+          "FROM users",
+          "ORDER BY birthday DESC",
+          "LIMIT 4;"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Benutzernamen und Geburtsdaten aus users.",
+          "Geburtsdaten absteigend sortiert: die jüngsten Mitglieder zuerst.",
+          "Danach die ersten vier Zeilen: die vier jüngsten Mitglieder."
+        ]
+      }
+    }
+  ]
+}

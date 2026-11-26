@@ -1,0 +1,90 @@
+{
+  "id": "inf9-aufgabe-5-muster-bedingungen",
+  "outputHtml": "inf9/2-Datenbanken/Wiederholungspräsentationen/Inf9-Lernmodul-5-Muster-und-Bedingungen.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-9/2-Datenbanken/aufgabe5.html, aufgabe5.js und sicherungsblatt-aufgabe-5-loesungen.tex; fünf Aufgaben nach dem freigegebenen Prompt",
+  "solutionReveal": "step-by-step",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "1 · SQL-Anweisung beschreiben",
+      "lead": "In users stehen name für den vollständigen Namen, username für den Benutzernamen und city für den Wohnort.",
+      "question": "Beschreibe in eigenen Worten, welche Informationen diese SQL-Anweisung ausgibt.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "SELECT name, city",
+          "FROM users",
+          "WHERE username LIKE '%fuchs%'",
+          "  AND city = 'Berlin';"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Ausgabe: vollständiger Name und Wohnort der passenden Mitglieder aus users.",
+          "Beide Bedingungen gelten: Der Benutzername enthält „fuchs“ und der Wohnort ist Berlin."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "2 · Ein Muster ergänzen",
+      "question": "Ergänze die Lücken so, dass die Namen aller Mitglieder ausgegeben werden, deren Benutzername mit „foto“ beginnt.",
+      "context": {
+        "kind": "cloze",
+        "sentences": [
+          ["SELECT name\nFROM users\nWHERE username ", { "answer": "LIKE" }, " '", { "answer": "foto%" }, "';"]
+        ]
+      },
+      "solution": {
+        "kind": "cloze-fill",
+        "note": "LIKE prüft das Muster. Das % erlaubt beliebig viele Zeichen nach „foto“, auch kein Zeichen."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "3 · Bedingungen ergänzen",
+      "question": "Ergänze die Lücken so, dass alle Mitglieder aus Berlin oder Hamburg ausgegeben werden, deren Benutzername „foto“ enthält.",
+      "context": {
+        "kind": "cloze",
+        "sentences": [
+          ["SELECT *\nFROM users\nWHERE (city = 'Berlin' ", { "answer": "OR" }, "\n       city = 'Hamburg')\n  ", { "answer": "AND" }, " username LIKE '", { "answer": "%foto%" }, "';"]
+        ]
+      },
+      "solution": {
+        "kind": "cloze-fill",
+        "note": "Die Klammern fassen die Städte zusammen. AND verlangt zusätzlich das Muster „foto“ an beliebiger Stelle."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "4 · SQL-Anweisung selbst schreiben",
+      "question": "Schreibe eine SQL-Anweisung, die name und username aller Mitglieder aus Leipzig ausgibt, deren Benutzername mit „sport“ beginnt.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT name, username",
+          "FROM users",
+          "WHERE city = 'Leipzig'",
+          "  AND username LIKE 'sport%';"
+        ],
+        "note": "AND verlangt beide Bedingungen. 'sport%' sucht „sport“ am Anfang des Benutzernamens."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "5 · AND, OR und Klammern anwenden",
+      "question": "Schreibe eine SQL-Anweisung, die name und city aller Mitglieder aus Berlin oder München ausgibt, deren Benutzername „musik“ enthält. Verwende AND, OR und Klammern.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT name, city",
+          "FROM users",
+          "WHERE (city = 'Berlin' OR city = 'München')",
+          "  AND username LIKE '%musik%';"
+        ],
+        "note": "Die Klammern sorgen dafür, dass das Muster „musik“ für Mitglieder aus beiden Städten gilt."
+      }
+    }
+  ]
+}

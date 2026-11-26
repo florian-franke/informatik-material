@@ -38,7 +38,7 @@ node presentations/scripts/build-inf11-baumtiefe.mjs --overwrite
 ```
 
 Der eigene Generator erzeugt die eigenständige HTML-Datei unter
-`inf11/1-Kuenstliche-Intelligenz/4-Baumtiefe-Genauigkeit/wiederholungs-praesentation.html`.
+`inf11/1-Kuenstliche-Intelligenz/Wiederholungspräsentationen/Inf11-Lernmodul-4-Baumtiefe-Genauigkeit.html`.
 Er ersetzt nicht den gemeinsamen Generator. `navigation.html` enthält die
 Navigation und Referentenansicht aus der bisherigen Präsentation als Vorlage.
 Die fertige Präsentation benötigt keine Netzwerkverbindung.

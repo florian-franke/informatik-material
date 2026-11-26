@@ -1,0 +1,66 @@
+/* Inf7 reference colors and native, editable diagrams; fixed 1280 × 720 stage. */
+.conditional-review { background: #fffefb; color: #102f53; font-family: Arial, sans-serif; }
+.conditional-review header { font-size: 32px; padding-left: 36px; padding-top: 13px; }
+.conditional-review .question-text { left: 44px; right: 44px; top: 92px; font-size: 32px; }
+.conditional-review .question-lead { margin: 0 0 8px; font-size: 27px; }
+.conditional-review .board { position: absolute; left: 44px; top: 190px; width: 620px; margin: 0; }
+.conditional-review .board img { display: block; width: 100%; height: auto; }
+.conditional-review.labyrinth .board { top: 177px; }
+.conditional-review.fishing .board { top: 237px; }
+.conditional-review .palette { position: absolute; left: 44px; top: 500px; width: 620px; display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: 15px 12px; }
+.conditional-review .block { position: relative; display: inline-block; padding: 8px 13px; background: #6850b8; color: white; font: 21px/1.08 Arial, sans-serif; border-radius: 4px; box-shadow: inset 0 -3px 0 #0002; white-space: nowrap; }
+.conditional-review .block.action::before { content: ''; position: absolute; left: 20px; top: -5px; width: 24px; height: 7px; background: inherit; border-radius: 3px 3px 0 0; }
+.conditional-review .block.condition { background: #195b98; clip-path: polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%); border-radius: 0; padding-left: 18px; padding-right: 18px; }
+.conditional-review .block.repeat { background: #187d86; padding-bottom: 13px; border-left: 9px solid #187d86; }
+.conditional-review .block.if { background: #297143; padding-bottom: 13px; border-left: 9px solid #297143; }
+.conditional-review .block.repeat::after,.conditional-review .block.if::after { content: ''; position: absolute; bottom: 4px; left: 0; width: 28px; height: 5px; background: #fffefb; }
+.conditional-review .question-solution { position: absolute; left: 706px; right: 36px; top: 224px; padding: 0; min-height: 0; border: 0; background: transparent; box-shadow: none; }
+.conditional-review .question-solution > h2,.conditional-review .wrong-diagram > h2 { font: 700 23px/1.2 Arial, sans-serif; color: #2e62ed; margin: 0 0 12px; }
+.conditional-review .struktogram { font-size: 25px; }
+.conditional-review .ns-command,.conditional-review .ns-loop-head { padding: 9px 14px; }
+.conditional-review .ns-loop-head { background: #d8f1f0; }
+.conditional-review .ns-if-head { height: 78px; }
+.conditional-review .ns-condition { top: 8px; font-size: 24px; }
+.conditional-review .ns-true,.conditional-review .ns-false { bottom: 5px; font-size: 21px; }
+.conditional-review .ns-true { left: 20px; }
+.conditional-review .ns-false { right: 20px; }
+.conditional-review .ns-branches .ns-command { padding: 11px 10px; font-size: 24px; min-height: 52px; }
+.conditional-review .ns-branches { grid-template-columns: 62% 38%; }
+/* Keep the split at the actual column boundary. */
+.conditional-review .ns-if-head svg path { d: path('M0 0 L620 160 L1000 0'); }
+.conditional-review .copy-note { font: 25px/1.35 Arial, sans-serif; margin: 26px 0 0; }
+.conditional-review .ns-empty { position: relative; height: 100%; }
+.conditional-review .ns-empty svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.conditional-review .ns-empty path { fill: none; stroke: #19334b; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.conditional-review .scenario-pair { position: absolute; top: 194px; left: 83px; width: 542px; display: flex; justify-content: space-between; }
+.conditional-review .scenario-case { position: relative; width: 216px; height: 280px; margin: 0; text-align: center; }
+.conditional-review .scenario-case figcaption { position: absolute; left: 0; top: 250px; width: 100%; font-size: 24px; margin: 0; }
+.conditional-review .scenario-cell { position: absolute; left: 17px; top: 112px; width: 182px; height: 130px; border: 4px solid #174a62; background: #c5e0dc; }
+.conditional-review .scenario-pair.fish .scenario-cell { background: #58b3ba; }
+.conditional-review .robot-sprite { position: absolute; width: 60px; height: 60px; left: 78px; top: 8px; border-radius: 50%; background-image: var(--paint-board); background-size: 691px 139px; background-position: 0 -38px; transform: scale(1.1); }
+.conditional-review .field-pointer { position: absolute; left: 106px; top: 78px; height: 55px; border-left: 4px solid #174a62; z-index: 1; }
+.conditional-review .field-pointer::after { content: ''; position: absolute; left: -10px; bottom: -2px; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 12px solid #174a62; }
+.conditional-review .marking { position: absolute; left: 75px; top: 61px; width: 23px; height: 23px; background: #030f11; transform: rotate(45deg); }
+.conditional-review .fish-sprite { position: absolute; right: 13px; top: 22px; width: 40px; height: 48px; background-image: var(--fish-board); background-size: 691px 123px; background-position: -42px -31px; transform: scale(1.45); }
+.conditional-review .scenario-pair.fish .robot-sprite { width: 40px; height: 40px; left: 88px; top: 17px; background-image: var(--fish-board); background-size: 691px 123px; background-position: -5px -43px; transform: scale(1.6); }
+.conditional-review .scenario-pair .fish-sprite { left: 69px; right: auto; top: 48px; transform: scale(1.2); }
+.conditional-review.simple .palette { top: 520px; }
+.conditional-review.simple .question-solution { top: 238px; }
+.conditional-review.error-task .wrong-diagram { position: absolute; left: 44px; top: 325px; width: 620px; }
+.conditional-review.error-task .wrong-diagram .struktogram { font-size: 21px; }
+.conditional-review.error-task .wrong-diagram .ns-command,
+.conditional-review.error-task .wrong-diagram .ns-loop-head { padding: 6px 13px; }
+.conditional-review.error-task:has(.question-solution.revealed) .wrong-diagram .ns-loop-body .ns-loop { outline: 3px solid #b33227; outline-offset: -3px; background: #fff0e5; }
+.conditional-review.error-task:has(.question-solution.revealed) .wrong-diagram .ns-loop-body .ns-loop-head { color: #a2231c; background: #ffddc5; }
+.conditional-review.error-task:has(.question-solution.revealed) .wrong-diagram .ns-loop-body .ns-loop .ns-loop-head,
+.conditional-review.error-task:has(.question-solution.revealed) .wrong-diagram .ns-loop-body .ns-loop .ns-command { text-decoration: line-through solid #b33227 3px; }
+.conditional-review.error-task .question-solution .struktogram { outline: 4px solid #238344; outline-offset: 1px; }
+.conditional-review.error-task .correction-note { margin: 17px 0 0; font-size: 25px; }
+.conditional-review.fishing .question-solution { top: 187px; }
+.conditional-review .carry-limit { position: absolute; left: 484px; top: 190px; width: 180px; text-align: right; font: 700 29px/1 Arial, sans-serif; }
+.conditional-review .carry-limit .fish-sprite { position: relative; display: inline-block; right: auto; top: 0; width: 40px; height: 38px; transform: scale(.85); vertical-align: middle; }
+nav button#previous,nav button#next { width: auto; padding: 0 10px; font-size: 18px; }
+nav #open-presenter { font-size: 15px; padding: 0 8px; }
+.conditional-closing .summary-main-link { top: 185px; }
+.conditional-closing .closing-instruction { position: absolute; left: 95px; top: 322px; margin: 0; font: 39px/1.25 Arial, sans-serif; }
+.conditional-closing .summary-extra-link { top: 443px; font-size: 36px; }

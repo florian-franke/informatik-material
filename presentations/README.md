@@ -5,11 +5,11 @@ Referentenansicht stehen in [MANIFEST-PRAESENTATION.md](MANIFEST-PRAESENTATION.m
 Für Wiederholungspräsentationen gilt außerdem das
 [Manifest im Wurzelordner](../manifest-wiederholungs-praesentationen.md).
 
-Die Präsentation `inf10-datenbanken` enthält je eine Folie für die neun
-Datenbank-Aufgaben der Klasse 10 und eine Folie zum Quiz zu Aufgabe 3. Jede
-Aufgabenfolie zeigt `bycs.link/Inf-10`, den QR-Code aus
-`inf10/1-Datenbanken/Inf-10.svg` und die Anweisung, die betreffende Aufgabe zu
-öffnen; die Quizfolie verwendet `bycs.link/Inf-10-A3-quiz`. Ihre Daten stehen in
+Die Präsentation `inf10-datenbanken` enthält je eine Folie für die elf
+Datenbank-Aufgaben der Klasse 10 und je eine Quizfolie zu Aufgaben 1 bis 3.
+Jede Aufgabenfolie zeigt `bycs.link/Inf-10`, den QR-Code aus
+`modules/inf10-datenbanken/qr/Inf-10.svg` und die Anweisung, die betreffende Aufgabe zu
+öffnen. Die Quizfolien haben eigene Links und QR-Codes. Ihre Daten stehen in
 `modules/inf10-datenbanken/presentation.json`. Die Folien 12 bis 14 aus
 `inf10/1-Datenbanken/Inf10-Instahub-mit-Website.pptx` sind die gestalterische
 Vorlage.
@@ -22,9 +22,10 @@ Die `inf10-abfrage-aufgabe-3-beziehungen` zeigt die Fragen 2 bis 6 der Abfrage
 zu Aufgabe 3. Jede Frage ist sofort sichtbar; der nächste Klick zeigt die Lösung.
 Die Daten stehen in
 `modules/inf10-abfrage-aufgabe-3-beziehungen/presentation.json`, die Ausgabe
-liegt unter `inf10/1-Datenbanken/wiederholungs-praesentation.html`.
-Wiederholungspräsentationen heißen in ihrem jeweiligen Fachordner stets
-`wiederholungs-praesentation.html`.
+liegt unter `inf10/1-Datenbanken/Wiederholungspräsentationen/Inf10-Lernmodul-3-Beziehungen.html`.
+Wiederholungspräsentationen liegen je Themengebiet im Unterordner
+`Wiederholungspräsentationen/` und heißen
+`<Fach><Klasse>-Lernmodul-<Nummer>-<Thema>.html`, analog zu Informatik 10 und 11.
 
 Weitere Aufgabenpräsentationen folgen demselben Aufbau:
 
@@ -42,7 +43,7 @@ Schlüsselzuordnungen, die Schritte mit 32, 8 und 4 Ergebniszeilen, SQL-Lücken,
 die Beurteilung von OR sowie eine eigene SQL-Abfrage für Good Oldies.
 Die Quelldaten liegen unter `modules/inf10-aufgabe-7-verbund/presentation.json`,
 die eigenständige HTML-Datei unter
-`inf10/1-Datenbanken/7-Verbund/wiederholungs-praesentation.html`.
+`inf10/1-Datenbanken/Wiederholungspräsentationen/Inf10-Lernmodul-7-Verbund.html`.
 Ein Weiter-Klick zeigt jeweils die vollständige Lösung, bei der Paarzuordnung
 als Ergebnistabelle.
 
@@ -51,21 +52,49 @@ Mensa-Daten aus Lernmodul Aufgabe 6. Sie zeigt die drei Ausgangstabellen samt
 Datensätzen, zwei SQL-Lückenaufgaben sowie WHERE-Filter für Salat und Pizza.
 Die Quelldaten liegen unter `modules/inf10-aufgabe-6-kreuzprodukt/presentation.json`,
 die eigenständige HTML-Datei unter
-`inf10/1-Datenbanken/4-Kreuzprodukt/wiederholungs-praesentation.html`.
+`inf10/1-Datenbanken/Wiederholungspräsentationen/Inf10-Lernmodul-6-Kreuzprodukt.html`.
 Ein Weiter-Klick zeigt jeweils die vollständige Lösung.
+
+Die Wiederholung `inf10-aufgabe-8-nm-beziehungen` umfasst neun Aufgaben und eine
+Abschlussfolie zur aktuellen Aufgabe 8 und zum Sicherungsblatt. Sie nutzt Songs
+und Playlists, AG-Anmeldungen sowie Likes und Follower, vergleicht die
+Klassendiagramme zu Hochladen und Liken und zeigt abschließend die rekursive
+Beziehung bei users. Quelldaten, Bauanleitung
+und Prüfung stehen im [Modulordner](modules/inf10-aufgabe-8-nm-beziehungen/README.md).
+Die eigenständige HTML-Datei liegt unter
+`inf10/1-Datenbanken/Wiederholungspräsentationen/Inf10-Lernmodul-8-nm-Beziehungen.html`.
+
+Die Wiederholung `inf10-aufgabe-10-1zu1-beziehungen` umfasst fünf Aufgaben und
+eine Merksatzfolie zu Aufgabe 10 und zum Sicherungsblatt: Kardinalitäten von
+Klasse und Klassenleiter, den Speicherort des Fremdschlüssels, Schema A, B und C
+mit einzeln aufgedeckten Bewertungen, einen widersprüchlichen Schema-C-Auszug
+und den Entwurf eines Schemas für Schlüssel und Schloss. Quelldaten, Prompt, Bauanleitung und Prüfung stehen im
+[Modulordner](modules/inf10-aufgabe-10-1zu1-beziehungen/README.md). Die
+eigenständige HTML-Datei liegt unter
+`inf10/1-Datenbanken/Wiederholungspräsentationen/Inf10-Lernmodul-10-1zu1-Beziehungen.html`.
+
+Die Wiederholung `inf10-aufgabe-11-transaktionen-integritaet` umfasst sechs
+Aufgaben zu Aufgabe 11 und zum Sicherungsblatt: Zuordnung von INSERT, SELECT,
+UPDATE und DELETE, die UPDATE-, DELETE- und INSERT-Anomalie in `users_photos`
+sowie die drei Integritätsbedingungen an den Anweisungen A bis C und an den
+AG-Anmeldungen. Quelldaten und Bauanleitung stehen im
+[Modulordner](modules/inf10-aufgabe-11-transaktionen-integritaet/README.md). Die
+eigenständige HTML-Datei liegt unter
+`inf10/1-Datenbanken/Wiederholungspräsentationen/Inf10-Lernmodul-11-Transaktionen-und-Integritaet.html`.
 
 Die Wiederholung `inf9-aufgabe-5b-dfd-wenn` umfasst sieben Fragen zu
 Aussagefunktionen, den drei Eingängen von WENN, Notengeld und dem Fehler
 „größer gleich“ statt „größer“ im Gewinnspiel. Die Quelldaten liegen unter
 `modules/inf9-aufgabe-5b-dfd-wenn/presentation.json`, die eigenständige HTML-Datei
-unter `inf9/1-Tabellenkalkulation/5b-DFD-mit-WENN/wiederholungs-praesentation.html`.
+unter `inf9/1-Tabellenkalkulation/Wiederholungspräsentationen/Inf9-Lernmodul-5b-DFD-mit-WENN.html`.
 Ein Weiter-Klick zeigt die gesamte Lösung, einschließlich DFD und Term.
 
 | Modul | Umfang | Kurzlink und QR-Datei |
 | --- | --- | --- |
-| `inf9-tabellenkalkulation` | 12 Aufgaben, darunter 6 mit Sicherungsblatt | `bycs.link/Inf9`, `inf9/Inf9.svg` |
-| `inf11-ki` | Aktuelle KI-Kacheln einschließlich 3b (Testdaten), 3c (Entropie), 5.1, 5.2, 6.0 und 6.1; zwei Quizfolien sowie Codierung und Verschlüsselung mit Aufgabe 1 | `bycs.link/Inf-11`, `modules/inf11-ki/qr/Inf-11.svg` |
-| `phy11-kreisbewegungen` | 7 Aufgaben und 3 Quiz-/Wiederholungsfolien; Wiederholung zu Aufgabe 4 unmittelbar nach der Aufgabenfolie | `bycs.link/Phy11`, `modules/phy11-kreisbewegungen/qr/Phy11.svg`; `bycs.link/Phy11-Wdh4`, `modules/phy11-kreisbewegungen/qr/Phy11-Wdh4.svg` |
+| `inf9-gesamtbestand` | Ausgabe `inf9/inf9.html`: 20 aktuelle Aufgaben (Tabellenkalkulation 1–5b, Datenbanken 1–6, Programmierung 1–2), 2 Themenfolien und 12 einblendbare Lehrercodes | `bycs.link/Inf9` und direkte Links zu Datenbanken 2–6, `modules/inf9-gesamtbestand/qr/`; [Bauanleitung](modules/inf9-gesamtbestand/README.md) |
+| `inf9-tabellenkalkulation` | 12 Aufgaben zur Tabellenkalkulation mit 6 einblendbaren Lehrercodes (Teilquelle für `inf9-gesamtbestand`) | `bycs.link/Inf9`, `modules/inf9-tabellenkalkulation/qr/Inf9.svg`; [Bauanleitung](modules/inf9-tabellenkalkulation/README.md) |
+| `inf11-ki` | 16 aktuelle Kacheln aus KI sowie Codierung und Verschlüsselung, einschließlich Kontrollstrukturen (6.1), Perzeptron-Implementierung (6.2) und Cryptocastle-Sicherungsblättern (je Skriptteil eine Folie), Quiz zu 3a und Themenfolie Codierung; 13 einblendbare Lehrercodes | `bycs.link/Inf-11`, `modules/inf11-ki/qr/Inf-11.svg`; [Bauanleitung](modules/inf11-ki/README.md) |
+| `phy11-kreisbewegungen` | 16 Folien: 8 Kreisbewegungsaufgaben mit Lehrercodes (Aufgabe 8 vorgemerkt), Test zu Wiederholung 2, 4 Quiz-/Wiederholungsfolien und Photovoltaik-Aufgaben 1 bis 3 (Aufgabe 3 mit Lehrercode) | `bycs.link/Phy11`, `modules/phy11-kreisbewegungen/qr/Phy11.svg`; weitere Links und Bauanleitung im [Modulordner](modules/phy11-kreisbewegungen/README.md) |
 
 `Phy11-Wdh4` führt zum Quiz zu Aufgabe 4 und Experiment. Der beigefügte
 QR-Code ist unverändert im Modulordner gespeichert und in die HTML-Ausgabe
@@ -73,7 +102,9 @@ eingebettet. Die bestehenden Quizfolien stehen ebenfalls in den JSON-Daten,
 damit sie beim erneuten Erzeugen der Präsentationen erhalten bleiben.
 
 Die Lehrercodes stammen aus `../unterricht/lehrercodes-dekodierung.pdf`.
-Für Aufgaben ohne Sicherungsblatt gibt es keinen Code-Einblendschritt.
+Für Aufgaben ohne Sicherungsblatt gibt es grundsätzlich keinen Code-Einblendschritt.
+Auf ausdrücklichen Wunsch ist der Code für das künftige Phy11-Sicherungsblatt
+zu Aufgabe 8 bereits vorgemerkt und entsprechend gekennzeichnet.
 
 `phy11-zentripetalkraft-experiment` ist eine acht Folien umfassende
 Versuchspräsentation zur Abhängigkeit der Zentripetalkraft von der
@@ -96,13 +127,13 @@ Aufgabe 5.1 und dem Sicherungsblatt: Geradengleichung, offene Feuerhalbebene,
 Geradenkorrektur und Neuronparameter. Die Korrektur
 bewegt Gerade und Fläche im selben Koordinatensystem. Die Umformung zur Neuronform
 zeigt jeden Rechenschritt einzeln. Die Ausgabe liegt
-unter `inf11/1-Kuenstliche-Intelligenz/5-1-Perzeptron-grafisch/wiederholungs-praesentation.html`.
+unter `inf11/1-Kuenstliche-Intelligenz/Wiederholungspräsentationen/Inf11-Lernmodul-5-1-Perzeptron-grafisch.html`.
 Der eigene Generator `scripts/build-inf11-perzeptron-grafisch.mjs` erstellt die
 Koordinatensysteme als eingebettete SVG-Grafiken. Quelldaten und Bauanleitung stehen
 in `modules/inf11-aufgabe-5-1-perzeptron-grafisch/`.
 
 Die Wiederholungspräsentation für Informatik 7 zur festen Anzahl liegt unter
-`inf7/wiederholung-mit-fester-anzahl/wiederholungs-praesentation.html`.
+`inf7/Wiederholungspräsentationen/Inf7-Lernmodul-3-Wiederholung-mit-fester-Anzahl.html`.
 Ihre Daten und eingebetteten Aufgabenbilder stehen in
 `modules/inf7-wiederholung-feste-anzahl/`. Zu jeder der vier Aufgaben erscheint
 beim ersten Weiter-Klick ein vollständiges Struktogramm. Drei weitere Folien
@@ -125,11 +156,11 @@ Eine Ressourcenfolie enthält ein oder zwei Links. Bei zwei Links folgt die
 Anordnung der Referenzfolie: oben und unten ein Link mit QR-Code rechts. Bildfolien
 können einen Screenshot, einen Einblendtext und eine dreiteilige Aufgabenfolge
 zeigen. Die Lehrercodes der Datenbank-Präsentation gehören zu den
-Sicherungsblättern der Aufgaben 1 bis 9. Auch Aufgabe 7 zeigt den Lehrercode
+Sicherungsblättern der Aufgaben 1 bis 11. Auch die Aufgaben 7 und 9 zeigen ihren Lehrercode
 beim ersten Weiter-Klick.
 
 **Empfohlene Ausgabe:** Den fachlich passenden HTML-Pfad in `outputHtml` der
-`presentation.json` eintragen, zum Beispiel `inf7/inf7-jwinf-sequenz.html`.
+`presentation.json` eintragen, zum Beispiel `inf7/Wiederholungspräsentationen/Inf7-Lernmodul-1-JwInf-Sequenz.html`.
 Ohne Angabe schreibt der Generator weiterhin nach
 `presentations/output/<modul-id>.html`. Die erzeugte HTML-Datei
 enthält alle Folien und QR-Grafiken, funktioniert ohne zusätzliche Dateien

@@ -1,0 +1,64 @@
+{
+  "id": "inf9-aufgabe-6-group-by-having",
+  "outputHtml": "inf9/2-Datenbanken/Wiederholungspräsentationen/Inf9-Lernmodul-6-GROUP-BY-und-HAVING.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-9/2-Datenbanken/aufgabe6.html, aufgabe6.js, aufgabe6-spezifikation.md und sicherungsblatt-aufgabe-6-loesungen.tex; GROUP BY mit HAVING nach PROMPT.md im Modul inf9-aufgabe-6-group-by",
+  "solutionReveal": "step-by-step",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "1 · HAVING ergänzen",
+      "question": "Ergänze die Lücken so, dass alle Städte mit mehr als zwei Mitgliedern und ihre Anzahl ausgegeben werden.",
+      "context": {
+        "kind": "cloze",
+        "sentences": [
+          ["SELECT city, COUNT(*)\nFROM users\nGROUP BY city\n", { "answer": "HAVING" }, " COUNT(*) ", { "answer": "> 2" }, ";"]
+        ]
+      },
+      "solution": {
+        "kind": "cloze-fill",
+        "note": "GROUP BY bildet je Stadt einen Topf. HAVING filtert nach der Gruppierung ganze Töpfe und behält nur Töpfe mit mehr als zwei Zeilen."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "2 · Zweck der WHERE-Klausel",
+      "question": "Beschreibe den Zweck der WHERE-Klausel.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "SELECT city, COUNT(*)",
+          "FROM users",
+          "WHERE city IS NOT NULL",
+          "GROUP BY city",
+          "HAVING COUNT(*) > 2;"
+        ],
+        "highlightLines": [2]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "WHERE city IS NOT NULL lässt Mitglieder ohne eingetragene Stadt weg.",
+          "WHERE filtert einzelne Zeilen, bevor sie in Töpfe kommen.",
+          "Ohne WHERE bilden alle Mitglieder ohne Stadt zusammen einen eigenen NULL-Topf."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "3 · WHERE und HAVING kombinieren",
+      "question": "Schreibe eine SQL-Anweisung, die alle eingetragenen Städte mit mehr als zwei weiblichen Mitgliedern und ihre Anzahl ausgibt.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT city, COUNT(*) AS Anzahl",
+          "FROM users",
+          "WHERE gender = 'female'",
+          "  AND city IS NOT NULL",
+          "GROUP BY city",
+          "HAVING COUNT(*) > 2;"
+        ],
+        "note": "WHERE wählt zuerst weibliche Mitglieder mit eingetragener Stadt. Danach werden Städte gruppiert und HAVING prüft die Anzahl je Stadt."
+      }
+    }
+  ]
+}

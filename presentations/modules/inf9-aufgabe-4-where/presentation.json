@@ -1,0 +1,76 @@
+{
+  "id": "inf9-aufgabe-4-where",
+  "outputHtml": "inf9/2-Datenbanken/Wiederholungspräsentationen/Inf9-Lernmodul-4-Datensaetze-filtern-mit-WHERE.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-9/2-Datenbanken/aufgabe4.html, aufgabe4.js und sicherungsblatt-aufgabe-4-loesungen.tex (WHERE, Text-, Zahlen- und Datumsvergleiche)",
+  "solutionReveal": "step-by-step",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "1 · SQL-Anweisung beschreiben",
+      "lead": "In users stehen username für den Benutzernamen und city für den Wohnort.",
+      "question": "Beschreibe in eigenen Worten, welche Daten diese SQL-Anweisung ausgibt.",
+      "context": {
+        "kind": "sql",
+        "lines": ["SELECT username, city", "FROM users", "WHERE city = 'München';"]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Datenquelle: die Tabelle users.",
+          "Ausgabe: Benutzername und Wohnort.",
+          "Auswahl: nur Mitglieder mit Wohnort München."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "2 · Textwerte vergleichen",
+      "question": "Ergänze die Lücken so, dass alle Spalten der weiblichen Mitglieder ausgegeben werden. In gender steht dafür der Textwert female.",
+      "context": {
+        "kind": "cloze",
+        "sentences": [
+          ["SELECT *\nFROM users\n", { "answer": "WHERE" }, " gender = ", { "answer": "'female'" }, ";"]
+        ]
+      },
+      "solution": {
+        "kind": "cloze-fill",
+        "note": "WHERE wählt passende Zeilen aus. Textwerte stehen in einfachen Anführungszeichen."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "3 · Größen vergleichen",
+      "question": "Ergänze die Lücken so, dass alle Spalten der Mitglieder ausgegeben werden, die höchstens 1,80 m groß sind. Die Größe in Zentimetern steht in centimeters.",
+      "context": {
+        "kind": "cloze",
+        "sentences": [
+          ["SELECT *\nFROM users\nWHERE ", { "answer": "centimeters" }, " ", { "answer": "<=" }, " 180;"]
+        ]
+      },
+      "solution": {
+        "kind": "cloze-fill",
+        "note": "<= 180 schließt genau 180 cm ein. Zahlen stehen ohne Anführungszeichen."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "4 · Ein Geburtsdatum abfragen",
+      "question": "Schreibe eine SQL-Anweisung, die alle Spalten der Mitglieder aus users ausgibt, die am 17.09.2007 geboren wurden. Das Geburtsdatum steht in birthday.",
+      "solution": {
+        "kind": "sql",
+        "lines": ["SELECT *", "FROM users", "WHERE birthday = '2007-09-17';"],
+        "note": "Datumswerte stehen in einfachen Anführungszeichen im Format 'JJJJ-MM-TT'."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "5 · Einen Wohnort ausschließen",
+      "question": "Schreibe eine SQL-Anweisung, die nur die Namen (name) der Mitglieder aus users ausgibt, deren eingetragener Wohnort (city) nicht Leipzig ist.",
+      "solution": {
+        "kind": "sql",
+        "lines": ["SELECT name", "FROM users", "WHERE city != 'Leipzig';"],
+        "note": "Auch <> bedeutet ungleich. Mitglieder ohne eingetragenen Wohnort (NULL) erscheinen bei diesem Vergleich nicht."
+      }
+    }
+  ]
+}

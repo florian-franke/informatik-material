@@ -1,0 +1,9 @@
+{
+  "questions": 6,
+  "states": 25,
+  "complete_sql_formulation_tasks": 1,
+  "cloze_tasks": 2,
+  "standalone_html": true,
+  "original_records": 317,
+  "sql_results": "passed"
+}

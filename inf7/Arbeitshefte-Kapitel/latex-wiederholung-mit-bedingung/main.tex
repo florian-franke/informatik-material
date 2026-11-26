@@ -1,0 +1,85 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=0mm]{geometry}
+\usepackage{xcolor,graphicx,tikz}
+\definecolor{blau}{HTML}{005999}
+\definecolor{tinte}{HTML}{182C3D}
+\definecolor{grau}{HTML}{556575}
+\definecolor{hell}{HTML}{F3F7FA}
+\newif\ifloesung
+\ifdefined\mitloesung\loesungtrue\else\loesungfalse\fi
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\luecke}[2]{\ifloesung{\color{blau}\bfseries #2}\else\makebox[#1][l]{\rule{#1}{0.35pt}}\fi}
+\begin{document}
+\color{tinte}
+\null
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\coordinate (O) at (current page.north west);
+\begin{scope}[shift={(O)},every node/.style={anchor=base west,inner sep=0pt,font=\fontsize{10.5}{14}\selectfont}]
+\node[text=blau,font=\bfseries\fontsize{8.5}{11}\selectfont] at (15,12) {INFORMATIK 7 | ALGORITHMIK};
+\node[anchor=base east,text=grau,font=\fontsize{8.5}{11}\selectfont] at (195,12) {Kapitel 4 | \ifloesung Lösung\else Schülervorlage\fi};
+\draw[gray!35] (15,15)--(195,15);
+\node[text=blau,font=\bfseries\fontsize{21}{25}\selectfont] at (15,25) {Wiederholung mit Bedingung};
+\node[text=grau,font=\fontsize{9}{12}\selectfont] at (15,34) {Name: \rule{62mm}{0.3pt}\quad Klasse: \rule{16mm}{0.3pt}\quad Datum: \rule{27mm}{0.3pt}};
+\node at (15,43) {Eine Bedingung entscheidet, wie oft eine Sequenz wiederholt wird.};
+\node at (15,48.5) {Die Schrittzahl kann sich von Testfall zu Testfall unterscheiden.};
+\filldraw[fill=hell,draw=blau!40] (15,54) rectangle (195,118);
+\node[text=blau,font=\bfseries\fontsize{11}{14}\selectfont] at (20,61) {Merksatz: Bedingte Wiederholung};
+\node at (20,71) {Die Kontrollstruktur \luecke{76mm}{bedingte Wiederholung}};
+\node at (20,82) {wird verwendet, um eine Sequenz \luecke{52mm}{mehrfach}};
+\node at (20,89) {auszuführen. Die Anzahl der Wiederholungen muss vorher nicht};
+\node at (20,95) {bekannt sein. Die Anweisungen werden dann solange ausgeführt,};
+\node at (20,106) {bis eine \luecke{61mm}{Abbruchbedingung} eintritt (z.B. bis};
+\node at (20,113) {der Roboter auf einer Murmel steht).};
+\node[anchor=base,text=blau,font=\bfseries\fontsize{8.5}{11}\selectfont] at (164,76) {Allgemeine Struktur};
+\filldraw[fill=white] (138,81) rectangle (190,109);
+\draw (144,92)--(190,92);
+\draw (144,92)--(144,109);
+\node[anchor=base,font=\bfseries\fontsize{9}{11}\selectfont] at (164,87.8) {wiederhole bis Bedingung};
+\node[anchor=base,font=\fontsize{10}{13}\selectfont] at (167,102.5) {Sequenz};
+\node[text=blau,font=\bfseries\fontsize{12}{15}\selectfont] at (15,127) {Beispiel aus der Präsentation: Murmel ablegen};
+\node at (15,135) {Der Roboter soll die Murmel im Loch ablegen. Entwickle ein Programm,};
+\node at (15,140.5) {das für beide Fälle und für unterschiedliche Abstände funktioniert.};
+\node[text=grau,font=\fontsize{8.5}{11}\selectfont] at (15,154) {Fall 1};
+\node[anchor=north west] at (37,145) {\includegraphics[width=156mm,height=17mm,keepaspectratio]{images/jwinf27.png}};
+\node[text=grau,font=\fontsize{8.5}{11}\selectfont] at (15,174) {Fall 2};
+\node[anchor=north west] at (37,165) {\includegraphics[width=156mm,height=17mm,keepaspectratio]{images/jwinf27a.png}};
+\node[text=grau,font=\fontsize{8.5}{11}\selectfont] at (15,189) {Bausteine: gehe nach rechts; hebe Murmel auf; lege Murmel ab; auf Loch; auf Murmel;};
+\node[text=grau,font=\fontsize{8.5}{11}\selectfont] at (15,194) {wiederhole bis \ldots; wiederhole solange \ldots; nicht \ldots};
+\node[font=\bfseries\fontsize{10.5}{14}\selectfont] at (15,204) {\ifloesung Struktogramm: Lösung für beide Fälle\else Zeichne hier dein Struktogramm.\fi};
+\ifloesung
+\fill[blau!8] (43,209) rectangle (167,226);
+\fill[blau!8] (43,236) rectangle (167,253);
+\draw (43,209) rectangle (167,263);
+\draw (50,216)--(167,216);
+\draw (50,216)--(50,226);
+\draw (43,226)--(167,226);
+\draw (43,236)--(167,236);
+\draw (50,243)--(167,243);
+\draw (50,243)--(50,253);
+\draw (43,253)--(167,253);
+\node[anchor=base] at (105,214.2) {wiederhole bis \textbf{auf Murmel}};
+\node[anchor=base] at (108.5,222.5) {gehe nach rechts};
+\node[anchor=base] at (105,232.5) {hebe Murmel auf};
+\node[anchor=base] at (105,241.2) {wiederhole bis \textbf{auf Loch}};
+\node[anchor=base] at (108.5,249.5) {gehe nach rechts};
+\node[anchor=base] at (105,259.5) {lege Murmel ab};
+\else
+\draw[gray!30] (15,209) rectangle (195,272);
+\foreach \x in {17.5,22.5,...,192.5}
+  \foreach \y in {211.5,216.5,...,269}
+    \fill[gray!45] (\x,\y) circle (0.13mm);
+\fi
+\node[text=grau,font=\fontsize{8.5}{11}\selectfont] at (15,280) {Vor jedem Durchlauf wird geprüft: Ist die Abbruchbedingung bereits erfüllt,};
+\node[text=grau,font=\fontsize{8.5}{11}\selectfont] at (15,285) {wird der Schleifenrumpf nicht ausgeführt.};
+\draw[gray!30] (15,289)--(195,289);
+\node[text=grau,font=\fontsize{7}{9}\selectfont] at (15,293.5) {Nach Dr. Wolfgang Pfeffer / Patrick Löffler | bearbeitete Einseitenfassung | CC BY-SA};
+\node[anchor=base east,text=grau,font=\fontsize{7}{9}\selectfont] at (195,293.5) {1 / 1};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,112 @@
+{
+  "id": "inf9-aufgabe-8-objektkarte",
+  "outputHtml": "inf9/2-Datenbanken/Wiederholungspräsentationen/Inf9-Lernmodul-8-Objektkarten-wiederholen.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-9/2-Datenbanken/modellierung.js (Aufgabe 7, Reiter 3–5; Aufgabe 8, Reiter 1), aufgabe7.html, aufgabe8.html und sicherungsblatt-aufgabe-7-loesungen.tex; Folienfolge nach PROMPT.md",
+  "solutionReveal": "step-by-step",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "1 · Objektkarte ergänzen",
+      "lead": "Der untere Kreis des Schneemanns hat den Mittelpunkt (30 | 0), den Radius 15 und einen schwarzen, gestrichelten Rand der Stärke 2. Er ist weiß ausgefüllt.",
+      "question": "Ergänze die Lücken in der Objektkarte des unteren Kreises.",
+      "context": {
+        "kind": "cards",
+        "cards": [
+          {
+            "shape": "object",
+            "head": "bauchUnten : KREIS",
+            "lines": [
+              ["mitteX = ", { "answer": "30" }],
+              "mitteY = 0",
+              "radius = 15",
+              ["randfarbe = ", { "answer": "\"schwarz\"" }],
+              "randart = \"gestrichelt\"",
+              [{ "answer": "randstärke" }, " = 2"],
+              [{ "answer": "füllfarbe" }, " = \"weiß\""],
+              "füllart = \"ausgefüllt\""
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "card-fill",
+        "note": "Links vom Gleichheitszeichen steht das Attribut, rechts der Attributwert. Text steht in Anführungszeichen, Zahlen nicht."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "2 · Bestandteile einer Objektkarte",
+      "question": "Beschreibe den Aufbau einer Objektkarte.",
+      "context": {
+        "kind": "cards",
+        "layout": "right",
+        "cards": [
+          {
+            "shape": "object",
+            "head": [{ "answer": "objektname : KLASSENNAME", "step": 2, "blank": true }],
+            "lines": [
+              [{ "answer": "attribut = attributwert", "step": 3, "blank": true }],
+              [{ "answer": "attribut = attributwert", "step": 3, "blank": true }],
+              [{ "answer": "…", "step": 3, "blank": true }]
+            ],
+            "labels": [
+              { "target": "head", "text": "Bereich 1" },
+              { "target": "body", "text": "Bereich 2" }
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Eine Objektkarte hat zwei Bereiche, die durch eine Linie getrennt sind.",
+          "Oben steht objektname : KLASSENNAME.",
+          "Unten steht in jeder Zeile attribut = attributwert."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "3 · Objektkarte an der Form erkennen",
+      "question": "Gib an, welche der beiden leeren Karten eine Objektkarte ist, und begründe deine Entscheidung.",
+      "context": {
+        "kind": "cards",
+        "cards": [
+          { "shape": "object", "neutral": true, "tag": "A", "head": "", "lines": ["", "", ""] },
+          { "shape": "class", "neutral": true, "tag": "B", "head": "", "lines": ["", "", ""] }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Karte A ist die Objektkarte.",
+          "Objektkarten haben abgerundete Ecken.",
+          "Karte B hat eckige Ecken; so sieht eine Klassenkarte aus."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "4 · Objektkarte zeichnen",
+      "lead": "Steckbrief: Mia Hofmann · geboren am 14.02.2011 · wohnt in Holzkirchen · Klassenstufe 9 · Notendurchschnitt 1,8 · trägt keine Brille · braune Haare · ist heute gut gelaunt",
+      "question": "Zeichne für Mia die Objektkarte schüler2 der Klasse SCHÜLER mit den Attributen name, geburtsdatum, wohnort, klassenstufe und notendurchschnitt.",
+      "solution": {
+        "kind": "cards",
+        "cards": [
+          {
+            "shape": "object",
+            "head": "schüler2 : SCHÜLER",
+            "lines": [
+              "name = \"Mia Hofmann\"",
+              "geburtsdatum = 14.02.2011",
+              "wohnort = \"Holzkirchen\"",
+              "klassenstufe = 9",
+              "notendurchschnitt = 1.8"
+            ]
+          }
+        ],
+        "note": "Text steht in Anführungszeichen, Zahlen nicht. Die Kommazahl wird mit Punkt geschrieben."
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "slides": 5,
+  "states": 22,
+  "solutionSteps": [
+    1,
+    6,
+    5,
+    3,
+    2
+  ],
+  "browserErrors": [],
+  "networkRequests": [],
+  "layoutIssues": [],
+  "offline": true,
+  "sourceComparison": "passed",
+  "navigation": "passed",
+  "presenter": "passed",
+  "scaling": "passed"
+}

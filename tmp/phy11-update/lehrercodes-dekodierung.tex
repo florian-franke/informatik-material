@@ -1,0 +1,223 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage[a4paper,margin=18mm]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+
+\definecolor{Navy}{HTML}{17324D}
+\definecolor{Blue}{HTML}{2F6FA7}
+\definecolor{LightBlue}{HTML}{EAF3FA}
+\definecolor{Muted}{HTML}{526575}
+
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\fancyhf{}
+\lhead{\textcolor{Muted}{Lehrercodes}}
+\rhead{\textcolor{Muted}{Dekodierung}}
+\cfoot{\textcolor{Muted}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.04}
+
+\newcommand{\sectiontitle}[1]{%
+  \vspace{3pt}%
+  {\large\bfseries\color{Navy}#1}\par
+  \vspace{2pt}%
+}
+
+\begin{document}
+
+{\LARGE\bfseries\color{Navy} Lehrercodes dekodieren}\par
+\vspace{2pt}
+{\normalsize\color{Muted}Schlüsselkarte für Sicherungsblätter}\par
+
+\vspace{8pt}
+\colorbox{LightBlue}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \textbf{\color{Navy}Positionsmuster: \texttt{FXXX-KXAX}}\\[3pt]
+    1. Zeichen = Fach \quad
+    5. Zeichen = Klasse \quad
+    7. Zeichen = Aufgabe
+  }%
+}
+
+\sectiontitle{So wird ein Code gelesen}
+
+Beim Code \texttt{M7QK-4P2X} werden nur drei festgelegte Positionen
+dekodiert:
+
+\begin{center}
+\begin{tabular}{>{\bfseries}l c l}
+\toprule
+Position & Zeichen & Bedeutung \\
+\midrule
+1 & M & Informatik \\
+5 & 4 & Klasse 9 \\
+7 & 2 & Aufgabe 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Die übrigen fünf Zeichen sind Prüf- und Tarnzeichen. Sie werden für die
+inhaltliche Dekodierung nicht benötigt, gehören aber zwingend zum gültigen
+Code.
+
+\vspace{3pt}
+\begin{minipage}[t]{0.25\textwidth}
+\sectiontitle{Fach}
+\centering
+\begin{tabular}{l c}
+\toprule
+Fach & Code \\
+\midrule
+Informatik & M \\
+Physik & R \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.39\textwidth}
+\sectiontitle{Klasse}
+\centering
+\begin{tabular}{c c@{\hspace{9mm}}c c}
+\toprule
+Klasse & Code & Klasse & Code \\
+\midrule
+5  & 2 & 9  & 4 \\
+6  & 7 & 10 & X \\
+7  & K & 11 & D \\
+8  & P & 12 & Q \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.29\textwidth}
+\sectiontitle{Aufgabe}
+\centering
+\begin{tabular}{c c}
+\toprule
+Aufgabe & Code \\
+\midrule
+1 & 2 \\
+2 & P \\
+3 & M \\
+4 & 7 \\
+5 & X \\
+6 & B \\
+7 & G \\
+8 & H \\
+9 & J \\
+10 & K \\
+11 & L \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\clearpage
+\sectiontitle{Aktuell verwendete Codes}
+
+\begin{center}
+\rowcolors{2}{LightBlue}{white}
+\begin{tabular}{l l c}
+\toprule
+Material & Bedeutung & Lehrercode \\
+\midrule
+Sicherungsblatt Aufgabe 1 & Informatik, Klasse 9, Aufgabe 1 &
+\texttt{M7QK-4P2X} \\
+Sicherungsblatt Aufgabe 2 & Informatik, Klasse 9, Aufgabe 2 &
+\texttt{MXDT-4QPR} \\
+Sicherungsblatt Datenbanken Aufgabe 2 & Informatik, Klasse 9, Datenbanken, Aufgabe 2 &
+\texttt{M6QW-4TP9} \\
+Sicherungsblatt Aufgabe 3 & Informatik, Klasse 9, Aufgabe 3 &
+\texttt{M5HZ-4RM6} \\
+Sicherungsblatt Aufgabe 4 & Informatik, Klasse 9, Aufgabe 4 &
+\texttt{M9CV-4L7Q} \\
+Sicherungsblatt Aufgabe 5a & Informatik, Klasse 9, Aufgabe 5a &
+\texttt{M2NP-4JXW} \\
+Sicherungsblatt Aufgabe 5b & Informatik, Klasse 9, Aufgabe 5b &
+\texttt{M8TF-4RXH} \\
+Sicherungsblatt Aufgabe 1 & Informatik, Klasse 10, Aufgabe 1 &
+\texttt{M5PN-XT2W} \\
+Sicherungsblatt Aufgabe 2 & Informatik, Klasse 10, Aufgabe 2 &
+\texttt{M8KR-XQPT} \\
+Sicherungsblatt Aufgabe 3 & Informatik, Klasse 10, Aufgabe 3 &
+\texttt{M7QK-X2M9} \\
+Sicherungsblatt Aufgabe 4 & Informatik, Klasse 10, Aufgabe 4 &
+\texttt{M4RV-XC7N} \\
+Sicherungsblatt Aufgabe 5 & Informatik, Klasse 10, Aufgabe 5 &
+\texttt{M6BZ-XNXC} \\
+Sicherungsblatt Aufgabe 6 & Informatik, Klasse 10, Aufgabe 6 &
+\texttt{M3HT-X8B5} \\
+Sicherungsblatt Aufgabe 7 & Informatik, Klasse 10, Aufgabe 7 &
+\texttt{M9VT-X4G2} \\
+Sicherungsblatt Aufgabe 8 & Informatik, Klasse 10, Aufgabe 8 &
+\texttt{M2LK-X6H9} \\
+Sicherungsblatt Aufgabe 8 (Archiv) & Informatik, Klasse 10, Aufgabe 8 (Archiv) &
+\texttt{M2LK-X6H9} \\
+Sicherungsblatt Aufgabe 9 & Informatik, Klasse 10, Aufgabe 9 &
+\texttt{M4VN-X7J3} \\
+Sicherungsblatt Aufgabe 10 & Informatik, Klasse 10, Aufgabe 10 &
+\texttt{M5RN-X4K8} \\
+Sicherungsblatt Aufgabe 11 & Informatik, Klasse 10, Aufgabe 11 &
+\texttt{M7QV-X3L5} \\
+Sicherungsblatt KI 1 & Informatik, Klasse 11, Aufgabe 1 &
+\texttt{M4RX-DK2P} \\
+Sicherungsblatt KI 2 & Informatik, Klasse 11, Aufgabe 2 &
+\texttt{M6BW-DJPR} \\
+Sicherungsblatt KI 3a & Informatik, Klasse 11, Aufgabe 3a &
+\texttt{M2HV-DNMF} \\
+Sicherungsblatt KI 3b & Informatik, Klasse 11, Aufgabe 3b &
+\texttt{M8KT-DWMR} \\
+Sicherungsblatt KI 4 & Informatik, Klasse 11, Aufgabe 4 &
+\texttt{M8TR-DP7H} \\
+Sicherungsblatt KI 5.1 & Informatik, Klasse 11, Aufgabe 5.1 &
+\texttt{M5NP-DQX6} \\
+Sicherungsblatt KI 5.2 & Informatik, Klasse 11, Aufgabe 5.2 &
+\texttt{M7HR-DBX4} \\
+Sicherungsblatt KI 6.0 & Informatik, Klasse 11, Aufgabe 6.0 &
+\texttt{M3WP-D8B2} \\
+Sicherungsblatt KI 6.2 & Informatik, Klasse 11, Aufgabe 6.2 &
+\texttt{M6QS-D4B7} \\
+Sicherungsblatt KI 7 & Informatik, Klasse 11, Aufgabe 7 &
+\texttt{M7KP-D9G4} \\
+Sicherungsblatt Wiederholung 1 & Physik, Klasse 11, Aufgabe 1 &
+\texttt{R5KV-DQ2M} \\
+Sicherungsblatt Wiederholung 2 & Physik, Klasse 11, Aufgabe 2 &
+\texttt{R8NT-DKPV} \\
+Sicherungsblatt Winkelgeschwindigkeit & Physik, Klasse 11, Aufgabe 3 &
+\texttt{R4JX-DNM9} \\
+Sicherungsblatt Zentripetalkraft & Physik, Klasse 11, Aufgabe 4 &
+\texttt{R6WF-DH7K} \\
+Sicherungsblatt Haftreibungskraft & Physik, Klasse 11, Aufgabe 5 &
+\texttt{R3KM-DQX8} \\
+Sicherungsblatt Kettenkarussell & Physik, Klasse 11, Aufgabe 6 &
+\texttt{R7HZ-DWB4} \\
+Sicherungsblatt Übungen Zentripetalkraft & Physik, Klasse 11, Aufgabe 7 &
+\texttt{R9TN-DFG2} \\
+Sicherungsblatt Gravitation (vorgemerkt) & Physik, Klasse 11, Aufgabe 8 &
+\texttt{R6QW-D8H3} \\
+Lösungsblatt Gravitation (Reiter 5 und 6) & Physik, Klasse 11, Aufgabe 8 &
+\texttt{R4VP-DNH6} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip
+\textcolor{Muted}{\small Aufgabe 8 (Archiv) verwendet den historischen Code der Aufgabe 8.}
+
+\vfill
+\textcolor{Muted}{\small
+Diese Schlüsselkarte ist für Lehrkräfte bestimmt. Die Codierung verschleiert
+die Bedeutung eines Codes, stellt aber ohne serverseitige Prüfung keine
+kryptografische Zugriffssicherung dar.}
+
+\end{document}

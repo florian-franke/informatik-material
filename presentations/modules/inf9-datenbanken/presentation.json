@@ -1,0 +1,149 @@
+{
+  "id": "inf9-datenbanken",
+  "outputHtml": "inf9/2-Datenbanken/inf9-datenbanken.html",
+  "teacherCodeSource": "../../../../unterricht/lehrercodes-dekodierung.pdf",
+  "resources": {
+    "datenbanken": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "qr": "qr/Inf9.svg",
+      "websitePath": "faecher/informatik/klasse-9/index.html"
+    },
+    "datenbanken-aufgabe1": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "qr": "qr/Inf9.svg",
+      "websitePath": "faecher/informatik/klasse-9/2-Datenbanken/aufgabe1.html"
+    },
+    "datenbanken-aufgabe2": {
+      "url": "https://www.florian-franke.org/faecher/informatik/klasse-9/2-Datenbanken/aufgabe2.html",
+      "displayUrl": "florian-franke.org/…/aufgabe2.html",
+      "websitePath": "faecher/informatik/klasse-9/2-Datenbanken/aufgabe2.html",
+      "qr": "qr/datenbanken-aufgabe2.svg",
+      "teacherCode": "M6QW-4TP9",
+      "codeLabel": "Lehrercode für Sicherungsblatt Datenbanken 2"
+    },
+    "datenbanken-aufgabe3": {
+      "url": "https://www.florian-franke.org/faecher/informatik/klasse-9/2-Datenbanken/aufgabe3.html",
+      "displayUrl": "florian-franke.org/…/aufgabe3.html",
+      "websitePath": "faecher/informatik/klasse-9/2-Datenbanken/aufgabe3.html",
+      "qr": "qr/datenbanken-aufgabe3.svg",
+      "teacherCode": "M8KR-4TM7",
+      "codeLabel": "Lehrercode für Sicherungsblatt Datenbanken 3"
+    },
+    "datenbanken-aufgabe4": {
+      "url": "https://www.florian-franke.org/faecher/informatik/klasse-9/2-Datenbanken/aufgabe4.html",
+      "displayUrl": "florian-franke.org/…/aufgabe4.html",
+      "websitePath": "faecher/informatik/klasse-9/2-Datenbanken/aufgabe4.html",
+      "qr": "qr/datenbanken-aufgabe4.svg",
+      "teacherCode": "M3VG-4K7L",
+      "codeLabel": "Lehrercode für Sicherungsblatt Datenbanken 4"
+    },
+    "datenbanken-aufgabe5": {
+      "url": "https://www.florian-franke.org/faecher/informatik/klasse-9/2-Datenbanken/aufgabe5.html",
+      "displayUrl": "florian-franke.org/…/aufgabe5.html",
+      "websitePath": "faecher/informatik/klasse-9/2-Datenbanken/aufgabe5.html",
+      "qr": "qr/datenbanken-aufgabe5.svg",
+      "teacherCode": "M5HN-4QX8",
+      "codeLabel": "Lehrercode für Sicherungsblatt Datenbanken 5"
+    },
+    "datenbanken-aufgabe6": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "qr": "qr/Inf9.svg",
+      "websitePath": "faecher/informatik/klasse-9/2-Datenbanken/aufgabe6.html",
+      "teacherCode": "M9WD-4TBR",
+      "codeLabel": "Lehrercode für Sicherungsblatt Datenbanken 6"
+    },
+    "datenbanken-aufgabe7": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "qr": "qr/Inf9.svg",
+      "websitePath": "faecher/informatik/klasse-9/2-Datenbanken/aufgabe7.html",
+      "teacherCode": "M6TZ-4HGW",
+      "codeLabel": "Lehrercode für Sicherungsblatt Datenbanken 7"
+    },
+    "datenbanken-aufgabe8": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "qr": "qr/Inf9.svg",
+      "websitePath": "faecher/informatik/klasse-9/2-Datenbanken/aufgabe8.html",
+      "teacherCode": "M3KF-4RHT",
+      "codeLabel": "Lehrercode für Sicherungsblatt Datenbanken 8"
+    }
+  },
+  "slides": [
+    {
+      "kind": "module",
+      "title": "Thema Datenbanken",
+      "resources": [
+        "datenbanken"
+      ],
+      "instruction": "Öffne das Thema Datenbanken."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 1: Warum Datenbanken?",
+      "resources": [
+        "datenbanken-aufgabe1"
+      ],
+      "instruction": "Klicke auf Aufgabe 1."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 2: Erste SQL-Abfragen: SELECT und ORDER BY",
+      "resources": [
+        "datenbanken-aufgabe2"
+      ],
+      "instruction": "Klicke auf Aufgabe 2."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 3: Dopplungen vermeiden und Zeilen begrenzen",
+      "resources": [
+        "datenbanken-aufgabe3"
+      ],
+      "instruction": "Klicke auf Aufgabe 3."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 4: Datensätze filtern mit WHERE",
+      "resources": [
+        "datenbanken-aufgabe4"
+      ],
+      "instruction": "Klicke auf Aufgabe 4."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 5: Muster und Bedingungen verknüpfen",
+      "resources": [
+        "datenbanken-aufgabe5"
+      ],
+      "instruction": "Klicke auf Aufgabe 5."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 6: Gruppierungen mit GROUP BY",
+      "resources": [
+        "datenbanken-aufgabe6"
+      ],
+      "instruction": "Klicke auf Aufgabe 6."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 7: Objektkarten und Klassenkarten",
+      "resources": [
+        "datenbanken-aufgabe7"
+      ],
+      "instruction": "Klicke auf Aufgabe 7."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 8: Vom Modell zum Tabellenschema",
+      "resources": [
+        "datenbanken-aufgabe8"
+      ],
+      "instruction": "Klicke auf Aufgabe 8."
+    }
+  ]
+}

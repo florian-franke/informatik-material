@@ -1,0 +1,73 @@
+/* Scoped to this deck by the module builder. Coordinates use the 1280 × 720 canvas. */
+.question-slide .question-text {
+  left: 70px;
+  right: 70px;
+  top: 110px;
+  font-size: 34px;
+  line-height: 1.24;
+}
+.question-slide .question-lead {
+  margin-bottom: 18px;
+  font-size: 25px;
+  line-height: 1.3;
+}
+.question-slide .sql-context {
+  left: 70px;
+  right: 70px;
+  top: 270px;
+  padding: 16px 26px;
+  font-size: 28px;
+  line-height: 1.25;
+}
+.question-slide.with-sql-context .question-solution {
+  left: 70px;
+  right: 70px;
+  top: 495px;
+  min-height: 0;
+  padding: 14px 24px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+.question-slide.with-sql-context .question-solution h2 { display: none; }
+.question-slide.with-sql-context .question-solution li + li { margin-top: 8px; }
+.question-slide .cloze-context {
+  left: 70px;
+  right: 70px;
+  top: 230px;
+  padding: 20px 26px;
+  background: #fff;
+  box-shadow: 0 6px 18px #0b4a7540;
+  font: 32px/1.35 Consolas, 'Courier New', monospace;
+}
+.cloze-context > p:first-child { margin: 0; white-space: pre-wrap; }
+.cloze-context .cloze-slot {
+  min-width: 78px;
+  padding: 0 7px;
+  line-height: 1.2;
+  border-bottom-color: #55718d;
+}
+.cloze-context .cloze-slot:has(.cloze-answer.revealed) {
+  border-bottom-color: #116452;
+  background: #e0f4ed;
+  color: #075244;
+}
+.cloze-context .cloze-note {
+  margin: 26px 0 0;
+  font: 26px/1.3 Arial, sans-serif;
+}
+.question-slide.with-sql-solution .question-solution {
+  left: 70px;
+  right: 70px;
+  top: 230px;
+  min-height: 0;
+  padding: 20px 26px;
+}
+.question-slide .sql-code { font-size: 32px; line-height: 1.3; }
+.question-slide .sql-note { margin: 20px 0 0; font-size: 26px; line-height: 1.3; }
+.sql-context .sql-highlight {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #ffe39a;
+  color: inherit;
+  box-shadow: inset 0 -3px 0 #e0a800;
+}

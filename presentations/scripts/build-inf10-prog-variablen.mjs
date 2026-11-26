@@ -1,0 +1,18 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+
+const scripts = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(scripts, '../..');
+const moduleDir = path.join(root, 'presentations/modules/inf10-prog-aufgabe-1-variablen');
+const manifestPath = path.join(moduleDir, 'presentation.json');
+const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
+execFileSync(process.execPath, [path.join(scripts, 'build-html-presentation.mjs'), manifestPath, '--overwrite'], { stdio: 'inherit' });
+const output = path.join(root, manifest.outputHtml);
+const css = await fs.readFile(path.join(moduleDir, 'layout.css'), 'utf8');
+const html = await fs.readFile(output, 'utf8');
+await fs.writeFile(output, html
+  .replace(/<title>[^<]*<\/title>/, '<title>Informatik 10 · Programmierung · Aufgabe 1 · Variablen und Datentypen</title>')
+  .replace('</style>', `${css}\n  </style>`), 'utf8');
+console.log('Modullayout für Ausfülltabellen eingebettet.');

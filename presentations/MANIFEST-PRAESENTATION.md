@@ -37,7 +37,8 @@ Einstiegslink; `inf7-jwinf-sequenz` zeigt bildgestützte Anleitungsfolien.
 | Feld | Bedeutung und Regel |
 | --- | --- |
 | `id` | Eindeutige Modul-ID aus Kleinbuchstaben, Ziffern und Bindestrichen; bestimmt den Standardnamen der Ausgabe. |
-| `outputHtml` | Optionaler Ausgabepfad relativ zum Repository, zum Beispiel `inf7/inf7-jwinf-sequenz.html`. Er muss innerhalb des Arbeitsbereichs liegen. Ein explizites Ausgabeargument beim Generator hat Vorrang. |
+| `outputHtml` | Optionaler Ausgabepfad relativ zum Repository, zum Beispiel `inf7/Wiederholungspräsentationen/Inf7-Lernmodul-1-JwInf-Sequenz.html`. Er muss innerhalb des Arbeitsbereichs liegen. Ein explizites Ausgabeargument beim Generator hat Vorrang. |
+| `solutionReveal` | Für neue und überarbeitete Wiederholungen `"step-by-step"`: je ein Klick pro Stichpunkt, SQL-Zeile oder Tabellenlücke, gefolgt von einem eigenen Schritt für einen ergänzenden Hinweis. Ohne Angabe oder mit `"all-at-once"` bleibt bei bestehenden Modulen die bisherige gemeinsame Einblendung erhalten. Andere Lösungsarten behalten ihre fachlich zusammengehörige Darstellung. |
 | `resources` | Sammlung benannter Ressourcen. Die Schlüssel werden von den Folien referenziert. |
 | `resources.<name>.url` | HTTPS-Adresse, bevorzugt ein geprüfter Kurzlink. Sichtbarer Link und QR-Code müssen zum selben Ziel führen. |
 | `resources.<name>.displayUrl` | Optionale kürzere Linkbeschriftung; das Linkziel bleibt unverändert `url`. |
@@ -49,12 +50,25 @@ Einstiegslink; `inf7-jwinf-sequenz` zeigt bildgestützte Anleitungsfolien.
 | `slides[].kind: "module"` | Aufgabenfolie mit genau einer Ressource und `instruction`. Zeigt den Link, QR-Code, die Klickanweisung und gegebenenfalls den einblendbaren Lehrercode. |
 | `slides[].kind: "question"` | Fragefolie mit `question`, optionalem `lead` und optionaler `solution`; eine Ressource ist nicht nötig. Mit `solution` ist die Frage sofort sichtbar und die Lösung erscheint beim ersten Weiter-Klick. Ohne `solution` erscheint der Fragetext erst beim ersten Klick. |
 | `slides[].solution` | Für Fragefolien: `kind: "bullets"` mit `items`, `kind: "class-diagram"` mit Klassen und Multiplizitäten, `kind: "tree-diagram"` mit `nodes` und `edges`, `kind: "schema"` mit Tabellenname und Spalten, `kind: "sql"` mit `lines` oder `kind: "table-fill"` zur Auflösung einer Ausfülltabelle. |
-| `slides[].context` | Optional `kind: "tree-paths"` mit zwei Entscheidungswegen, `kind: "fill-table"` mit `headers` und `rows` oder `kind: "sql"` mit `lines`. Tabellenzellen mit `answer` sind zunächst leer; Zellen mit `wrong` und `answer` zeigen eine zu korrigierende Angabe. |
+| `slides[].context` | Optional `kind: "tree-paths"` mit zwei Entscheidungswegen, `kind: "fill-table"` mit `headers` und `rows` oder `kind: "sql"` mit `lines` (optional `highlightLines` mit nullbasierten Zeilennummern, die sofort markiert erscheinen, und optional `tables` mit einem Tabellenausschnitt im Format von `context.kind: "tables"`, der zentriert unter der Anweisung steht; die Lösung erscheint dann am unteren Folienrand). Tabellenzellen mit `answer` sind zunächst leer; Zellen mit `wrong` und `answer` zeigen eine zu korrigierende Angabe. Optional setzt `firstColumnWidth` (zum Beispiel `"62%"`) die Breite der ersten Spalte, etwa für SQL-Anweisungen; ohne Angabe ist sie 38 % breit. |
+| `slides[].context.kind: "cloze"` | Lückentext mit `sentences`: jede Satzzeile enthält Textteile und `{ "answer": "Wort" }` für eine Lücke. `solution.kind: "cloze-fill"` ergänzt optional `note`. Die Antwort erscheint direkt in der Lücke. Mit `solutionReveal: "step-by-step"` folgen die Lücken einzeln in Leserichtung, dann der Hinweis. |
 | `slides[].context.kind: "tables"` | Eine bis drei Ausgangstabellen nebeneinander. `tables` enthält je Tabelle `name`, `headers` und `rows` aus Zeichenketten. Alle Datensätze sind sofort sichtbar; die Lösung erscheint beim Weiter-Klick. |
 | `slides[].solution.kind: "table"` | Ergebnistabelle mit `name`, `headers` und `rows` aus Zeichenketten. Beim Lösungsklick ersetzt sie die Ausgangstabellen; die Frage bleibt sichtbar. |
+| `slides[].solution.kind: "relationships"` | Ein oder zwei Beziehungsdiagramme in `diagrams`. Jedes Diagramm enthält zwei oder drei Klassennamen in `nodes` und je Verbindung einen Eintrag in `relations` mit `leftMultiplicity`, `rightMultiplicity` und optional `label`. Optional sind `title`, `note` je Diagramm sowie gemeinsame Stichpunkte in `items`. Damit lassen sich n:m-Beziehungen, Tabellenketten und Vergleiche darstellen. |
+| `slides[].kind: "relationship-summary"` | Statische Abschlussfolie ohne Frage und ohne Einblendschritt. `diagram` enthält `kind: "recursive"`, `name`, `label`, `startMultiplicity` und `endMultiplicity`. Eine einzelne Klasse mit einer Schleife zeigt die rekursive Beziehung. `emphasis` erscheint fett, `explanation` und `strongExplanation` bilden die kleinere Erläuterung mit hervorgehobenem Schluss. |
+| `relationship-summary` mit `diagram.kind: "pair"` | Statische Abschlussfolie mit einer einfachen Beziehung zwischen zwei Klassen: `diagram.nodes` (zwei Klassennamen) und `diagram.relation` mit `leftMultiplicity`, `rightMultiplicity` und optional `label`. `emphasis`, `explanation` und `strongExplanation` bilden den Merksatz. |
+| `slides[].context.kind: "schemas"` | Ein bis drei Tabellenschemata nebeneinander in `schemas`. Jedes Schema hat optional `title` und in `tables` je Tabelle `name` und `columns` aus `name` und `type`. Die Karten sind gleich breit; bei drei Schemata ist die Schrift kleiner. |
+| `slides[].solution.kind: "schema-verdicts"` | Nur zusammen mit einem Schema-Kontext. Jedes Schema benötigt dann `verdict` und `correct` (`true`/`false`). Die Bewertungen erscheinen in den Karten einzeln in Leserichtung, danach optional `note`. |
+| `slides[].solution.kind: "schemas"` | Lösung aus ein bis drei Schemata (gleicher Aufbau wie der Kontext), zum Beispiel zwei Möglichkeiten eines Fremdschlüssels. Jede Möglichkeit ist ein eigener Klick, danach optional `note`. Ein vorhandener Schema-Kontext wird beim Aufdecken ausgeblendet. |
+| `inlineCode` | Optional auf Modulebene (`true`): Text in Backticks (`` `x = 1;` ``) erscheint in Frage, Einleitung, Stichpunkten und Hinweisen als Code. Ohne das Merkmal bleiben Backticks unverändert. |
+| `slides[].context.kind: "code"` | Java-Programm mit `language: "java"` und `lines`; optional `lineNumbers: true`, `highlightLines` (nullbasiert, sofort markiert) und `layout: "stacked"` (Code über der Lösung statt links daneben, für lange Zeilen). Hervorgehoben werden `int`, `double`, `String`, `boolean`, `true`, `false`, Texte, Zahlen, Kommentare und `System.out.println`. Stichpunkte einer `bullets`-Lösung dürfen hier `{ "text": "…", "highlightLine": 3 }` sein: Die genannte Zeile wird im selben Schritt wie der Stichpunkt markiert und bleibt markiert. |
+| `slides[].solution.kind: "code"` | Java-Lösung mit `language: "java"` und `lines`; jede Zeile ist ein eigener Klick, danach optional `note`. |
+| `context.codeColumns`, `context.revealByRow` | Optional bei `context.kind: "fill-table"`: `codeColumns` (Spaltenindizes) setzt vorgegebene Zellen als Java-Code; `revealByRow: true` deckt alle Lücken einer Tabellenzeile gemeinsam auf, etwa für einen Schreibtischlauf. Beispiel: `presentations/modules/inf10-prog-aufgabe-1-variablen/`. |
+| `slides[].context.kind: "cards"` | Ein bis drei Objekt- oder Klassenkarten in `cards`. Jede Karte hat `shape: "object"` (abgerundet, orange) oder `"class"` (eckig, blaugrau), `head` und `lines`; optional `neutral: true` (gleiche neutrale Farbe für beide Formen, damit nur die Ecken unterscheiden), `tag` (Kennung über der Karte, z. B. „A“) und `labels` (`[{ "target": "head" \| "body", "text", "step"? }]`, Beschriftung mit Pfeil links neben Kopf- bzw. Attributbereich; ohne `step` sofort sichtbar). `head` und jede Zeile sind Text, `""` (leer) oder eine Teileliste wie im Lückentext mit `{ "answer", "step"?, "blank"? }`. Lücken ohne `step` erscheinen fortlaufend; `blank: true` zeigt vorher weder Platzhalter noch Unterstrich (leere Karte). Mit `solution.kind: "card-fill"` (optional `note`) erscheinen die Lücken direkt in der Karte. Bei einer `bullets`-Lösung neben der Karte setzt `layout: "right"` die Karte rechts und die Lösung links; `step` verbindet Kartenteile mit den Stichpunkten. Beispiel: `presentations/modules/inf9-aufgabe-8-objektkarte/`. |
+| `slides[].solution.kind: "cards"` | Karten als Lösung (gleicher Aufbau wie der Kontext). Die Karte erscheint mit Kopf beim ersten Klick, danach jede Textzeile einzeln, dann optional `note` rechts daneben. |
 | `slides[].context.kind: "robot-board"` | Aufgabenbild mit `image` (relativ zum Modulordner) und `alt`; Lösung als Struktogramm oder Stichpunkte. Das Bild bleibt beim Lösungsklick sichtbar. |
 | `slides[].context.kind: "conditional-rule"` | Falls-Baustein mit `image`, `alt` und kurzen Erläuterungen in `items`; Lösung als Struktogramm. |
-| `slides[].solution.kind: "struktogram"` | `nodes` enthält Befehle als Zeichenketten, Wiederholungen als `{ "repeat": 3, "body": [...] }` und Bedingungen als `{ "condition": "Bedingung?", "then": [...] }`. Ohne optionales `else` ist der Falsch-Zweig leer (∅). Die Elemente dürfen verschachtelt sein. Das vollständige Struktogramm erscheint bei einem Weiter-Klick. |
+| `slides[].solution.kind: "struktogram"` | `nodes` enthält Befehle als Zeichenketten, feste Wiederholungen als `{ "repeat": 3, "body": [...] }`, bedingte Wiederholungen als `{ "until": "auf Loch", "body": [...] }` und Bedingungen als `{ "condition": "Bedingung?", "then": [...] }`. Ohne optionales `else` ist der Falsch-Zweig leer (∅ oder durchgezogene Diagonale). Bei `until` wird die Bedingung vor jedem Durchlauf geprüft; bei wahr wird die Schleife beendet. Die Elemente dürfen verschachtelt sein. Das vollständige Struktogramm erscheint bei einem Weiter-Klick. |
 | `slides[].kind: "link-summary"` | Schlussfolie mit `link` und `additionalLink` (je `url`, `text`; zusätzlich `additionalLink.label`). Optional stehen `instruction` und eine geordnete Liste `tasks` unter dem Hauptlink. Hauptlink und Arbeitsauftrag sind sofort sichtbar, der Zusatzlink erscheint bei Weiter. |
 | `slides[].kind: "visual"` | Bildgestützte Anleitungsfolie. Benötigt `image` (relativer Bildpfad im Modulordner) und `visualStyle` (`login-button`, `login-form` oder `task`). Das Bild wird in die HTML-Datei eingebettet. |
 | `slides[].kind: "repeat-example"` / `"repeat-rule"` | Einführungsfolien: vier gleiche Bewegungsbefehle und der entsprechende Wiederholungsblock. |
@@ -78,6 +92,20 @@ diese Eingänge. Als `solution.kind: "data-flow"` verwendet die Darstellung dies
 Felder und zusätzlich `term` für den WENN-Term. Diagramm und Term erscheinen
 gemeinsam beim ersten Weiter-Klick. Die Darstellung nutzt die DFD-Notation des
 Lernmoduls Informatik 9, Aufgabe 5b.
+
+Bei Ausgangs- und Ergebnistabellen kann `columnKeys` je Spalte `"PS"`, `"FS"`
+oder `null` enthalten. Die Schlüsselkennzeichnung steht unter dem Spaltennamen.
+Für Wiederholungspräsentationen bleibt `columnKeys` standardmäßig weg;
+Kennzeichnungen werden nur bei fachlichem Bedarf oder auf ausdrücklichen
+Wunsch ergänzt.
+`context.kind: "tables"` unterstützt zusätzlich `compact: true` für Tabellen mit
+bis zu fünf Datenzeilen und Schlüsselkennzeichnungen. Die kompakte Darstellung
+hält Frage, Tabellen und Lösung auf derselben Folie lesbar.
+`context.fitContent: true` beziehungsweise `solution.fitContent: true` bei
+`solution.kind: "table"` zentriert die Tabellen mit ihrer natürlichen, aus den
+Spalteninhalten bestimmten Breite. Die Diagramme für fachliche Klassenmodelle
+zeigen die n:m-Beziehung direkt. Eine Tabellenkette mit Beziehungstabelle stellt
+stattdessen die Datenbankumsetzung dar.
 
 - Format: 16:9 mit einer Grundfläche von 1280 × 720 Pixeln. Die HTML-Ansicht
   skaliert auf die verfügbare Bildschirmfläche.
@@ -118,6 +146,11 @@ nach dem letzten Zustand ist die jeweilige Navigation deaktiviert. Die
 Adresszeile speichert Folie und Einblendstand als Hash, zum Beispiel
 `#folie-2-schritt-1`; ein solcher Link stellt den Zustand beim Öffnen wieder her.
 
+`kind: "relationship-summary"` hat keinen Einblendschritt. Der vollständige
+Inhalt ist sofort sichtbar. Für eine Wiederholungsaufgabe ist dagegen immer
+eine `solution` anzugeben; eine Frage ohne Lösung ist keine statische Folie.
+Prüfungen bestimmen die Zustandszahl je Folie aus ihren tatsächlichen Schritten.
+
 ## Referentenansicht
 
 Die Schaltfläche `Referentenansicht` öffnet dieselbe HTML-Datei in einem
@@ -144,13 +177,32 @@ Fenster.
 3. Mit `scripts/build-html-presentation.mjs` die HTML-Datei erzeugen. Der
    Generator prüft unter anderem HTTPS-Adressen, QR-Dateitypen, Pfadgrenzen
    und vorhandene `websitePath`-Dateien. Bildpfade müssen ebenfalls im
-   Modulordner liegen. Der Generator überschreibt keine Ausgabe.
+   Modulordner liegen. Ohne `--overwrite` überschreibt der Generator keine
+   vorhandene Ausgabe. Für eine gezielte Aktualisierung der eigenen Ausgabe
+   wird das Flag ausdrücklich angegeben. Modul-Quelldaten und HTML-Ausgabe
+   werden gemeinsam aktualisiert.
 4. Im Browser jede Folie und jeden Einblendschritt prüfen: Lesbarkeit,
    Linkziel, QR-Code, Code-Zuordnung, Rückwärtsnavigation und Vorschau in der
    Referentenansicht. Für `inf10-datenbanken` gibt es zusätzlich
    `scripts/test-html-presentation.mjs` als Funktionstest.
 5. Nur bei Bedarf mit `scripts/print-html-pdf.mjs` eine PDF erzeugen. Darin
    sind alle Einblendungen sofort sichtbar; die PDF bildet keine Klickschritte ab.
+
+Aufrufe vom Repository-Wurzelordner, zum Beispiel für Aufgabe 8:
+
+```powershell
+node presentations/scripts/build-html-presentation.mjs presentations/modules/inf10-aufgabe-8-nm-beziehungen/presentation.json --overwrite
+node presentations/scripts/test-inf10-nm-beziehungen.mjs
+```
+
+Für die Browserprüfung enthält `CODEX_PRESENTATION_NODE_MODULES` den Pfad zum
+Node-Paketordner mit Playwright und `CODEX_BROWSER_EXECUTABLE` den Pfad zum
+verwendeten Chromium-Browser. Die Pfade stammen aus der verfügbaren Laufzeit
+und werden nicht als persönliche Rechnerpfade in den Prüfskripten festgelegt.
+Das Beispiel testet zusätzlich Daten aus dem benachbarten Repository
+`../unterricht`; diese Quellen müssen für den Datenabgleich vorhanden sein.
+Die allgemeinen Anforderungen an Überarbeitung und Abnahme stehen im Abschnitt
+[Automatisierte Erstellung und Überarbeitung](../manifest-wiederholungs-praesentationen.md#automatisierte-erstellung-und-überarbeitung).
 
 ## Grenzen und Vertraulichkeit
 

@@ -21,7 +21,7 @@ nicht abrufbar; die konkreten Aufgaben wurden anhand des lokalen Arbeitshefts
 ausgewählt und gelöst.
 
 Die selbstständige HTML-Datei liegt unter
-`inf7/wiederholung-mit-fester-anzahl/wiederholungs-praesentation.html`.
+`inf7/Wiederholungspräsentationen/Inf7-Lernmodul-3-Wiederholung-mit-fester-Anzahl.html`.
 Sie enthält eingebettete Aufgabenbilder und editierbare HTML-Struktogramme.
 Ein Weiter-Klick zeigt die vollständige Lösung; der nächste öffnet die nächste
 Aufgabe. Zurück und Referentenansicht verwenden dieselbe Klickfolge.

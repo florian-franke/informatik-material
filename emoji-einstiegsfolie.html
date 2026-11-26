@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emoji Einstiegsfolie</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #05060f; overflow: hidden; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Segoe UI", system-ui, sans-serif; color: #e8ecff;
+  }
+  .slide {
+    position: relative; width: min(100vw, 177.78vh); height: min(56.25vw, 100vh);
+    background:
+      radial-gradient(circle at 20% 15%, #2a1b6e55, transparent 50%),
+      radial-gradient(circle at 85% 90%, #00d5ff33, transparent 50%),
+      #0a0c1c;
+    overflow: hidden; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4em;
+    padding: 4em 5em; text-align: center;
+    font-size: min(1vw, 1.7778vh);
+  }
+  .bits {
+    position: absolute; inset: 0; font-family: Consolas, monospace;
+    font-size: 2.2em; line-height: 1.5; color: #3de0ff; opacity: .09;
+    word-break: break-all; letter-spacing: .4em; padding: 1em;
+    mask-image: radial-gradient(circle, transparent 25%, #000 80%);
+    -webkit-mask-image: radial-gradient(circle, transparent 25%, #000 80%);
+    animation: drift 30s linear infinite;
+  }
+  @keyframes drift { to { transform: translateY(-4em); } }
+
+  .eq { display: flex; align-items: center; gap: 5em; position: relative; z-index: 1; }
+  .emoji {
+    font-size: 18em; line-height: 1;
+    filter: drop-shadow(0 0 3em #ffd54a88);
+    animation: bob 3.5s ease-in-out infinite;
+  }
+  @keyframes bob { 50% { transform: translateY(-.25em) rotate(-4deg); } }
+  .equals { font-size: 11em; font-weight: 200; line-height: 1; color: #7c8cff; }
+  .q {
+    font-size: 18em; font-weight: 800; line-height: 1;
+    background: linear-gradient(135deg, #ff4fd8, #3de0ff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { transform: scale(1.12); } }
+
+  h1 {
+    position: relative; z-index: 1;
+    font-size: 5.2em; font-weight: 700; line-height: 1.2; white-space: nowrap;
+  }
+  h1 span {
+    background: linear-gradient(90deg, #3de0ff, #ff4fd8);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hint {
+    position: relative; z-index: 1;
+    font-family: Consolas, monospace; font-size: 2.4em; color: #8f99d8;
+    padding: .4em 1em; border-radius: .5em;
+    background: #0a0c1ccc; border: 1px solid #3de0ff33;
+  }
+  .hint b { color: #3de0ff; font-weight: 400; }
+  .hint .cur { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="bits" id="bits"></div>
+
+  <div class="eq">
+    <div class="emoji">😀</div>
+    <div class="equals">=</div>
+    <div class="q">?</div>
+  </div>
+
+  <h1>Wie ein Emoji <span>durchs Netz reist</span></h1>
+
+  <div class="hint">11110000 10011111 10011000 10000000<span class="cur">_</span></div>
+</div>
+
+<script>
+  // Hintergrund aus zufälligen Nullen und Einsen
+  let s = "";
+  for (let i = 0; i < 1400; i++) s += Math.random() < .5 ? "0" : "1";
+  document.getElementById("bits").textContent = s;
+</script>
+</body>
+</html>

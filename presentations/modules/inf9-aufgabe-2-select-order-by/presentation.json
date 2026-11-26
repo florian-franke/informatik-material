@@ -1,0 +1,77 @@
+{
+  "id": "inf9-aufgabe-2-select-order-by",
+  "outputHtml": "inf9/2-Datenbanken/Wiederholungspräsentationen/Inf9-Lernmodul-2-Erste-SQL-Abfragen.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-9/2-Datenbanken/aufgabe2.html, aufgabe2.js und sicherungsblatt-aufgabe-2-loesungen.tex (SELECT, FROM und ORDER BY)",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "SELECT und FROM",
+      "question": "Beschreibe die Ausgabe dieser Abfrage und erkläre, was SELECT * stattdessen ausgibt.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "SELECT username, birthday",
+          "FROM users;"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Datenquelle: die Tabelle users.",
+          "Ausgabe: Benutzername und Geburtsdatum aller Mitglieder.",
+          "SELECT *: alle Spalten aller Mitglieder."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Mehrere Spalten auswählen",
+      "lead": "In users steht name für den Namen und country für das Land.",
+      "question": "Formuliere eine SQL-Abfrage, die für alle Mitglieder zuerst den Namen und dann das Land ausgibt.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT name, country",
+          "FROM users;"
+        ],
+        "note": "Ein Komma trennt die Spaltennamen hinter SELECT."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Alphabetisch sortieren",
+      "lead": "Die Benutzernamen stehen in users in der Spalte username.",
+      "question": "Formuliere eine SQL-Abfrage, die alle Spalten aller Mitglieder alphabetisch nach dem Benutzernamen sortiert ausgibt.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT *",
+          "FROM users",
+          "ORDER BY username ASC;"
+        ],
+        "note": "ASC sortiert aufsteigend von A bis Z und kann entfallen."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "Die größten Mitglieder zuerst",
+      "question": "Korrigiere die Abfrage so, dass die größten Mitglieder oben stehen. Die Größe steht in centimeters.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "SELECT username, centimeters",
+          "FROM users",
+          "ORDER BY centimeters ASC;"
+        ]
+      },
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT username, centimeters",
+          "FROM users",
+          "ORDER BY centimeters DESC;"
+        ]
+      }
+    }
+  ]
+}

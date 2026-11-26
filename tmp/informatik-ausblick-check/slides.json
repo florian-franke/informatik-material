@@ -1,0 +1,121 @@
+[
+  {
+    "title": "Was steckt hinter deiner digitalen Welt?",
+    "chapter": "AUSBLICK",
+    "hours": "",
+    "steps": 2,
+    "note": "Einstieg: Welche dieser Anwendungen nutzt ihr täglich? Hinter jeder Anwendung stehen Datenstrukturen, Algorithmen und technische Systeme. Schwerpunkt dieser Präsentation ist das grundlegende Anforderungsniveau der regulären Informatik."
+  },
+  {
+    "title": "P12: Daten organisieren, Software entwickeln",
+    "chapter": "P12 · ÜBERBLICK",
+    "hours": "Summe der Richtwerte: 84 Std.",
+    "steps": 3,
+    "note": "Die sechs Lernbereiche des grundlegenden Anforderungsniveaus bilden die Themenlandkarte. Die Balkenlängen entsprechen den Stundenanteilen. Praktische Softwareentwicklung und Projekt umfassen zusammen 26 Stunden. Die Reihenfolge der Themen in der konkreten Unterrichtsplanung kann variieren."
+  },
+  {
+    "title": "Rekursion: Ein Problem wird kleiner",
+    "chapter": "P12",
+    "hours": "ca. 8 Std.",
+    "steps": 3,
+    "note": "Beispiel Sierpinski-Dreieck: Zeichne bei ausreichender Größe drei halb so große Teilfiguren, sonst zeichne das kleinste Dreieck. Die Abbruchbedingung verhindert endlose Aufrufe. Im Lernbereich wird auch Tiefensuche in Graphen behandelt."
+  },
+  {
+    "title": "Listen: Wie organisiert sich eine Playlist?",
+    "chapter": "P12",
+    "hours": "ca. 21 Std.",
+    "steps": 3,
+    "note": "Einfach verkettete Liste mit Abschlussobjekt im Sinn des Kompositums. Knoten und Songdaten sind getrennte Objekte. Zunächst zeigt k1 auf k2. Der neue Knoten wird vorbereitet, dann werden neu.nachfolger = k2 und k1.nachfolger = neu gesetzt. k2 und k3 bleiben unverändert. Listen ermöglichen auch Stapel (LIFO) und Warteschlange (FIFO)."
+  },
+  {
+    "title": "Binärbäume: Schneller zum gesuchten Eintrag",
+    "chapter": "P12",
+    "hours": "ca. 14 Std.",
+    "steps": 2,
+    "note": "Im geordneten Suchbaum stehen links kleinere und rechts größere Schlüssel. Suche 35: 35 < 40, 35 > 20, 35 > 30. Dadurch können ganze Teilbäume übersprungen werden. Die Effizienz hängt von der Baumform ab, ein entarteter Baum kann sich wie eine Liste verhalten."
+  },
+  {
+    "title": "Nebenläufigkeit: Zwei Programme, ein Drucker",
+    "chapter": "P12",
+    "hours": "ca. 9 Std.",
+    "steps": 3,
+    "note": "Nebenläufigkeit bedeutet überlappende Ausführungszeiträume. Am Drucker wird der kritische Zugriff durch wechselseitigen Ausschluss geschützt. Nach Freigabe darf B drucken. Im Unterricht folgen Threads, Monitore, Deadlocks und deren Vermeidung."
+  },
+  {
+    "title": "Informationssicherheit: Wie sicher ist deine App?",
+    "chapter": "P12",
+    "hours": "ca. 6 Std.",
+    "steps": 3,
+    "note": "Die vier Schutzziele sind Vertraulichkeit, Integrität, Verfügbarkeit und Authentizität. Maßnahmen müssen zum Risiko passen: Rechte und Verschlüsselung schützen Vertraulichkeit, Integritätskontrollen Daten, Backups unterstützen Wiederherstellung, Authentifizierung prüft Identitäten. Diskutieren: Welche Folgen hätte ein Ausfall eurer Schulplattform?"
+  },
+  {
+    "title": "Softwareprojekt: Aus eurer Idee wird eine App",
+    "chapter": "P12",
+    "hours": "ca. 26 Std.",
+    "steps": 3,
+    "note": "Der Lernbereich verbindet grafische Oberflächen, Bibliotheken, MVC, Tests und Refaktorierung mit eigenverantwortlicher Teamarbeit. Ein Versionsverwaltungssystem unterstützt die Zusammenarbeit. Die Grafik zeigt exemplarisch iteratives Vorgehen, die Lernenden vergleichen außerdem Wasserfall und agile Modelle."
+  },
+  {
+    "title": "P12: Was kommt im Leistungsfach dazu?",
+    "chapter": "P12 · VERGLEICH",
+    "hours": "ca. Std. je Lernbereich",
+    "steps": 3,
+    "note": "Alle Zahlen sind ca.-Stundenrichtwerte. Unverändert bleiben Rekursion (8), Listen (21) und Informationssicherheit (6). Bäume wachsen auf 16, Betriebssysteme/Prozesse/Nebenläufigkeit auf 23 und das Projekt auf 40 Stunden. Rechnerarchitektur mit Logikgattern und Zweierkomplement erhält in P12 eA 26 Stunden. Der gA-Rechnerlernbereich liegt in P13 mit 16 Stunden, die hier gezeigten P12-Summen enthalten ihn im gA nicht. Bäume zusätzlich z. B. Huffman; Betriebssysteme zusätzlich Scheduling und Semaphore. Projekt zusätzlich Softwareergonomie, Qualitätsmanagement und Observer-Pattern."
+  },
+  {
+    "title": "P13: Systeme verstehen, Grenzen erkennen",
+    "chapter": "P13 · ÜBERBLICK",
+    "hours": "Summe der Richtwerte: 63 Std.",
+    "steps": 4,
+    "note": "Die vier Lernbereiche heißen vollständig Formale Sprachen und Automaten, Funktionsweise eines Rechners, Grenzen der Berechenbarkeit und Künstliche Intelligenz. Die Richtwerte ergeben zusammen 63 Unterrichtsstunden."
+  },
+  {
+    "title": "Automaten: Welche Eingaben sind erlaubt?",
+    "chapter": "P13",
+    "hours": "ca. 16 Std.",
+    "steps": 3,
+    "note": "Der Automat akzeptiert genau die Binärwörter mit Endung 01. q0: kein passendes Suffix; q1: letztes Zeichen 0; q2: Endung 01. Übergänge: q0 mit 0 nach q1, mit 1 nach q0; q1 mit 0 nach q1, mit 1 nach q2; q2 mit 0 nach q1, mit 1 nach q0. Das Wort 101 durchläuft q0, q0, q1, q2. Der Lernbereich umfasst außerdem Grammatiken, EBNF und Syntaxdiagramme."
+  },
+  {
+    "title": "Rechneraufbau: Was passiert beim Programmstart?",
+    "chapter": "P13",
+    "hours": "ca. 16 Std.",
+    "steps": 3,
+    "note": "Von-Neumann-Architektur: Programme und Daten liegen im Speicher. Steuerwerk und Rechenwerk sind Teile des Prozessors, die Komponenten kommunizieren über das Bussystem. Hervorgehoben ist das Holen eines Befehls. Im Unterricht werden Registermaschine, Register und Assemblersprache mithilfe einer Simulation behandelt."
+  },
+  {
+    "title": "Berechenbarkeit: Kann ein Computer alles lösen?",
+    "chapter": "P13",
+    "hours": "ca. 13 Std.",
+    "steps": 3,
+    "note": "Links sind Beispiel-Aufwandsfunktionen auf identischen linearen Achsen dargestellt. Exponentielles Wachstum kann Aufgaben praktisch unlösbar machen, obwohl sie algorithmisch lösbar sind. Rechts: Das allgemeine Halteproblem ist unentscheidbar, es gibt keinen Algorithmus, der für jedes beliebige Programm mit beliebiger Eingabe korrekt entscheidet, ob es anhält. Über einzelne Programme kann man sehr wohl entscheiden. Sicherheitsbezug: hoher Aufwand bei Brute-Force-Angriffen."
+  },
+  {
+    "title": "Künstliche Intelligenz: Lernen aus Daten",
+    "chapter": "P13",
+    "hours": "ca. 18 Std.",
+    "steps": 3,
+    "note": "Neuronale Netze und k-Means sind bereits Inhalte des grundlegenden Niveaus. Links ein schematisches neuronales Netz, rechts beispielhafte Cluster einer zweidimensionalen Punktwolke. Das Netz erzeugt nicht die rechts gezeigten Cluster, beide Grafiken stehen für getrennte Verfahren. Weitere Inhalte sind überwachtes, unüberwachtes und bestärkendes Lernen sowie die ethische Bewertung von KI-Anwendungen."
+  },
+  {
+    "title": "P13: Was kommt im Leistungsfach dazu?",
+    "chapter": "P13 · VERGLEICH",
+    "hours": "ca. Std. je Lernbereich",
+    "steps": 3,
+    "note": "Vollständige eA-Lernbereiche: Internet der Dinge (15), Künstliche Intelligenz (34), Formale Sprachen und Automaten (24), Algorithmen, Komplexität und Berechenbarkeit (32). Wissensbasierte Systeme kommen in KI hinzu, außerdem umfangreichere praktische Anwendung maschinellen Lernens. Algorithmen umfassen u. a. Lösungsstrategien und Komplexität P/NP. Die Frage P = NP ist offen. Neuronale Netze und k-Means gehören bereits zum gA. Rechneraufbau ist im eA nach P12 verlagert. Quellen für gA-Vergleich: https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/13/informatik/grundlegend"
+  },
+  {
+    "title": "Was möchtest du selbst entwickeln?",
+    "chapter": "DEINE IDEEN",
+    "hours": "",
+    "steps": 3,
+    "note": "Die Ideen sind unverbindliche Beispiele und keine vorgeschriebenen Lehrplanprojekte. Playlist-App verbindet Listen, GUI und Teamprojekt. Ein Spiel kann Nebenläufigkeit nutzen. Eine intelligente Anwendung zeigt spätere Möglichkeiten aus P13. Zum Abschluss Interessen und Fragen sammeln."
+  },
+  {
+    "title": "Quellen und Stundenangaben",
+    "chapter": "LEHRPLANPLUS BAYERN",
+    "hours": "",
+    "steps": 0,
+    "note": "Offizielle Quellen des Staatsinstituts für Schulqualität und Bildungsforschung (ISB), LehrplanPLUS Bayern. Die Angaben sind Richtwerte je Lernbereich in Unterrichtsstunden und keine Wochenstundenzahlen. Die vier Fachlehrpläne wurden für Inhalte, Umfang und Niveauvergleich herangezogen."
+  }
+]

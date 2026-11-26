@@ -1,0 +1,10 @@
+/* Scoped to this deck by the module builder. Coordinates use the 1280 × 720 canvas. */
+.with-fill-table .question-text { left: 70px; right: 70px; top: 96px; font-size: 33px; }
+.with-fill-table .question-lead { margin-bottom: 10px; font-size: 26px; }
+.with-fill-table .fill-table-wrap { left: 110px; right: 110px; top: 262px; }
+.with-fill-table .fill-table th, .with-fill-table .fill-table td { height: 52px; }
+.with-fill-table .table-note { margin-top: 14px; font-size: 26px; line-height: 1.25; }
+/* Aufgabe 2: Zeilennummer zentriert, Variablennamen in der Kopfzeile als Code. */
+#folie-2 .fill-table th:first-child, #folie-2 .fill-table td:first-child { text-align: center; }
+#folie-2 .fill-table th:nth-child(n+3) { width: 17%; font-family: Consolas, 'Courier New', monospace; font-size: 26px; }
+#folie-2 .fill-table td:nth-child(n+3) { font-size: 28px; }

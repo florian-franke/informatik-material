@@ -1,0 +1,97 @@
+{
+  "id": "inf7-bedingte-anweisung",
+  "outputHtml": "inf7/Wiederholungspräsentationen/Inf7-Lernmodul-4-Bedingte-Anweisung.html",
+  "template": "inf7/Wiederholungspräsentationen/Inf7-Lernmodul-3-Wiederholung-mit-fester-Anzahl.html",
+  "sourceUrl": "https://jwinf.de/contest/public/491/arbeitsheft",
+  "sourceWorkbook": "inf7/06_JWInf-Arbeitsheft/06_JWInf-Arbeitsheft/algorithmik.tex",
+  "sourceImages": "inf7/06_JWInf-Arbeitsheft/06_JWInf-Arbeitsheft/contentn",
+  "copyNote": "Dieses Struktogramm ins Heft übernehmen. Überschrift Struktogramm einer bedingten Anweisung.",
+  "closingSlide": {
+    "title": "Jugendwettbewerb Informatik",
+    "instruction": "Aufgaben zu bedingter Anweisung",
+    "link": { "url": "https://bycs.link/Inf7", "text": "bycs.link/Inf7" },
+    "additionalLink": { "url": "https://bycs.link/Inf7-Wdh3", "text": "bycs.link/Inf7-Wdh3" }
+  },
+  "slides": [
+    {
+      "title": "Bedingte Anweisung",
+      "goal": "Nur markierte Felder färben.",
+      "question": "Was geschieht in beiden Fällen?",
+      "scenario": "paint",
+      "blocks": [
+        { "kind": "action", "label": "färbe das Feld" },
+        { "kind": "condition", "label": "auf markiertem Feld" },
+        { "kind": "if", "label": "falls … mache …" }
+      ],
+      "solution": [{ "condition": "auf markiertem Feld?", "then": ["färbe das Feld"] }],
+      "copyNote": true
+    },
+    {
+      "title": "Ein Fisch oder kein Fisch?",
+      "goal": "Nimm einen vorhandenen Fisch auf.",
+      "question": "Skizziere ein passendes Struktogramm.",
+      "scenario": "fish",
+      "blocks": [
+        { "kind": "action", "label": "fange Fisch" },
+        { "kind": "condition", "label": "auf Fisch" },
+        { "kind": "if", "label": "falls … mache …" }
+      ],
+      "solution": [{ "condition": "auf Fisch?", "then": ["fange Fisch"] }]
+    },
+    {
+      "title": "Bedingte Anweisung: Fehlersuche",
+      "goal": "Nur markierte Felder färben.",
+      "question": "Finde und verbessere den Fehler.",
+      "image": "jwinf11.PNG",
+      "imageAlt": "16 Felder in einer Reihe. Roboter auf Feld 1, Markierungen auf den Feldern 4, 7, 8, 9, 12, 13 und 15.",
+      "blocks": [
+        { "kind": "action", "label": "gehe nach rechts" },
+        { "kind": "action", "label": "gehe nach links" },
+        { "kind": "action", "label": "gehe nach oben" },
+        { "kind": "action", "label": "gehe nach unten" },
+        { "kind": "action", "label": "färbe das Feld" },
+        { "kind": "condition", "label": "auf markiertem Feld" },
+        { "kind": "repeat", "label": "wiederhole x mal" },
+        { "kind": "if", "label": "falls … mache …" }
+      ],
+      "wrong": [{ "repeat": 15, "body": ["gehe nach rechts", { "repeat": 1, "body": ["färbe das Feld"] }] }],
+      "solution": [{ "repeat": 15, "body": ["gehe nach rechts", { "condition": "auf markiertem Feld?", "then": ["färbe das Feld"] }] }]
+    },
+    {
+      "title": "Labyrinth",
+      "goal": "Erreiche die Fahne.",
+      "question": "Skizziere ein Struktogramm.",
+      "image": "jwinf14.PNG",
+      "imageAlt": "Waldlabyrinth: Roboter links unten, rote Fahne rechts oben. Der freie Weg führt stufenweise nach rechts und oben.",
+      "blocks": [
+        { "kind": "action", "label": "gehe nach rechts" },
+        { "kind": "action", "label": "gehe nach oben" },
+        { "kind": "action", "label": "gehe nach unten" },
+        { "kind": "condition", "label": "Hindernis rechts" },
+        { "kind": "repeat", "label": "wiederhole x mal" },
+        { "kind": "if", "label": "falls … mache …" }
+      ],
+      "solution": [{ "repeat": 16, "body": [{ "condition": "Hindernis rechts?", "then": ["gehe nach oben"] }, "gehe nach rechts"] }]
+    },
+    {
+      "title": "Fischen",
+      "goal": "Bringe alle Fische auf Inseln.",
+      "question": "Skizziere ein Struktogramm.",
+      "image": "jwinf23.PNG",
+      "imageAlt": "18 Felder, Roboter links. Fünf Fische in den Spalten 1, 4, 9, 13 und 15, fünf Inseln in den Spalten 3, 7, 10, 14 und 16 (ab 0 gezählt).",
+      "capacity": true,
+      "blocks": [
+        { "kind": "action", "label": "gehe nach rechts" },
+        { "kind": "action", "label": "gehe nach links" },
+        { "kind": "action", "label": "gehe nach oben" },
+        { "kind": "action", "label": "fange Fisch" },
+        { "kind": "action", "label": "liefere Fisch ab" },
+        { "kind": "condition", "label": "auf Fisch" },
+        { "kind": "condition", "label": "auf Insel" },
+        { "kind": "repeat", "label": "wiederhole x mal" },
+        { "kind": "if", "label": "falls … mache …" }
+      ],
+      "solution": [{ "repeat": 17, "body": ["gehe nach rechts", { "condition": "auf Fisch?", "then": ["fange Fisch"] }, { "condition": "auf Insel?", "then": ["liefere Fisch ab"] }] }]
+    }
+  ]
+}

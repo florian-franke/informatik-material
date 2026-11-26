@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Punkteverteilung · 18 Punkte</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: #172b46;
+      font-family: Arial, Helvetica, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      width: min(1100px, 92vw);
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: auto;
+      padding: clamp(18px, 3vh, 40px) 0 14px;
+      display: grid;
+      grid-template-rows: auto 1fr auto auto;
+      gap: clamp(12px, 2vh, 24px);
+    }
+    header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+    h1 { margin: 0; font-size: clamp(30px, 5.4vh, 64px); letter-spacing: -.035em; }
+    header p { margin: 0; color: #526174; font-size: clamp(18px, 2.7vh, 30px); white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    col:first-child { width: 28%; }
+    thead th {
+      padding: 0 24px 12px;
+      text-align: center;
+      color: #526174;
+      font-size: clamp(20px, 3vh, 34px);
+      font-weight: 600;
+      border-bottom: 3px solid #172b46;
+    }
+    tbody tr:nth-child(odd) { background: #eef2f6; }
+    tbody th, tbody td {
+      padding: clamp(7px, 1.2vh, 16px) 24px;
+      text-align: center;
+      font-size: clamp(36px, 7.4vh, 88px);
+      line-height: 1.08;
+      border-bottom: 1px solid #d0d8e2;
+    }
+    tbody th { font-weight: 800; border-right: 2px solid #d0d8e2; }
+    tbody td { font-weight: 600; white-space: nowrap; }
+    .average {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: clamp(24px, 4vh, 46px);
+      font-weight: 600;
+    }
+    .average input {
+      width: 5ch;
+      min-width: 0;
+      padding: 6px 10px;
+      border: 2px solid #aebbc9;
+      border-radius: 5px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    .average input:focus-visible { outline: 3px solid #1968b3; outline-offset: 3px; }
+    footer { display: flex; justify-content: flex-end; }
+    button {
+      padding: 7px 14px;
+      border: 1px solid #aebbc9;
+      border-radius: 5px;
+      background: #fff;
+      color: #172b46;
+      font: 16px Arial, Helvetica, sans-serif;
+      cursor: pointer;
+    }
+    button:hover { background: #eef2f6; }
+    button:focus-visible { outline: 3px solid #1968b3; outline-offset: 3px; }
+    @media (max-width: 600px) {
+      header { flex-wrap: wrap; gap: 6px; }
+      h1 { font-size: clamp(28px, 7.5vw, 44px); }
+      header p { font-size: 20px; }
+      thead th { padding: 0 6px 10px; }
+      tbody th, tbody td { padding: 14px 6px; font-size: clamp(30px, 8vw, 48px); }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 15mm; }
+      main { width: 100%; min-height: 260mm; padding: 0; }
+      footer { display: none; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="title">
+    <header>
+      <h1 id="title">Punkteverteilung</h1>
+      <p>Maximal 18 Punkte</p>
+    </header>
+    <table aria-label="Zuordnung der Punktebereiche zu den Noten">
+      <colgroup><col><col></colgroup>
+      <thead><tr><th scope="col">Note</th><th scope="col">Punkte</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">6</th><td>0 – 3,5</td></tr>
+        <tr><th scope="row">5</th><td>4 – 7</td></tr>
+        <tr><th scope="row">4</th><td>7,5 – 9,5</td></tr>
+        <tr><th scope="row">3</th><td>10 – 12,5</td></tr>
+        <tr><th scope="row">2</th><td>13 – 15</td></tr>
+        <tr><th scope="row">1</th><td>15,5 – 18</td></tr>
+      </tbody>
+    </table>
+    <div class="average">
+      <label for="average-grade">Notendurchschnitt:</label>
+      <input id="average-grade" name="average-grade" type="text" inputmode="decimal" autocomplete="off" placeholder="–" spellcheck="false">
+    </div>
+    <footer><button id="fullscreen" type="button" title="Vollbild ein- oder ausschalten (F)">Vollbild (F)</button></footer>
+  </main>
+  <script>
+    const fullscreen = document.getElementById('fullscreen');
+    async function toggleFullscreen() {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch {
+        fullscreen.textContent = 'Browser-Vollbild: F11';
+      }
+    }
+    fullscreen.addEventListener('click', toggleFullscreen);
+    document.addEventListener('keydown', event => {
+      if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+      if (event.key.toLowerCase() === 'f' && !event.ctrlKey && !event.altKey && !event.metaKey && !event.repeat) {
+        event.preventDefault();
+        toggleFullscreen();
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      fullscreen.textContent = document.fullscreenElement ? 'Vollbild beenden (F)' : 'Vollbild (F)';
+    });
+  </script>
+</body>
+</html>

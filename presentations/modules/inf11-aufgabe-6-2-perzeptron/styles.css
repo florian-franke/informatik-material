@@ -1,0 +1,38 @@
+header{font-size:31px;padding-top:14px;padding-right:455px;white-space:nowrap}
+.prompt{font-size:28px;line-height:1.25}
+.content{position:absolute;left:32px;right:32px;top:184px;bottom:24px;font-size:27px;line-height:1.3}
+.context-note{font-size:23px;line-height:1.3;margin:0 0 18px}
+.solution{font-size:26px;line-height:1.3;color:#174ea6}
+.solution p{margin:0 0 17px}
+.java{margin:0;padding:16px;border:1px solid #9bb1c9;background:white;color:var(--ink);font:23px/1.5 Consolas,"Courier New",monospace;white-space:pre}
+code{font-family:Consolas,"Courier New",monospace}
+.gap{display:inline-block;position:relative;background:#e8eff8;border-bottom:2px solid #567da6;vertical-align:baseline}
+.placeholder{position:absolute;inset:0;white-space:pre;color:#174ea6;font-weight:bold;padding-left:5px}
+.gap .answer{display:inline-block;white-space:pre;color:#174ea6;font-weight:bold}
+.gap:has(.answer.revealed) .placeholder{visibility:hidden}
+.gap:has(.answer.revealed){background:#e7f2eb;border-bottom-color:#477a63}
+.describe-columns{display:grid;grid-template-columns:795px 1fr;gap:26px;align-items:start}
+.type-describe .java{font-size:22px;line-height:1.55;padding:14px}
+.description{font-size:25px;line-height:1.33;margin:0;padding:4px 0 0 24px}
+.description li{margin-bottom:25px}
+.with-card{display:grid;grid-template-columns:minmax(0,1fr) 396px;gap:24px;align-items:start}
+.main-column,.card-column{min-width:0}
+.class-card{border:2px solid #567da6;background:white;width:100%;color:var(--ink);font:22px/1.5 Consolas,"Courier New",monospace}
+.class-card h2{margin:0;padding:10px 12px;background:#e8eff8;text-align:center;border-bottom:1px solid #567da6;font:bold 27px/1.3 Arial,sans-serif}
+.class-attributes,.class-methods{padding:10px 12px}
+.class-methods{border-top:1px solid #567da6}
+.class-card div div{white-space:nowrap}
+.signatures{display:grid;gap:14px}
+.signatures .java{font-size:22px;line-height:1.5;padding:12px}
+.parameter-explanations{margin-top:21px;font-size:25px;line-height:1.27}
+.parameter-explanations>p{margin-bottom:15px}
+.getter-explanation .java{display:table;font-size:26px;color:#174ea6;padding:6px 12px;margin:0 0 8px}
+.getter-explanation p{margin:0;font-size:24px;line-height:1.3}
+.type-sum .java{font-size:24px;line-height:1.7;padding:18px 14px}
+.type-output .java{width:850px;font-size:28px;line-height:1.65;padding:18px 24px}
+.output-explanation{margin-top:28px;max-width:950px;font-size:28px}
+.type-train .context-note{font-size:23px;margin-bottom:16px}
+.type-train .java{font-size:22px;line-height:1.65;padding:14px 12px}
+.card-note{margin:14px 0 0;font-size:22px;line-height:1.3}
+.training-explanation{margin-top:24px;font-size:25px;line-height:1.35}
+@media print{.placeholder{visibility:hidden}.gap{background:#e7f2eb}}

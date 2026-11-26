@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Rucksäcke nach vorne</title>
+<style>
+* { box-sizing: border-box; }
+:root { font-family: Aptos, Arial, sans-serif; color: #000; background: #e9e9eb; }
+body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+button, input { font: inherit; }
+main { flex: 1; min-height: 0; overflow: hidden; position: relative; display: grid; place-items: center; }
+#frame { position: relative; flex: none; }
+#deck { position: absolute; width: 1280px; height: 720px; transform-origin: top left; background: #fff; box-shadow: 0 3px 25px #0001; }
+.slide { position: absolute; inset: 0; background: #fff; }
+.slide[hidden] { display: none; }
+.instructions { position: absolute; left: 56px; top: 25px; margin: 0; font: 60px/1.15 "Aptos Display", Aptos, Arial, sans-serif; font-weight: 400; }
+.instructions strong { font-weight: 700; }
+.original-image { position: absolute; object-fit: contain; }
+.headphones { left: 67px; top: 320px; width: 283px; height: 265px; }
+.pen { left: 473px; top: 330px; width: 389px; height: 258px; }
+.time-fields { position: absolute; top: 117px; left: 85px; width: 645px; margin: 0; }
+.time-row { display: flex; align-items: center; height: 100px; margin-bottom: 73px; gap: 16px; }
+.time-row label { flex: 0 0 242px; font-size: 62px; line-height: 1.15; }
+.time-row input { width: 254px; height: 90px; padding: 6px 12px; border: 2px solid #aaa; border-radius: 6px; background: #fff; color: #000; font-size: 56px; font-variant-numeric: tabular-nums; }
+.time-row input:focus { outline: 4px solid #2869b8; outline-offset: 4px; }
+.time-row input[type=time]::-webkit-calendar-picker-indicator { width: 26px; margin: 0; padding: 0; opacity: .5; }
+.time-row input[type=number] { width: 128px; appearance: textfield; -moz-appearance: textfield; }
+.time-row input[type=number]::-webkit-inner-spin-button, .time-row input[type=number]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.unit { font-size: 44px; }
+.clock-area { position: absolute; left: 755px; top: 117px; width: 450px; text-align: center; }
+#clock { width: 450px; height: 450px; display: block; }
+.clock-digit { font-family: Aptos, Arial, sans-serif; font-size: 28px; font-weight: 600; fill: #000; }
+.hour-digit { font-family: Aptos, Arial, sans-serif; font-size: 17px; fill: #777; }
+footer { height: 48px; flex: 0 0 48px; display: flex; align-items: center; justify-content: center; gap: 12px; color: #444; background: #f6f6f6; padding: 4px 8px; }
+footer button { border: 1px solid #ccc; border-radius: 5px; background: white; padding: 6px 12px; cursor: pointer; color: #333; font-size: 14px; }
+footer button:disabled { opacity: .35; cursor: default; }
+footer button:focus-visible { outline: 3px solid #2869b8; outline-offset: 2px; }
+#slide-count { font-size: 14px; min-width: 44px; text-align: center; }
+.keyboard-hint { font-size: 12px; color: #666; margin-left: 6px; }
+@media (max-width: 600px) { .keyboard-hint { display: none; } footer { gap: 8px; } footer button { padding: 6px 8px; } }
+@media print { body { display: block; height: auto; background: white; } main { display: block; overflow: visible; } #frame { width: auto !important; height: auto !important; } #deck { position: static; transform: none !important; box-shadow: none; width: 1280px; height: auto; } .slide, .slide[hidden] { display: block; position: relative; width: 1280px; height: 720px; break-after: page; } footer { display: none; } @page { size: 1280px 720px; margin: 0; } }
+</style>
+</head>
+<body>
+<main aria-label="Präsentation">
+<div id="frame"><div id="deck">
+<section class="slide" id="folie-1" aria-label="Folie 1 von 2: Rucksäcke nach vorne">
+  <h1 class="instructions">Rucksäcke nach vorne<br>Nur <strong>Stift</strong> (Kugelschreiber/Füller,<br>Bleistift), <strong>Lineal</strong> und ein <strong>Getränk</strong><br>mitnehmen</h1>
+  <img class="original-image headphones" src="__HEADPHONES__" alt="Kopfhörer und Mini-Ohrhörer mit rotem Verbotszeichen">
+  <img class="original-image pen" src="__PEN__" alt="Stift mit Bildschirm mit rotem Verbotszeichen">
+</section>
+<section class="slide" id="folie-2" aria-label="Folie 2 von 2: Startzeit, Endzeit und Dauer" hidden inert>
+  <form class="time-fields" autocomplete="off" aria-label="Zeiten eintragen">
+    <div class="time-row"><label for="start-time">Startzeit:</label><input id="start-time" name="startzeit" type="time" step="60" aria-label="Startzeit"></div>
+    <div class="time-row"><label for="end-time">Endzeit:</label><input id="end-time" name="endzeit" type="time" step="60" aria-label="Endzeit"></div>
+    <div class="time-row"><label for="duration">Dauer:</label><input id="duration" name="dauer" type="number" min="0" step="1" value="30" aria-label="Dauer in Minuten"><span class="unit">Minuten</span></div>
+  </form>
+  <div class="clock-area">
+    <svg id="clock" viewBox="0 0 450 450" role="img" aria-label="Analoge Uhr mit aktueller Ortszeit und Minutenziffern in Fünferschritten">
+      <circle cx="225" cy="225" r="219" fill="#fff" stroke="#171717" stroke-width="4"/>
+      <g id="clock-face"></g>
+      <g id="hour-hand"><line x1="225" y1="241" x2="225" y2="112" stroke="#171717" stroke-width="10" stroke-linecap="round"/></g>
+      <g id="minute-hand"><line x1="225" y1="245" x2="225" y2="68" stroke="#171717" stroke-width="7" stroke-linecap="round"/></g>
+      <circle cx="225" cy="225" r="7" fill="#171717"/>
+    </svg>
+  </div>
+</section>
+</div></div>
+</main>
+<footer aria-label="Foliensteuerung">
+  <button id="previous" type="button" title="Vorherige Folie (Pfeil links)">← Zurück</button>
+  <span id="slide-count" aria-live="polite">1 / 2</span>
+  <button id="next" type="button" title="Nächste Folie (Pfeil rechts oder Leertaste)">Weiter →</button>
+  <button id="fullscreen" type="button" title="Vollbild ein-/ausschalten (F)">Vollbild</button>
+  <span class="keyboard-hint">← → Folien · F Vollbild</span>
+</footer>
+<script>
+'use strict';
+const slides = [...document.querySelectorAll('.slide')];
+const previous = document.getElementById('previous');
+const next = document.getElementById('next');
+const fullscreen = document.getElementById('fullscreen');
+let currentSlide = 0;
+function showSlide(index, updateHash = true) {
+  currentSlide = Math.max(0, Math.min(slides.length - 1, index));
+  slides.forEach((slide, i) => {
+    slide.hidden = i !== currentSlide;
+    slide.inert = i !== currentSlide;
+  });
+  previous.disabled = currentSlide === 0;
+  next.disabled = currentSlide === slides.length - 1;
+  document.getElementById('slide-count').textContent = `${currentSlide + 1} / ${slides.length}`;
+  if (updateHash) history.replaceState(null, '', `#folie-${currentSlide + 1}`);
+}
+function readHash() {
+  const match = location.hash.match(/^#folie-([12])$/);
+  showSlide(match ? Number(match[1]) - 1 : 0, false);
+}
+previous.addEventListener('click', () => showSlide(currentSlide - 1));
+next.addEventListener('click', () => showSlide(currentSlide + 1));
+window.addEventListener('hashchange', readHash);
+document.querySelector('form').addEventListener('submit', event => event.preventDefault());
+async function toggleFullscreen() {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch { fullscreen.title = 'Bitte den Vollbildmodus des Browsers verwenden (F11).'; }
+}
+fullscreen.addEventListener('click', toggleFullscreen);
+document.addEventListener('fullscreenchange', () => {
+  fullscreen.textContent = document.fullscreenElement ? 'Vollbild beenden' : 'Vollbild';
+});
+document.addEventListener('keydown', event => {
+  if (event.target.closest('input, textarea, select, button, [contenteditable]') || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); showSlide(currentSlide + 1); }
+  else if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); showSlide(currentSlide - 1); }
+  else if (event.key === 'Home') { event.preventDefault(); showSlide(0); }
+  else if (event.key === 'End') { event.preventDefault(); showSlide(slides.length - 1); }
+  else if (event.key.toLowerCase() === 'f') { event.preventDefault(); toggleFullscreen(); }
+});
+function resizeDeck() {
+  const main = document.querySelector('main');
+  const scale = Math.min(main.clientWidth / 1280, main.clientHeight / 720);
+  document.getElementById('frame').style.width = `${1280 * scale}px`;
+  document.getElementById('frame').style.height = `${720 * scale}px`;
+  document.getElementById('deck').style.transform = `scale(${scale})`;
+}
+new ResizeObserver(resizeDeck).observe(document.querySelector('main'));
+window.addEventListener('resize', resizeDeck);
+const svgNS = 'http://www.w3.org/2000/svg';
+const face = document.getElementById('clock-face');
+function svgElement(name, attributes, content) {
+  const node = document.createElementNS(svgNS, name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (content !== undefined) node.textContent = content;
+  face.append(node);
+}
+for (let minute = 0; minute < 60; minute += 5) {
+  const angle = minute * Math.PI / 30;
+  const inner = 196;
+  svgElement('line', {x1: 225 + inner * Math.sin(angle), y1: 225 - inner * Math.cos(angle), x2: 225 + 210 * Math.sin(angle), y2: 225 - 210 * Math.cos(angle), stroke: '#171717', 'stroke-width': 3});
+    svgElement('text', {x: 225 + 173 * Math.sin(angle), y: 225 - 173 * Math.cos(angle), 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'clock-digit'}, String(minute).padStart(2, '0'));
+    svgElement('text', {x: 225 + 137 * Math.sin(angle), y: 225 - 137 * Math.cos(angle), 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'hour-digit'}, String(minute === 0 ? 12 : minute / 5));
+}
+const hourHand = document.getElementById('hour-hand');
+const minuteHand = document.getElementById('minute-hand');
+function updateClock() {
+  const now = new Date();
+  const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
+  const minutes = now.getMinutes() + seconds / 60;
+  const hours = now.getHours() % 12 + minutes / 60;
+  hourHand.setAttribute('transform', `rotate(${hours * 30} 225 225)`);
+  minuteHand.setAttribute('transform', `rotate(${minutes * 6} 225 225)`);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) updateClock(); });
+readHash();
+resizeDeck();
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>

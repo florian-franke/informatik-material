@@ -1,0 +1,328 @@
+{
+  "id": "inf10-datenbanken",
+  "outputHtml": "inf10/1-Datenbanken/inf10-datenbanken.html",
+  "sourcePresentation": "../../../inf10/1-Datenbanken/Inf10-Instahub-mit-Website.pptx",
+  "teacherCodeSource": "../../../../unterricht/lehrercodes-dekodierung.pdf",
+  "resources": {
+    "aufgabe1": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe1.html",
+      "qr": "qr/Inf-10.svg",
+      "teacherCode": "M5PN-XT2W",
+      "codeLabel": "Lehrercode für Sicherungsblatt 1"
+    },
+    "aufgabe2": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe2.html",
+      "qr": "qr/Inf-10.svg",
+      "teacherCode": "M8KR-XQPT",
+      "codeLabel": "Lehrercode für Sicherungsblatt 2"
+    },
+    "aufgabe3": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe3.html",
+      "qr": "qr/Inf-10.svg",
+      "teacherCode": "M7QK-X2M9",
+      "codeLabel": "Lehrercode für Sicherungsblatt 3"
+    },
+    "aufgabe4": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe4.html",
+      "qr": "qr/Inf-10.svg",
+      "teacherCode": "M4RV-XC7N",
+      "codeLabel": "Lehrercode für Sicherungsblatt 4"
+    },
+    "aufgabe5": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe5.html",
+      "qr": "qr/Inf-10.svg",
+      "teacherCode": "M6BZ-XNXC",
+      "codeLabel": "Lehrercode für Sicherungsblatt 5"
+    },
+    "aufgabe6": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe6.html",
+      "qr": "qr/Inf-10.svg",
+      "teacherCode": "M3HT-X8B5",
+      "codeLabel": "Lehrercode für Sicherungsblatt 6"
+    },
+    "aufgabe7": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe7.html",
+      "qr": "qr/Inf-10.svg",
+      "teacherCode": "M9VT-X4G2",
+      "codeLabel": "Lehrercode für Sicherungsblatt 7"
+    },
+    "aufgabe3-quiz": {
+      "url": "https://bycs.link/Inf-10-A3-quiz",
+      "displayUrl": "bycs.link/Inf-10-A3-quiz",
+      "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe3-quiz.html",
+      "qr": "qr/aufgabe3-quiz.svg"
+    },
+    "aufgabe8": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe8.html",
+      "qr": "qr/Inf-10.svg",
+      "teacherCode": "M2LK-X6H9",
+      "codeLabel": "Lehrercode für Sicherungsblatt 8"
+    },
+    "aufgabe9": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe9.html",
+      "qr": "qr/Inf-10.svg"
+    },
+    "programmierung": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/index.html"
+    },
+    "programmierung-aufgabe1": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe1.html",
+      "teacherCode": "M4RV-XC2N",
+      "codeLabel": "Lehrercode für Sicherungsblatt Programmierung 1"
+    },
+    "programmierung-aufgabe2": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe2.html",
+      "teacherCode": "M8KR-XQPT",
+      "codeLabel": "Lehrercode für Sicherungsblatt Programmierung 2"
+    },
+    "programmierung-aufgabe3": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe3.html"
+    },
+    "programmierung-aufgabe4": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe4.html"
+    },
+    "programmierung-aufgabe5": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe5.html"
+    },
+    "programmierung-aufgabe6": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe6.html"
+    },
+    "aufgabe1-quiz": {
+      "url": "https://www.florian-franke.org/faecher/informatik/klasse-10/1-Datenbanken/aufgabe1-quiz.html",
+      "displayUrl": "www.florian-franke.org/faecher/informatik/klasse-10/1-Datenbanken/aufgabe1-quiz.html",
+      "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe1-quiz.html",
+      "qr": "qr/aufgabe1-quiz.svg"
+    },
+    "aufgabe2-quiz": {
+      "url": "https://www.florian-franke.org/faecher/informatik/klasse-10/1-Datenbanken/aufgabe2-quiz.html",
+      "displayUrl": "www.florian-franke.org/faecher/informatik/klasse-10/1-Datenbanken/aufgabe2-quiz.html",
+      "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe2-quiz.html",
+      "qr": "qr/aufgabe2-quiz.svg"
+    },
+    "aufgabe10": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe10.html",
+      "teacherCode": "M5RN-X4K8",
+      "codeLabel": "Lehrercode für Sicherungsblatt 10"
+    },
+    "aufgabe11": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe11.html",
+      "teacherCode": "M7QV-X3L5",
+      "codeLabel": "Lehrercode für Sicherungsblatt 11"
+    }
+  },
+  "slides": [
+    {
+      "kind": "module",
+      "title": "Aufgabe 1: Grundlagen Datenbanken",
+      "resources": [
+        "aufgabe1"
+      ],
+      "instruction": "Klicke auf Aufgabe 1."
+    },
+    {
+      "kind": "module",
+      "title": "Quiz zu Aufgabe 1: Grundlagen Datenbanken",
+      "resources": [
+        "aufgabe1-quiz"
+      ],
+      "instruction": "Bearbeite das Quiz zu Aufgabe 1."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 2: Redundanzen in Datenbanken",
+      "resources": [
+        "aufgabe2"
+      ],
+      "instruction": "Klicke auf Aufgabe 2."
+    },
+    {
+      "kind": "module",
+      "title": "Quiz zu Aufgabe 2: Redundanzen",
+      "resources": [
+        "aufgabe2-quiz"
+      ],
+      "instruction": "Bearbeite das Quiz zu Aufgabe 2."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 3: 1:n-Beziehung und Fremdschlüssel",
+      "resources": [
+        "aufgabe3"
+      ],
+      "instruction": "Klicke auf Aufgabe 3."
+    },
+    {
+      "kind": "module",
+      "title": "Quiz zu Aufgabe 3: Beziehungen und Fremdschlüssel",
+      "resources": [
+        "aufgabe3-quiz"
+      ],
+      "instruction": "Bearbeite das Quiz zu Aufgabe 3."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 4: Klassenkarte und Tabellenschema",
+      "resources": [
+        "aufgabe4"
+      ],
+      "instruction": "Klicke auf Aufgabe 4."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 5: SQL-Grundlagen wiederholen",
+      "resources": [
+        "aufgabe5"
+      ],
+      "instruction": "Klicke auf Aufgabe 5."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 6: Das Kreuzprodukt",
+      "resources": [
+        "aufgabe6"
+      ],
+      "instruction": "Klicke auf Aufgabe 6."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 7: Der Verbund",
+      "resources": [
+        "aufgabe7"
+      ],
+      "instruction": "Klicke auf Aufgabe 7."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 8: n:m-Beziehungen und Beziehungstabellen",
+      "resources": [
+        "aufgabe8"
+      ],
+      "instruction": "Klicke auf Aufgabe 8."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 9: Den Verbund üben",
+      "resources": [
+        "aufgabe9"
+      ],
+      "instruction": "Klicke auf Aufgabe 9."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 10: 1:1-Beziehungen",
+      "resources": [
+        "aufgabe10"
+      ],
+      "instruction": "Klicke auf Aufgabe 10."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 11: Transaktionen und Integrität",
+      "resources": [
+        "aufgabe11"
+      ],
+      "instruction": "Klicke auf Aufgabe 11."
+    },
+    {
+      "kind": "module",
+      "title": "Thema Programmierung",
+      "resources": [
+        "programmierung"
+      ],
+      "instruction": "Öffne Thema Programmierung."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 1: Wiederholung",
+      "resources": [
+        "programmierung-aufgabe1"
+      ],
+      "instruction": "Klicke auf Aufgabe 1."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 2: Wiederholung Roboter",
+      "resources": [
+        "programmierung-aufgabe2"
+      ],
+      "instruction": "Klicke auf Aufgabe 2."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 3: Wiederholung Roboter: Quader",
+      "resources": [
+        "programmierung-aufgabe3"
+      ],
+      "instruction": "Klicke auf Aufgabe 3."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 4: Vererbung und Polymorphie",
+      "resources": [
+        "programmierung-aufgabe4"
+      ],
+      "instruction": "Klicke auf Aufgabe 4."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 5: Vererbung programmieren: Tiere",
+      "resources": [
+        "programmierung-aufgabe5"
+      ],
+      "instruction": "Klicke auf Aufgabe 5."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 6: Erweiterte Klassenkarte",
+      "resources": [
+        "programmierung-aufgabe6"
+      ],
+      "instruction": "Klicke auf Aufgabe 6."
+    }
+  ]
+}

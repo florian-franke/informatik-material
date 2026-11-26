@@ -1,0 +1,157 @@
+{
+  "id": "inf11-aufgabe-6-2-perzeptron",
+  "title": "Perzeptron implementieren · Inf11 Lernmodul 6.2",
+  "outputHtml": "inf11/1-Kuenstliche-Intelligenz/Wiederholungspräsentationen/Inf11-Lernmodul-6-2-Perzeptron.html",
+  "referenceModule": "presentations/modules/inf11-aufgabe-5-2-perzeptron-genauer",
+  "sourcePresentation": "inf11/1-Kuenstliche-Intelligenz/Wiederholungspräsentationen/Inf11-Lernmodul-6-0-Objektorientierung.html",
+  "solutionReveal": "step-by-step",
+  "sources": [
+    "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe6.html",
+    "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/perzeptron/ui/task6.mjs",
+    "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/sicherungsblatt-aufgabe-6-loesungen.tex"
+  ],
+  "classCard": {
+    "name": "Datenpunkt",
+    "attributes": ["− x_1: double", "− x_2: double", "− label: int"],
+    "methods": ["+ gibEingabewertX1(): double", "+ gibEingabewertX2(): double", "+ gibLabel(): int"]
+  },
+  "slides": [
+    {
+      "kind": "question",
+      "type": "describe",
+      "title": "1 Klassifizieren",
+      "question": "Beschreibe, wie die Methode aus den beiden Eingabewerten eine Klasse bestimmt.",
+      "code": [
+        "public int punktKlassifizieren(double x_1, double x_2) {",
+        "    double gewichtete_Summe = w_1 * x_1 + w_2 * x_2;",
+        "    int berechnete_ausgabe = 0;",
+        "    if (gewichtete_Summe > theta) {",
+        "        berechnete_ausgabe = 1;",
+        "    } else {",
+        "        berechnete_ausgabe = 0;",
+        "    }",
+        "    return berechnete_ausgabe;",
+        "}"
+      ],
+      "solution": {
+        "steps": 4,
+        "items": [
+          {"step": 1, "text": "Beide Eingaben mit ihren Gewichten multiplizieren und die Produkte addieren."},
+          {"step": 2, "text": "Die gewichtete Summe mit theta vergleichen."},
+          {"step": 3, "text": "Bei größerer Summe 1 zurückgeben, sonst 0. Auch bei Gleichheit ist die Ausgabe 0."},
+          {"step": 4, "text": "Gewichte und Schwellenwert bleiben unverändert."}
+        ]
+      },
+      "notes": "Quelle: aufgabe6.html, einfache Variante, und Sicherungsblatt Aufgabe 6.2. Vier Klicks: Summe, Vergleich, Rückgabe samt Gleichheitsfall, unveränderte Parameter. return liefert einen Wert an die aufrufende Stelle und ist keine Konsolenausgabe."
+    },
+    {
+      "kind": "question",
+      "type": "parameters",
+      "classCard": true,
+      "title": "2 Parameter und Punktnotation",
+      "question": "Erkläre den Unterschied der beiden Methodensignaturen.",
+      "code": [
+        "public int punktKlassifizieren(double x_1, double x_2)",
+        "public void trainieren(Datenpunkt punkt)"
+      ],
+      "solution": {
+        "steps": 4,
+        "items": [
+          {"step": 1, "text": "x_1 und x_2 sind double-Parameter und in punktKlassifizieren direkt verfügbar."},
+          {"step": 2, "text": "trainieren erhält mit punkt eine Objektreferenz. Eigene Parameter x_1 und x_2 fehlen dort."},
+          {"step": 3, "text": "Die Eingabewerte sind private Attribute des Datenpunkts. Öffentliche Getter liefern ihre Werte."}
+        ],
+        "getterStep": 4,
+        "getter": "punkt.gibEingabewertX1()",
+        "getterExplanation": "punkt bezeichnet das Objekt. Der Aufruf hinter dem Punkt liefert dessen x_1-Wert als double."
+      },
+      "notes": "Quelle: die Klassen Perzeptron und Datenpunkt in der einfachen Variante. Vier Klicks. Die Klassenkarte ist von Anfang an sichtbar. Minus kennzeichnet private Attribute, Plus öffentliche Methoden. Die Parameter x_1 und x_2 aus punktKlassifizieren gelten nur innerhalb dieser Methode. trainieren erhält punkt, eine Referenz auf ein Datenpunktobjekt. Dessen private Attribute sind aus Perzeptron nicht direkt zugänglich. Die öffentlichen Getter liefern die Zahlenwerte. Punktnotation ist eine Frage des konkreten Zugriffs, keine allgemeine Gegenüberstellung von Zahlen und Objekten."
+    },
+    {
+      "kind": "question",
+      "type": "sum",
+      "classCard": true,
+      "title": "3 Gewichtete Summe",
+      "question": "Ergänze die Zugriffe auf die beiden Eingabewerte des Datenpunkts.",
+      "lead": "w_1 und w_2 sind Attribute der Klasse Perzeptron.",
+      "code": [
+        "public void trainieren(Datenpunkt punkt) {",
+        "    double gewichtete_Summe =",
+        "        w_1 * [[A]]",
+        "      + w_2 * [[B]];",
+        "    // Weitere Schritte folgen.",
+        "}"
+      ],
+      "solution": {
+        "steps": 2,
+        "answers": {
+          "A": {"step": 1, "text": "punkt.gibEingabewertX1()"},
+          "B": {"step": 2, "text": "punkt.gibEingabewertX2()"}
+        }
+      },
+      "notes": "Quelle: einfache Variante und Sicherungsblatt Aufgabe 6.2. Jeder Klick ergänzt genau einen Getter unmittelbar in der Lücke. Die Klassenkarte ist schon vor dem ersten Klick sichtbar. Getter liefern double-Werte, die mit den Gewichten multipliziert werden. Der Code ist ein Ausschnitt aus trainieren."
+    },
+    {
+      "kind": "question",
+      "type": "output",
+      "title": "4 Ausgabe bestimmen",
+      "question": "Ergänze die Zuweisungen, sodass die Ausgabe der Entscheidungsregel des Perzeptrons entspricht.",
+      "lead": "Dieser Ausschnitt gehört zu trainieren. Die gewichtete Summe ist bereits berechnet.",
+      "code": [
+        "int berechnete_ausgabe = 0;",
+        "if (gewichtete_Summe > theta) {",
+        "    [[A]]",
+        "} else {",
+        "    [[B]]",
+        "}"
+      ],
+      "solution": {
+        "steps": 3,
+        "answers": {
+          "A": {"step": 1, "text": "berechnete_ausgabe = 1;"},
+          "B": {"step": 2, "text": "berechnete_ausgabe = 0;"}
+        },
+        "items": [
+          {"step": 3, "text": "Bei Gleichheit ist die Bedingung falsch. Der else-Zweig setzt die Ausgabe auf 0."}
+        ]
+      },
+      "notes": "Quelle: einfache Variante und Sicherungsblatt Aufgabe 6.2. Klick 1 und 2 ergänzen die beiden Zuweisungen. Klick 3 erläutert den Gleichheitsfall. Die beiden Zuweisungen bleiben entsprechend der Vorlage explizit erhalten."
+    },
+    {
+      "kind": "question",
+      "type": "train",
+      "classCard": true,
+      "title": "5 Parameter anpassen",
+      "question": "Ergänze die Parameteranpassungen und begründe, warum bei delta == 0 kein weiterer Zweig nötig ist.",
+      "lead": "Ausschnitt aus trainieren(Datenpunkt punkt). Die Ausgabe ist bereits berechnet.",
+      "cardNote": "Das Label ist die gewünschte Ausgabe. lernrate ist ein Attribut von Perzeptron.",
+      "code": [
+        "int delta = punkt.gibLabel() - berechnete_ausgabe;",
+        "if (delta == 1) {",
+        "    w_1 = [[A]];",
+        "    w_2 = [[B]];",
+        "    theta = [[C]];",
+        "} else if (delta == -1) {",
+        "    w_1 = [[D]];",
+        "    w_2 = [[E]];",
+        "    theta = [[F]];",
+        "}"
+      ],
+      "solution": {
+        "steps": 7,
+        "answers": {
+          "A": {"step": 1, "text": "w_1 + lernrate * punkt.gibEingabewertX1()"},
+          "B": {"step": 2, "text": "w_2 + lernrate * punkt.gibEingabewertX2()"},
+          "C": {"step": 3, "text": "theta - lernrate"},
+          "D": {"step": 4, "text": "w_1 - lernrate * punkt.gibEingabewertX1()"},
+          "E": {"step": 5, "text": "w_2 - lernrate * punkt.gibEingabewertX2()"},
+          "F": {"step": 6, "text": "theta + lernrate"}
+        },
+        "items": [
+          {"step": 7, "text": "Bei delta == 0 sind beide Bedingungen falsch. Kein Zweig läuft. Gewichte und theta bleiben unverändert."}
+        ]
+      },
+      "notes": "Quelle: einfache Variante und Sicherungsblatt Aufgabe 6.2. Sechs Klicks ergänzen A bis F einzeln. Klick 7 begründet den Fall delta == 0. delta ist Label minus berechnete Ausgabe. Bei delta == 1 wird das Produkt aus Lernrate und Eingabewert addiert, bei delta == -1 subtrahiert. Das Addieren erhöht ein Gewicht nicht zwingend, denn der Eingabewert kann negativ sein. theta wird mit entgegengesetztem Vorzeichen angepasst. Die Klassenkarte ist in allen Zuständen sichtbar."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "title": "Cyberangriffe im Alltag",
+      "foot": 761.8125,
+      "bottom": 743.984375
+    },
+    {
+      "title": "Wenn Kühlregale abtauen",
+      "foot": 761.8125,
+      "bottom": 711.4375
+    },
+    {
+      "title": "Ja, auch Deutschland ist betroffen.",
+      "foot": 761.8125,
+      "bottom": 711.4375
+    },
+    {
+      "title": "Rathaus im Notbetrieb",
+      "foot": 761.8125,
+      "bottom": 711.4375
+    },
+    {
+      "title": "Studieren ohne digitale Dienste",
+      "foot": 761.8125,
+      "bottom": 752.03125
+    },
+    {
+      "title": "Persönliche Daten abgegriffen",
+      "foot": 761.8125,
+      "bottom": 727.09375
+    },
+    {
+      "title": "Was wird bei einem Angriff verletzt?",
+      "foot": 761.8125,
+      "bottom": 739.546875
+    }
+  ],
+  "errors": [],
+  "navigation": true,
+  "presenterSync": true,
+  "sources": 10,
+  "printSlides": 7
+}

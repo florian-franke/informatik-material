@@ -3,32 +3,187 @@
   "outputHtml": "inf9/1-Tabellenkalkulation/inf9-tabellenkalkulation.html",
   "teacherCodeSource": "../../../../unterricht/lehrercodes-dekodierung.pdf",
   "resources": {
-    "aufgabe1": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe1.html", "qr": "../../../inf9/Inf9.svg", "teacherCode": "M7QK-4P2X", "codeLabel": "Lehrercode für Sicherungsblatt 1" },
-    "aufgabe2a": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe2a.html", "qr": "../../../inf9/Inf9.svg", "teacherCode": "MXDT-4QPR", "codeLabel": "Lehrercode für Sicherungsblatt 2a" },
-    "aufgabe2b": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe2b.html", "qr": "../../../inf9/Inf9.svg" },
-    "aufgabe2c": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe2c.html", "qr": "../../../inf9/Inf9.svg" },
-    "aufgabe2d": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe2d.html", "qr": "../../../inf9/Inf9.svg" },
-    "aufgabe3": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe3.html", "qr": "../../../inf9/Inf9.svg", "teacherCode": "M5HZ-4RM6", "codeLabel": "Lehrercode für Sicherungsblatt 3" },
-    "aufgabe4": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe4.html", "qr": "../../../inf9/Inf9.svg" },
-    "aufgabe4a": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe4a.html", "qr": "../../../inf9/Inf9.svg", "teacherCode": "M9CV-4L7Q", "codeLabel": "Lehrercode für Sicherungsblatt 4a" },
-    "aufgabe4b": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe4b.html", "qr": "../../../inf9/Inf9.svg" },
-    "aufgabe4c": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe4c.html", "qr": "../../../inf9/Inf9.svg" },
-    "aufgabe5a": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe5a.html", "qr": "../../../inf9/Inf9.svg", "teacherCode": "M2NP-4JXW", "codeLabel": "Lehrercode für Sicherungsblatt 5a" },
-    "aufgabe5b": { "url": "https://bycs.link/Inf9", "displayUrl": "bycs.link/Inf9", "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe5b.html", "qr": "../../../inf9/Inf9.svg", "teacherCode": "M8TF-4RXH", "codeLabel": "Lehrercode für Sicherungsblatt 5b" }
+    "aufgabe1": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe1.html",
+      "qr": "qr/Inf9.svg",
+      "teacherCode": "M7QK-4P2X",
+      "codeLabel": "Lehrercode für Sicherungsblatt 1"
+    },
+    "aufgabe2a": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe2a.html",
+      "qr": "qr/Inf9.svg",
+      "teacherCode": "MXDT-4QPR",
+      "codeLabel": "Lehrercode für Sicherungsblatt 2a"
+    },
+    "aufgabe2b": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe2b.html",
+      "qr": "qr/Inf9.svg"
+    },
+    "aufgabe2c": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe2c.html",
+      "qr": "qr/Inf9.svg"
+    },
+    "aufgabe2d": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe2d.html",
+      "qr": "qr/Inf9.svg"
+    },
+    "aufgabe3": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe3.html",
+      "qr": "qr/Inf9.svg",
+      "teacherCode": "M5HZ-4RM6",
+      "codeLabel": "Lehrercode für Sicherungsblatt 3"
+    },
+    "aufgabe4": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe4.html",
+      "qr": "qr/Inf9.svg"
+    },
+    "aufgabe4a": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe4a.html",
+      "qr": "qr/Inf9.svg",
+      "teacherCode": "M9CV-4L7Q",
+      "codeLabel": "Lehrercode für Sicherungsblatt 4a"
+    },
+    "aufgabe4b": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe4b.html",
+      "qr": "qr/Inf9.svg"
+    },
+    "aufgabe4c": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe4c.html",
+      "qr": "qr/Inf9.svg"
+    },
+    "aufgabe5a": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe5a.html",
+      "qr": "qr/Inf9.svg",
+      "teacherCode": "M2NP-4JXW",
+      "codeLabel": "Lehrercode für Sicherungsblatt 5a"
+    },
+    "aufgabe5b": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "websitePath": "faecher/informatik/klasse-9/1-Tabellenkalkulation/aufgabe5b.html",
+      "qr": "qr/Inf9.svg",
+      "teacherCode": "M8TF-4RXH",
+      "codeLabel": "Lehrercode für Sicherungsblatt 5b"
+    }
   },
   "slides": [
-    { "kind": "module", "title": "Aufgabe 1: Formeln und Zellenbezüge", "resources": ["aufgabe1"], "instruction": "Klicke auf Aufgabe 1." },
-    { "kind": "module", "title": "Aufgabe 2a: Rechnungsformular mit Prozent", "resources": ["aufgabe2a"], "instruction": "Klicke auf Aufgabe 2a." },
-    { "kind": "module", "title": "Aufgabe 2b: Stundenlohn und Zuschläge", "resources": ["aufgabe2b"], "instruction": "Klicke auf Aufgabe 2b." },
-    { "kind": "module", "title": "Aufgabe 2c: Fibonacci-Folge ausfüllen", "resources": ["aufgabe2c"], "instruction": "Klicke auf Aufgabe 2c." },
-    { "kind": "module", "title": "Aufgabe 2d: Einmaleins mit gemischten Bezügen", "resources": ["aufgabe2d"], "instruction": "Klicke auf Aufgabe 2d." },
-    { "kind": "module", "title": "Aufgabe 3: Vorgefertigte Funktionen", "resources": ["aufgabe3"], "instruction": "Klicke auf Aufgabe 3." },
-    { "kind": "module", "title": "Aufgabe 4: Einführung in die WENN-Funktion", "resources": ["aufgabe4"], "instruction": "Klicke auf Aufgabe 4." },
-    { "kind": "module", "title": "Aufgabe 4a: GGT mit WENN berechnen", "resources": ["aufgabe4a"], "instruction": "Klicke auf Aufgabe 4a." },
-    { "kind": "module", "title": "Aufgabe 4b: Teppichaktion mit Rabatten", "resources": ["aufgabe4b"], "instruction": "Klicke auf Aufgabe 4b." },
-    { "kind": "module", "title": "Aufgabe 4c: Alkoholrechner", "resources": ["aufgabe4c"], "instruction": "Klicke auf Aufgabe 4c." },
-    { "kind": "module", "title": "Aufgabe 5a: Datenflussdiagramme", "resources": ["aufgabe5a"], "instruction": "Klicke auf Aufgabe 5a." },
-    { "kind": "module", "title": "Aufgabe 5b: WENN als Datenflussdiagramm", "resources": ["aufgabe5b"], "instruction": "Klicke auf Aufgabe 5b." }
+    {
+      "kind": "module",
+      "title": "Aufgabe 1: Formeln und Zellenbezüge",
+      "resources": [
+        "aufgabe1"
+      ],
+      "instruction": "Klicke auf Aufgabe 1."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 2a: Rechnungsformular mit Prozent",
+      "resources": [
+        "aufgabe2a"
+      ],
+      "instruction": "Klicke auf Aufgabe 2a."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 2b: Stundenlohn und Zuschläge",
+      "resources": [
+        "aufgabe2b"
+      ],
+      "instruction": "Klicke auf Aufgabe 2b."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 2c: Fibonacci-Folge ausfüllen",
+      "resources": [
+        "aufgabe2c"
+      ],
+      "instruction": "Klicke auf Aufgabe 2c."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 2d: Einmaleins mit gemischten Bezügen",
+      "resources": [
+        "aufgabe2d"
+      ],
+      "instruction": "Klicke auf Aufgabe 2d."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 3: Vorgefertigte Funktionen",
+      "resources": [
+        "aufgabe3"
+      ],
+      "instruction": "Klicke auf Aufgabe 3."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 4: Einführung in die WENN-Funktion",
+      "resources": [
+        "aufgabe4"
+      ],
+      "instruction": "Klicke auf Aufgabe 4."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 4a: GGT mit WENN berechnen",
+      "resources": [
+        "aufgabe4a"
+      ],
+      "instruction": "Klicke auf Aufgabe 4a."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 4b: Teppichaktion mit Rabatten",
+      "resources": [
+        "aufgabe4b"
+      ],
+      "instruction": "Klicke auf Aufgabe 4b."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 4c: Alkoholrechner mit Fallunterscheidungen",
+      "resources": [
+        "aufgabe4c"
+      ],
+      "instruction": "Klicke auf Aufgabe 4c."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 5a: Datenflussdiagramme lesen und zeichnen",
+      "resources": [
+        "aufgabe5a"
+      ],
+      "instruction": "Klicke auf Aufgabe 5a."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 5b: WENN-Funktion als Datenflussdiagramm",
+      "resources": [
+        "aufgabe5b"
+      ],
+      "instruction": "Klicke auf Aufgabe 5b."
+    }
   ]
 }
-

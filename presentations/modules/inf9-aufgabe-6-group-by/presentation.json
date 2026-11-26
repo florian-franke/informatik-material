@@ -1,0 +1,112 @@
+{
+  "id": "inf9-aufgabe-6-group-by",
+  "outputHtml": "inf9/2-Datenbanken/Wiederholungspräsentationen/Inf9-Lernmodul-6-Gruppierungen-mit-GROUP-BY.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-9/2-Datenbanken/aufgabe6.html, aufgabe6.js, aufgabe6-spezifikation.md und sicherungsblatt-aufgabe-6-loesungen.tex; GROUP BY ohne HAVING nach PROMPT.md",
+  "solutionReveal": "step-by-step",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "1 · SQL-Anweisung beschreiben",
+      "lead": "In users stehen gender für das Geschlecht und centimeters für die Körpergröße in Zentimetern.",
+      "question": "Beschreibe in eigenen Worten, welche Informationen diese SQL-Anweisung ausgibt.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "SELECT gender, AVG(centimeters)",
+          "FROM users",
+          "WHERE gender = 'male'",
+          "   OR gender = 'female'",
+          "GROUP BY gender;"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Ausgabe: je eine Zeile für männliche und weibliche Mitglieder mit Geschlecht und durchschnittlicher Körpergröße.",
+          "WHERE wählt vor dem Gruppieren nur Zeilen mit male oder female aus.",
+          "GROUP BY gender bildet je Geschlecht einen Topf; AVG berechnet den Durchschnitt für jeden Topf."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "2 · Gruppieren ergänzen",
+      "question": "Ergänze die Lücken so, dass für jede User-ID die Anzahl ihrer Fotos ausgegeben wird.",
+      "context": {
+        "kind": "cloze",
+        "sentences": [
+          ["SELECT user_id, ", { "answer": "COUNT(*)" }, "\nFROM photos\n", { "answer": "GROUP BY" }, " ", { "answer": "user_id" }, ";"]
+        ]
+      },
+      "solution": {
+        "kind": "cloze-fill",
+        "note": "GROUP BY user_id legt für jede User-ID einen Topf an. COUNT(*) zählt die Fotos in jedem Topf."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "3 · Fehler korrigieren",
+      "question": "Korrigiere die SQL-Anweisung so, dass sie für jede Stadt die Anzahl der Mitglieder ausgibt.",
+      "context": {
+        "kind": "sql",
+        "lines": [
+          "SELECT city, COUNT(*)",
+          "FROM users",
+          "GROUP BY COUNT(*);"
+        ]
+      },
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "GROUP BY city;"
+        ],
+        "note": "Hinter GROUP BY steht die Spalte, nach deren Werten die Töpfe gebildet werden. COUNT(*) gehört hinter SELECT und zählt die Zeilen in jedem Topf."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "4 · SQL-Anweisung selbst schreiben",
+      "question": "Schreibe eine SQL-Anweisung, die die drei User-IDs mit den meisten Fotos und die jeweilige Anzahl ausgibt.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT user_id, COUNT(*) AS Anzahl",
+          "FROM photos",
+          "GROUP BY user_id",
+          "ORDER BY Anzahl DESC, user_id ASC",
+          "LIMIT 3;"
+        ],
+        "note": "ORDER BY sortiert die fertigen Töpfe nach ihrer Anzahl. Bei gleicher Anzahl entscheidet die kleinere User-ID. LIMIT 3 behält die ersten drei Zeilen."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "5 · SQL-Anweisung entwerfen",
+      "question": "Entwirf eine SQL-Anweisung, die für jede Stadt die durchschnittliche Körpergröße der Mitglieder ausgibt.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT city, AVG(centimeters)",
+          "FROM users",
+          "GROUP BY city;"
+        ],
+        "note": "GROUP BY city bildet je Stadt einen Topf. AVG(centimeters) berechnet den Durchschnitt in jedem Topf."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "6 · SQL-Anweisung entwerfen",
+      "lead": "In analytics steht jede Zeile für einen Zugriff. device speichert das Gerät, zum Beispiel desktop, mobile oder tablet.",
+      "question": "Entwirf eine SQL-Anweisung, die für jedes Gerät die Anzahl der Zugriffe ausgibt.",
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "SELECT device, COUNT(*)",
+          "FROM analytics",
+          "GROUP BY device;"
+        ],
+        "note": "GROUP BY device bildet je Gerät einen Topf. COUNT(*) zählt die Zugriffe in jedem Topf."
+      }
+    }
+  ]
+}

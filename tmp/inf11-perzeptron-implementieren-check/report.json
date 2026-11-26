@@ -1,0 +1,15 @@
+{
+  "slides": 5,
+  "states": 25,
+  "viewports": [
+    960,
+    1280,
+    1920
+  ],
+  "offline": true,
+  "presenter": true,
+  "classCards": true,
+  "stableInlineGaps": true,
+  "errors": [],
+  "requests": []
+}

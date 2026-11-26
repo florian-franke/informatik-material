@@ -3,10 +3,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderDataFlow } from './data-flow-diagram.mjs';
 import { renderStruktogram } from './struktogram.mjs';
+import { renderRelationships, renderRecursiveRelationship, relationshipStyles } from './relationship-diagram.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const workspaceDir = path.resolve(scriptDir, '../..');
-const manifestPath = path.resolve(process.argv[2] ?? path.join(workspaceDir, 'presentations/modules/inf10-datenbanken/presentation.json'));
+const positionalArgs = process.argv.slice(2).filter(arg => arg !== '--overwrite');
+const manifestPath = path.resolve(positionalArgs[0] ?? path.join(workspaceDir, 'presentations/modules/inf10-datenbanken/presentation.json'));
 const manifestDir = path.dirname(manifestPath);
 const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
 if (manifest.outputHtml !== undefined &&
@@ -16,17 +18,44 @@ if (manifest.outputHtml !== undefined &&
 const defaultOutput = manifest.outputHtml
   ? path.resolve(workspaceDir, manifest.outputHtml)
   : path.join(workspaceDir, 'presentations/output', `${manifest.id}.html`);
-const outputPath = path.resolve(process.argv[3] ?? defaultOutput);
+const outputPath = path.resolve(positionalArgs[1] ?? defaultOutput);
 
 if (!/^[a-z0-9][a-z0-9-]*$/.test(manifest.id)) throw new Error('Ungültige Modul-ID');
 if (!outputPath.startsWith(workspaceDir + path.sep) || path.extname(outputPath).toLowerCase() !== '.html') {
   throw new Error('Die HTML-Ausgabe muss im Arbeitsbereich liegen');
 }
 if (!Array.isArray(manifest.slides) || manifest.slides.length === 0) throw new Error('Keine Folien definiert');
+if (manifest.solutionReveal !== undefined && !['all-at-once', 'step-by-step'].includes(manifest.solutionReveal)) {
+  throw new Error('solutionReveal muss all-at-once oder step-by-step sein');
+}
+const stepwiseSolutions = manifest.solutionReveal === 'step-by-step';
+const solutionStep = step => stepwiseSolutions ? ` class="reveal-step" data-step="${step}"` : '';
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
+
+// Optional (manifest.inlineCode: true): `…` in Frage, Einleitung, Stichpunkten und
+// Hinweisen erscheint als Code. Ohne das Merkmal bleibt jeder Text unverändert.
+const richText = value => manifest.inlineCode
+  ? String(value).split(/(`[^`]+`)/).map(part => /^`[^`]+`$/.test(part)
+    ? `<code class="inline-code">${escapeHtml(part.slice(1, -1))}</code>` : escapeHtml(part)).join('')
+  : escapeHtml(value);
+
+// Java-Hervorhebung für context/solution.kind "code" und codeColumns in Ausfülltabellen.
+const javaKeywords = new Set(['int', 'double', 'String', 'boolean', 'true', 'false']);
+function highlightJava(line) {
+  return String(line).split(/("(?:[^"\\]|\\.)*"|\/\/.*$|\b[A-Za-z_]\w*(?:\.\w+)*\b|\b\d+(?:\.\d+)?\b)/).map((part, index) => {
+    if (index % 2 === 0) return escapeHtml(part);
+    if (part.startsWith('"')) return `<span class="java-string">${escapeHtml(part)}</span>`;
+    if (part.startsWith('//')) return `<span class="java-comment">${escapeHtml(part)}</span>`;
+    if (/^\d/.test(part)) return `<span class="java-number">${escapeHtml(part)}</span>`;
+    if (javaKeywords.has(part)) return `<span class="java-keyword">${escapeHtml(part)}</span>`;
+    if (part === 'System.out.println') return `<span class="java-builtin">${escapeHtml(part)}</span>`;
+    return escapeHtml(part);
+  }).join('');
+}
+const validCodeLines = lines => Array.isArray(lines) && lines.length > 0 && lines.every(line => typeof line === 'string' && line.trim());
 
 const resources = new Map();
 const websiteRoot = path.resolve(workspaceDir, '../unterricht');
@@ -75,8 +104,47 @@ async function embedVisual(relativePath, slideNumber) {
   return `data:${type};base64,${(await fs.readFile(imagePath)).toString('base64')}`;
 }
 
+const nonEmptyText = value => typeof value === 'string' && value.trim();
+
+// Tabellenschemata nebeneinander: als Aufgabenkontext (mit einzeln
+// aufdeckbaren Bewertungen) oder als Lösung mit mehreren Möglichkeiten.
+function renderSchemaCards(schemas, slideNumber, { verdicts = false, stepCards = false } = {}) {
+  if (!Array.isArray(schemas) || schemas.length < 1 || schemas.length > 3 ||
+      !schemas.every(schema => (schema.title === undefined || nonEmptyText(schema.title)) &&
+        Array.isArray(schema.tables) && schema.tables.length > 0 &&
+        schema.tables.every(table => nonEmptyText(table.name) && Array.isArray(table.columns) && table.columns.length > 0 &&
+          table.columns.every(column => nonEmptyText(column.name) && nonEmptyText(column.type))) &&
+        (!verdicts || (nonEmptyText(schema.verdict) && typeof schema.correct === 'boolean')))) {
+    throw new Error(`Folie ${slideNumber}: Ungültige Tabellenschemata`);
+  }
+  const cards = schemas.map((schema, index) => {
+    const tables = schema.tables.map(table =>
+      `<pre class="schema-block"><code>${escapeHtml(table.name)} (\n${table.columns.map(column => `  ${escapeHtml(column.name)}: ${escapeHtml(column.type)}`).join('\n')}\n)</code></pre>`
+    ).join('');
+    const step = stepwiseSolutions ? index + 1 : 1;
+    const verdict = verdicts
+      ? `<p class="schema-verdict ${schema.correct ? 'correct' : 'incorrect'} reveal-step" data-step="${step}">${escapeHtml(schema.verdict)}</p>`
+      : '';
+    const cardStep = stepCards && stepwiseSolutions ? ` reveal-step" data-step="${step}` : '';
+    return `<div class="schema-card${cardStep}">${schema.title ? `<h3>${escapeHtml(schema.title)}</h3>` : ''}${tables}${verdict}</div>`;
+  }).join('');
+  return `<div class="schema-cards" style="--schema-count:${schemas.length};--schema-font:${schemas.length === 3 ? 18 : 24}px">${cards}</div>`;
+}
+
+function schemaNote(solution, stepCount, slideNumber) {
+  if (solution.note === undefined) return '';
+  if (!nonEmptyText(solution.note)) throw new Error(`Folie ${slideNumber}: Ungültiger Hinweis`);
+  return `<p class="schema-cards-note reveal-step" data-step="${stepwiseSolutions ? stepCount + 1 : 1}">${escapeHtml(solution.note)}</p>`;
+}
+
 function renderQuestionSolution(solution, slideNumber) {
-  if (solution.kind === 'table') return renderSourceTables({ tables: [solution] }, slideNumber);
+  if (solution.kind === 'relationships') return renderRelationships(solution, slideNumber);
+  if (solution.kind === 'schemas') {
+    return renderSchemaCards(solution.schemas, slideNumber, { stepCards: true }) +
+      schemaNote(solution, solution.schemas.length, slideNumber);
+  }
+  if (solution.kind === 'cards') return renderCardSolution(solution, slideNumber);
+  if (solution.kind === 'table') return renderSourceTables({ tables: [solution], fitContent: solution.fitContent }, slideNumber);
   if (solution.kind === 'struktogram') return renderStruktogram(solution.nodes, slideNumber);
   if (solution.kind === 'data-flow') {
     if (typeof solution.term !== 'string' || !solution.term.trim()) {
@@ -84,9 +152,18 @@ function renderQuestionSolution(solution, slideNumber) {
     }
     return `${renderDataFlow(solution, slideNumber, 'solution')}<pre class="dfd-term"><code>${escapeHtml(solution.term)}</code></pre>`;
   }
+  // Stichpunkte sind Zeichenketten oder { text, highlightLine } (Markierung im Code-Kontext).
   if (solution.kind === 'bullets' && Array.isArray(solution.items) &&
-      solution.items.length > 0 && solution.items.every(item => typeof item === 'string' && item.trim())) {
-    return `<ul>${solution.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
+      solution.items.length > 0 && solution.items.every(item => (typeof item === 'string' && item.trim()) ||
+        (item && typeof item.text === 'string' && item.text.trim() && Number.isInteger(item.highlightLine)))) {
+    return `<ul>${solution.items.map((item, index) => `<li${solutionStep(index + 1)}>${richText(typeof item === 'string' ? item : item.text)}</li>`).join('')}</ul>`;
+  }
+  if (solution.kind === 'code' && solution.language === 'java' && validCodeLines(solution.lines)) {
+    const lines = solution.lines.map((line, index) =>
+      `<span class="code-line${stepwiseSolutions ? ' reveal-step' : ''}"${stepwiseSolutions ? ` data-step="${index + 1}"` : ''}>${highlightJava(line)}</span>`).join('');
+    const note = solution.note === undefined ? ''
+      : `<p class="code-note${stepwiseSolutions ? ' reveal-step' : ''}"${stepwiseSolutions ? ` data-step="${solution.lines.length + 1}"` : ''}>${richText(solution.note)}</p>`;
+    return `<pre class="code-solution"><code>${lines}</code></pre>${note}`;
   }
   if (solution.kind === 'class-diagram' &&
       ['left', 'right', 'leftMultiplicity', 'rightMultiplicity'].every(key => typeof solution[key] === 'string' && solution[key].trim())) {
@@ -108,8 +185,10 @@ function renderQuestionSolution(solution, slideNumber) {
   }
   if (solution.kind === 'sql' && Array.isArray(solution.lines) && solution.lines.length > 0 &&
       solution.lines.every(line => typeof line === 'string' && line.trim())) {
-    const note = solution.note ? `<p class="sql-note">${escapeHtml(solution.note)}</p>` : '';
-    return `<pre class="sql-code"><code>${solution.lines.map(escapeHtml).join('\n')}</code></pre>${note}`;
+    const note = solution.note ? `<p class="sql-note${stepwiseSolutions ? ' reveal-step' : ''}"${stepwiseSolutions ? ` data-step="${solution.lines.length + 1}"` : ''}>${escapeHtml(solution.note)}</p>` : '';
+    const lines = solution.lines.map((line, index) => stepwiseSolutions
+      ? `<span${solutionStep(index + 1)}>${escapeHtml(line)}</span>` : escapeHtml(line));
+    return `<pre class="sql-code"><code>${lines.join('\n')}</code></pre>${note}`;
   }
   if (solution.kind === 'tree-diagram' && Array.isArray(solution.nodes) && Array.isArray(solution.edges)) {
     const nodes = new Map(solution.nodes.map(node => [node.id, node]));
@@ -141,19 +220,110 @@ function renderFillTable(context, solution, slideNumber) {
       solution.kind !== 'table-fill') {
     throw new Error(`Folie ${slideNumber}: Ungültige Ausfülltabelle`);
   }
-  const cell = item => {
-    if (typeof item === 'string') return `<td>${escapeHtml(item)}</td>`;
+  // Optional: codeColumns setzt Spalten als Java-Code; revealByRow deckt alle Lücken einer Zeile gemeinsam auf.
+  const codeColumns = context.codeColumns ?? [];
+  if (!Array.isArray(codeColumns) || !codeColumns.every(column => Number.isInteger(column) && column >= 0 && column < context.headers.length) ||
+      (context.revealByRow !== undefined && typeof context.revealByRow !== 'boolean')) {
+    throw new Error(`Folie ${slideNumber}: Ungültige Angaben zu codeColumns oder revealByRow`);
+  }
+  let answerStep = 0;
+  let rowStep = null;
+  const cell = (item, column) => {
+    if (typeof item === 'string') {
+      return codeColumns.includes(column) ? `<td class="code-cell"><code>${highlightJava(item)}</code></td>` : `<td>${escapeHtml(item)}</td>`;
+    }
     if (!item || typeof item.answer !== 'string' || !item.answer.trim()) {
       throw new Error(`Folie ${slideNumber}: Ungültige Tabellenzelle`);
     }
+    const step = !stepwiseSolutions ? 1 : context.revealByRow ? (rowStep ??= ++answerStep) : ++answerStep;
     if (item.wrong !== undefined) {
       if (typeof item.wrong !== 'string' || !item.wrong.trim()) throw new Error(`Folie ${slideNumber}: Ungültiger Fehlerwert`);
-      return `<td class="correction-cell"><span class="wrong">${escapeHtml(item.wrong)}</span><strong class="corrected reveal-step" data-step="1"> → ${escapeHtml(item.answer)}</strong></td>`;
+      return `<td class="correction-cell"><span class="wrong">${escapeHtml(item.wrong)}</span><strong class="corrected reveal-step" data-step="${step}"> → ${escapeHtml(item.answer)}</strong></td>`;
     }
-    return `<td class="answer-cell"><span class="blank-slot" aria-hidden="true">___</span><strong class="filled reveal-step" data-step="1">${escapeHtml(item.answer)}</strong></td>`;
+    return `<td class="answer-cell"><span class="blank-slot" aria-hidden="true">___</span><strong class="filled reveal-step" data-step="${step}">${escapeHtml(item.answer)}</strong></td>`;
   };
-  const note = solution.note ? `<p class="table-note reveal-step" data-step="1">${escapeHtml(solution.note)}</p>` : '';
-  return `<div class="fill-table-wrap"><table class="fill-table"><thead><tr>${context.headers.map(header => `<th scope="col">${escapeHtml(header)}</th>`).join('')}</tr></thead><tbody>${context.rows.map(row => `<tr>${row.map(cell).join('')}</tr>`).join('')}</tbody></table>${note}</div>`;
+  const rows = context.rows.map(row => { rowStep = null; return `<tr>${row.map(cell).join('')}</tr>`; }).join('');
+  const note = solution.note ? `<p class="table-note reveal-step" data-step="${stepwiseSolutions ? answerStep + 1 : 1}">${richText(solution.note)}</p>` : '';
+  // Optional: breitere erste Spalte, z. B. für SQL-Anweisungen ("62%"). Ohne Angabe bleibt es bei 38 %.
+  const firstWidth = context.firstColumnWidth;
+  if (firstWidth !== undefined && (typeof firstWidth !== 'string' || !/^[1-9]\d%$/.test(firstWidth))) {
+    throw new Error(`Folie ${slideNumber}: firstColumnWidth muss eine Prozentangabe wie "62%" sein`);
+  }
+  const headerCell = (header, column) => `<th scope="col"${column === 0 && firstWidth ? ` style="width:${firstWidth}"` : ''}>${escapeHtml(header)}</th>`;
+  return `<div class="fill-table-wrap"><table class="fill-table"><thead><tr>${context.headers.map(headerCell).join('')}</tr></thead><tbody>${rows}</tbody></table>${note}</div>`;
+}
+
+function renderCloze(context, solution, slideNumber) {
+  if (solution?.kind !== 'cloze-fill' || !Array.isArray(context.sentences) || !context.sentences.length ||
+      !context.sentences.every(sentence => Array.isArray(sentence) && sentence.length &&
+        sentence.some(part => typeof part === 'object' && part !== null) &&
+        sentence.every(part => typeof part === 'string' || (part && typeof part.answer === 'string' && part.answer.trim())))) {
+    throw new Error(`Folie ${slideNumber}: Ungültiger Lückentext`);
+  }
+  let answerStep = 0;
+  const sentences = context.sentences.map(sentence => `<p>${sentence.map(part => {
+    if (typeof part === 'string') return escapeHtml(part);
+    const step = stepwiseSolutions ? ++answerStep : 1;
+    return `<span class="cloze-slot"><span class="cloze-placeholder" aria-hidden="true">…</span><strong class="cloze-answer reveal-step" data-step="${step}">${escapeHtml(part.answer)}</strong></span>`;
+  }).join('')}</p>`).join('');
+  const note = solution.note ? `<p class="cloze-note reveal-step" data-step="${stepwiseSolutions ? answerStep + 1 : 1}">${escapeHtml(solution.note)}</p>` : '';
+  return `<div class="cloze-context">${sentences}${note}</div>`;
+}
+
+// Objekt- und Klassenkarten (context.kind "cards", solution.kind "card-fill" oder "cards").
+// Kopf und Zeilen sind Text, leer ("") oder eine Teileliste wie im Lückentext: Zeichenketten
+// und { answer, step?, blank? }. Lücken ohne step werden fortlaufend aufgedeckt; blank: true
+// zeigt vor dem Aufdecken weder Platzhalter noch Unterstrich (leere Karte).
+// labels: [{ target: "head" | "body", text, step }] beschriftet die Bereiche links der Karte.
+function renderCards(cards, slideNumber, { firstStep = 1, cardSteps = false } = {}) {
+  const validPart = part => typeof part === 'string' || (part && typeof part.answer === 'string' && part.answer.trim() &&
+    (part.step === undefined || (Number.isInteger(part.step) && part.step > 0)) &&
+    (part.blank === undefined || typeof part.blank === 'boolean'));
+  const validContent = content => typeof content === 'string' || (Array.isArray(content) && content.length > 0 && content.every(validPart));
+  if (!Array.isArray(cards) || cards.length < 1 || cards.length > 3 || !cards.every(card =>
+      ['object', 'class'].includes(card.shape) && (card.neutral === undefined || typeof card.neutral === 'boolean') &&
+      (card.tag === undefined || nonEmptyText(card.tag)) && validContent(card.head ?? '') &&
+      Array.isArray(card.lines) && card.lines.length > 0 && card.lines.every(validContent) &&
+      (card.labels === undefined || (Array.isArray(card.labels) && card.labels.every(label =>
+        ['head', 'body'].includes(label.target) && nonEmptyText(label.text) &&
+        (label.step === undefined || (Number.isInteger(label.step) && label.step > 0))))))) {
+    throw new Error(`Folie ${slideNumber}: Ungültige Karten`);
+  }
+  let autoStep = firstStep - 1;
+  let maxStep = 0;
+  const stepOf = explicit => {
+    const step = !stepwiseSolutions ? 1 : explicit ?? ++autoStep;
+    maxStep = Math.max(maxStep, step);
+    return step;
+  };
+  const content = value => (typeof value === 'string' ? [value] : value).map(part => {
+    if (typeof part === 'string') return escapeHtml(part);
+    const step = stepOf(part.step);
+    return `<span class="card-gap${part.blank ? ' blank' : ''}"><span class="card-placeholder" aria-hidden="true">${part.blank ? '' : '…'}</span><strong class="card-answer reveal-step" data-step="${step}">${escapeHtml(part.answer)}</strong></span>`;
+  }).join('');
+  const html = cards.map((card, cardIndex) => {
+    // Beschriftungen ohne step sind sofort sichtbar.
+    const label = target => (card.labels ?? []).filter(item => item.target === target).map(item => item.step === undefined
+      ? `<span class="card-label">${escapeHtml(item.text)}</span>`
+      : `<span class="card-label reveal-step" data-step="${stepOf(item.step)}">${escapeHtml(item.text)}</span>`).join('');
+    const lines = card.lines.map(line => `<li>${content(line) || '&nbsp;'}</li>`).join('');
+    const cardStep = cardSteps ? ` reveal-step" data-step="${stepOf(cardIndex + 1)}` : '';
+    return `<figure class="model-card ${card.shape}-card${card.neutral ? ' neutral-card' : ''}${card.labels ? ' with-card-labels' : ''}${cardStep}">${card.tag ? `<figcaption>${escapeHtml(card.tag)}</figcaption>` : ''}
+      <div class="card-box"><div class="card-head">${label('head')}<span class="card-head-text">${content(card.head ?? '') || '&nbsp;'}</span></div><ul class="card-lines">${label('body')}${lines}</ul></div></figure>`;
+  }).join('');
+  return { html: `<div class="model-cards" style="--card-count:${cards.length}">${html}</div>`, maxStep };
+}
+
+function renderCardSolution(solution, slideNumber) {
+  // Karte erscheint mit Kopf beim ersten Schritt, danach jede Attributzeile einzeln.
+  const cards = solution.cards?.map(card => ({
+    ...card,
+    lines: Array.isArray(card.lines) ? card.lines.map(line => typeof line === 'string' ? [{ answer: line, blank: true }] : line) : card.lines,
+  }));
+  const { html, maxStep } = renderCards(cards, slideNumber, { firstStep: 2 });
+  if (solution.note !== undefined && !nonEmptyText(solution.note)) throw new Error(`Folie ${slideNumber}: Ungültiger Hinweis`);
+  const note = solution.note ? `<p class="card-note${stepwiseSolutions ? ' reveal-step' : ''}"${stepwiseSolutions ? ` data-step="${maxStep + 1}"` : ''}>${richText(solution.note)}</p>` : '';
+  return `<div class="card-solution">${html}${note}</div>`;
 }
 
 function renderSourceTables(context, slideNumber) {
@@ -163,12 +333,14 @@ function renderSourceTables(context, slideNumber) {
         table.headers.every(header => typeof header === 'string' && header.trim()) &&
         Array.isArray(table.rows) && table.rows.length > 0 &&
         table.rows.every(row => Array.isArray(row) && row.length === table.headers.length &&
-          row.every(cell => typeof cell === 'string')))) {
+          row.every(cell => typeof cell === 'string')) &&
+        (table.columnKeys === undefined || (Array.isArray(table.columnKeys) &&
+          table.columnKeys.length === table.headers.length && table.columnKeys.every(key => [null, 'PS', 'FS'].includes(key)))))) {
     throw new Error(`Folie ${slideNumber}: Ungültige Ausgangstabellen`);
   }
-  return `<div class="source-tables" style="--table-count:${context.tables.length}">${context.tables.map(table => {
+  return `<div class="source-tables${context.fitContent ? ' tables-fit-content' : ''}" style="--table-count:${context.tables.length}">${context.tables.map(table => {
     const cellClass = column => table.rows.every(row => /^-?\d+(?:[,.]\d+)?$/.test(row[column])) ? ' class="numeric-cell"' : '';
-    return `<table class="source-table"><caption>${escapeHtml(table.name)}</caption><thead><tr>${table.headers.map((header, column) => `<th scope="col"${cellClass(column)}>${escapeHtml(header)}</th>`).join('')}</tr></thead><tbody>${table.rows.map(row => `<tr>${row.map((cell, column) => `<td${cellClass(column)}>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    return `<table class="source-table"><caption>${escapeHtml(table.name)}</caption><thead><tr>${table.headers.map((header, column) => `<th scope="col"${cellClass(column)}>${escapeHtml(header)}${table.columnKeys?.[column] ? `<span class="column-key" title="${table.columnKeys[column] === 'PS' ? 'Primärschlüssel' : 'Fremdschlüssel'}">${table.columnKeys[column]}</span>` : ''}</th>`).join('')}</tr></thead><tbody>${table.rows.map(row => `<tr>${row.map((cell, column) => `<td${cellClass(column)}>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }).join('')}</div>`;
 }
 
@@ -176,7 +348,20 @@ async function renderSlide(slide, index) {
   if (!slide.title) throw new Error(`Folie ${index + 1}: Titel erforderlich`);
   let content;
   let slideClass = '';
-  if (slide.kind === 'visual') {
+  if (slide.kind === 'relationship-summary') {
+    if (![slide.emphasis, slide.explanation, slide.strongExplanation].every(value => typeof value === 'string' && value.trim())) {
+      throw new Error(`Folie ${index + 1}: Erläuterung zur rekursiven Beziehung erforderlich`);
+    }
+    slideClass = ' relationship-summary-slide';
+    // diagram.kind "pair": einfache Beziehung zwischen zwei Klassen, sonst rekursiv.
+    const diagram = slide.diagram?.kind === 'pair'
+      ? `<div class="summary-relationship">${renderRelationships({ diagrams: [{ nodes: slide.diagram.nodes, relations: [slide.diagram.relation] }] }, index + 1)}</div>`
+      : renderRecursiveRelationship(slide.diagram, index + 1);
+    if (slide.diagram?.kind === 'pair') slideClass += ' with-pair-summary';
+    content = `${diagram}
+      <p class="recursive-emphasis"><strong>${escapeHtml(slide.emphasis)}</strong></p>
+      <p class="recursive-explanation">${escapeHtml(slide.explanation)}<strong>${escapeHtml(slide.strongExplanation)}</strong></p>`;
+  } else if (slide.kind === 'visual') {
     if (!['login-button', 'login-form', 'task'].includes(slide.visualStyle)) {
       throw new Error(`Folie ${index + 1}: Unbekannter Bildstil`);
     }
@@ -205,11 +390,41 @@ async function renderSlide(slide, index) {
     }
     const paths = slide.context?.kind === 'tree-paths' ? slide.context.paths : null;
     const fillTable = slide.context?.kind === 'fill-table' ? slide.context : null;
+    const cloze = slide.context?.kind === 'cloze' ? slide.context : null;
     const sqlContext = slide.context?.kind === 'sql' ? slide.context : null;
     const sourceTables = slide.context?.kind === 'tables' ? slide.context : null;
     const dataFlow = slide.context?.kind === 'data-flow' ? slide.context : null;
     const robotBoard = slide.context?.kind === 'robot-board' ? slide.context : null;
     const conditionalRule = slide.context?.kind === 'conditional-rule' ? slide.context : null;
+    const schemaContext = slide.context?.kind === 'schemas' ? slide.context : null;
+    const codeContext = slide.context?.kind === 'code' ? slide.context : null;
+    const cardContext = slide.context?.kind === 'cards' ? slide.context : null;
+    if (cardContext && ((cardContext.layout !== undefined && cardContext.layout !== 'right') ||
+        (slide.solution?.kind === 'card-fill' && cardContext.layout !== undefined))) {
+      throw new Error(`Folie ${index + 1}: Ungültige Kartenanordnung`);
+    }
+    if (slide.solution?.kind === 'card-fill' && !cardContext) {
+      throw new Error(`Folie ${index + 1}: card-fill benötigt einen Karten-Kontext`);
+    }
+    if (codeContext && (codeContext.language !== 'java' || !validCodeLines(codeContext.lines) ||
+        (codeContext.lineNumbers !== undefined && typeof codeContext.lineNumbers !== 'boolean') ||
+        (codeContext.layout !== undefined && codeContext.layout !== 'stacked') ||
+        (codeContext.highlightLines !== undefined && (!Array.isArray(codeContext.highlightLines) ||
+          !codeContext.highlightLines.every(line => Number.isInteger(line) && line >= 0 && line < codeContext.lines.length))))) {
+      throw new Error(`Folie ${index + 1}: Ungültiger Code-Kontext`);
+    }
+    // Stichpunkte mit highlightLine markieren beim Aufdecken die genannte Codezeile (nullbasiert).
+    const stepMarks = new Map();
+    (slide.solution?.kind === 'bullets' ? slide.solution.items : []).forEach((item, itemIndex) => {
+      if (typeof item === 'string') return;
+      if (!codeContext || !Number.isInteger(item?.highlightLine) || item.highlightLine < 0 || item.highlightLine >= codeContext.lines.length) {
+        throw new Error(`Folie ${index + 1}: highlightLine benötigt eine Zeile im Code-Kontext`);
+      }
+      stepMarks.set(item.highlightLine, stepwiseSolutions ? itemIndex + 1 : 1);
+    });
+    if (slide.solution?.kind === 'schema-verdicts' && !schemaContext) {
+      throw new Error(`Folie ${index + 1}: Bewertungen benötigen einen Schema-Kontext`);
+    }
     if (robotBoard && (typeof robotBoard.alt !== 'string' || !robotBoard.alt.trim() || !['struktogram', 'bullets'].includes(slide.solution?.kind))) {
       throw new Error(`Folie ${index + 1}: Aufgabenbild und Lösung erforderlich`);
     }
@@ -222,7 +437,11 @@ async function renderSlide(slide, index) {
         !sqlContext.lines.every(line => typeof line === 'string' && line.trim()))) {
       throw new Error(`Folie ${index + 1}: Ungültiger SQL-Kontext`);
     }
-    if (slide.context !== undefined && !fillTable && !sqlContext && !sourceTables && !dataFlow && !robotBoard && !conditionalRule &&
+    if (sqlContext?.highlightLines !== undefined && (!Array.isArray(sqlContext.highlightLines) ||
+        !sqlContext.highlightLines.every(line => Number.isInteger(line) && line >= 0 && line < sqlContext.lines.length))) {
+      throw new Error(`Folie ${index + 1}: Ungültige SQL-Markierung`);
+    }
+    if (slide.context !== undefined && !fillTable && !cloze && !sqlContext && !sourceTables && !dataFlow && !robotBoard && !conditionalRule && !schemaContext && !codeContext && !cardContext &&
         (!Array.isArray(paths) || paths.length !== 2 ||
          !paths.every(path => ['name', 'test', 'answer', 'result'].every(key => typeof path[key] === 'string' && path[key].trim())))) {
       throw new Error(`Folie ${index + 1}: Ungültige Baum-Pfade`);
@@ -233,22 +452,65 @@ async function renderSlide(slide, index) {
     if (robotBoard) slideClass += ' with-robot-board';
     if (conditionalRule) slideClass += ' with-robot-board with-conditional-rule';
     if (sourceTables) slideClass += ' with-source-tables';
+    if (sqlContext?.tables !== undefined) slideClass += ' with-sql-tables';
+    if (cloze) slideClass += ' with-cloze';
+    if (sourceTables?.compact) slideClass += ' with-compact-tables';
+    if (slide.solution?.kind === 'relationships') slideClass += ' with-relationships';
+    if (slide.solution?.kind === 'relationships' && slide.solution.diagrams?.length === 2) slideClass += ' with-relationship-comparison';
     if (slide.solution?.kind === 'table') slideClass += ' with-table-solution';
+    if (schemaContext) slideClass += ' with-schema-context';
+    if (slide.solution?.kind === 'schemas') slideClass += ' with-schema-solution';
+    if (codeContext) slideClass += ` with-code-context${codeContext.layout === 'stacked' ? ' with-code-stacked' : ''}`;
+    if (slide.solution?.kind === 'code') slideClass += ' with-code-solution';
+    if (fillTable?.codeColumns !== undefined) slideClass += ' with-code-table';
+    if (cardContext) slideClass += ` with-card-context${cardContext.layout === 'right' ? ' with-cards-right' : ''}`;
+    if (slide.solution?.kind === 'card-fill') slideClass += ' with-card-fill';
+    if (slide.solution?.kind === 'cards') slideClass += ' with-card-solution';
     const hasSolution = slide.solution !== undefined;
-    content = `<div class="question-text${hasSolution ? '' : ' reveal-step'}"${hasSolution ? '' : ' data-step="1"'}>${slide.lead ? `<p class="question-lead">${escapeHtml(slide.lead)}</p>` : ''}
-      <p class="question-prompt">${escapeHtml(slide.question)}</p></div>`;
+    content = `<div class="question-text${hasSolution ? '' : ' reveal-step'}"${hasSolution ? '' : ' data-step="1"'}>${slide.lead ? `<p class="question-lead">${richText(slide.lead)}</p>` : ''}
+      <p class="question-prompt">${richText(slide.question)}</p></div>`;
+    if (codeContext) {
+      const highlighted = new Set(codeContext.highlightLines ?? []);
+      const lines = codeContext.lines.map((line, lineIndex) => {
+        const mark = stepMarks.has(lineIndex) ? `<span class="code-mark reveal-step" data-step="${stepMarks.get(lineIndex)}" aria-hidden="true"></span>` : '';
+        const number = codeContext.lineNumbers ? `<span class="code-line-number" aria-hidden="true">${lineIndex + 1}</span>` : '';
+        return `<span class="code-line${highlighted.has(lineIndex) ? ' code-highlight' : ''}">${mark}${number}<span class="code-text">${highlightJava(line)}</span></span>`;
+      }).join('');
+      content += `<pre class="code-context${codeContext.lineNumbers ? ' with-line-numbers' : ''}"><code>${lines}</code></pre>`;
+    }
     if (paths) {
       content += `<div class="tree-paths" aria-label="Entscheidungswege der beiden Bäume">${paths.map(path =>
         `<div class="tree-path"><strong>${escapeHtml(path.name)}</strong><span class="tree-test">${escapeHtml(path.test)}</span><span class="tree-answer">${escapeHtml(path.answer)}</span><span class="tree-result">${escapeHtml(path.result)}</span></div>`
       ).join('')}</div>`;
     }
-    if (sqlContext) content += `<pre class="sql-context"><code>${sqlContext.lines.map(escapeHtml).join('\n')}</code></pre>`;
+    if (sqlContext) {
+      const highlighted = new Set(sqlContext.highlightLines ?? []);
+      const sqlBlock = `<pre class="sql-context"><code>${sqlContext.lines.map((line, lineIndex) => highlighted.has(lineIndex)
+        ? `<mark class="sql-highlight">${escapeHtml(line)}</mark>` : escapeHtml(line)).join('\n')}</code></pre>`;
+      // Optional: Tabellenausschnitt unter der Anweisung, sofort sichtbar.
+      content += sqlContext.tables === undefined ? sqlBlock
+        : `<div class="sql-tables-context">${sqlBlock}${renderSourceTables({ tables: sqlContext.tables, fitContent: true }, index + 1)}</div>`;
+    }
     if (sourceTables) content += renderSourceTables(sourceTables, index + 1);
     if (dataFlow) content += `<figure class="dfd-context">${renderDataFlow(dataFlow, index + 1, 'context')}</figure>`;
     if (robotBoard) content += `<figure class="robot-review-board"><img src="${await embedVisual(robotBoard.image, index + 1)}" alt="${escapeHtml(robotBoard.alt)}"></figure>`;
     if (conditionalRule) content += `<div class="conditional-rule"><img src="${await embedVisual(conditionalRule.image, index + 1)}" alt="${escapeHtml(conditionalRule.alt)}"><ul>${conditionalRule.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`;
     if (fillTable) content += renderFillTable(fillTable, slide.solution, index + 1);
-    if (hasSolution && slide.solution.kind !== 'table-fill') {
+    if (cloze) content += renderCloze(cloze, slide.solution, index + 1);
+    if (schemaContext) {
+      const verdicts = slide.solution?.kind === 'schema-verdicts';
+      content += `<div class="schema-context">${renderSchemaCards(schemaContext.schemas, index + 1, { verdicts })}${verdicts ? schemaNote(slide.solution, schemaContext.schemas.length, index + 1) : ''}</div>`;
+    }
+    if (cardContext) {
+      const { html: cardsHtml, maxStep } = renderCards(cardContext.cards, index + 1);
+      let note = '';
+      if (slide.solution?.kind === 'card-fill' && slide.solution.note !== undefined) {
+        if (!nonEmptyText(slide.solution.note)) throw new Error(`Folie ${index + 1}: Ungültiger Hinweis`);
+        note = `<p class="card-note reveal-step" data-step="${stepwiseSolutions ? maxStep + 1 : 1}">${richText(slide.solution.note)}</p>`;
+      }
+      content += `<div class="card-context">${cardsHtml}${note}</div>`;
+    }
+    if (hasSolution && !['table-fill', 'cloze-fill', 'schema-verdicts', 'card-fill'].includes(slide.solution.kind)) {
       content += `<div class="question-solution reveal-step" data-step="1"><h2>${conditionalRule ? 'Struktogramm' : 'Lösung'}</h2>${renderQuestionSolution(slide.solution, index + 1)}</div>`;
     }
   } else if (slide.kind === 'link-summary') {
@@ -330,6 +592,136 @@ async function renderSlide(slide, index) {
 }
 
 const slidesHtml = (await Promise.all(manifest.slides.map(renderSlide))).join('\n');
+
+// Nur eingebunden, wenn ein Modul Schema-Karten verwendet; andere Ausgaben bleiben unverändert.
+// SQL-Kontext mit Tabellenausschnitt darunter (context.kind "sql" mit optionalen "tables").
+// Nur eingebunden, wenn eine Folie dieses Merkmal nutzt.
+const sqlTableStyles = `
+    .with-sql-tables .question-text { top: 96px; font-size: 33px; }
+    .with-sql-tables .question-lead { margin-bottom: 10px; font-size: 26px; }
+    .sql-tables-context { position: absolute; left: 88px; right: 88px; top: 228px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .sql-tables-context > .sql-context { position: static; align-self: stretch; padding: 12px 24px; font-size: 27px; }
+    .sql-tables-context > .source-tables { position: static; }
+    .sql-tables-context .source-table caption { padding-bottom: 8px; font-size: 25px; }
+    .sql-tables-context .source-table th { height: 36px; font-size: 22px; }
+    .sql-tables-context .source-table td { height: 36px; padding: 3px 10px; font-size: 24px; }
+    .with-sql-tables .question-solution { top: auto; bottom: 22px; min-height: 0; padding: 12px 28px; font-size: 26px; }
+    .with-sql-tables .question-solution h2 { margin-bottom: 6px; font-size: 22px; }
+    .with-sql-tables .question-solution li + li { margin-top: 4px; }
+`;
+
+const schemaCardStyles = `
+    .with-schema-context .question-text, .with-schema-solution .question-text { top: 95px; font-size: 33px; }
+    .with-schema-context .question-lead, .with-schema-solution .question-lead { margin-bottom: 10px; font-size: 26px; }
+    .schema-context { position: absolute; left: 24px; right: 24px; top: 200px; }
+    .with-schema-context:has(.question-lead) .schema-context { top: 245px; }
+    .schema-cards { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: max-content; max-width: 100%; margin: 0 auto; gap: 12px; }
+    .schema-card { padding: 10px 10px 12px; background: #fff; box-shadow: 0 6px 18px #0b4a7540; color: #102f53; }
+    .schema-card h3 { margin: 0 0 8px; color: #2e62ed; font: bold 25px/1.2 Arial, sans-serif; }
+    .schema-block { margin: 0; font: var(--schema-font)/1.3 Consolas, 'Courier New', monospace; white-space: pre; }
+    .schema-block + .schema-block { margin-top: 12px; }
+    .schema-verdict { contain: inline-size; margin: 12px 0 0; padding: 7px 10px; border-left: 6px solid; font: bold 22px/1.25 Arial, sans-serif; }
+    .schema-verdict.correct { border-color: #1f8a4c; background: #e8f5ef; }
+    .schema-verdict.incorrect { border-color: #b23a48; background: #fbecee; }
+    .schema-cards-note { margin: 18px 0 0; text-align: center; font: bold 27px/1.25 Arial, sans-serif; color: #102f53; }
+    .with-schema-solution .question-solution { top: 225px; min-height: 0; padding: 14px 28px 18px; }
+    .with-schema-solution .question-solution h2 { margin-bottom: 10px; font-size: 24px; }
+    .with-schema-solution .schema-cards { gap: 40px; }
+    .with-schema-solution .schema-card { box-shadow: none; border: 2px solid #97b5cc; }
+    .with-schema-solution .question-solution .schema-block { font-size: 22px; line-height: 1.2; }
+    .with-schema-solution .question-solution .schema-block + .schema-block { margin-top: 8px; }
+    .with-schema-solution .schema-cards-note { font-size: 26px; }
+    .with-schema-context.with-schema-solution:has(.question-solution.revealed) > .schema-context { visibility: hidden; }
+    .with-pair-summary .summary-relationship { position: absolute; left: 88px; right: 88px; top: 170px; font-family: Arial, sans-serif; }
+    .with-pair-summary .relationship-node { flex-basis: 300px; height: 110px; font-size: 36px; }
+    .with-pair-summary .relationship-edge { max-width: 320px; }
+    .with-pair-summary .relationship-edge > span { font-size: 34px; top: -42px; }
+    .with-pair-summary .relationship-edge small { font-size: 28px; top: 16px; }
+    .with-pair-summary .recursive-emphasis { top: 390px; font-size: 36px; line-height: 1.3; }
+    .with-pair-summary .recursive-explanation { top: 525px; font-size: 32px; }
+    @media print { .with-schema-context.with-schema-solution > .schema-context { visibility: hidden; } }
+`;
+
+// Java-Code (context/solution.kind "code", codeColumns) und Inline-Code (inlineCode).
+// Nur eingebunden, wenn eine Folie oder das Modul dieses Merkmal nutzt.
+const codeStyles = `
+    .inline-code { padding: 0 .18em; border-radius: 4px; background: #eaf3f7; font-family: Consolas, 'Courier New', monospace; font-size: .95em; white-space: nowrap; }
+    .question-prompt .inline-code { background: #ffffffb3; }
+    .java-keyword { color: #0b4fb3; font-weight: bold; }
+    .java-string { color: #a3410f; }
+    .java-number { color: #116452; }
+    .java-builtin { color: #6a3d9a; }
+    .java-comment { color: #5c7080; font-style: italic; }
+    .code-line { display: block; position: relative; }
+    .code-line > .code-text, .code-line > .code-line-number { position: relative; }
+    .code-mark { position: absolute; inset: 0 -12px; border-radius: 4px; background: #ffe39a; box-shadow: inset 5px 0 0 #e0a800; }
+    .code-highlight { background: #ffe39a; }
+    .code-line-number { display: inline-block; width: 1.4em; margin-right: .7em; color: #7a8ea3; text-align: right; }
+    .with-code-context .question-text { left: 60px; right: 60px; top: 100px; font-size: 34px; }
+    .with-code-context .question-lead { margin-bottom: 12px; font-size: 27px; }
+    .code-context { position: absolute; left: 60px; width: 600px; top: 255px; margin: 0; padding: 16px 24px; background: #fff; box-shadow: 0 6px 18px #0b4a7540; color: #102f53; font: 23px/1.55 Consolas, 'Courier New', monospace; white-space: pre; }
+    .with-code-context .question-solution { left: 680px; right: 40px; top: 255px; min-height: 0; padding: 14px 24px 16px; font-size: 24px; line-height: 1.3; }
+    .with-code-context .question-solution h2 { margin-bottom: 8px; font-size: 22px; }
+    .with-code-context .question-solution ul { padding-left: 26px; }
+    .with-code-context .question-solution li + li { margin-top: 12px; }
+    .with-code-context .question-solution .inline-code { font-size: .9em; }
+    .with-code-stacked .code-context { right: 60px; width: auto; top: 205px; padding: 12px 24px; }
+    .with-code-stacked:has(.question-lead) .code-context { top: 245px; }
+    .with-code-stacked .question-solution { left: 60px; right: 60px; top: auto; bottom: 24px; padding: 12px 26px 14px; }
+    .with-code-stacked .question-solution li + li { margin-top: 6px; }
+    .with-code-solution .question-text { top: 96px; font-size: 34px; }
+    .with-code-solution .question-solution { top: 260px; min-height: 0; padding: 16px 30px 18px; }
+    .with-code-solution .question-solution h2 { margin-bottom: 10px; font-size: 24px; }
+    .code-solution { margin: 0; color: #102f53; font: 29px/1.35 Consolas, 'Courier New', monospace; white-space: pre; }
+    .code-note { margin: 16px 0 0; font-size: 26px; line-height: 1.3; }
+    .fill-table .code-cell { text-align: left; }
+    .fill-table .code-cell code { color: #102f53; font: 26px/1.2 Consolas, 'Courier New', monospace; white-space: pre; }
+`;
+// Objekt- und Klassenkarten (context.kind "cards", solution.kind "cards"); Farben wie in den
+// Sicherungsblättern: Objektkarten abgerundet und orange, Klassenkarten eckig und blaugrau.
+const cardStyles = `
+    .with-card-context .question-text, .with-card-solution .question-text { top: 100px; font-size: 35px; }
+    .with-card-context .question-lead, .with-card-solution .question-lead { margin-bottom: 12px; font-size: 27px; }
+    .card-context { position: absolute; left: 70px; right: 70px; top: 235px; display: flex; align-items: flex-start; justify-content: center; gap: 44px; }
+    .with-card-context:has(.question-lead) .card-context { top: 275px; }
+    .model-cards { display: flex; align-items: flex-start; justify-content: center; gap: 90px; }
+    .model-card { margin: 0; }
+    .model-card figcaption { margin: 0 0 8px; text-align: center; color: #102f53; font: bold 30px/1.1 Arial, sans-serif; }
+    .card-box { min-width: 400px; border: 3px solid #9a5b00; border-radius: 26px; background: #fff1dc; color: #3b2400; font: 27px/1.2 Consolas, 'Courier New', monospace; box-shadow: 0 6px 18px #0b4a7540; }
+    .class-card .card-box { border-color: #526a84; border-radius: 0; background: #fff; color: #19334b; }
+    .neutral-card .card-box { border-color: #193653; background: #fff; color: #102f53; }
+    .card-head { position: relative; min-height: 56px; padding: 11px 20px; border-bottom: 3px solid #9a5b00; border-radius: 23px 23px 0 0; background: #ffc067; text-align: center; font-weight: bold; }
+    .class-card .card-head { border-bottom-color: #526a84; border-radius: 0; background: #edf3f9; }
+    .neutral-card .card-head { border-bottom-color: #193653; background: #eaf3f7; }
+    .card-lines { position: relative; margin: 0; padding: 6px 0; list-style: none; }
+    .card-lines li { min-height: 42px; padding: 5px 20px; white-space: pre; }
+    .card-gap { display: inline-grid; min-width: 64px; padding: 0 6px; border-bottom: 2px solid #55718d; text-align: center; vertical-align: baseline; }
+    .card-gap.blank { display: inline; min-width: 0; padding: 0; border-bottom: 0; text-align: left; }
+    .card-gap.blank .card-placeholder { display: none; }
+    .card-placeholder, .card-answer { grid-area: 1 / 1; }
+    .card-gap:has(.card-answer.revealed) .card-placeholder { visibility: hidden; }
+    .card-gap:not(.blank):has(.card-answer.revealed) { border-bottom-color: #116452; background: #e0f4ed; color: #075244; }
+    .card-label { position: absolute; right: calc(100% + 24px); top: 50%; transform: translateY(-50%); padding: 4px 14px; border-radius: 6px; background: #2e62ed; color: #fff; font: bold 24px/1.25 Arial, sans-serif; white-space: nowrap; }
+    .card-label::after { content: ''; position: absolute; left: 100%; top: 50%; border: 10px solid transparent; border-left-color: #2e62ed; transform: translateY(-50%); }
+    .card-note { max-width: 520px; margin: 0; align-self: center; color: #102f53; font: bold 27px/1.3 Arial, sans-serif; }
+    .with-cards-right .card-context { left: auto; right: 60px; top: 250px; }
+    .with-cards-right .card-box { min-width: 450px; font-size: 29px; }
+    .with-cards-right .question-solution { left: 60px; right: auto; width: 540px; top: 235px; min-height: 0; padding: 18px 26px; font-size: 29px; }
+    .with-cards-right .question-solution li + li { margin-top: 16px; }
+    .with-card-context:not(.with-cards-right):not(.with-card-fill) .question-solution { top: auto; bottom: 28px; min-height: 0; padding: 14px 28px; font-size: 28px; }
+    .with-card-context:not(.with-cards-right):not(.with-card-fill) .question-solution h2 { margin-bottom: 6px; font-size: 23px; }
+    .with-card-context:not(.with-cards-right):not(.with-card-fill) .question-solution li + li { margin-top: 4px; }
+    .with-card-solution .question-text { top: 90px; font-size: 32px; }
+    .with-card-solution .question-lead { font-size: 25px; }
+    .with-card-solution .question-solution { top: 305px; min-height: 0; padding: 12px 30px 18px; }
+    .with-card-solution .question-solution h2 { margin-bottom: 8px; font-size: 22px; }
+    .card-solution { display: flex; align-items: center; gap: 44px; }
+    .card-solution .model-card .card-box { box-shadow: none; }
+`;
+const usesCards = manifest.slides.some(slide => slide.context?.kind === 'cards' || slide.solution?.kind === 'cards');
+
+const usesCode = manifest.inlineCode === true || manifest.slides.some(slide =>
+  slide.context?.kind === 'code' || slide.solution?.kind === 'code' || slide.context?.codeColumns !== undefined);
 
 const html = `<!doctype html>
 <html lang="de">
@@ -462,6 +854,13 @@ const html = `<!doctype html>
     .fill-table .corrected { color: #143b60; }
     .fill-table .correction-cell:has(.corrected.revealed) .wrong { text-decoration: line-through; color: #8b4850; }
     .table-note { margin: 14px 0 0; font-size: 28px; font-weight: bold; }
+    .with-cloze .question-text { top: 108px; font-size: 35px; }
+    .cloze-context { position: absolute; left: 88px; right: 88px; top: 280px; font: 35px/1.6 Arial, sans-serif; }
+    .cloze-context > p { margin: 0 0 28px; }
+    .cloze-slot { display: inline-grid; min-width: 100px; padding: 0 12px; border-bottom: 2px solid #102f53; vertical-align: baseline; text-align: center; white-space: nowrap; }
+    .cloze-placeholder, .cloze-answer { grid-area: 1 / 1; }
+    .cloze-slot:has(.cloze-answer.revealed) .cloze-placeholder { visibility: hidden; }
+    .cloze-context .cloze-note { margin-top: 32px; font-size: 28px; font-weight: bold; }
     .with-fish-tree .question-text { top: 92px; font-size: 32px; }
     .with-fish-tree .question-lead { margin-bottom: 12px; font-size: 26px; }
     .with-fish-tree .question-solution { top: 300px; min-height: 382px; padding: 8px 15px; }
@@ -501,10 +900,23 @@ const html = `<!doctype html>
     .source-table th, .source-table td { height: 42px; padding: 5px 10px; border: 2px solid #97b5cc; text-align: left; white-space: nowrap; }
     .source-table th { background: #eaf3f7; font-size: 24px; }
     .source-table .numeric-cell { text-align: right; }
+    .source-tables.tables-fit-content { display: flex; justify-content: center; }
+    .source-tables.tables-fit-content .source-table { width: max-content; }
+    .column-key { display: block; margin-top: 3px; font-size: 18px; font-weight: normal; }
+    .with-compact-tables .question-text { top: 100px; font-size: 33px; }
+    .with-compact-tables .question-lead { font-size: 26px; margin-bottom: 12px; }
+    .with-compact-tables > .source-tables { top: 230px; }
+    .with-compact-tables > .source-tables .source-table caption { font-size: 27px; padding-bottom: 10px; }
+    .with-compact-tables > .source-tables .source-table th { font-size: 23px; }
+    .with-compact-tables > .source-tables .source-table td { height: 37px; font-size: 25px; padding: 3px 10px; }
+    .with-source-tables.with-compact-tables .question-solution { top: 530px; font-size: 27px; }
+    .with-compact-tables:has(> .source-tables tr:nth-child(4)):not(:has(> .source-tables tr:nth-child(5))) .question-solution { top: 490px; }
+    .with-compact-tables:not(:has(> .source-tables tr:nth-child(4))) .question-solution { top: 450px; }
     .with-source-tables .question-solution { top: 520px; min-height: 0; padding: 16px 28px; font-size: 28px; }
     .with-source-tables .question-solution h2 { margin-bottom: 8px; font-size: 23px; }
     .with-source-tables .question-solution li + li { margin-top: 5px; }
     .with-table-solution .question-solution { top: 235px; min-height: 0; }
+    .with-source-tables.with-compact-tables.with-table-solution .question-solution { top: 235px; }
     .with-table-solution .question-solution .source-tables { position: static; }
     .with-table-solution .question-solution .source-table caption { font-size: 26px; }
     .with-table-solution .question-solution .source-table th, .with-table-solution .question-solution .source-table td { height: 49px; text-align: left; }
@@ -513,6 +925,7 @@ const html = `<!doctype html>
     .class-box { display: grid; place-items: center; width: 255px; height: 105px; border: 3px solid #193653; background: #f5faff; font-weight: bold; text-align: center; }
     .class-relation { display: flex; align-items: center; justify-content: space-between; width: 250px; height: 3px; background: #193653; }
     .class-relation span { position: relative; top: -23px; background: #fff; padding: 0 5px; font-size: 29px; }
+${manifest.slides.some(slide => slide.solution?.kind === 'relationships' || slide.kind === 'relationship-summary') ? relationshipStyles : ''}${manifest.slides.some(slide => slide.context?.kind === 'schemas' || slide.solution?.kind === 'schemas' || slide.diagram?.kind === 'pair') ? schemaCardStyles : ''}${manifest.slides.some(slide => slide.context?.kind === 'sql' && slide.context.tables !== undefined) ? sqlTableStyles : ''}${usesCode ? codeStyles : ''}${usesCards ? cardStyles : ''}
     .sequence-line { position: absolute; left: 66px; right: 66px; top: 430px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: Arial, sans-serif; }
     .sequence-item { display: flex; align-items: center; justify-content: center; gap: 12px; width: 330px; height: 135px; padding: 16px; border: 2px solid #000; background: #fff; font-size: 30px; text-align: center; white-space: nowrap; }
     .sequence-item.current { border: 6px solid #2e62ed; font-weight: bold; }
@@ -701,7 +1114,7 @@ const html = `<!doctype html>
         const total = stepCount(index);
         if (step < total) showPresenterSlide(nextStage, index, step + 1);
         else showPresenterSlide(nextStage, index + 1, 0);
-        const stepLabel = slides[index].classList.contains('question-slide') ? 'Frage' : slides[index].classList.contains('repeat-slide') || slides[index].classList.contains('link-summary-slide') ? 'Einblendungen' : 'Lehrercodes';
+        const stepLabel = slides[index].classList.contains('question-slide') ? 'Frage' : slides[index].classList.contains('relationship-summary-slide') ? 'Darstellung' : slides[index].classList.contains('repeat-slide') || slides[index].classList.contains('link-summary-slide') ? 'Einblendungen' : 'Lehrercodes';
         status.value = 'Folie ' + (index + 1) + ' / ' + slides.length + ' · ' + stepLabel + ' ' + step + ' / ' + total;
         presenterPrevious.disabled = index === 0 && step === 0;
         presenterNext.disabled = index === slides.length - 1 && step === total;

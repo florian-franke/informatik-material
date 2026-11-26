@@ -1,0 +1,313 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Perzeptron implementieren · Inf11 Lernmodul 6.2</title><style>
+:root{--scale:1;--ink:#102f53;--blue:#2e62ed}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%}body{display:grid;place-items:center;overflow:hidden;background:#142235;font-family:Arial,sans-serif;color:var(--ink)}#shell{width:calc(1280px * var(--scale));height:calc(720px * var(--scale))}#deck{position:relative;width:1280px;height:720px;transform:scale(var(--scale));transform-origin:top left}.slide{display:none;position:absolute;inset:0;overflow:hidden;background:#f7fbff}.slide.active{display:block}header{height:65px;padding:11px 30px 0;background:var(--blue);color:white;font-size:35px;line-height:1.2}.prompt{position:absolute;left:30px;right:30px;top:86px;margin:0;font-size:29px;font-weight:bold;line-height:1.22}.graph-main{position:absolute;left:20px;top:176px;width:660px;height:510px}.plot{display:block;width:100%;height:auto}.plot text{fill:var(--ink);font-family:Arial,sans-serif;font-size:22px}.plot .axis-label{font-size:24px}.grid .minor{stroke:#e3eaf2;stroke-width:1}.grid .major{stroke:#bfcddb;stroke-width:1.3}.axes,.ticks line{stroke:#193653;fill:none;stroke-width:2.2}.boundary{stroke:#2456b8;stroke-width:4;fill:none}.boundary.strict{stroke-dasharray:10 7}.fire-area{fill:#badbd0;fill-opacity:.52}.plot .area-label{font-size:24px;fill:#175541;font-weight:bold;paint-order:stroke;stroke:#f7fbff;stroke-width:4}.safe-point{fill:#d9f5e7;stroke:#177048;stroke-width:3}.danger-point{fill:#ffe0c9;stroke:#ae5319;stroke-width:3}.neutral-point{fill:white;stroke:#174ea6;stroke-width:3}.plot .point-label{font-size:24px;font-weight:bold;paint-order:stroke;stroke:#f7fbff;stroke-width:5;stroke-linejoin:round}.reading-point,.intercept{fill:#2456b8;stroke:white;stroke-width:2}.intercept-tick{stroke:#2456b8;stroke-width:2}.plot .intercept-label{fill:#2456b8;font-weight:bold;font-size:22px}.slope-triangle{fill:none;stroke:#753a94;stroke-width:3}.plot .triangle-label{fill:#753a94;font-size:21px;font-weight:bold;paint-order:stroke;stroke:#f7fbff;stroke-width:4}.error-ring{fill:none;stroke:#bc2936;stroke-width:4}.side{position:absolute;left:712px;right:30px;top:188px}.lead{font-size:28px;line-height:1.3;margin-bottom:27px}.lead p{margin:0 0 12px}.legend{font-size:23px;line-height:1.55;margin-bottom:28px}.safe-symbol{color:#177048;font-size:27px}.danger-symbol{color:#ae5319;font-size:27px}.solution{font-size:28px;line-height:1.28;color:#174ea6}.solution p{margin:0 0 22px}.solution p:last-child{margin-bottom:0}.reveal-step{visibility:hidden}.reveal-step.revealed{visibility:visible}.read-line-slide .side{top:207px}.read-line-slide .solution{font-size:32px;margin-top:56px}.read-line-slide .solution p:last-child{margin-top:38px;font-weight:bold}.inequality-slide .solution{font-size:26px}.inequality-slide .solution p{margin-bottom:22px}.boundary-slide .side{top:190px}.boundary-slide .lead{font-size:26px}.boundary-slide .solution{font-size:26px}.boundary-slide .solution p{margin-bottom:26px}.error-slide .boundary{stroke:#ad601c}.error-slide .solution{margin-top:38px}.parameters-slide .lead{font-size:27px;margin-bottom:18px}.parameters-slide .legend{margin-bottom:22px}.parameters-slide .solution{font-size:28px}.parameters-slide .solution p{margin-bottom:14px}.parameters-slide .solution p:last-child{font-weight:bold;margin-top:26px}.paired{position:absolute;left:25px;right:25px;top:161px;display:flex;gap:50px}.graph-column{width:590px}.graph-column h2{font-size:24px;font-weight:normal;margin:0 0 3px;text-align:center}.paired .plot{height:436px}.paired .graph-column:first-child .boundary{stroke:#ad601c}.paired .graph-column:first-child .intercept{fill:#ad601c}.paired .graph-column:first-child .intercept-label{fill:#ad601c}.equation{font-size:29px;text-align:center;margin:0 0 8px;font-weight:bold}.parameters{font-size:24px;text-align:center;margin:0}.pair-legend{position:absolute;left:30px;bottom:8px;right:30px;text-align:center}.pair-legend .legend{font-size:20px;line-height:1.2;margin:0}.pair-legend .legend br{display:none}.pair-legend .danger-symbol{margin-left:38px}.check-table{width:100%;border-collapse:collapse;background:white;font-size:24px;table-layout:fixed;margin-bottom:27px}.check-table th,.check-table td{border:1px solid #9bb1c9;text-align:center;padding:12px 4px;height:79px}.check-table thead th{background:#e8eff8;font-size:21px;height:51px}.check-table th:nth-child(1){width:20%}.check-table th:nth-child(2){width:37%}.check-table th:nth-child(3){width:19%}.check-table th:nth-child(4){width:24%}.check-table small{display:block;font-size:19px;font-weight:normal;margin-top:7px}.check-table td{color:#174ea6}.check-table tbody tr:nth-child(even){background:#f3f6f9}.verify-slide .side{top:186px}.verify-slide .legend{margin-bottom:20px}.verify-slide .solution,.neuron-check-slide .solution{font-size:25px}.neuron-check-slide .lead{font-size:25px;margin-bottom:20px}.neuron-check-slide .legend{display:none}.neuron-table{font-size:23px}.neuron-table th:nth-child(1){width:19%}.neuron-table th:nth-child(2){width:41%}.neuron-table th:nth-child(3){width:18%}.neuron-table th:nth-child(4){width:22%}.scale-slide .lead{font-size:27px}.scale-slide .solution{font-size:27px}
+nav{position:absolute;right:18px;top:11px;display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;background:#ffffffeb;font:16px Arial}nav button{min-width:38px;height:34px;padding:0 9px;border:1px solid #8c99a8;border-radius:5px;background:white;color:#182737;font:16px Arial;cursor:pointer}nav output{min-width:62px;text-align:center}button:disabled{opacity:.4;cursor:default}#presenter-shell{display:none}body.presenter-mode{display:block;overflow:auto;color:white}body.presenter-mode #shell{display:none}body.presenter-mode #presenter-shell{display:block;width:100%;padding:20px 24px 28px}.presenter-toolbar{display:flex;align-items:center;gap:16px;margin-bottom:18px}.presenter-toolbar h1{margin:0 auto 0 0;font-size:24px}.presenter-toolbar button{padding:9px 14px;font:17px Arial}.presenter-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}.presenter-panel{min-width:0}.presenter-panel h2{font-size:20px;font-weight:normal}.presenter-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#26364a}.presenter-stage .slide{display:block;width:1280px;height:720px;inset:0 auto auto 0;transform-origin:top left;color:var(--ink)}.presenter-empty{display:grid;place-items:center;height:100%;color:#ccd6e1;font-size:20px}.presenter-notes{font-size:23px;line-height:1.45;margin-top:25px;max-width:1100px}@media(max-width:900px){.presenter-grid{grid-template-columns:1fr}.presenter-toolbar{flex-wrap:wrap}}@media print{@page{size:13.333in 7.5in;margin:0}html,body{width:auto;height:auto;overflow:visible;display:block;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#shell,#deck{width:1280px;height:auto;transform:none}.slide,.slide.active{display:block;position:relative;width:1280px;height:720px;break-after:page}.slide:last-of-type{break-after:auto}.reveal-step{visibility:visible}nav,#presenter-shell{display:none!important}}
+.check-table th,.check-table td{height:65px;padding:6px 4px;line-height:1.05}.check-table small{margin-top:4px}.check-table thead th{height:51px}.scaled-boundary{stroke:#b45a15;stroke-width:2;stroke-dasharray:10 7}.correction-slide .solution{font-size:27px}.correction-slide .solved .before-correction{display:none}.correction-slide.solved .correction-lead{display:none}.correction-slide:not(.solved) .boundary{stroke:#ad601c}
+header{font-size:31px;padding-top:14px;padding-right:455px;white-space:nowrap}
+.prompt{font-size:29px;line-height:1.25}
+.content{position:absolute;left:36px;right:36px;top:180px;bottom:23px;font-size:28px;line-height:1.3}
+.context-note{font-size:24px;line-height:1.3;margin:0 0 20px}
+.solution{font-size:27px;line-height:1.3;color:#174ea6}
+.solution p{margin:0 0 16px}
+.java{margin:0;padding:15px 18px;border:1px solid #9bb1c9;background:white;color:var(--ink);font:24px/1.4 Consolas,"Courier New",monospace;white-space:pre}
+code{font-family:Consolas,"Courier New",monospace}
+.gap{display:inline-block;position:relative;background:#e8eff8;border-bottom:2px solid #567da6;vertical-align:baseline}
+.placeholder{position:absolute;inset:0;white-space:pre;color:#174ea6;font-weight:bold;padding-left:5px}
+.gap .answer{display:inline-block;white-space:pre;color:#174ea6;font-weight:bold}
+.gap:has(.answer.revealed) .placeholder{visibility:hidden}
+.gap:has(.answer.revealed){background:#e7f2eb;border-bottom-color:#477a63}
+.perceptron{display:block;width:100%;height:240px;overflow:visible}
+.connectors path{fill:none;stroke:#567da6;stroke-width:3}
+.node circle,.node rect{fill:white;stroke:#567da6;stroke-width:2}
+.perceptron text{fill:var(--ink);text-anchor:middle;font:30px Arial,sans-serif}
+.perceptron .symbols text{font-size:35px}
+.perceptron .diagram-small{font-size:25px!important}
+.perceptron .diagram-labels text{font-size:24px;fill:#174ea6;font-weight:bold}
+.concept-solution{margin-top:35px;text-align:center;font-size:29px}
+.concept-solution .formula{font:32px/1.4 Consolas,"Courier New",monospace;margin-bottom:25px}
+.parameters{text-align:center;font:32px/1.3 Consolas,"Courier New",monospace;margin:0 0 20px}
+.type-calculate .context-note{text-align:center;margin-bottom:26px;font-size:25px}
+table{border-collapse:collapse;width:max-content;margin:0 auto;background:white;font-size:28px}
+th,td{border:1px solid #9bb1c9;padding:19px 23px;text-align:center}
+thead th{background:#e8eff8;font-size:24px;font-weight:bold}
+tbody th{font-weight:normal}
+tbody tr:nth-child(even){background:#f3f6f9}
+td:has(.reveal-step){color:#174ea6;font-weight:bold}
+.calculation th:first-child{min-width:165px}
+.calculation th:nth-child(4){min-width:415px}
+.calculation th:last-child{min-width:140px}
+.table-solution{margin:27px auto 0;width:1040px}
+.code-columns{display:grid;grid-template-columns:850px 1fr;gap:25px}
+.type-classify .java{font-size:22px;line-height:1.4;padding:12px 14px}
+.code-explanations{font-size:25px;line-height:1.32;padding-top:18px}
+.code-explanations p{margin-bottom:30px}
+.type-error .context-note{margin-bottom:16px}
+.type-error .java{width:max-content;margin:0 auto 22px;font-size:28px;padding:12px 20px}
+.errors th,.errors td{padding:12px 28px}
+.errors th:nth-child(3){min-width:130px}
+.errors th:last-child{min-width:320px}
+.distinction{margin-top:25px;font-size:26px}
+.distinction p{margin:0 0 12px}
+.type-train .context-note{font-size:23px;margin-bottom:16px}
+.type-train .java{font-size:25px;line-height:1.38;padding:12px 20px;width:100%}
+.training-explanations{font-size:23px;line-height:1.25;margin-top:18px}
+.training-explanations p{margin:0 0 10px}
+.training-explanations p:last-child{font-weight:bold}
+@media print{.placeholder{visibility:hidden}.gap{background:#e7f2eb}}
+</style></head><body><div id="shell"><main id="deck"><section class="slide question-slide type-concept" id="folie-1" data-notes="Konzept aus Lernmodul 5.1/5.2, anschließend Übergang zu 6.1 und 6.2. Klick 1: Begriffe im Schema. Klick 2: gewichtete Summe. Klick 3: Entscheidungsregel. Gewichte bestimmen den Einfluss der jeweiligen Eingabe. Die Ausgabe bezeichnet eine der beiden Klassen. θ ist die mathematische Schreibweise des Java-Attributs theta." aria-label="1 Wie entscheidet ein Perzeptron?"><header>1 Wie entscheidet ein Perzeptron?</header><p class="prompt">Ordne den Größen die Begriffe Eingabewert, Gewicht und Schwellenwert zu. Erkläre, wie die Ausgabe entsteht.</p><div class="content"><svg class="perceptron" viewBox="0 0 1208 240" role="img" aria-labelledby="schema-title schema-desc">
+    <title id="schema-title">Perzeptron mit zwei Eingaben</title>
+    <desc id="schema-desc">x eins und x zwei werden mit w eins und w zwei multipliziert. Die Summe beider Produkte wird mit theta verglichen und ergibt die Ausgabe y.</desc>
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#567da6"/></marker></defs>
+    <g class="connectors" marker-end="url(#arrow)"><path d="M110 75 H195"/><path d="M110 175 H195"/><path d="M315 75 H405 L465 125"/><path d="M315 175 H405 L465 125"/><path d="M535 125 H650"/><path d="M920 125 H1030"/></g>
+    <g class="node"><circle cx="75" cy="75" r="34"/><circle cx="75" cy="175" r="34"/><rect x="200" y="44" width="115" height="62" rx="7"/><rect x="200" y="144" width="115" height="62" rx="7"/><circle cx="500" cy="125" r="35"/><rect x="650" y="84" width="270" height="82" rx="7"/><rect x="1030" y="84" width="140" height="82" rx="7"/></g>
+    <g class="symbols"><text x="75" y="85">x₁</text><text x="75" y="185">x₂</text><text x="257" y="85">· w₁</text><text x="257" y="185">· w₂</text><text x="500" y="137">Σ</text><text x="785" y="117" class="diagram-small">Vergleich mit θ</text><text x="785" y="148" class="diagram-small">(theta)</text><text x="1100" y="117">y</text><text x="1100" y="149" class="diagram-small">0 oder 1</text></g>
+    <text x="500" y="194" class="diagram-small">Summe</text>
+    <g class="reveal-step diagram-labels" data-step="1"><text x="75" y="24">Eingabewerte</text><text x="257" y="24">Gewichte</text><text x="785" y="56">Schwellenwert</text></g>
+  </svg>
+  <div class="concept-solution solution"><p class="reveal-step formula" data-step="2">gewichtete Summe = w₁ · x₁ + w₂ · x₂</p><p class="reveal-step " data-step="3">Summe &gt; θ: Ausgabe 1. Sonst Ausgabe 0, auch bei Gleichheit.</p></div></div></section>
+<section class="slide question-slide type-calculate" id="folie-2" data-notes="Klick 1 löst Zeile A samt Gleichheitsfall, Klick 2 löst Zeile B. Nur die strikte Bedingung gewichtete_Summe &gt; theta ergibt 1. Die Zahlen dienen als kleines Rechenbeispiel; sie sind keine vortrainierten Parameter aus dem Lernmodul." aria-label="2 Vom Schema zur Berechnung"><header>2 Vom Schema zur Berechnung</header><p class="prompt">Berechne für beide Datenpunkte die gewichtete Summe und bestimme die Ausgabe.</p><div class="content"><p class="parameters">w₁ = 0,5 &nbsp;&nbsp; w₂ = 1 &nbsp;&nbsp; θ = 2</p><p class="context-note">Die Ausgabe ist nur bei einer Summe größer als θ gleich 1.</p><table class="calculation"><thead><tr><th>Datenpunkt</th><th>x₁</th><th>x₂</th><th>Gewichtete Summe</th><th>Ausgabe</th></tr></thead><tbody><tr><th scope="row">A</th><td>2</td><td>1</td><td><span class="reveal-step " data-step="1">0,5 · 2 + 1 · 1 = 2</span></td><td><span class="reveal-step " data-step="1">0</span></td></tr><tr><th scope="row">B</th><td>2</td><td>2</td><td><span class="reveal-step " data-step="2">0,5 · 2 + 1 · 2 = 3</span></td><td><span class="reveal-step " data-step="2">1</span></td></tr></tbody></table><div class="solution table-solution"><p class="reveal-step " data-step="1">Bei A gilt 2 &gt; 2 nicht. Bei Gleichheit ist die Ausgabe 0.</p><p class="reveal-step " data-step="2">Bei B gilt 3 &gt; 2. Die Ausgabe ist 1.</p></div></div></section>
+<section class="slide question-slide type-classify" id="folie-3" data-notes="Die Methode stammt aus der einfachen Variante von Aufgabe 6.2 und dem Sicherungsblatt. Drei Lösungsklicks für A, B und C, jeweils mit Erläuterung. Die Parameter ändern sich beim Klassifizieren nicht. Gleichheit führt zur Ausgabe 0. return ist keine Konsolenausgabe." aria-label="3 Klassifizieren: Code vervollständigen"><header>3 Klassifizieren: Code vervollständigen</header><p class="prompt">Vervollständige die drei Lücken. Erkläre die Aufgabe der if/else-Anweisung.</p><div class="content"><p class="context-note">Die Attribute w_1, w_2 und theta sind vorhanden.</p><div class="code-columns"><pre class="java gap-code"><code>public int punktKlassifizieren(double x_1, double x_2) {
+    double gewichtete_Summe = <span class="gap" data-gap="A"><span class="placeholder">/* A */</span><span class="reveal-step answer" data-step="1">w_1 * x_1 + w_2 * x_2</span></span>;
+    int berechnete_ausgabe = 0;
+
+    if (<span class="gap" data-gap="B"><span class="placeholder">/* B */</span><span class="reveal-step answer" data-step="2">gewichtete_Summe &gt; theta</span></span>) {
+        berechnete_ausgabe = 1;
+    } else {
+        berechnete_ausgabe = 0;
+    }
+
+    return <span class="gap" data-gap="C"><span class="placeholder">/* C */</span><span class="reveal-step answer" data-step="3">berechnete_ausgabe</span></span>;
+}</code></pre><div class="solution code-explanations"><p class="reveal-step " data-step="1">A: Beide gewichteten Eingaben werden addiert.</p><p class="reveal-step " data-step="2">B: if/else aus 6.1 setzt die Entscheidungsregel um. Genau ein Zweig läuft.</p><p class="reveal-step " data-step="3">C: return gibt die berechnete Klasse zurück.</p></div></div></div></section>
+<section class="slide question-slide type-error" id="folie-4" data-notes="Klick 1 bis 3 lösen die drei Fehlerfälle zeilenweise. Klick 4 zeigt den Unterschied zwischen Klassifizieren und Trainieren. delta = Label minus Ausgabe, nicht umgekehrt. Der Fall Label 0 und Ausgabe 0 hätte ebenfalls delta = 0. Gewichte und Schwellenwert sind die veränderlichen Parameter." aria-label="4 Trainieren: Was bedeutet der Fehler?"><header>4 Trainieren: Was bedeutet der Fehler?</header><p class="prompt">Bestimme delta und beschreibe den Fehler. Erkläre den Unterschied zwischen Klassifizieren und Trainieren.</p><div class="content"><p class="context-note">Das Label ist die gewünschte Ausgabe. Der Getter gibLabel() ist vorhanden.</p><pre class="java"><code>int delta = punkt.gibLabel() - berechnete_ausgabe;</code></pre><table class="errors"><thead><tr><th>Label</th><th>Berechnete Ausgabe</th><th>delta</th><th>Bedeutung</th></tr></thead><tbody><tr><td>1</td><td>0</td><td><span class="reveal-step " data-step="1">1</span></td><td><span class="reveal-step " data-step="1">Ausgabe zu klein</span></td></tr><tr><td>0</td><td>1</td><td><span class="reveal-step " data-step="2">−1</span></td><td><span class="reveal-step " data-step="2">Ausgabe zu groß</span></td></tr><tr><td>1</td><td>1</td><td><span class="reveal-step " data-step="3">0</span></td><td><span class="reveal-step " data-step="3">Ausgabe richtig</span></td></tr></tbody></table><div class="reveal-step solution distinction" data-step="4"><p>Klassifizieren: Klasse bestimmen, Parameter bleiben unverändert.</p><p>Trainieren: Mit dem Label vergleichen und bei Fehlern Parameter anpassen.</p></div></div></section>
+<section class="slide question-slide type-train" id="folie-5" data-notes="Ausschnitt aus trainieren(Datenpunkt punkt), einfache Variante von 6.2. w_1, w_2, theta und lernrate sind Attribute. punkt besitzt gibEingabewertX1() und gibEingabewertX2(). Klick 1: A bis C. Klick 2: D bis F. Klick 3: delta = 0. Verbindung zu 6.1: if/else if prüft den zweiten Fall nur bei falscher erster Bedingung. Ohne abschließendes else sind null ausgeführte Zweige möglich. Keine pauschale Erhöhung der Gewichte behaupten: Bei negativen Eingaben kann die Addition eines Produkts ein Gewicht verringern." aria-label="5 Trainieren: Parameter anpassen"><header>5 Trainieren: Parameter anpassen</header><p class="prompt">Vervollständige die sechs Lücken. Begründe, warum bei delta == 0 kein abschließendes else nötig ist.</p><div class="content"><p class="context-note">Summe, Ausgabe und delta sind berechnet. Die Attribute und beide Eingabewert-Getter sind vorhanden.</p><pre class="java gap-code"><code>if (delta == 1) {
+    w_1 = <span class="gap" data-gap="A"><span class="placeholder">/* A */</span><span class="reveal-step answer" data-step="1">w_1 + lernrate * punkt.gibEingabewertX1()</span></span>;
+    w_2 = <span class="gap" data-gap="B"><span class="placeholder">/* B */</span><span class="reveal-step answer" data-step="1">w_2 + lernrate * punkt.gibEingabewertX2()</span></span>;
+    theta = <span class="gap" data-gap="C"><span class="placeholder">/* C */</span><span class="reveal-step answer" data-step="1">theta - lernrate</span></span>;
+} else if (delta == -1) {
+    w_1 = <span class="gap" data-gap="D"><span class="placeholder">/* D */</span><span class="reveal-step answer" data-step="2">w_1 - lernrate * punkt.gibEingabewertX1()</span></span>;
+    w_2 = <span class="gap" data-gap="E"><span class="placeholder">/* E */</span><span class="reveal-step answer" data-step="2">w_2 - lernrate * punkt.gibEingabewertX2()</span></span>;
+    theta = <span class="gap" data-gap="F"><span class="placeholder">/* F */</span><span class="reveal-step answer" data-step="2">theta + lernrate</span></span>;
+}</code></pre><div class="solution training-explanations"><p class="reveal-step " data-step="1">delta = 1: Eingabewert · Lernrate zum jeweiligen Gewicht addieren, theta verringern.</p><p class="reveal-step " data-step="2">delta = −1: Eingabewert · Lernrate vom jeweiligen Gewicht abziehen, theta erhöhen.</p><p class="reveal-step " data-step="3">delta = 0: Beide Bedingungen sind falsch. Kein Block läuft, die Parameter bleiben unverändert.</p></div></div></section>    <nav aria-label="Foliennavigation">
+      <button id="open-presenter" type="button" title="Referentenansicht in einem zweiten Fenster öffnen">Referentenansicht</button>
+      <button id="previous" type="button" aria-label="Vorheriger Schritt">Zurück</button>
+      <output id="counter" aria-live="polite"></output>
+      <button id="next" type="button" aria-label="Nächster Schritt">Weiter</button>
+    </nav>
+  </main></div>
+  <div id="presenter-shell">
+    <div class="presenter-toolbar">
+      <h1>Referentenansicht</h1>
+      <output id="presenter-status" aria-live="polite"></output>
+      <button id="presenter-previous" type="button">Zurück</button>
+      <button id="presenter-next" type="button">Weiter</button>
+    </div>
+    <div class="presenter-grid">
+      <section class="presenter-panel" aria-label="Aktuelle Folie">
+        <h2>Aktuelle Folie</h2>
+        <div class="presenter-stage" id="presenter-current-stage"></div>
+      </section>
+      <section class="presenter-panel" aria-label="Nächste Folie">
+        <h2>Nächste Folie</h2>
+        <div class="presenter-stage" id="presenter-next-stage"></div>
+      </section>
+    </div>
+    <div class="presenter-notes" id="presenter-notes"></div>
+  </div>
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const presenterMode = new URLSearchParams(location.search).get('presenter') === '1';
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const counter = document.getElementById('counter');
+    let current = 0;
+    let revealed = 0;
+    let presenterWindow = null;
+    const stepCount = index => Math.max(0, ...[...slides[index].querySelectorAll('.reveal-step')].map(item => Number(item.dataset.step)));
+    const morphFrames = new WeakMap();
+    function syncMorph(slide, step, animate = false) {
+      slide.querySelectorAll('svg[data-morph-from-m]').forEach(svg => {
+        cancelAnimationFrame(morphFrames.get(svg));
+        const d=svg.dataset, fromM=Number(d.morphFromM), fromB=Number(d.morphFromB);
+        const toM=step ? Number(d.morphToM) : fromM, toB=step ? Number(d.morphToB) : fromB;
+        const startM=Number(d.currentM ?? fromM), startB=Number(d.currentB ?? fromB);
+        const left=Number(d.plotLeft), bottom=Number(d.plotBottom), scale=Number(d.plotScale);
+        const xMax=Number(d.xMax), yMax=Number(d.yMax), px=x=>left+x*scale, py=y=>bottom-y*scale;
+        const fmt=n=>String(Math.round(n*1000)/1000).replace('.',',');
+        function draw(t) {
+          const m=startM+(toM-startM)*t, b=startB+(toB-startB)*t, end=Math.min(xMax,(yMax-b)/m);
+          const line=svg.querySelector('.boundary');
+          line.setAttribute('y1',py(b));line.setAttribute('x2',px(end));line.setAttribute('y2',py(m*end+b));
+          line.dataset.m=m;line.dataset.b=b;
+          const input=[[0,0],[xMax,0],[xMax,yMax],[0,yMax]], result=[], distance=p=>p[1]-m*p[0]-b;
+          for(let i=0;i<input.length;i++) {
+            const a=input[i], c=input[(i+1)%input.length], da=distance(a), dc=distance(c);
+            if(da>=0)result.push(a);
+            if((da<0)!==(dc<0)) {
+              const f=da/(da-dc);result.push([a[0]+f*(c[0]-a[0]),a[1]+f*(c[1]-a[1])]);
+            }
+          }
+          const area=svg.querySelector('.fire-area');
+          area.setAttribute('points',result.map(([x,y])=>`${px(x)},${py(y)}`).join(' '));
+          area.dataset.areaM=m;area.dataset.areaB=b;
+          svg.querySelector('.area-label').setAttribute('x',px(.65+(1-m)*4.5));
+          svg.querySelector('.intercept').setAttribute('cy',py(b));
+          const tick=svg.querySelector('.intercept-tick');tick.setAttribute('y1',py(b));tick.setAttribute('y2',py(b));
+          const interceptLabel=svg.querySelector('.intercept-label');interceptLabel.setAttribute('y',py(b)+7);interceptLabel.textContent=fmt(b);
+          svg.querySelector('.slope-triangle').setAttribute('d',`M ${left},${py(b)} L ${px(2)},${py(b)} L ${px(2)},${py(2*m+b)}`);
+          const deltaY=svg.querySelectorAll('.triangle-label')[1];deltaY.setAttribute('y',py(b+m)+7);deltaY.textContent=`Δy = ${fmt(2*m)}`;
+          d.currentM=m;d.currentB=b;
+          if(t===1)svg.querySelector('desc').textContent=`Trenngerade mit Steigung ${fmt(m)} und Achsenabschnitt ${fmt(b)}. Die Fläche oberhalb zeigt Ausgabe 1.`;
+        }
+        const moving=animate && (startM!==toM || startB!==toB) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        d.animating=String(moving);
+        if(!moving){draw(1);return;}
+        const started=performance.now();
+        function frame(now) {
+          const t=Math.min(1,(now-started)/500), eased=t*t*(3-2*t);draw(eased);
+          if(t<1)morphFrames.set(svg,requestAnimationFrame(frame));
+          else d.animating='false';
+        }
+        morphFrames.set(svg,requestAnimationFrame(frame));
+      });
+    }
+    addEventListener('beforeprint', () => slides.forEach(s => syncMorph(s, 1)));
+    addEventListener('afterprint', () => show(current, revealed, false));
+    function fit() {
+      const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+      document.documentElement.style.setProperty('--scale', Math.max(0.1, scale));
+    }
+    function sendPresenterState() {
+      if (presenterWindow && !presenterWindow.closed) {
+        presenterWindow.postMessage({ channel: 'module-presentation', type: 'state', index: current, revealed }, '*');
+      }
+    }
+    function show(index, step = 0, updateHash = true) {
+      const oldIndex=current;
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      revealed = Math.max(0, Math.min(stepCount(current), step));
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === current);
+        slide.classList.toggle('solved', i === current && revealed > 0);
+        slide.dataset.revealed = i === current ? revealed : 0;
+        slide.setAttribute('aria-hidden', String(i !== current));
+        slide.querySelectorAll('.reveal-step').forEach(item => {
+          item.setAttribute('aria-hidden', String(!(i === current && Number(item.dataset.step) <= revealed)));
+          item.classList.toggle('revealed', i === current && Number(item.dataset.step) <= revealed);
+        });
+        syncMorph(slide, i === current ? revealed : 0, updateHash && i === current && oldIndex === current);
+      });
+      counter.value = (current + 1) + ' / ' + slides.length;
+      previous.disabled = current === 0 && revealed === 0;
+      next.disabled = current === slides.length - 1 && revealed === stepCount(current);
+      if (updateHash) history.replaceState(null, '', '#folie-' + (current + 1) + (revealed ? '-schritt-' + revealed : ''));
+      sendPresenterState();
+    }
+    function advance() {
+      if (revealed < stepCount(current)) show(current, revealed + 1);
+      else if (current < slides.length - 1) show(current + 1);
+    }
+    function back() {
+      if (revealed > 0) show(current, revealed - 1);
+      else if (current > 0) show(current - 1, stepCount(current - 1));
+    }
+    function scalePresenterSlides() {
+      document.querySelectorAll('.presenter-stage').forEach(stage => {
+        const slide = stage.querySelector('.slide');
+        if (slide) slide.style.transform = 'scale(' + stage.clientWidth / 1280 + ')';
+      });
+    }
+    function showPresenterSlide(stage, index, step) {
+      if (index >= slides.length) {
+        const empty = document.createElement('div');
+        empty.className = 'presenter-empty';
+        empty.textContent = 'Keine weitere Folie';
+        stage.replaceChildren(empty);
+        return;
+      }
+      const clone = slides[index].cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.add('active');
+      clone.classList.toggle('solved', step > 0);
+      clone.dataset.revealed = step;
+      clone.setAttribute('aria-hidden', 'false');
+      clone.querySelectorAll('.reveal-step').forEach(item => {
+        item.setAttribute('aria-hidden', String(Number(item.dataset.step) > step));
+        item.classList.toggle('revealed', Number(item.dataset.step) <= step);
+      });
+      syncMorph(clone, step);
+      stage.replaceChildren(clone);
+      scalePresenterSlides();
+    }
+    if (presenterMode) {
+      document.body.classList.add('presenter-mode');
+      const currentStage = document.getElementById('presenter-current-stage');
+      const nextStage = document.getElementById('presenter-next-stage');
+      const status = document.getElementById('presenter-status');
+      const presenterPrevious = document.getElementById('presenter-previous');
+      const presenterNext = document.getElementById('presenter-next');
+      presenterPrevious.disabled = true;
+      presenterNext.disabled = true;
+      function renderPresenter(index, step) {
+        showPresenterSlide(currentStage, index, step);
+        const total = stepCount(index);
+        if (step < total) showPresenterSlide(nextStage, index, step + 1);
+        else showPresenterSlide(nextStage, index + 1, 0);
+        document.getElementById('presenter-notes').textContent = slides[index].dataset.notes;
+        status.value = 'Folie ' + (index + 1) + ' / ' + slides.length + ' · ' + (step ? 'Lösung' + (total > 1 ? ' ' + step + ' / ' + total : '') : 'Aufgabe');
+        presenterPrevious.disabled = index === 0 && step === 0;
+        presenterNext.disabled = index === slides.length - 1 && step === total;
+      }
+      addEventListener('message', event => {
+        if (event.source !== window.opener || event.data?.channel !== 'module-presentation' || event.data.type !== 'state') return;
+        renderPresenter(event.data.index, event.data.revealed);
+      });
+      presenterPrevious.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'back' }, '*'));
+      presenterNext.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'advance' }, '*'));
+      addEventListener('keydown', event => {
+        const command = ['ArrowRight', 'PageDown', ' '].includes(event.key) ? 'advance' : ['ArrowLeft', 'PageUp'].includes(event.key) ? 'back' : null;
+        if (command) {
+          event.preventDefault();
+          window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command }, '*');
+        }
+      });
+      new ResizeObserver(scalePresenterSlides).observe(currentStage);
+      new ResizeObserver(scalePresenterSlides).observe(nextStage);
+      window.opener?.postMessage({ channel: 'module-presentation', type: 'ready' }, '*');
+    } else {
+      previous.addEventListener('click', back);
+      next.addEventListener('click', advance);
+      document.getElementById('open-presenter').addEventListener('click', () => {
+        if (presenterWindow && !presenterWindow.closed) {
+          presenterWindow.focus();
+          sendPresenterState();
+          return;
+        }
+        const presenterUrl = new URL(location.href);
+        presenterUrl.searchParams.set('presenter', '1');
+        presenterUrl.hash = '';
+        presenterWindow = window.open(presenterUrl.href, 'module-presenter', 'width=1400,height=850');
+        if (presenterWindow) presenterWindow.focus();
+      });
+      addEventListener('message', event => {
+        if (event.source !== presenterWindow || event.data?.channel !== 'module-presentation') return;
+        if (event.data.type === 'ready') sendPresenterState();
+        if (event.data.type === 'command' && event.data.command === 'advance') advance();
+        if (event.data.type === 'command' && event.data.command === 'back') back();
+      });
+      addEventListener('keydown', event => {
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); advance(); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); back(); }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1, stepCount(slides.length - 1));
+      });
+      addEventListener('hashchange', () => {
+        const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+        if (match) show(Number(match[1]) - 1, Number(match[2] ?? 0), false);
+      });
+      addEventListener('resize', fit);
+      fit();
+      const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+      show(match ? Number(match[1]) - 1 : 0, match ? Number(match[2] ?? 0) : 0, false);
+    }
+  </script>
+</body>
+</html>

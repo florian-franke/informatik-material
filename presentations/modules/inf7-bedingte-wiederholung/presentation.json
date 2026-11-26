@@ -1,0 +1,99 @@
+{
+  "id": "inf7-bedingte-wiederholung",
+  "outputHtml": "inf7/Wiederholungspräsentationen/Inf7-Lernmodul-5-Bedingte-Wiederholung.html",
+  "template": "inf7/Wiederholungspräsentationen/Inf7-Lernmodul-4-Bedingte-Anweisung.html",
+  "sourceWorkbook": "inf7/06_JWInf-Arbeitsheft/06_JWInf-Arbeitsheft/algorithmik.tex",
+  "sourceUrl": "https://jwinf.de/contest/public/491/arbeitsheft",
+  "sourceFolder": "inf7/06_JWInf-Arbeitsheft/06_JWInf-Arbeitsheft",
+  "blocks": [
+    { "kind": "action", "label": "gehe nach rechts" },
+    { "kind": "action", "label": "hebe Murmel auf" },
+    { "kind": "action", "label": "lege Murmel ab" },
+    { "kind": "condition", "label": "auf Loch" },
+    { "kind": "condition", "label": "auf Murmel" },
+    { "kind": "repeat", "label": "wiederhole bis …" },
+    { "kind": "repeat", "label": "wiederhole solange …" },
+    { "kind": "if", "label": "nicht …" }
+  ],
+  "slides": [
+    {
+      "kind": "announcement",
+      "title": "kleiner angekündigter schriftlicher Leistungsnachweis am 11.12.2026"
+    },
+    {
+      "kind": "recap",
+      "title": "Rückblick: Bedingte Anweisung",
+      "goal": "Nur markierte Felder färben.",
+      "question": "Skizziere ein Struktogramm.",
+      "solution": [{ "repeat": 15, "body": ["gehe nach rechts", { "condition": "auf markiertem Feld?", "then": ["färbe das Feld"] }] }]
+    },
+    {
+      "kind": "problem",
+      "title": "Murmel ablegen: zwei Fälle",
+      "goal": "Die Murmel soll ins Loch.",
+      "question": "Passt dieselbe feste Schrittzahl für beide Fälle?",
+      "distances": [8, 5]
+    },
+    {
+      "kind": "rule",
+      "title": "Bedingte Wiederholung",
+      "goal": "Gehe nach rechts, bis du auf dem Loch stehst.",
+      "question": "Wie sieht das Struktogramm aus?",
+      "solution": [
+        "gehe nach rechts",
+        "hebe Murmel auf",
+        { "until": "auf Loch", "body": ["gehe nach rechts"] }
+      ],
+      "note": "Ins Heft: Struktogramm einer bedingten Wiederholung."
+    },
+    {
+      "kind": "zero",
+      "title": "Erst prüfen, dann gehen",
+      "goal": "Der Roboter steht bereits auf dem Loch.",
+      "question": "Wird noch einmal nach rechts gegangen?",
+      "solution": [{ "until": "auf Loch", "body": ["gehe nach rechts"] }],
+      "note": "Auf Loch: wahr. Die Schleife endet sofort."
+    },
+    {
+      "kind": "practice",
+      "title": "Murmel ablegen",
+      "goal": "Ein Programm für beide Fälle.",
+      "question": "Skizziere ein passendes Struktogramm.",
+      "solution": [
+        "gehe nach rechts",
+        "hebe Murmel auf",
+        { "until": "auf Loch", "body": ["gehe nach rechts"] },
+        "lege Murmel ab"
+      ]
+    },
+    {
+      "kind": "practice",
+      "title": "Murmel ablegen: Start ganz links",
+      "goal": "Der Roboter startet in beiden Fällen ganz links.",
+      "question": "Skizziere ein Struktogramm für beide Fälle.",
+      "boards": [
+        { "start": 0, "marble": 1, "hole": 9, "width": 13 },
+        { "start": 0, "marble": 3, "hole": 8, "width": 13 }
+      ],
+      "solution": [
+        { "until": "auf Murmel", "body": ["gehe nach rechts"] },
+        "hebe Murmel auf",
+        { "until": "auf Loch", "body": ["gehe nach rechts"] },
+        "lege Murmel ab"
+      ]
+    }
+  ],
+  "closingSlide": {
+    "title": "Jugendwettbewerb Informatik",
+    "instruction": "Aufgaben zur bedingten Wiederholung",
+    "task": "Murmel ablegen und die Aufgaben im Screenshot",
+    "order": "Bearbeitet zuerst alle 2-Sterne-Versionen.",
+    "screenshot": {
+      "file": "assets/jwinf-bedingte-wiederholung-aufgaben.png",
+      "alt": "JwInf-Aufgaben zur Wiederholung mit Bedingung: Viele Murmeln, Finde den Schatz und Finde das Ziel mit Sterne-Versionen"
+    },
+    "extension": { "title": "Für die Schnellen", "order": "Danach die 3- und 4-Sterne-Versionen." },
+    "link": { "url": "https://bycs.link/Inf7", "text": "bycs.link/Inf7" },
+    "additionalLink": { "url": "https://bycs.link/Inf7-Wdh4", "text": "bycs.link/Inf7-Wdh4" }
+  }
+}

@@ -67,7 +67,7 @@
       "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe6.html",
       "qr": "qr/Inf-11.svg",
       "teacherCode": "M6QS-D4B7",
-      "codeLabel": "Lehrercode für Sicherungsblatt KI 6.1"
+      "codeLabel": "Lehrercode für Sicherungsblatt KI 6.2"
     },
     "aufgabe7": {
       "url": "https://bycs.link/Inf-11",
@@ -99,17 +99,19 @@
       "teacherCode": "M7HR-DBX4",
       "codeLabel": "Lehrercode für Sicherungsblatt KI 5.2"
     },
+    "aufgabe6-1": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "qr": "qr/Inf-11.svg",
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe6-1.html"
+    },
     "aufgabe6-0": {
       "url": "https://bycs.link/Inf-11",
       "displayUrl": "bycs.link/Inf-11",
       "qr": "qr/Inf-11.svg",
-      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe6-0.html"
-    },
-    "aufgabe5-quiz": {
-      "url": "https://www.florian-franke.org/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe5-quiz.html",
-      "displayUrl": "www.florian-franke.org/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe5-quiz.html",
-      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe5-quiz.html",
-      "qr": "../../../inf11/inf11-aufgabe5-quiz.svg"
+      "websitePath": "faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe6-0.html",
+      "teacherCode": "M3WP-D8B2",
+      "codeLabel": "Lehrercode für Sicherungsblatt KI 6.0"
     },
     "codierung": {
       "url": "https://bycs.link/Inf-11",
@@ -121,7 +123,25 @@
       "url": "https://bycs.link/Inf-11",
       "displayUrl": "bycs.link/Inf-11",
       "qr": "qr/Inf-11.svg",
-      "websitePath": "faecher/informatik/klasse-11/2-Codierung-und-Verschluesselung/aufgabe1.html"
+      "websitePath": "faecher/informatik/klasse-11/2-Codierung-und-Verschluesselung/aufgabe1.html",
+      "teacherCode": "M6LN-DH2T",
+      "codeLabel": "Lehrercode für Sicherungsblatt CuV 1"
+    },
+    "cryptocastle-teil-1": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "qr": "qr/Inf-11.svg",
+      "websitePath": "faecher/informatik/klasse-11/2-Codierung-und-Verschluesselung/sicherungsblaetter-cryptocastle.html",
+      "teacherCode": "M4KW-DTC2",
+      "codeLabel": "Lehrercode für Cryptocastle-Skript Teil 1"
+    },
+    "cryptocastle-teil-2": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "qr": "qr/Inf-11.svg",
+      "websitePath": "faecher/informatik/klasse-11/2-Codierung-und-Verschluesselung/sicherungsblaetter-cryptocastle.html",
+      "teacherCode": "M7RZ-DWCP",
+      "codeLabel": "Lehrercode für Cryptocastle-Skript Teil 2"
     }
   },
   "slides": [
@@ -207,15 +227,7 @@
     },
     {
       "kind": "module",
-      "title": "Quiz zum Perzeptron",
-      "resources": [
-        "aufgabe5-quiz"
-      ],
-      "instruction": "Bearbeite das Quiz zum Perzeptron."
-    },
-    {
-      "kind": "module",
-      "title": "Aufgabe 6.0: Programmierung wiederholen",
+      "title": "Aufgabe 6.0: Objektorientierung wiederholen",
       "resources": [
         "aufgabe6-0"
       ],
@@ -223,11 +235,19 @@
     },
     {
       "kind": "module",
-      "title": "Aufgabe 6.1: Perzeptron implementieren",
+      "title": "Aufgabe 6.1: Kontrollstrukturen wiederholen",
+      "resources": [
+        "aufgabe6-1"
+      ],
+      "instruction": "Klicke auf Aufgabe 6.1."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 6.2: Perzeptron implementieren",
       "resources": [
         "aufgabe6"
       ],
-      "instruction": "Klicke auf Aufgabe 6.1."
+      "instruction": "Klicke auf Aufgabe 6.2."
     },
     {
       "kind": "module",
@@ -260,6 +280,22 @@
         "codierung-aufgabe1"
       ],
       "instruction": "Klicke auf Aufgabe 1."
+    },
+    {
+      "kind": "module",
+      "title": "Cryptocastle Teil 1: Winkeralphabet und Cäsar",
+      "resources": [
+        "cryptocastle-teil-1"
+      ],
+      "instruction": "Klicke auf die Cryptocastle-Kachel."
+    },
+    {
+      "kind": "module",
+      "title": "Cryptocastle Teil 2: Freimaurer und Vigenère",
+      "resources": [
+        "cryptocastle-teil-2"
+      ],
+      "instruction": "Klicke auf die Cryptocastle-Kachel."
     }
   ]
 }

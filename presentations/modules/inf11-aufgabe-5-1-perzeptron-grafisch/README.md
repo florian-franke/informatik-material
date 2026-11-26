@@ -46,7 +46,7 @@ node presentations/scripts/build-inf11-perzeptron-grafisch.mjs --overwrite
 ```
 
 Die Ausgabe liegt unter
-`inf11/1-Kuenstliche-Intelligenz/5-1-Perzeptron-grafisch/wiederholungs-praesentation.html`.
+`inf11/1-Kuenstliche-Intelligenz/Wiederholungspräsentationen/Inf11-Lernmodul-5-1-Perzeptron-grafisch.html`.
 
 Für die Browserprüfung die Laufzeitpfade setzen:
 

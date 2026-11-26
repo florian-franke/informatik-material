@@ -1,0 +1,61 @@
+/* Extend the established Inf7 presentation, keeping all blocks visible. */
+.loop-announcement h1 {
+  position: absolute;
+  inset: 0 84px;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  color: #142235;
+  font: bold 64px/1.2 Arial, sans-serif;
+  text-align: center;
+  text-wrap: balance;
+}
+.loop-intro .ns-loop { background: #cde8cf; }
+.loop-intro .ns-loop-head { background: transparent; }
+.loop-intro .ns-loop-body { background: #fff; }
+.loop-intro .palette { top: 504px; gap: 15px 12px; }
+.loop-intro .block.repeat { background: #297143; border-left-color: #297143; }
+.loop-intro .block.if { background: #297143; padding-bottom: 8px; border-left: none; }
+.loop-intro .block.if::after { display: none; }
+.loop-intro .question-text { font-size: 31px; }
+.loop-intro .board-pair { position: absolute; left: 44px; top: 190px; width: 620px; }
+.loop-intro .board-pair figure { margin: 0 0 30px; }
+.loop-intro .board-pair figcaption { font-size: 22px; margin-bottom: 8px; color: #2359a8; font-weight: bold; }
+.loop-intro .board-pair img { display: block; width: 620px; height: auto; }
+.loop-intro .marble-row { position: relative; width: 620px; height: 67px; padding: 11px 4px 9px; }
+.loop-intro .marble-fields { display: grid; height: 47px; border: 1px solid #444; background: #d9d9d9; }
+.loop-intro .marble-cell { position: relative; display: grid; place-items: center; }
+.loop-intro .marble-cell + .marble-cell { border-left: 1px solid #444; }
+.loop-intro .marble-robot, .loop-intro .marble-sprite { display: block; background-image: var(--marble-board); background-size: 620px 67px; }
+.loop-intro .marble-robot { position: absolute; top: 0; width: 61px; height: 67px; background-position: -4px 0; }
+.loop-intro .marble-sprite { width: 32px; height: 32px; background-position: -64px -19px; clip-path: circle(14px at 17px 16px); }
+.loop-intro .marble-hole { width: 34px; height: 34px; border-radius: 50%; background: #000; }
+.loop-intro .rule-block { position: absolute; left: 55px; top: 205px; width: 550px; margin: 0; }
+.loop-intro .rule-block img { display: block; width: 100%; height: auto; }
+.loop-intro.rule .board { top: 394px; }
+.loop-intro.rule .question-solution { top: 255px; }
+.loop-intro .rule-note { margin: 24px 0 0; font-size: 26px; line-height: 1.3; }
+.loop-intro .distance-label { font-size: 26px; margin: 0 0 22px; }
+.loop-intro .distances { display: flex; gap: 74px; }
+.loop-intro .distances div { text-align: center; }
+.loop-intro .distances span { display: block; font-size: 24px; }
+.loop-intro .distances strong { display: block; margin-top: 9px; color: #2359a8; font-size: 92px; line-height: 1.1; }
+.loop-intro.problem .rule-note { font-size: 28px; }
+.loop-intro .current-field { position: absolute; left: 235px; top: 197px; width: 216px; height: 280px; margin: 0; }
+.loop-intro .current-field .robot-sprite { background-image: var(--marble-board); background-size: 700px 75px; background-position: 0 0; width: 75px; height: 75px; left: 71px; top: 0; transform: none; }
+.loop-intro .current-field .scenario-cell { background: #d9d9d9; }
+.loop-intro .hole { position: absolute; left: 66px; top: 44px; width: 42px; height: 42px; background: #000; border-radius: 50%; }
+.loop-intro.zero .question-solution { top: 215px; }
+.loop-intro .zero-count { color: #2359a8; font-size: 49px; margin: 21px 0 0; }
+.loop-intro.practice .question-solution { top: 187px; }
+.loop-intro.practice .ns-loop-head { font-size: 25px; }
+.loop-closing .summary-main-link { top: 118px; font-size: 72px; }
+.loop-closing .closing-instruction { top: 235px; font-size: 35px; }
+.loop-closing .assigned-task { position: absolute; left: 95px; top: 310px; width: 500px; margin: 0; font-size: 31px; line-height: 1.3; }
+.loop-closing .assigned-order { position: absolute; left: 95px; top: 410px; width: 500px; margin: 0; font-size: 32px; line-height: 1.25; font-weight: bold; }
+.loop-closing .closing-task-screenshot { position: absolute; left: 650px; top: 310px; width: 580px; margin: 0; }
+.loop-closing .closing-task-screenshot img { display: block; width: 100%; height: auto; }
+.loop-closing .fast-finishers { position: absolute; left: 95px; top: 520px; width: 510px; }
+.loop-closing .fast-finishers h2 { margin: 0; font-size: 32px; line-height: 1.2; }
+.loop-closing .extension-order { margin: 14px 0 0; font-size: 30px; line-height: 1.25; }
+.loop-closing .summary-extra-link { position: static; margin-top: 18px; font-size: 30px; line-height: 1.2; }

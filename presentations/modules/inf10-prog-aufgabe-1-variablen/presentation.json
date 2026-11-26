@@ -1,0 +1,128 @@
+{
+  "id": "inf10-prog-aufgabe-1-variablen",
+  "outputHtml": "inf10/2-Programmierung/Wiederholungspräsentationen/Inf10-Lernmodul-1-Variablen-und-Datentypen.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe1.html, aufgabe1-spezifikation.md, sicherungsblatt-aufgabe-1-loesungen.tex und musterloesung-aufgabe-1-und-2.tex; Aufgaben mit neuen Bezeichnern nach PROMPT.md",
+  "solutionReveal": "step-by-step",
+  "inlineCode": true,
+  "slides": [
+    {
+      "kind": "question",
+      "title": "1 · Fachbegriffe zuordnen",
+      "lead": "Die Codeblöcke stehen in dieser Reihenfolge in einem Programm.",
+      "question": "Ordne jedem Codeblock einen Fachbegriff zu. Zur Auswahl stehen Deklaration, Initialisierung, Wertzuweisung sowie Deklaration und Initialisierung in einer Zeile.",
+      "context": {
+        "kind": "fill-table",
+        "headers": ["Codeblock", "Fachbegriff"],
+        "codeColumns": [0],
+        "firstColumnWidth": "44%",
+        "rows": [
+          ["int leben;", { "answer": "Deklaration" }],
+          ["leben = 3;", { "answer": "Initialisierung" }],
+          ["String level = \"Wald\";", { "answer": "Deklaration und Initialisierung" }],
+          ["leben = leben - 1;", { "answer": "Wertzuweisung" }],
+          ["level = \"Höhle\";", { "answer": "Wertzuweisung" }]
+        ]
+      },
+      "solution": {
+        "kind": "table-fill",
+        "note": "`leben = 3;` ist die Initialisierung, weil `leben` vorher noch keinen Wert hatte. Die späteren Wertzuweisungen überschreiben den alten Wert."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "2 · Schreibtischlauf",
+      "lead": "Ein Strich bedeutet, dass es die Variable noch nicht gibt.",
+      "question": "Ergänze die Tabelle mit den Werten von `muenzen` und `bonus` nach jeder Zeile.",
+      "context": {
+        "kind": "fill-table",
+        "headers": ["Zeile", "Anweisung", "muenzen", "bonus"],
+        "codeColumns": [1],
+        "firstColumnWidth": "11%",
+        "revealByRow": true,
+        "rows": [
+          ["1", "int muenzen = 5;", "5", "–"],
+          ["2", "int bonus = 3;", { "answer": "5" }, { "answer": "3" }],
+          ["3", "muenzen = muenzen + bonus;", { "answer": "8" }, { "answer": "3" }],
+          ["4", "bonus = muenzen * 2;", { "answer": "8" }, { "answer": "16" }],
+          ["5", "muenzen++;", { "answer": "9" }, { "answer": "16" }]
+        ]
+      },
+      "solution": {
+        "kind": "table-fill",
+        "note": "In Zeile 4 wird mit dem neuen Wert 8 gerechnet, nicht mit dem Startwert 5. Rechts vom `=` gilt immer der aktuelle Wert."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "3 · Fehler finden",
+      "lead": "Das Programm soll die Teilnehmerzahl einer Klassenfahrt berechnen.",
+      "question": "Gib für jeden der drei Fehler die Zeile und die Ursache an und korrigiere ihn.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          "String ziel;",
+          "int schueler = 28;",
+          "int lehrkraefte = 2;",
+          "double preis = \"12,50\";",
+          "boolean busGebucht = true;",
+          "personen = schueler + lehrkraefte;",
+          "System.out.println(\"Fahrt nach \" + ziel);"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          { "text": "Zeile 4: Der Wert passt nicht zum Datentyp. `\"12,50\"` ist ein Text. Korrektur: `double preis = 12.5;`", "highlightLine": 3 },
+          { "text": "Zeile 6: `personen` wurde nicht deklariert. Korrektur: `int personen = schueler + lehrkraefte;`", "highlightLine": 5 },
+          { "text": "Zeile 7: `ziel` hat beim Lesen noch keinen Wert. Korrektur zum Beispiel in Zeile 1: `String ziel = \"Berlin\";`", "highlightLine": 6 }
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "4 · Texte zusammensetzen",
+      "question": "Beschreibe, welche Ausgabe das Programm erzeugt und wie der Text in `meldung` entsteht.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "layout": "stacked",
+        "lines": [
+          "String held = \"Kira\";",
+          "int level = 3;",
+          "String meldung = held + \" erreicht Level \" + level;",
+          "meldung = meldung + \"!\";",
+          "System.out.println(meldung);"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Ausgabe: `Kira erreicht Level 3!`",
+          "Steht bei `+` ein Text, hängt Java die Werte aneinander. Die Zahl in `level` wird dabei als Text angehängt.",
+          "Die Leerzeichen stehen innerhalb der Anführungszeichen, sonst kleben die Wörter aneinander.",
+          "Zeile 4 bildet einen neuen Wert aus dem alten: An den bisherigen Text wird `!` angehängt."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "5 · Anweisungen selbst schreiben",
+      "question": "Schreibe Anweisungen, die den Namen `Bello` und das Alter 4 eines Hundes in passenden Variablen speichern, das Alter um 1 erhöhen und den Satz `Bello ist jetzt 5 Jahre alt.` ausgeben.",
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "String hund = \"Bello\";",
+          "int alter = 4;",
+          "alter++;",
+          "String satz = hund + \" ist jetzt \" + alter + \" Jahre alt.\";",
+          "System.out.println(satz);"
+        ],
+        "note": "Andere Bezeichner sind möglich. Statt `alter++;` ist auch `alter = alter + 1;` richtig, und der Satz darf direkt in `System.out.println(…)` zusammengesetzt werden."
+      }
+    }
+  ]
+}

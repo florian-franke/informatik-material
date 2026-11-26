@@ -1,7 +1,7 @@
 {
   "id": "inf11-aufgabe-5-1-perzeptron-grafisch",
   "title": "Das Perzeptron – grafisch · Wiederholung Inf11 KI 5.1",
-  "outputHtml": "inf11/1-Kuenstliche-Intelligenz/5-1-Perzeptron-grafisch/wiederholungs-praesentation.html",
+  "outputHtml": "inf11/1-Kuenstliche-Intelligenz/Wiederholungspräsentationen/Inf11-Lernmodul-5-1-Perzeptron-grafisch.html",
   "sources": [
     "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe5-1-grafisch.html",
     "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/perzeptron/ui/task5-1-grafisch.mjs",

@@ -1,0 +1,121 @@
+{
+  "id": "inf11-aufgabe-6-0-objektorientierung",
+  "title": "Objektorientierung wiederholen · Inf11 Lernmodul 6.0",
+  "outputHtml": "inf11/1-Kuenstliche-Intelligenz/Wiederholungspräsentationen/Inf11-Lernmodul-6-0-Objektorientierung.html",
+  "referenceModule": "presentations/modules/inf11-aufgabe-5-2-perzeptron-genauer",
+  "sourcePresentation": "inf11/1-Kuenstliche-Intelligenz/Wiederholungspräsentationen/Inf11-Lernmodul-5-2-Perzeptron-genauer.html",
+  "sources": [
+    "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/aufgabe6-0.html",
+    "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/perzeptron/ui/task6-0.mjs",
+    "../unterricht/faecher/informatik/klasse-11/1-Kuenstliche-Intelligenz/sicherungsblatt-aufgabe-6-0-loesungen.tex"
+  ],
+  "slides": [
+    {
+      "kind": "question",
+      "type": "objects",
+      "originalSlide": 1,
+      "title": "Eine Klasse, zwei Objekte",
+      "question": "Beschreibe die Wirkung des Methodenaufrufs auf die beiden Objekte der Klasse Hund.",
+      "call": "petersHund.setzeAlter(6);",
+      "objects": [
+        { "variable": "petersHund", "name": "Wuffti", "age": 5 },
+        { "variable": "inasHund", "name": "Schnuffi", "age": 8 }
+      ],
+      "solution": {
+        "objects": [
+          { "variable": "petersHund", "name": "Wuffti", "age": 6, "changed": true },
+          { "variable": "inasHund", "name": "Schnuffi", "age": 8 }
+        ],
+        "items": [
+          "Nur Wufftis Alter ändert sich von 5 auf 6. Beide Namen und Schnuffis Alter bleiben gleich.",
+          "Die Klasse legt Attribute und Methoden fest. Jedes Objekt besitzt eigene Attributwerte."
+        ]
+      },
+      "notes": "Lernmodul 6.0, Reiter 1; Sicherungsblatt Abschnitt 1. Der Ausgangszustand gilt für diese Aufgabe. Die Objektüberschriften sind wie im Sicherungsblatt unterstrichen."
+    },
+    {
+      "kind": "question",
+      "type": "signature",
+      "originalSlide": 2,
+      "title": "Methodenkopf und Methodenaufruf",
+      "question": "Ordne den Bestandteilen der Deklaration und des Aufrufs die passenden Fachbegriffe zu.",
+      "declaration": "public void setzeAlter(int neuesAlter)",
+      "call": "petersHund.setzeAlter(6);",
+      "solution": {
+        "reveal": "rows",
+        "rows": [
+          ["void", "Rückgabetyp: kein Rückgabewert"],
+          ["setzeAlter", "Methodenname"],
+          ["int", "Parametertyp"],
+          ["neuesAlter", "Parametername"],
+          ["petersHund", "Objektvariable"],
+          ["6", "Argument"]
+        ]
+      },
+      "notes": "Sicherungsblatt Abschnitt 2; task6-0.mjs, Aufgaben 3A und 3D. Beim Aufruf wird der Wert des Arguments 6 an den Parameter neuesAlter vom Typ int übergeben. void ist kein Parametertyp."
+    },
+    {
+      "kind": "question",
+      "type": "signature",
+      "added": true,
+      "direction": "terms-to-code",
+      "title": "Fachbegriffe im Code wiederfinden",
+      "question": "Ordne den Fachbegriffen die passenden Bestandteile der Deklaration und des Aufrufs zu.",
+      "declaration": "public int gibAlter()",
+      "call": "inasHund.gibAlter();",
+      "solution": {
+        "reveal": "rows",
+        "rows": [
+          ["Rückgabetyp", "int"],
+          ["Methodenname", "gibAlter"],
+          ["Eingabeparameter", "Keine: Die Klammern sind leer."],
+          ["Objektvariable", "inasHund"],
+          ["Argumente", "Keine: Die Klammern sind leer."]
+        ]
+      },
+      "notes": "Neue Folie nach der bisherigen Folie 2: Umkehrung der Zuordnungsrichtung mit der anderen Methode gibAlter(). Sicherungsblatt Abschnitte 2 und 3; task6-0.mjs, Aufgabe 3B. int ist hier der Rückgabetyp. Die Methode hat keine Eingabeparameter und der Aufruf keine Argumente. Der gezeigte Aufruf liefert einen Wert, der hier nicht weiterverwendet wird; er ist keine Konsolenausgabe."
+    },
+    {
+      "kind": "question",
+      "type": "return-output",
+      "originalSlide": 3,
+      "title": "Rückgabe und Konsolenausgabe",
+      "question": "Erkläre den Unterschied zwischen der Rückgabe von gibAlter() und der Konsolenausgabe von zeigeDaten().",
+      "methods": [
+        "public int gibAlter() {\n    return alter;\n}",
+        "public void zeigeDaten() {\n    println(\"Der Hund heißt \" + name\n        + \" und ist \" + alter + \" Jahre alt.\");\n}"
+      ],
+      "solution": {
+        "reveal": "explanations-then-example",
+        "items": [
+          "gibAlter() liefert mit return einen int-Wert an das aufrufende Programm zurück.",
+          "zeigeDaten() gibt selbst Text aus. void bedeutet, dass kein Wert zurückgegeben wird."
+        ],
+        "lead": "So erscheint der Getterwert in der Konsole:",
+        "code": "println(petersHund.gibAlter());"
+      },
+      "notes": "Sicherungsblatt Abschnitt 3; Lernmodul Reiter 4, Aufgabe 4A. Die Methodenrümpfe stammen aus Hund.java. Der Zeilenumbruch im println-Ausdruck dient nur der Lesbarkeit. void schließt eine Ausgabe nicht aus. Der Getter druckt seinen Rückgabewert nicht selbst. Kein Zahlenwert wird vorausgesetzt."
+    },
+    {
+      "kind": "question",
+      "type": "complete-code",
+      "originalSlide": 4,
+      "title": "Methoden passend aufrufen",
+      "question": "Ergänze den Code so, dass Schnuffi das Alter 9 und den Namen „Flocke“ erhält und anschließend seine Daten ausgibt.",
+      "declarations": [
+        "public void setzeDaten(int neuesAlter, String neuerName)",
+        "public void zeigeDaten()"
+      ],
+      "exerciseCode": "inasHund.________(________, ________);\ninasHund.________();",
+      "solution": {
+        "reveal": "lines-with-explanation",
+        "code": "inasHund.setzeDaten(9, \"Flocke\");\ninasHund.zeigeDaten();",
+        "items": [
+          "setzeDaten erwartet zuerst das Alter (int), dann den Namen (String).",
+          "zeigeDaten() erwartet keine Argumente. Die leeren Klammern gehören zum Aufruf."
+        ]
+      },
+      "notes": "Sicherungsblatt Abschnitt 4; Lernmodul Reiter 5. Eigenständiger Ausgangszustand: inasHund ist Schnuffi. setzeDaten überschreibt beide Werte, daher ist kein bestimmtes Anfangsalter nötig. Die Ausgabe lautet: Der Hund heißt Flocke und ist 9 Jahre alt. Die private-Attribute werden über die zugänglichen Methoden verändert."
+    }
+  ]
+}

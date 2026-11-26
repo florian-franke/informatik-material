@@ -1,0 +1,437 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cäsar-Verschlüsselung · Inf11 Cryptocastle Skript 1</title><style>
+:root{--scale:1;--ink:#102f53;--blue:#2e62ed;--navy:#174a63;--lightblue:#eaf3f7;--orange:#b96a2b;--lightorange:#f6e7da;--green:#477a63;--midgray:#66727a;--answer:#174ea6}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%}body{display:grid;place-items:center;overflow:hidden;background:#142235;font-family:Arial,sans-serif;color:var(--ink)}#shell{width:calc(1280px * var(--scale));height:calc(720px * var(--scale))}#deck{position:relative;width:1280px;height:720px;transform:scale(var(--scale));transform-origin:top left}.slide{display:none;position:absolute;inset:0;overflow:hidden;background:#f7fbff}.slide.active{display:block}header{height:65px;padding:14px 455px 0 30px;background:var(--blue);color:white;font-size:31px;line-height:1.2;white-space:nowrap}.prompt{position:absolute;left:30px;right:30px;top:86px;margin:0;font-size:28px;font-weight:bold;line-height:1.25}.reveal-step{visibility:hidden}.reveal-step.revealed{visibility:visible}
+nav{position:absolute;right:18px;top:11px;display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;background:#ffffffeb;font:16px Arial}nav button{min-width:38px;height:34px;padding:0 9px;border:1px solid #8c99a8;border-radius:5px;background:white;color:#182737;font:16px Arial;cursor:pointer}nav output{min-width:62px;text-align:center}button:disabled{opacity:.4;cursor:default}#presenter-shell{display:none}body.presenter-mode{display:block;overflow:auto;color:white}body.presenter-mode #shell{display:none}body.presenter-mode #presenter-shell{display:block;width:100%;padding:20px 24px 28px}.presenter-toolbar{display:flex;align-items:center;gap:16px;margin-bottom:18px}.presenter-toolbar h1{margin:0 auto 0 0;font-size:24px}.presenter-toolbar button{padding:9px 14px;font:17px Arial}.presenter-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}.presenter-panel{min-width:0}.presenter-panel h2{font-size:20px;font-weight:normal}.presenter-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#26364a}.presenter-stage .slide{display:block;width:1280px;height:720px;inset:0 auto auto 0;transform-origin:top left;color:var(--ink)}.presenter-empty{display:grid;place-items:center;height:100%;color:#ccd6e1;font-size:20px}.presenter-notes{font-size:23px;line-height:1.45;margin-top:25px;max-width:1100px}@media(max-width:900px){.presenter-grid{grid-template-columns:1fr}.presenter-toolbar{flex-wrap:wrap}}@media print{@page{size:13.333in 7.5in;margin:0}html,body{width:auto;height:auto;overflow:visible;display:block;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#shell,#deck{width:1280px;height:auto;transform:none}.slide,.slide.active{display:block;position:relative;width:1280px;height:720px;break-after:page}.slide:last-of-type{break-after:auto}.reveal-step{visibility:visible}nav,#presenter-shell,.controls{display:none!important}}
+.steps{position:absolute;margin:0;padding:0 0 0 28px;font-size:26px;line-height:1.3;color:var(--answer)}
+.steps li{margin-bottom:22px}
+.steps b{color:var(--ink)}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:bold;letter-spacing:.04em}
+.plain{color:var(--navy)}.cipher{color:var(--orange)}
+.disc-wrap{position:absolute}
+.disc-wrap svg{display:block;width:100%;height:auto}
+.disc .ring-out{fill:var(--lightblue);stroke:var(--navy);stroke-width:3}
+.disc .ring-mid{fill:var(--lightorange);stroke:var(--orange);stroke-width:3}
+.disc .ring-in{fill:white;stroke:var(--orange);stroke-width:2}
+.disc .sep-out{stroke:#174a6355;stroke-width:1.2}
+.disc .sep-in{stroke:#b96a2b55;stroke-width:1.2}
+.disc text{text-anchor:middle;dominant-baseline:central;font-family:Arial,sans-serif;font-weight:bold}
+.disc .out{fill:var(--navy);font-size:25px}
+.disc .in{fill:var(--orange);font-size:23px}
+.disc .window{fill:none;stroke:var(--green);stroke-width:4}
+.disc .mark{fill:#2e62ed26;stroke:var(--blue);stroke-width:4}
+.disc .mark[data-now]{visibility:hidden}
+.disc .mark[data-now].now{visibility:visible}
+.box.now{box-shadow:0 0 0 4px var(--blue)}
+.disc .key-label{fill:var(--midgray);font-size:20px;font-weight:normal}
+.disc .key-num{fill:var(--navy);font-size:46px}
+.found .disc .window{fill:#477a6340;stroke-width:6}
+.legend{position:absolute;margin:0;font-size:22px;text-align:center}
+.letters{position:absolute;left:40px;top:180px}
+.row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.row .label{width:170px;font-size:24px;font-weight:bold}
+.box{width:56px;height:56px;display:grid;place-items:center;border:2px solid var(--navy);border-radius:6px;background:white;color:var(--navy);font:bold 32px Consolas,"Courier New",monospace}
+.box.cipher{border-color:var(--orange);background:var(--lightorange);color:var(--orange)}
+.qr{position:absolute;right:24px;bottom:16px;width:250px;display:flex;flex-direction:column;align-items:center;color:var(--ink);text-decoration:none;font-size:20px;text-align:center;line-height:1.2}
+.qr img{display:block;width:170px;height:auto;margin-bottom:6px}
+.tiles{position:absolute;left:40px;top:190px;display:grid;grid-template-columns:repeat(5,74px);gap:9px}
+.tile{height:74px;display:grid;place-items:center;border:2px solid var(--orange);border-radius:8px;background:var(--lightorange);color:var(--orange);font:bold 30px Arial,sans-serif}
+.try-counter{position:absolute;left:520px;top:186px;margin:0;font-size:26px;font-weight:bold;color:var(--navy)}
+.found .try-counter{color:var(--green)}
+.attempts{position:absolute;left:520px;top:236px;width:460px;margin:0;padding:0;list-style:none;font:24px/32px Consolas,"Courier New",monospace;color:var(--midgray)}
+.attempts li{padding:0 8px;border-radius:4px;white-space:pre}
+.attempts li:last-child{color:var(--ink)}
+.attempts li.hit{background:var(--green);color:white;font-weight:bold}
+.controls{position:absolute;left:40px;top:636px;display:flex;gap:10px}
+.controls button{min-width:120px;padding:9px 16px;border:2px solid var(--navy);border-radius:8px;background:white;color:var(--navy);font:bold 20px Arial,sans-serif;cursor:pointer}
+.merke{position:absolute;left:1010px;right:30px;top:186px;margin:0;padding:14px 16px;border:2px solid var(--navy);border-radius:8px;background:var(--lightblue);font-size:24px;line-height:1.3}
+</style></head><body><div id="shell"><main id="deck">
+
+<section class="slide question-slide" id="folie-1" data-notes="Quelle: Skript Teil 1, Abschnitt 2 (Fachbegriffe, Cäsar-Scheibe, Schritte a bis c) und Abschnitt 3. Vier Klicks: Schlüssel, Verschlüsseln, Entschlüsseln, symmetrisches Verfahren samt Abgrenzung zur Codierung. Die Scheibe zeigt Schlüssel 4 (A → E). Typischer Fehler: beim Entschlüsseln erneut nach vorne verschieben. Das Winkeralphabet ist eine Codierung: feste, bekannte Vorschrift, kein geheimer Schlüssel." aria-label="1 Die Cäsar-Verschlüsselung">
+<header>1 Die Cäsar-Verschlüsselung</header>
+<p class="prompt">Beschreibe, wie man mit der Cäsar-Scheibe eine Nachricht verschlüsselt und wieder entschlüsselt. Verwende die Fachbegriffe.</p>
+<div class="disc-wrap" style="left:40px;top:180px;width:440px"><svg class="disc" data-key="4" role="img" aria-label="Cäsar-Scheibe mit Schlüssel 4: außen Klartext, innen Geheimtext, A steht über E"></svg></div>
+<ul class="steps" style="left:540px;top:186px;width:700px">
+<li class="reveal-step" data-step="1"><b>Schlüssel</b> = Anzahl der Stellen, um die verschoben wird. Die innere Scheibe wird um den Schlüssel gedreht: hier A&nbsp;→&nbsp;E.</li>
+<li class="reveal-step" data-step="2"><b>Verschlüsseln:</b> Buchstaben des Klartexts außen suchen, Buchstaben des Geheimtexts innen ablesen.</li>
+<li class="reveal-step" data-step="3"><b>Entschlüsseln:</b> derselbe Schlüssel in die Gegenrichtung – innen suchen, außen ablesen.</li>
+<li class="reveal-step" data-step="4">Gleicher geheimer Schlüssel für beide Richtungen → <b>symmetrisches Verfahren</b>. Anders als beim Winkeralphabet (Codierung) braucht man den Schlüssel, um die Nachricht zu lesen.</li>
+</ul>
+</section>
+
+<section class="slide question-slide" id="folie-2" data-notes="Quelle: Skript Teil 1, Beispiel mit Schlüssel 3 (hier neues Wort). Zehn Klicks: Scheibe auf Schlüssel 5, dann jeder Buchstabe einzeln von links nach rechts (die Markierung auf der Scheibe wandert mit; bei W → B Übergang über Z hinaus), zum Schluss der vollständige Geheimtext. Lösung: W→B, A→F, C→H, H→M, T→Y, U→Z, R→W, M→R, also BFHMYZWR. Typische Fehler: falsche Richtung; beim Abzählen den Ausgangsbuchstaben mitzählen; nach Z nicht bei A weiterzählen." aria-label="2 Verschlüsseln">
+<header>2 Verschlüsseln</header>
+<p class="prompt">Verschlüssele das Wort <span class="mono">WACHTURM</span> mit dem Schlüssel 5.</p>
+<div class="letters">
+<div class="row"><span class="label plain">Klartext</span><span class="box" data-now="2">W</span><span class="box" data-now="3">A</span><span class="box" data-now="4">C</span><span class="box" data-now="5">H</span><span class="box" data-now="6">T</span><span class="box" data-now="7">U</span><span class="box" data-now="8">R</span><span class="box" data-now="9">M</span></div>
+<div class="row"><span class="label cipher">Geheimtext</span><span class="box cipher" data-now="2"><span class="reveal-step" data-step="2">B</span></span><span class="box cipher" data-now="3"><span class="reveal-step" data-step="3">F</span></span><span class="box cipher" data-now="4"><span class="reveal-step" data-step="4">H</span></span><span class="box cipher" data-now="5"><span class="reveal-step" data-step="5">M</span></span><span class="box cipher" data-now="6"><span class="reveal-step" data-step="6">Y</span></span><span class="box cipher" data-now="7"><span class="reveal-step" data-step="7">Z</span></span><span class="box cipher" data-now="8"><span class="reveal-step" data-step="8">W</span></span><span class="box cipher" data-now="9"><span class="reveal-step" data-step="9">R</span></span></div>
+</div>
+<div class="disc-wrap reveal-step" data-step="1" style="left:50px;top:338px;width:360px"><svg class="disc" data-key="5" data-marks="22@2,0@3,2@4,7@5,19@6,20@7,17@8,12@9" role="img" aria-label="Cäsar-Scheibe mit Schlüssel 5: A steht über F"></svg></div>
+<ul class="steps" style="left:450px;top:350px;width:540px">
+<li class="reveal-step" data-step="1">Scheibe auf <b>Schlüssel 5</b> drehen: A → F.</li>
+<li class="reveal-step" data-step="2">W → B: Nach Z geht es wieder bei A weiter.</li>
+<li class="reveal-step" data-step="10"><b>Geheimtext:</b> <span class="mono cipher">BFHMYZWR</span></li>
+</ul>
+<a class="qr" href="https://inf-schule.de/K.4.5.7" target="_blank" rel="noopener noreferrer"><img src="data:image/png;base64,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" alt="QR-Code zu inf-schule.de/K.4.5.7"><b>Digitale Cäsar-Scheibe</b><span>inf-schule.de/K.4.5.7</span></a>
+</section>
+
+<section class="slide question-slide" id="folie-3" data-notes="Quelle: Skript Teil 1, Schritt (c) Entschlüsseln. Vierzehn Klicks: Richtung zurück, dann jeder Buchstabe einzeln von links nach rechts (die Markierung auf der Scheibe wandert mit; bei A → T und G → Z Übergang vor A), zum Schluss der vollständige Klartext SCHATZKAMMER. Typischer Fehler: um 7 nach vorne statt zurück verschieben; das ergibt GQVOHNYOAASF." aria-label="3 Entschlüsseln">
+<header>3 Entschlüsseln</header>
+<p class="prompt">Entschlüssele den Geheimtext <span class="mono">ZJOHAGRHTTLY</span>. Der Schlüssel ist 7.</p>
+<div class="letters">
+<div class="row"><span class="label cipher">Geheimtext</span><span class="box cipher" data-now="2">Z</span><span class="box cipher" data-now="3">J</span><span class="box cipher" data-now="4">O</span><span class="box cipher" data-now="5">H</span><span class="box cipher" data-now="6">A</span><span class="box cipher" data-now="7">G</span><span class="box cipher" data-now="8">R</span><span class="box cipher" data-now="9">H</span><span class="box cipher" data-now="10">T</span><span class="box cipher" data-now="11">T</span><span class="box cipher" data-now="12">L</span><span class="box cipher" data-now="13">Y</span></div>
+<div class="row"><span class="label plain">Klartext</span><span class="box" data-now="2"><span class="reveal-step" data-step="2">S</span></span><span class="box" data-now="3"><span class="reveal-step" data-step="3">C</span></span><span class="box" data-now="4"><span class="reveal-step" data-step="4">H</span></span><span class="box" data-now="5"><span class="reveal-step" data-step="5">A</span></span><span class="box" data-now="6"><span class="reveal-step" data-step="6">T</span></span><span class="box" data-now="7"><span class="reveal-step" data-step="7">Z</span></span><span class="box" data-now="8"><span class="reveal-step" data-step="8">K</span></span><span class="box" data-now="9"><span class="reveal-step" data-step="9">A</span></span><span class="box" data-now="10"><span class="reveal-step" data-step="10">M</span></span><span class="box" data-now="11"><span class="reveal-step" data-step="11">M</span></span><span class="box" data-now="12"><span class="reveal-step" data-step="12">E</span></span><span class="box" data-now="13"><span class="reveal-step" data-step="13">R</span></span></div>
+</div>
+<div class="disc-wrap reveal-step" data-step="1" style="left:50px;top:338px;width:360px"><svg class="disc" data-key="7" data-marks="18@2,2@3,7@4,0@5,19@6,25@7,10@8,0@9,12@10,12@11,4@12,17@13" role="img" aria-label="Cäsar-Scheibe mit Schlüssel 7: A steht über H"></svg></div>
+<ul class="steps" style="left:450px;top:350px;width:540px">
+<li class="reveal-step" data-step="1">Jeden Buchstaben um <b>7 Stellen zurück</b> verschieben: innen suchen, außen ablesen.</li>
+<li class="reveal-step" data-step="6">A → T: Vor A geht es bei Z weiter.</li>
+<li class="reveal-step" data-step="14"><b>Klartext:</b> <span class="mono plain">SCHATZKAMMER</span></li>
+</ul>
+<a class="qr" href="https://inf-schule.de/K.4.5.7" target="_blank" rel="noopener noreferrer"><img src="data:image/png;base64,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" alt="QR-Code zu inf-schule.de/K.4.5.7"><b>Digitale Cäsar-Scheibe</b><span>inf-schule.de/K.4.5.7</span></a>
+</section>
+
+<section class="slide question-slide" id="folie-4" data-notes="Quelle: Merke-Box „Sicherheit“ im Skript Teil 1. Drei Klicks: 25 sinnvolle Schlüssel, Brute-Force-Angriff, Fazit. Schlüssel 26 entspricht Schlüssel 0 und verschiebt nicht; Schlüssel 27 wirkt wie Schlüssel 1. Keine Häufigkeitsanalyse und keine Vigenère-Inhalte; die folgen in späteren Teilen." aria-label="4 Wie sicher ist Cäsar?">
+<header>4 Wie sicher ist Cäsar?</header>
+<p class="prompt">Beurteile die Sicherheit der Cäsar-Verschlüsselung. Begründe mit der Anzahl der Schlüssel.</p>
+<div class="tiles reveal-step" data-step="1" aria-label="25 mögliche Schlüssel"><span class="tile">1</span><span class="tile">2</span><span class="tile">3</span><span class="tile">4</span><span class="tile">5</span><span class="tile">6</span><span class="tile">7</span><span class="tile">8</span><span class="tile">9</span><span class="tile">10</span><span class="tile">11</span><span class="tile">12</span><span class="tile">13</span><span class="tile">14</span><span class="tile">15</span><span class="tile">16</span><span class="tile">17</span><span class="tile">18</span><span class="tile">19</span><span class="tile">20</span><span class="tile">21</span><span class="tile">22</span><span class="tile">23</span><span class="tile">24</span><span class="tile">25</span></div>
+<p class="legend reveal-step" data-step="1" style="left:40px;top:614px;width:406px">nur <b>25 sinnvolle Schlüssel</b></p>
+<ul class="steps" style="left:520px;top:186px;width:720px">
+<li class="reveal-step" data-step="1">Es gibt nur <b>25 sinnvolle Schlüssel</b>. Schlüssel 26 (= 0) verschiebt nicht.</li>
+<li class="reveal-step" data-step="2"><b>Brute-Force-Angriff:</b> Ein Angreifer probiert einfach alle Schlüssel aus, bis ein sinnvoller Text entsteht.</li>
+<li class="reveal-step" data-step="3">Von Hand in wenigen Minuten, mit dem Computer sofort geknackt → <b>nicht sicher</b>, heute kaum noch eingesetzt.</li>
+</ul>
+</section>
+
+<section class="slide question-slide brute-slide" id="folie-5" data-notes="Idee aus der Aufgaben-Präsentation (Folie „Wiederholung Level 1“). Zuerst probieren die Schülerinnen und Schüler selbst mit dem inf-schule-Werkzeug. Klick 1 startet die Animation: Die innere Scheibe dreht Schlüssel für Schlüssel weiter, rechts erscheinen die Versuche. Bei Schlüssel 12 steht INFORMATIK, die Animation hält an. Knöpfe auf der Folie: Start/Pause, Schritt (ein Schlüssel weiter), Neu starten. Klick 2: Merksatz. In der Referentenansicht ist der Endzustand zu sehen." aria-label="5 Brute-Force-Angriff">
+<header>5 Brute-Force-Angriff</header>
+<p class="prompt">Knacke den Geheimtext <span class="mono">UZRADYMFUW</span>. Der Schlüssel ist unbekannt. Nutze die digitale Cäsar-Scheibe.</p>
+<div class="disc-wrap" style="left:40px;top:184px;width:436px"><svg class="disc" data-key="0" role="img" aria-label="Cäsar-Scheibe für den Brute-Force-Angriff; die innere Scheibe dreht sich Schlüssel für Schlüssel weiter"></svg></div>
+<div class="controls reveal-step" data-step="1"><button type="button" data-brute="play">Pause</button><button type="button" data-brute="step">Schritt</button><button type="button" data-brute="restart">Neu starten</button></div>
+<p class="try-counter reveal-step" data-step="1" aria-live="polite">Noch kein Versuch</p>
+<ol class="attempts reveal-step" data-step="1" aria-label="Versuche mit allen Schlüsseln"></ol>
+<p class="merke reveal-step" data-step="2"><b>Höchstens 25 Versuche:</b> Ein Brute-Force-Angriff knackt jede Cäsar-Verschlüsselung.</p>
+<a class="qr" href="https://inf-schule.de/K.4.5.7" target="_blank" rel="noopener noreferrer"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARoAAAEUCAYAAAD0ufnKAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAABovSURBVHhe7d17eM91/wfwJzKHOc1hZhojRRljt5RG5HDriFWjFEN33ZSk26HbXXRHDjklVyHlMIU5hRx+hDU0uY0wsxwaM4ymNefz4ffH/buv3/15feb7ee/r8/ra8nz8+by6GG1Pdl1P71ehwu3fvwEiIkWFZUBE5DYWDRGpK5Tbt07XlvxTRnecEQs2YPDseBlbhAaWQ9rUvjK+7aJGxOHbLXtkbPF8ZF3MGxAtY5uS0R/i0pWrMrb4snd7dG/dUMYWCSnpaPXeTBnbHJ7eD8HlS8tYTUTfKdiZflzGeVYloDSOzOgn4zvOm1NXYtLKLTLm32iISB+LhojUsWiISB2LhojUsWiISB2LhojUsWiISB2LhojUeT3YG7lwI9bsSJNxgRDbNwohFcvK2MJksFfc7y48dN/dMlZTwq8oVgx5ScY2KRlZyD5zXsYWlcr444GQSjK2KdLB+XOhdtWKCAooJWOLk2cvGg3jmtQOgV/RIjK2eK3tn/BCs3oy9kqDtyZj16FfZZxnQQGlcHRGfxnb9Ju+GtsPHJNxgbDsvc7wL+4nY4s3pqzAlFVJMva+aLp+/A1mr0+WcYGQ+llv1K5aUcYWJkXja6VLFMPJuYNkrMpkGexro2LaYEBUpIy94utlcJshsxCffEDGBULOnEEoU7KYjC24DCai24ZFQ0TqWDREpI5FQ0TqWDREpI5FQ0TqWDREpE51R1O+VAnUC60sYzVnL1zGtrRMGdv4ekfTsGYVx/3Bsd/PYF9mtowtShX3w6m4f8jYJj8O9kytT0mXkc3Irq0x8NmmMrY4d/Eythp8LkxemYSsU+dkbHH4xCkc+DVHxhamg71Wg2ORsOugjC2CAko5fn66Kfv0eaRkZMnY5lZ2NKpF0zaiFlYOeVnGaralZaJxv6kytvF10WwY2QOR91eTscXU1VvRa/JyGVuYDvby41Oepqq9Mh5Hs0/L2MJksJeSkYXwPpNkbLN9Qi/Ud/jDcNySTRg48zsZW7g52OvWqiGmvdlexmpWJO1Du+FzZGxzK0XDb52ISB2LhojUsWiISB2LhojUsWiISB2LhojUsWiISB2LhojUcbB3E24O9kz89fFGmNTzaRl7JT8O9vLr7W0THOz9Gwd7RJSvsWiISB2LhojUsWiISB2LhojUsWiISB2LhojUsWiISB0HezdRkAd7cRt3Yd9Rz8+C3gBQSIa5MPnvTP6bg1knMSt+h4xt3m7fBGVKeB6FtQqv6fhioZvGLk7EO7FrZGxh+pRn6yGx+D7Z81OeMS0bYHqfDjJWszxpL9oPnytjm1sZ7LFobsLXRfNa20aY3MudojGxMHE3Oo1ZIGObCwsHw++uIjK2ePXTbzF97U8yVmPylKebuAz+t1spGn7rRETqWDREpI5FQ0TqWDREpI5FQ0TqWDREpI5FQ0TqVHc0je+tilHd2shYzb6j2eg5aZmMbXy9ozG5vd2oVjCeevA+GVsUKVwYTQ2GasnpvyLn3AUZWyTsSsfQuAQZ26z6Zxf4FfW8oxm9KBGrftovY4ty/sURXiNIxjYmt7df/fOf8GLzejL2SqN7guFf3E/GFmMWJ+LvLg32TG5vt42ohXee83xb3E2bfj6M975eJ2ObW9nRqBZNfuXrosmPt7d9rUW9Glg3LEbGNia3t92UH29v51e3UjT81omI1LFoiEgdi4aI1LFoiEgdi4aI1LFoiEgdi4aI1LFoiEid14O9PUd+w6+nzsq4QGh8b1WU8CsqYwuTwV5QQCnM6f+8jG1mrN2OjBOnZGxhsgy+ePkqPlr0g4xtOjUNQ50Qz4NEXy+Dm4eFIv7DbjK2ubv7OBzLOSNjC5Nl8IFjOfjLp0tlbPPThJ4ID/W8WHZzGbwz/ThOnrso4wKhed1QGdm8MWUFpqxKkrH3RfNHN3z+BgyZ47loQgPLIW1qXxnbNB80HT/8nCFjC5M3g89evIyyL4yQsc2Sf7yIZxrXlrHFok2p6Dh6voxt3HrK081lsMlTnikZWQjvM0nGNr5eBv/RcRlMRLcNi4aI1LFoiEgdi4aI1LFoiEgdi4aI1LFoiEhdrjua919oIaM7zobUQ443kk13NDPXOQ/2TFy6cg2jFm2Usc3iQS+g3UN1ZGyRevgEFibulrHN9Rs3ULiQ58vaJre3TX4cABi/9EecuXBJxhatwms6Pmlq8jHB8ONK3HMYa3ekydiiVHE/9OvwiIzvOCu37UfS/qMyzr1oyEz1SuVw4AvnojHx+aqteH2K56c8TZkM9kyVjP4Ql65clbHFl73bo3vrhjK2SEhJR6v3ZspYTb3qlbHjk14ytonoOwU704/LmFzGb52ISB2LhojUsWiISB2LhojUsWiISB2LhojUsWiISB2LhojU5TrYc+uFvdXbf8GTH3wtY5usrwaiQumSMs6zbWmZaNxvqoxtCurtbVMmy+AFibvxwpgFMrZx63PBTe/ErsHYxYkytgirFoidE1+XsU2DtyZj16FfZZxnpk95thoci4Rdnhfn+RVvb5NFIYdJPQDH2f1/XL56TUa3ncnHbvJ7AMMfy0Qho3/w4N7PV9CwaIhIHYuGiNSxaIhIHYuGiNSxaIhIHYuGiNSxaIhInepgL+fsBSQbjKFMbvpOWrkFCzelytji7IXL2JaWKWObxvdWRYlinm9vP1q3Oh6rX0PGXnHr9va5i1fwzLDZMrYJqxaICmU8DyDvv7sSOjarK2ObYfPW4/p126fIbXXgeA4O/+b599PNwV7HpmHo+UQjGVucOX8J45f+KGObLi3CUbNKgIzz7MrV62j7/iwZ2wzu1Ny1z+ORCzY67qr2Z2Yj83f77XTVonHT29NWYeKyzTJW827HRzG0c0sZe8XXt7dNPB9ZF/MGRMvYxuQpz/zIzac8+0dF4qOYNjK2OJ5zFlW7j5WxzZqhMWjpwhf+1WvXUey5oTK2iRsQjehI5z9QTJTvPAqnzl+UsRF+60RE6lg0RKSORUNE6lg0RKSORUNE6lg0RKSORUNE6rze0SzZ/DOS0z0PnUwNeDYSJfw8D+hWb/8F/9p7RMYWmb+fwRffbZOxzRtPNUZFhxf9mtWtjsfqed47nDp/EZ9867ttj+nt7U7NwlDH4QVBk5vTyMMNaycHfs3BV9/vlLHN2+2boEwJz6+4mXDz19ekTgjaNLhHxhaZv59BSI9xMrbp8lg4alb2PNhrUCPI8YVEACjSwfnrdG7/59GxaZiMLfYe/Q3zNqbI2OaDuAQZGfO6aLp+/A1mr0+WsVfy41OeJg6dOImar06QsY2vn/I0ub29aFMqOo6eL2ObCwsHw++uIjLOM9Pb24en90Nw+dIyzrOUjCyE95kkY5vtE3qhfmhlGeeZ6WDPRLdWDTHtzfYytnBzsLciaR/aDZ8jY1fxWyciUseiISJ1LBoiUseiISJ1LBoiUseiISJ1LBoiUseiISJ1qoO9thG1sHLIyzJWYzrYM+HrF/YKsi96t0OP1hEyvq2S039Fw76TZWzz04SeCA8NknGemS6D3WTyddppzAIsTNwtY6/w9jbdVqZ3p32pcGGzj8mtj93knzu4qWgRs7W2rz+um2HREJE6Fg0RqWPREJE6Fg0RqWPREJE6Fg0RqWPREJG6XAd7zcOcb2E/2+R+1HN4max8qRKoV93zfwMAUSPiHE9t9n6qMZ5t8oCMLUwHe7F9oxBSqayMLTbuPoT45IMy9kqP1g0dfz4Tpre3fa121YoICiglY4sGNYIw/pXHZWwT/dF8ZJ85L+M8q1TWH68/+aCMbRrdEwz/4n4ytpi3MQWfr94qYwv/4n7oH/WIjL3yP1v3Y8ziRBnbmHydpmacwInT52TslVsZ7OVaNCa+evtZdG5eX8Zeqdx1NH477fmT6+NXHkefZx6WsYVp0Zg85TliwQYMnh0vY6+YPOVpws3b277Wol4NrBsWI2Obaq+Mx9Hs0zLOM9Pb2ybGLdmEgTO/k7FFlYDSODKjn4y9Ehu/Az0mLpHxbXcrRcNvnYhIHYuGiNSxaIhIHYuGiNSxaIhIHYuGiNSxaIhIneqOJufsBSQfcr7PHTXcebBnsqPZl5mNnpOWydim91ONUaGM5xO8JoO9S1euYrPDPXAAmPjqkwgLDZSxRXBAadwbXEHGFqfPX0JA55EytgmrFuj46ztx6hxSD5+QsU2zutVdeTzJdLB3d/dxOJZzRsYWNSsHOA4gTQd7JuI2pGCqw2AvKKAUjs7oL2ObnenHcfKc58/17WnH8O2WvTK+7Za919lx3PjGlBWYsipJxrpFs3r7L3jyg69l7BWTojFVt/en2HPkNxlbmDzlaXp728RfH2+EST2flrGF6WAvP97eNmUy2BsV0wYDoiJlbGF6e9stpoO9NkNmIT75gIwtTG5v51cc7BHRbcOiISJ1LBoiUseiISJ1LBoiUseiISJ1LBoiUseiISJ1uQ72TG76usnkhT0TjWoF419jX5OxV0xe2AsNLIe0qX1lbGNye9tksGe6DDbx3CMPYP7AjjJWE598EG2GxMrYKyO7tsbAZ5vK2CsN3pqMXQ7r9X4dHsHobn+WsVdaDY5Fwi7Pi3M3ze3/PDo2DZOxxbIte9FhxFwZ2/CFvTuE6T1pE4Vc+GcFeZFfP3aTf17h65/PTSYfuy8+JhYNEalj0RCROhYNEalj0RCROhYNEalj0RCROhYNEanLdbD3/gstZGQT1eR+o7vaJnw92Ju0cosrP185/+JGr/7NXLcdGSdOydiiUa1gPNnoPhlbnLlwCeVedB7sdWoWhjoOJ39vANBfT/y/g1knMSt+h4y90iq8Jpo6nBgOLOuPnk84P+XZsO9kJKff+mDv7MXLGL9kk4xt3Pp9v3b9Bj6cv17GNiaDveVJe9F+uO5gL9eiMTGr77N4qYXnpzxNBXYZ7cphd9OicespT1+7HU95FlSmt7cj+k7BzvTjMrboHxWJj2LayNjieM5ZVO0+VsY2a4bGoGX9GjLOs6vXrqPYc0NlbBM3IBrRkXVlbLEiaR/aDZ8jY5tbKRp+60RE6lg0RKSORUNE6lg0RKSORUNE6lg0RKSORUNE6rze0ZicxDW9vT3mm0Scv3RFxhZpx37HEYdTqbWrVsTk1z2/UgcAn61wHux1aRGO7q0bythm/e50GXnF5Pb2+UtX8PSw2TK2GfZSS0Q6DNoSUtIxNC5BxjbrU5x/fbWrVkRQQCkZe8Xk5zMRVi0QOye+LmObv3y6FAeO58jYokntEPw54h4ZW2SfPo/oj5x3Sd8N7YpW9WvK2OJ4zlnszfS887p67TqGz98gY5vnmjzgePd908+H8d7X62Rss+y9zvAv4fn29oSlm/Htlj0y1i0a09vbWV8NRIXSno/S/23aKnyybLOMvZL6WW/UdljOmvD17e3boWT0h7h05aqMLb7s3d6olE2Y3N42YTrYMzFuySYMnPmdjL1iMtiLjd+BHhOXyNiiaJEiuLhosIxtXhy7EPN/SJGxz/FbJyJSx6IhInUsGiJSx6IhInUsGiJSx6IhInUsGiJSx6IhInW5DvZMbm93/fgbzF6fLGOLthG1sHLIyzK2MXnK8+NXHnd8NnNbWiYa95sq49tuw8gejkvdqau3otfk5TK2KFXcD6fi/iFjm/bD52J50l4Zq/midzv0aB0hYwvT29sZ0/6GqhXKyFiNye1tX4tp2QDT+3SQsU2RDs5fpyZPeZoq33kUTp2/KGMj/BtNAWJyRxnwzS3l/1bI4BVc09vbpr9Gt/j698qEye/B1WvXZZQrkx/LF1g0RKSORUNE6lg0RKSORUNE6lg0RKSORUNE6lg0RKTO68Heks0/O94srlWlvOMrfAAwdrHzU56+tiH1EL5PPihji3L+xfGWw4gQALq3boiQimVlbGEy2IPhXXST+84pGVlYtClVxl4xGeylG97evn7jhivbFtPb2yaDvUfqhKBNA89PeZ6+cAkfL/1RxjZdHgtHzcoBMrYw+T0w+X8Mwx/LlMnPuXLbfiTtPypj74vG196etgoTHZ7yNL29bWLEgg0YPDtexhahgeWQNrWvjL1iWjQmfH17uyA/5Zkfb2/n16c8eXubiPI1Fg0RqWPREJE6Fg0RqWPREJE6Fg0RqWPREJE61R2N6e1tE6t/+gWb9x6RsUVw+dJ4te2fZOyVjbsPId5hsBcUUApz+j0vY5sdB487vky27ZdMLE/aJ2OvdGoahjohnk/+7j6UhYUGgz2TW9gmg72T5y467lUAIHrUfGSf8fzaognT29smg72OTcPQ84lGMrZw8/b2jLXb8ZdPl8rYxuTrdGhcAhIc/h9mnz6PlIwsGdu4fnvb5BdgYtVPv+Cpoc63t034+inPdzs+iqGdW8rYK80HTccPP2fI2MLN29tRI+Jy/Z/9356PrIt5A6JlbOPW7e2ElHS0em+mjNW4Odhzk68HeyZWJO1Du+FzZOwqfutEROpYNESkjkVDROpYNESkjkVDROpYNESkjkVDROpYNESkTnWwZ7oMjhoe57icdXOwF9s3CiGVPD+t6eYy2NeDvZSMLMd1bX5dBpv4fNVWzNvo+dU402Xw1l8yce7SZRmrCQ8NQjn/4jK2OJ5zFnszf5OxRSEUwqN1q8vYK9lnzJbBTw+d7fWTu6pFYyqwy2jHLww3iyb1s96oXdXzRN/Npzx9XTQm8utTniYGzVqL0d/8IGML02UwmSvfeZTjXwhuht86EZE6Fg0RqWPREJE6Fg0RqWPREJE6Fg0RqWPREJG6XHc0Jved3TTG4PZ224haePi+u2Vskfn7GXzx3TYZ27zxVGNULF1SxhYmt7fd3NE0qhWMpxrdJ2OvdGoW5rgTWpi4G53GLJCxV55pXBsRNavIWI3JDWiT/wb/t1+qXK6UjC027TmMtTvSZKymQY0gtHuojoy9smhTKnYbjPFMfBCXICNjuRYNmXGzaNzk69vbvjYqpg0GREXK2CIlIwvhfSbJ2Gb7hF6oH1pZxhbjlmzCwJnfyVhNt1YNMe3N9jL2ipu3t28Fv3UiInUsGiJSx6IhInUsGiJSx6IhInUsGiJSx6IhInUsGiJSl+tgz9cv7OVHJi/sucnNF/ZMbm+burBwMPzuKiLjPDO9vX14ej8Ely8tYwtfv7BnMtirElAaR2b0k7FNmyGzEJ98QMYWHOwREXmBRUNE6lg0RKSORUNE6lg0RKSORUNE6lg0RKSORUNE6rwe7I1cuBFrfPi8oZti+0YhpKLn29u+HuwFly+Ne4MryNiihF9RrBjykoxt2g+fi+VJe2XslWZ1q6NwIZNHMT07edbs9nbGtL+haoUyMrZ4J3YNxi5OlLGF6e1tE2MWJ+LvsWtkbNM8LFRGNjsPHsfJc57Pysa0bIDpfTrI2KalwQAyNeMETpw+J2OLJrVDMLxrKxl7ZcLSzbmORb0umq4ff4PZ65NlXCC4dXvb10qXKIaTcwfJ2MbNZbCvFdRlsJtMlsFXr11HseeGytgrTz9YG0vffVHGXnlz6kpMWrlFxvzWiYj0sWiISB2LhojUsWiISB2LhojUsWiISB2LhojUqe5oalUpj5ea15exGtPb227taMr5F8dbzzwsY5sZ67Yj48QpGXvF5C66yd3plIwsLNqUKmObdzs+irsKe/7zaOm/9mDHQc9jvNDAcohp2UDGNtdv3HAcCJr8+gLL+qPnEw/K2Cv59fb2UINb2AsSdyP18AkZW9wXXAEvPlpPxl5ZuW0/kvYflbFu0bSNqIWVQ16WsZptaZlo3G+qjG3cKpo74fa2yVOer376Laav/UnGFi3q1cC6YTEytqn2yngczT4tYwuT29v0b3zKk4juGCwaIlLHoiEidSwaIlLHoiEidSwaIlLHoiEidSwaIlLHwd5NuDnYMzF19Vb0mrxcxmqee+QBzB/YUcY2RTo4fy6YaB4WivgPu8n4DyPz9zMI6TFOxn8oOXMGoUzJYjK24At7Cm7YKtp7bv5YJgo5zPz/o1jRu2TkFdOfr6By+mcTdzoWDRGpY9EQkToWDRGpY9EQkToWDRGpY9EQkToWDRGp42DvJkwGe8X97sJD990tY5uJrz2JsGqBMrZwc7A37KWWiHygmowtKpXxxwMhlWRss2H3IdyA7VMkzw4ez8Gs73fK2Gb+wI6oWKakjC2mrt6KuI3uvBr3Re92uCeovIwt5m1Mweert8rY4vKVa/hx72EZ24zt3hYRtarIOM+uXL2Otu/PkrHN4E7N8Vj9GjL2SvO6zrfF35iyAlNWJcmYRXMzJkVjasPIHoi83/MXvptFY/KUp68lpKSjlcFRerdub5vaPqEX6odWlrGFm7e31wyNQUsXvvBNb2/HDYhGdGRdGavhMpiIbhsWDRGpY9EQkToWDRGpY9EQkToWDRGpY9EQkTrVHU3je6tiVLc2Mlaz72g2ek5aJmMbt3Y0bg72liftxfilP8rYK8Neaum42zlx6hxSj3i+yWyqdnBFBAWUkrHF9gPH0G/6ahnbvN2uCcr4e37F7fNVWzHPzcFeFc+DvcTUDKzdeUDGXhnbvS0i7rn1wR4AtDTYJQ3u1ByP1fO828k+cx4pGVkytsm3g738yq2icfMpT18zvb1t4sve7dG9dUMZe8Xk9rav9Y+KxEcxvvsD09dWJO1Du+FzZGzDpzyJKF9j0RCROhYNEalj0RCROhYNEalj0RCROhYNEalj0RCROq8He390w+dvwJA5f9zBnqmS0R/i0pWrMrYwGeyZvrDnlnrVK2PHJ71k7BVfv7AXG78DPSYukXGBxr/REJE6Fg0RqWPREJE6Fg0RqWPREJE6Fg0RqWPREJE6Fg0Rqct1sPf+Cy1kdMfZkHoI3ycflLFFOf/ieOuZh2X8h/JBXIKMbJ5pXBsRNT0/T3kw6yRmxe+QsZrAsv7o9cSDMvZK4p7DWLsjTcZe6fJYOGpWDpCxxfYDx/Htlj0yLtByLRoiIjf9L1uh6wjOJgkUAAAAAElFTkSuQmCC" alt="QR-Code zu inf-schule.de/K.4.5.7"><b>Digitale Cäsar-Scheibe</b><span>inf-schule.de/K.4.5.7</span></a>
+</section>
+
+    <nav aria-label="Präsentationssteuerung">
+      <button id="open-presenter" type="button" title="Referentenansicht in einem zweiten Fenster öffnen">Referentenansicht</button>
+      <button id="previous" type="button" aria-label="Vorheriger Schritt">Zurück</button>
+      <output id="counter" aria-live="polite"></output>
+      <button id="next" type="button" aria-label="Nächster Schritt">Weiter</button>
+    </nav>
+  </main></div>
+  <div id="presenter-shell">
+    <div class="presenter-toolbar">
+      <h1>Referentenansicht</h1>
+      <output id="presenter-status" aria-live="polite"></output>
+      <button id="presenter-previous" type="button">Zurück</button>
+      <button id="presenter-next" type="button">Weiter</button>
+    </div>
+    <div class="presenter-grid">
+      <section class="presenter-panel" aria-label="Aktuelle Folie">
+        <h2>Aktuelle Folie</h2>
+        <div class="presenter-stage" id="presenter-current-stage"></div>
+      </section>
+      <section class="presenter-panel" aria-label="Nächste Folie">
+        <h2>Nächste Folie</h2>
+        <div class="presenter-stage" id="presenter-next-stage"></div>
+      </section>
+    </div>
+    <div class="presenter-notes" id="presenter-notes"></div>
+  </div>
+  <script>
+    // ---------- Cäsar-Scheibe ----------
+    const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const R = { c: 200, ro: 192, rm: 140, ri: 92, textOut: 166, textIn: 116 };
+    function svgEl(tag, attrs, parent, text) {
+      const e = document.createElementNS(SVG_NS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      if (text != null) e.textContent = text;
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+    // Position p = 0 oben, im Uhrzeigersinn weiter.
+    function polar(p, r) {
+      const a = (p * 360 / 26 - 90) * Math.PI / 180;
+      return [R.c + r * Math.cos(a), R.c + r * Math.sin(a)];
+    }
+    function markAt(svg, p, cls, step) {
+      const rect = svgEl('rect', { x: -19, y: -(R.ro - 4), width: 38, height: R.ro - R.ri - 8, rx: 8, class: cls, transform: `translate(${R.c} ${R.c}) rotate(${p * 360 / 26})` }, svg);
+      if (step) rect.dataset.step = step;
+      return rect;
+    }
+    function buildDisc(svg) {
+      svg.setAttribute('viewBox', '0 0 400 400');
+      svgEl('circle', { cx: R.c, cy: R.c, r: R.ro, class: 'ring-out' }, svg);
+      svgEl('circle', { cx: R.c, cy: R.c, r: R.rm, class: 'ring-mid' }, svg);
+      svgEl('circle', { cx: R.c, cy: R.c, r: R.ri, class: 'ring-in' }, svg);
+      for (let i = 0; i < 26; i++) {
+        const [x1, y1] = polar(i + .5, R.rm), [x2, y2] = polar(i + .5, R.ro);
+        svgEl('line', { x1, y1, x2, y2, class: 'sep-out' }, svg);
+      }
+      const seps = svgEl('g', { class: 'inner-seps' }, svg);
+      for (let i = 0; i < 26; i++) {
+        const [x1, y1] = polar(i + .5, R.ri), [x2, y2] = polar(i + .5, R.rm);
+        svgEl('line', { x1, y1, x2, y2, class: 'sep-in' }, seps);
+      }
+      (svg.dataset.marks || '').split(',').filter(Boolean).forEach(m => {
+        if (m.includes('@')) {
+          const [p, step] = m.split('@').map(Number);
+          markAt(svg, p, 'mark', 0).dataset.now = step;
+        } else {
+          const [p, step] = m.split(':').map(Number);
+          markAt(svg, p, 'mark reveal-step', step);
+        }
+      });
+      markAt(svg, 0, 'window');
+      for (let i = 0; i < 26; i++) {
+        const [x, y] = polar(i, R.textOut);
+        svgEl('text', { x: x.toFixed(2), y: y.toFixed(2), class: 'out' }, svg, ALPHABET[i]);
+      }
+      for (let j = 0; j < 26; j++) svgEl('text', { class: 'in', 'data-j': j }, svg, ALPHABET[j]);
+      svgEl('text', { x: R.c, y: 176, class: 'key-label' }, svg, 'Schlüssel');
+      svgEl('text', { x: R.c, y: 222, class: 'key-num' }, svg, '');
+      renderDisc(svg, Number(svg.dataset.key || 0));
+    }
+    // k darf gebrochen sein (Drehung zwischen zwei Schlüsseln).
+    function renderDisc(svg, k) {
+      svg.querySelectorAll('text.in').forEach(t => {
+        const [x, y] = polar(Number(t.dataset.j) - k, R.textIn);
+        t.setAttribute('x', x.toFixed(2));
+        t.setAttribute('y', y.toFixed(2));
+      });
+      svg.querySelector('.inner-seps').setAttribute('transform', `rotate(${(-k * 360 / 26).toFixed(3)} ${R.c} ${R.c})`);
+      svg.querySelector('.key-num').textContent = ((Math.round(k) % 26) + 26) % 26;
+    }
+    document.querySelectorAll('svg.disc').forEach(buildDisc);
+
+    // ---------- Brute-Force-Animation (Folie 5) ----------
+    const bruteSlide = document.getElementById('folie-5');
+    const CIPHER = 'UZRADYMFUW', TARGET = 12, STEP_MS = 300, PAUSE_MS = 300;
+    const decrypt = (text, k) => [...text].map(c => ALPHABET[(ALPHABET.indexOf(c) - k + 26) % 26]).join('');
+    const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let bruteKey = 0, brutePlaying = false, bruteTweening = false, bruteTimer = 0, bruteFrame = 0;
+    function renderBrute(root, k) {
+      renderDisc(root.querySelector('svg.disc'), k);
+      const items = [];
+      for (let i = 1; i <= k; i++) {
+        const li = document.createElement('li');
+        li.textContent = 'Schlüssel ' + String(i).padStart(2, ' ') + ':  ' + decrypt(CIPHER, i);
+        if (i === TARGET) li.className = 'hit';
+        items.push(li);
+      }
+      root.querySelector('.attempts').replaceChildren(...items);
+      root.querySelector('.try-counter').textContent = k ? 'Versuch ' + k + ' von 25' + (k === TARGET ? ' – Treffer!' : '') : 'Noch kein Versuch';
+      root.classList.toggle('found', k === TARGET);
+    }
+    function updateBruteButtons() {
+      bruteSlide.querySelector('[data-brute="play"]').textContent = brutePlaying ? 'Pause' : bruteKey >= TARGET ? 'Nochmal' : 'Start';
+      bruteSlide.querySelector('[data-brute="step"]').disabled = bruteKey >= TARGET;
+    }
+    function setBrute(k) {
+      brutePlaying = false; bruteTweening = false;
+      clearTimeout(bruteTimer); cancelAnimationFrame(bruteFrame);
+      bruteKey = k; renderBrute(bruteSlide, k); updateBruteButtons();
+    }
+    function stepBrute(then) {
+      if (bruteKey >= TARGET || bruteTweening) return;
+      const svg = bruteSlide.querySelector('svg.disc'), from = bruteKey, to = bruteKey + 1;
+      const finish = () => {
+        bruteTweening = false; bruteKey = to; renderBrute(bruteSlide, bruteKey);
+        if (bruteKey >= TARGET) brutePlaying = false;
+        updateBruteButtons();
+        if (bruteKey < TARGET && then) then();
+      };
+      if (reducedMotion()) { finish(); return; }
+      bruteTweening = true;
+      const start = performance.now();
+      const frame = now => {
+        const t = Math.min(1, (now - start) / STEP_MS), eased = t * t * (3 - 2 * t);
+        renderDisc(svg, from + (to - from) * eased);
+        if (t < 1) bruteFrame = requestAnimationFrame(frame); else finish();
+      };
+      bruteFrame = requestAnimationFrame(frame);
+    }
+    function playBrute() {
+      if (reducedMotion()) { setBrute(TARGET); return; }
+      if (bruteKey >= TARGET) setBrute(0);
+      brutePlaying = true; updateBruteButtons();
+      const loop = () => { if (brutePlaying) stepBrute(() => { if (brutePlaying) bruteTimer = setTimeout(loop, PAUSE_MS); }); };
+      loop();
+    }
+    function pauseBrute() { brutePlaying = false; clearTimeout(bruteTimer); updateBruteButtons(); }
+    bruteSlide.querySelector('.controls').addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      button.blur();
+      const action = button.dataset.brute;
+      if (action === 'play') brutePlaying ? pauseBrute() : playBrute();
+      if (action === 'step') { pauseBrute(); stepBrute(); }
+      if (action === 'restart') { setBrute(0); playBrute(); }
+    });
+    // fresh: Schritt 1 wurde gerade per Weiter aufgedeckt -> Animation starten.
+    function syncBrute(step, fresh) {
+      if (step === 0) setBrute(0);
+      else if (fresh) { setBrute(0); playBrute(); }
+      else setBrute(TARGET);
+    }
+    setBrute(0);
+
+    // ---------- Foliensteuerung (Vorlage Inf11-Wiederholungspräsentationen) ----------
+    const slides = [...document.querySelectorAll('.slide')];
+    const presenterMode = new URLSearchParams(location.search).get('presenter') === '1';
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const counter = document.getElementById('counter');
+    let current = 0;
+    let revealed = 0;
+    let presenterWindow = null;
+    const stepCount = index => Math.max(0, ...[...slides[index].querySelectorAll('.reveal-step')].map(item => Number(item.dataset.step)));
+    addEventListener('beforeprint', () => setBrute(TARGET));
+    addEventListener('afterprint', () => show(current, revealed, false));
+    function fit() {
+      const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+      document.documentElement.style.setProperty('--scale', Math.max(0.1, scale));
+    }
+    function sendPresenterState() {
+      if (presenterWindow && !presenterWindow.closed) {
+        presenterWindow.postMessage({ channel: 'module-presentation', type: 'state', index: current, revealed }, '*');
+      }
+    }
+    function show(index, step = 0, updateHash = true) {
+      const oldIndex = current, oldRevealed = revealed;
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      revealed = Math.max(0, Math.min(stepCount(current), step));
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === current);
+        slide.classList.toggle('solved', i === current && revealed > 0);
+        slide.dataset.revealed = i === current ? revealed : 0;
+        slide.setAttribute('aria-hidden', String(i !== current));
+        slide.querySelectorAll('.reveal-step').forEach(item => {
+          item.setAttribute('aria-hidden', String(!(i === current && Number(item.dataset.step) <= revealed)));
+          item.classList.toggle('revealed', i === current && Number(item.dataset.step) <= revealed);
+        });
+        slide.querySelectorAll('[data-now]').forEach(item => item.classList.toggle('now', i === current && Number(item.dataset.now) === revealed));
+      });
+      const bruteIndex = slides.indexOf(bruteSlide);
+      const bruteStep = current === bruteIndex ? revealed : 0;
+      const fresh = updateHash && oldIndex === current && current === bruteIndex && oldRevealed === 0 && revealed === 1;
+      if (fresh || bruteStep !== Number(bruteSlide.dataset.syncedStep ?? -1)) syncBrute(bruteStep, fresh);
+      bruteSlide.dataset.syncedStep = bruteStep;
+      counter.value = (current + 1) + ' / ' + slides.length;
+      previous.disabled = current === 0 && revealed === 0;
+      next.disabled = current === slides.length - 1 && revealed === stepCount(current);
+      if (updateHash) history.replaceState(null, '', '#folie-' + (current + 1) + (revealed ? '-schritt-' + revealed : ''));
+      sendPresenterState();
+    }
+    function advance() {
+      if (revealed < stepCount(current)) show(current, revealed + 1);
+      else if (current < slides.length - 1) show(current + 1);
+    }
+    function back() {
+      if (revealed > 0) show(current, revealed - 1);
+      else if (current > 0) show(current - 1, stepCount(current - 1));
+    }
+    function scalePresenterSlides() {
+      document.querySelectorAll('.presenter-stage').forEach(stage => {
+        const slide = stage.querySelector('.slide');
+        if (slide) slide.style.transform = 'scale(' + stage.clientWidth / 1280 + ')';
+      });
+    }
+    function showPresenterSlide(stage, index, step) {
+      if (index >= slides.length) {
+        const empty = document.createElement('div');
+        empty.className = 'presenter-empty';
+        empty.textContent = 'Keine weitere Folie';
+        stage.replaceChildren(empty);
+        return;
+      }
+      const clone = slides[index].cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.add('active');
+      clone.classList.toggle('solved', step > 0);
+      clone.dataset.revealed = step;
+      clone.setAttribute('aria-hidden', 'false');
+      clone.querySelectorAll('.reveal-step').forEach(item => {
+        item.setAttribute('aria-hidden', String(Number(item.dataset.step) > step));
+        item.classList.toggle('revealed', Number(item.dataset.step) <= step);
+      });
+      clone.querySelectorAll('[data-now]').forEach(item => item.classList.toggle('now', Number(item.dataset.now) === step));
+      if (slides[index] === bruteSlide) renderBrute(clone, step > 0 ? TARGET : 0);
+      stage.replaceChildren(clone);
+      scalePresenterSlides();
+    }
+    if (presenterMode) {
+      document.body.classList.add('presenter-mode');
+      const currentStage = document.getElementById('presenter-current-stage');
+      const nextStage = document.getElementById('presenter-next-stage');
+      const status = document.getElementById('presenter-status');
+      const presenterPrevious = document.getElementById('presenter-previous');
+      const presenterNext = document.getElementById('presenter-next');
+      presenterPrevious.disabled = true;
+      presenterNext.disabled = true;
+      function renderPresenter(index, step) {
+        showPresenterSlide(currentStage, index, step);
+        const total = stepCount(index);
+        if (step < total) showPresenterSlide(nextStage, index, step + 1);
+        else showPresenterSlide(nextStage, index + 1, 0);
+        document.getElementById('presenter-notes').textContent = slides[index].dataset.notes;
+        status.value = 'Folie ' + (index + 1) + ' / ' + slides.length + ' · ' + (step ? 'Lösung' + (total > 1 ? ' ' + step + ' / ' + total : '') : 'Aufgabe');
+        presenterPrevious.disabled = index === 0 && step === 0;
+        presenterNext.disabled = index === slides.length - 1 && step === total;
+      }
+      addEventListener('message', event => {
+        if (event.source !== window.opener || event.data?.channel !== 'module-presentation' || event.data.type !== 'state') return;
+        renderPresenter(event.data.index, event.data.revealed);
+      });
+      presenterPrevious.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'back' }, '*'));
+      presenterNext.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'advance' }, '*'));
+      addEventListener('keydown', event => {
+        const command = ['ArrowRight', 'PageDown', ' '].includes(event.key) ? 'advance' : ['ArrowLeft', 'PageUp'].includes(event.key) ? 'back' : null;
+        if (command) {
+          event.preventDefault();
+          window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command }, '*');
+        }
+      });
+      new ResizeObserver(scalePresenterSlides).observe(currentStage);
+      new ResizeObserver(scalePresenterSlides).observe(nextStage);
+      window.opener?.postMessage({ channel: 'module-presentation', type: 'ready' }, '*');
+    } else {
+      previous.addEventListener('click', back);
+      next.addEventListener('click', advance);
+      document.getElementById('open-presenter').addEventListener('click', () => {
+        if (presenterWindow && !presenterWindow.closed) {
+          presenterWindow.focus();
+          sendPresenterState();
+          return;
+        }
+        const presenterUrl = new URL(location.href);
+        presenterUrl.searchParams.set('presenter', '1');
+        presenterUrl.hash = '';
+        presenterWindow = window.open(presenterUrl.href, 'module-presenter', 'width=1400,height=850');
+        if (presenterWindow) presenterWindow.focus();
+      });
+      addEventListener('message', event => {
+        if (event.source !== presenterWindow || event.data?.channel !== 'module-presentation') return;
+        if (event.data.type === 'ready') sendPresenterState();
+        if (event.data.type === 'command' && event.data.command === 'advance') advance();
+        if (event.data.type === 'command' && event.data.command === 'back') back();
+      });
+      addEventListener('keydown', event => {
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); advance(); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); back(); }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1, stepCount(slides.length - 1));
+      });
+      addEventListener('hashchange', () => {
+        const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+        if (match) show(Number(match[1]) - 1, Number(match[2] ?? 0), false);
+      });
+      addEventListener('resize', fit);
+      fit();
+      const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+      show(match ? Number(match[1]) - 1 : 0, match ? Number(match[2] ?? 0) : 0, false);
+    }
+  </script>
+</body>
+</html>

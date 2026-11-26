@@ -129,6 +129,13 @@
     .fill-table .corrected { color: #143b60; }
     .fill-table .correction-cell:has(.corrected.revealed) .wrong { text-decoration: line-through; color: #8b4850; }
     .table-note { margin: 14px 0 0; font-size: 28px; font-weight: bold; }
+    .with-cloze .question-text { top: 108px; font-size: 35px; }
+    .cloze-context { position: absolute; left: 88px; right: 88px; top: 280px; font: 35px/1.6 Arial, sans-serif; }
+    .cloze-context > p { margin: 0 0 28px; }
+    .cloze-slot { display: inline-grid; min-width: 100px; padding: 0 12px; border-bottom: 2px solid #102f53; vertical-align: baseline; text-align: center; white-space: nowrap; }
+    .cloze-placeholder, .cloze-answer { grid-area: 1 / 1; }
+    .cloze-slot:has(.cloze-answer.revealed) .cloze-placeholder { visibility: hidden; }
+    .cloze-context .cloze-note { margin-top: 32px; font-size: 28px; font-weight: bold; }
     .with-fish-tree .question-text { top: 92px; font-size: 32px; }
     .with-fish-tree .question-lead { margin-bottom: 12px; font-size: 26px; }
     .with-fish-tree .question-solution { top: 300px; min-height: 382px; padding: 8px 15px; }
@@ -168,10 +175,23 @@
     .source-table th, .source-table td { height: 42px; padding: 5px 10px; border: 2px solid #97b5cc; text-align: left; white-space: nowrap; }
     .source-table th { background: #eaf3f7; font-size: 24px; }
     .source-table .numeric-cell { text-align: right; }
+    .source-tables.tables-fit-content { display: flex; justify-content: center; }
+    .source-tables.tables-fit-content .source-table { width: max-content; }
+    .column-key { display: block; margin-top: 3px; font-size: 18px; font-weight: normal; }
+    .with-compact-tables .question-text { top: 100px; font-size: 33px; }
+    .with-compact-tables .question-lead { font-size: 26px; margin-bottom: 12px; }
+    .with-compact-tables > .source-tables { top: 230px; }
+    .with-compact-tables > .source-tables .source-table caption { font-size: 27px; padding-bottom: 10px; }
+    .with-compact-tables > .source-tables .source-table th { font-size: 23px; }
+    .with-compact-tables > .source-tables .source-table td { height: 37px; font-size: 25px; padding: 3px 10px; }
+    .with-source-tables.with-compact-tables .question-solution { top: 530px; font-size: 27px; }
+    .with-compact-tables:has(> .source-tables tr:nth-child(4)):not(:has(> .source-tables tr:nth-child(5))) .question-solution { top: 490px; }
+    .with-compact-tables:not(:has(> .source-tables tr:nth-child(4))) .question-solution { top: 450px; }
     .with-source-tables .question-solution { top: 520px; min-height: 0; padding: 16px 28px; font-size: 28px; }
     .with-source-tables .question-solution h2 { margin-bottom: 8px; font-size: 23px; }
     .with-source-tables .question-solution li + li { margin-top: 5px; }
     .with-table-solution .question-solution { top: 235px; min-height: 0; }
+    .with-source-tables.with-compact-tables.with-table-solution .question-solution { top: 235px; }
     .with-table-solution .question-solution .source-tables { position: static; }
     .with-table-solution .question-solution .source-table caption { font-size: 26px; }
     .with-table-solution .question-solution .source-table th, .with-table-solution .question-solution .source-table td { height: 49px; text-align: left; }
@@ -180,6 +200,7 @@
     .class-box { display: grid; place-items: center; width: 255px; height: 105px; border: 3px solid #193653; background: #f5faff; font-weight: bold; text-align: center; }
     .class-relation { display: flex; align-items: center; justify-content: space-between; width: 250px; height: 3px; background: #193653; }
     .class-relation span { position: relative; top: -23px; background: #fff; padding: 0 5px; font-size: 29px; }
+
     .sequence-line { position: absolute; left: 66px; right: 66px; top: 430px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: Arial, sans-serif; }
     .sequence-item { display: flex; align-items: center; justify-content: center; gap: 12px; width: 330px; height: 135px; padding: 16px; border: 2px solid #000; background: #fff; font-size: 30px; text-align: center; white-space: nowrap; }
     .sequence-item.current { border: 6px solid #2e62ed; font-weight: bold; }
@@ -267,8 +288,8 @@
     </a>
   </div><p class="module-instruction">Klicke auf Aufgabe 2.</p>
   </section>
-<section class="slide module-slide" id="folie-3" aria-label="Folie 3: Aufgabe 3: Beziehungen und Fremdschlüssel" aria-hidden="true">
-    <header>Aufgabe 3: Beziehungen und Fremdschlüssel</header>
+<section class="slide module-slide" id="folie-3" aria-label="Folie 3: Aufgabe 3: 1:n-Beziehung und Fremdschlüssel" aria-hidden="true">
+    <header>Aufgabe 3: 1:n-Beziehung und Fremdschlüssel</header>
     <div class="resource single" style="--link-size:61px">
     <a class="resource-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer">bycs.link/Inf-10</a>
     <p class="code reveal-step" data-step="1"><span class="code-label">Lehrercode für Sicherungsblatt 3:</span> <strong class="code-value">M7QK-X2M9</strong></p>
@@ -327,8 +348,8 @@
     </a>
   </div><p class="module-instruction">Klicke auf Aufgabe 7.</p>
   </section>
-<section class="slide module-slide" id="folie-9" aria-label="Folie 9: Aufgabe 8: 1:1- und n:m-Beziehungen" aria-hidden="true">
-    <header>Aufgabe 8: 1:1- und n:m-Beziehungen</header>
+<section class="slide module-slide" id="folie-9" aria-label="Folie 9: Aufgabe 8: n:m-Beziehungen und Beziehungstabellen" aria-hidden="true">
+    <header>Aufgabe 8: n:m-Beziehungen und Beziehungstabellen</header>
     <div class="resource single" style="--link-size:61px">
     <a class="resource-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer">bycs.link/Inf-10</a>
     <p class="code reveal-step" data-step="1"><span class="code-label">Lehrercode für Sicherungsblatt 8:</span> <strong class="code-value">M2LK-X6H9</strong></p>
@@ -337,17 +358,37 @@
     </a>
   </div><p class="module-instruction">Klicke auf Aufgabe 8.</p>
   </section>
-<section class="slide module-slide" id="folie-10" aria-label="Folie 10: Aufgabe 9: Transaktionen und Integrität" aria-hidden="true">
-    <header>Aufgabe 9: Transaktionen und Integrität</header>
+<section class="slide module-slide" id="folie-10" aria-label="Folie 10: Aufgabe 9: Den Verbund üben" aria-hidden="true">
+    <header>Aufgabe 9: Den Verbund üben</header>
     <div class="resource single" style="--link-size:61px">
     <a class="resource-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer">bycs.link/Inf-10</a>
-    <p class="code reveal-step" data-step="1"><span class="code-label">Lehrercode für Sicherungsblatt 9:</span> <strong class="code-value">M4NP-X3J6</strong></p>
+    <p class="code reveal-step" data-step="1"><span class="code-label">Lehrercode für Sicherungsblatt 9:</span> <strong class="code-value">M4VN-X7J3</strong></p>
     <a class="qr-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer" aria-label="QR-Code: https://bycs.link/Inf-10">
       <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNTI4IiBoZWlnaHQ9IjUyOCIgY2xhc3M9InNlZ25vIj48ZyB0cmFuc2Zvcm09InNjYWxlKDE2KSI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgzM3YzM2gtMzN6Ii8+PHBhdGggY2xhc3M9InFybGluZSIgc3Ryb2tlPSIjMDAwIiBkPSJNNCA0LjVoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMjUgMWgxbTUgMGgxbTEgMGgybTIgMGgxbTMgMGgxbTEgMGgxbTUgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDJtMyAwaDJtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTI1IDFoMW0xIDBoM20xIDBoMW0yIDBoMm0xIDBoMW0yIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMjUgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGg1bTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0yNSAxaDFtNSAwaDFtMiAwaDJtMSAwaDFtMyAwaDFtMSAwaDFtNSAwaDFtLTI1IDFoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMTQgMWgzbTEgMGgybS0xNyAxaDFtMiAwaDZtMSAwaDFtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtLTI1IDFoMW00IDBoMW0xIDBoM20yIDBoNG0xIDBoMW0xIDBoNW0tMjQgMWgybTEgMGg0bTMgMGgybTEgMGgxbTEgMGgzbTMgMGgxbTIgMGgxbS0yNSAxaDFtMSAwaDFtMSAwaDFtMyAwaDNtNSAwaDFtMSAwaDFtMiAwaDRtLTIzIDFoMW0zIDBoMW0yIDBoNG0zIDBoMW0xIDBoMm00IDBoMW0tMjUgMWgybTIgMGgxbTIgMGgzbTMgMGg0bTMgMGgxbTIgMGgxbS0yNCAxaDJtNCAwaDNtMiAwaDJtMSAwaDNtMSAwaDFtMSAwaDVtLTI1IDFoMW0xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMm0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0tMjUgMWgxbTEgMGg3bTMgMGgzbTEgMGg1bTEgMGgybS0xNiAxaDZtMiAwaDFtMyAwaDFtMSAwaDJtLTI0IDFoN20xIDBoMW0xIDBoNG0yIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0tMjUgMWgxbTUgMGgxbTEgMGgxbTMgMGgybTEgMGgybTMgMGgxbTMgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDZtLTIxIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW00IDBoMm00IDBoMm0tMjUgMWgxbTEgMGgzbTEgMGgxbTIgMGg0bTEgMGgxbTEgMGgxbTMgMGg1bS0yNSAxaDFtNSAwaDFtMyAwaDNtMSAwaDFtMiAwaDRtMSAwaDNtLTI1IDFoN20xIDBoNG0yIDBoM200IDBoMW0yIDBoMSIvPjwvZz48L3N2Zz4NCg==" alt="QR-Code für https://bycs.link/Inf-10">
     </a>
   </div><p class="module-instruction">Klicke auf Aufgabe 9.</p>
   </section>
-<section class="slide module-slide" id="folie-11" aria-label="Folie 11: Thema Programmierung" aria-hidden="true">
+<section class="slide module-slide" id="folie-11" aria-label="Folie 11: Aufgabe 10: 1:1-Beziehungen" aria-hidden="true">
+    <header>Aufgabe 10: 1:1-Beziehungen</header>
+    <div class="resource single" style="--link-size:61px">
+    <a class="resource-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer">bycs.link/Inf-10</a>
+    <p class="code reveal-step" data-step="1"><span class="code-label">Lehrercode für Sicherungsblatt 10:</span> <strong class="code-value">M5RN-X4K8</strong></p>
+    <a class="qr-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer" aria-label="QR-Code: https://bycs.link/Inf-10">
+      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNTI4IiBoZWlnaHQ9IjUyOCIgY2xhc3M9InNlZ25vIj48ZyB0cmFuc2Zvcm09InNjYWxlKDE2KSI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgzM3YzM2gtMzN6Ii8+PHBhdGggY2xhc3M9InFybGluZSIgc3Ryb2tlPSIjMDAwIiBkPSJNNCA0LjVoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMjUgMWgxbTUgMGgxbTEgMGgybTIgMGgxbTMgMGgxbTEgMGgxbTUgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDJtMyAwaDJtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTI1IDFoMW0xIDBoM20xIDBoMW0yIDBoMm0xIDBoMW0yIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMjUgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGg1bTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0yNSAxaDFtNSAwaDFtMiAwaDJtMSAwaDFtMyAwaDFtMSAwaDFtNSAwaDFtLTI1IDFoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMTQgMWgzbTEgMGgybS0xNyAxaDFtMiAwaDZtMSAwaDFtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtLTI1IDFoMW00IDBoMW0xIDBoM20yIDBoNG0xIDBoMW0xIDBoNW0tMjQgMWgybTEgMGg0bTMgMGgybTEgMGgxbTEgMGgzbTMgMGgxbTIgMGgxbS0yNSAxaDFtMSAwaDFtMSAwaDFtMyAwaDNtNSAwaDFtMSAwaDFtMiAwaDRtLTIzIDFoMW0zIDBoMW0yIDBoNG0zIDBoMW0xIDBoMm00IDBoMW0tMjUgMWgybTIgMGgxbTIgMGgzbTMgMGg0bTMgMGgxbTIgMGgxbS0yNCAxaDJtNCAwaDNtMiAwaDJtMSAwaDNtMSAwaDFtMSAwaDVtLTI1IDFoMW0xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMm0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0tMjUgMWgxbTEgMGg3bTMgMGgzbTEgMGg1bTEgMGgybS0xNiAxaDZtMiAwaDFtMyAwaDFtMSAwaDJtLTI0IDFoN20xIDBoMW0xIDBoNG0yIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0tMjUgMWgxbTUgMGgxbTEgMGgxbTMgMGgybTEgMGgybTMgMGgxbTMgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDZtLTIxIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW00IDBoMm00IDBoMm0tMjUgMWgxbTEgMGgzbTEgMGgxbTIgMGg0bTEgMGgxbTEgMGgxbTMgMGg1bS0yNSAxaDFtNSAwaDFtMyAwaDNtMSAwaDFtMiAwaDRtMSAwaDNtLTI1IDFoN20xIDBoNG0yIDBoM200IDBoMW0yIDBoMSIvPjwvZz48L3N2Zz4NCg==" alt="QR-Code für https://bycs.link/Inf-10">
+    </a>
+  </div><p class="module-instruction">Klicke auf Aufgabe 10.</p>
+  </section>
+<section class="slide module-slide" id="folie-12" aria-label="Folie 12: Aufgabe 11: Transaktionen und Integrität" aria-hidden="true">
+    <header>Aufgabe 11: Transaktionen und Integrität</header>
+    <div class="resource single" style="--link-size:61px">
+    <a class="resource-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer">bycs.link/Inf-10</a>
+    <p class="code reveal-step" data-step="1"><span class="code-label">Lehrercode für Sicherungsblatt 11:</span> <strong class="code-value">M7QV-X3L5</strong></p>
+    <a class="qr-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer" aria-label="QR-Code: https://bycs.link/Inf-10">
+      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNTI4IiBoZWlnaHQ9IjUyOCIgY2xhc3M9InNlZ25vIj48ZyB0cmFuc2Zvcm09InNjYWxlKDE2KSI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgzM3YzM2gtMzN6Ii8+PHBhdGggY2xhc3M9InFybGluZSIgc3Ryb2tlPSIjMDAwIiBkPSJNNCA0LjVoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMjUgMWgxbTUgMGgxbTEgMGgybTIgMGgxbTMgMGgxbTEgMGgxbTUgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDJtMyAwaDJtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTI1IDFoMW0xIDBoM20xIDBoMW0yIDBoMm0xIDBoMW0yIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMjUgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGg1bTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0yNSAxaDFtNSAwaDFtMiAwaDJtMSAwaDFtMyAwaDFtMSAwaDFtNSAwaDFtLTI1IDFoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMTQgMWgzbTEgMGgybS0xNyAxaDFtMiAwaDZtMSAwaDFtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtLTI1IDFoMW00IDBoMW0xIDBoM20yIDBoNG0xIDBoMW0xIDBoNW0tMjQgMWgybTEgMGg0bTMgMGgybTEgMGgxbTEgMGgzbTMgMGgxbTIgMGgxbS0yNSAxaDFtMSAwaDFtMSAwaDFtMyAwaDNtNSAwaDFtMSAwaDFtMiAwaDRtLTIzIDFoMW0zIDBoMW0yIDBoNG0zIDBoMW0xIDBoMm00IDBoMW0tMjUgMWgybTIgMGgxbTIgMGgzbTMgMGg0bTMgMGgxbTIgMGgxbS0yNCAxaDJtNCAwaDNtMiAwaDJtMSAwaDNtMSAwaDFtMSAwaDVtLTI1IDFoMW0xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMm0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0tMjUgMWgxbTEgMGg3bTMgMGgzbTEgMGg1bTEgMGgybS0xNiAxaDZtMiAwaDFtMyAwaDFtMSAwaDJtLTI0IDFoN20xIDBoMW0xIDBoNG0yIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0tMjUgMWgxbTUgMGgxbTEgMGgxbTMgMGgybTEgMGgybTMgMGgxbTMgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDZtLTIxIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW00IDBoMm00IDBoMm0tMjUgMWgxbTEgMGgzbTEgMGgxbTIgMGg0bTEgMGgxbTEgMGgxbTMgMGg1bS0yNSAxaDFtNSAwaDFtMyAwaDNtMSAwaDFtMiAwaDRtMSAwaDNtLTI1IDFoN20xIDBoNG0yIDBoM200IDBoMW0yIDBoMSIvPjwvZz48L3N2Zz4NCg==" alt="QR-Code für https://bycs.link/Inf-10">
+    </a>
+  </div><p class="module-instruction">Klicke auf Aufgabe 11.</p>
+  </section>
+<section class="slide module-slide" id="folie-13" aria-label="Folie 13: Thema Programmierung" aria-hidden="true">
     <header>Thema Programmierung</header>
     <div class="resource single" style="--link-size:61px">
     <a class="resource-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer">bycs.link/Inf-10</a>
@@ -357,65 +398,25 @@
     </a>
   </div><p class="module-instruction">Öffne Thema Programmierung.</p>
   </section>
-<section class="slide module-slide" id="folie-12" aria-label="Folie 12: Aufgabe 1: Wiederholung" aria-hidden="true">
-    <header>Aufgabe 1: Wiederholung</header>
+<section class="slide module-slide" id="folie-14" aria-label="Folie 14: Aufgabe 1: Variablen und Datentypen" aria-hidden="true">
+    <header>Aufgabe 1: Variablen und Datentypen</header>
     <div class="resource single" style="--link-size:61px">
     <a class="resource-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer">bycs.link/Inf-10</a>
-    <p class="code reveal-step" data-step="1"><span class="code-label">Lehrercode für Sicherungsblatt Programmierung 1:</span> <strong class="code-value">M4RV-XC2N</strong></p>
+    <p class="code reveal-step" data-step="1"><span class="code-label">Lehrercode für Sicherungsblatt Programmierung 1:</span> <strong class="code-value">M3JF-XW2T</strong></p>
     <a class="qr-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer" aria-label="QR-Code: https://bycs.link/Inf-10">
       <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNTI4IiBoZWlnaHQ9IjUyOCIgY2xhc3M9InNlZ25vIj48ZyB0cmFuc2Zvcm09InNjYWxlKDE2KSI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgzM3YzM2gtMzN6Ii8+PHBhdGggY2xhc3M9InFybGluZSIgc3Ryb2tlPSIjMDAwIiBkPSJNNCA0LjVoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMjUgMWgxbTUgMGgxbTEgMGgybTIgMGgxbTMgMGgxbTEgMGgxbTUgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDJtMyAwaDJtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTI1IDFoMW0xIDBoM20xIDBoMW0yIDBoMm0xIDBoMW0yIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMjUgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGg1bTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0yNSAxaDFtNSAwaDFtMiAwaDJtMSAwaDFtMyAwaDFtMSAwaDFtNSAwaDFtLTI1IDFoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMTQgMWgzbTEgMGgybS0xNyAxaDFtMiAwaDZtMSAwaDFtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtLTI1IDFoMW00IDBoMW0xIDBoM20yIDBoNG0xIDBoMW0xIDBoNW0tMjQgMWgybTEgMGg0bTMgMGgybTEgMGgxbTEgMGgzbTMgMGgxbTIgMGgxbS0yNSAxaDFtMSAwaDFtMSAwaDFtMyAwaDNtNSAwaDFtMSAwaDFtMiAwaDRtLTIzIDFoMW0zIDBoMW0yIDBoNG0zIDBoMW0xIDBoMm00IDBoMW0tMjUgMWgybTIgMGgxbTIgMGgzbTMgMGg0bTMgMGgxbTIgMGgxbS0yNCAxaDJtNCAwaDNtMiAwaDJtMSAwaDNtMSAwaDFtMSAwaDVtLTI1IDFoMW0xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMm0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0tMjUgMWgxbTEgMGg3bTMgMGgzbTEgMGg1bTEgMGgybS0xNiAxaDZtMiAwaDFtMyAwaDFtMSAwaDJtLTI0IDFoN20xIDBoMW0xIDBoNG0yIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0tMjUgMWgxbTUgMGgxbTEgMGgxbTMgMGgybTEgMGgybTMgMGgxbTMgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDZtLTIxIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW00IDBoMm00IDBoMm0tMjUgMWgxbTEgMGgzbTEgMGgxbTIgMGg0bTEgMGgxbTEgMGgxbTMgMGg1bS0yNSAxaDFtNSAwaDFtMyAwaDNtMSAwaDFtMiAwaDRtMSAwaDNtLTI1IDFoN20xIDBoNG0yIDBoM200IDBoMW0yIDBoMSIvPjwvZz48L3N2Zz4NCg==" alt="QR-Code für https://bycs.link/Inf-10">
     </a>
   </div><p class="module-instruction">Klicke auf Aufgabe 1.</p>
   </section>
-<section class="slide module-slide" id="folie-13" aria-label="Folie 13: Aufgabe 2: Wiederholung Roboter" aria-hidden="true">
-    <header>Aufgabe 2: Wiederholung Roboter</header>
+<section class="slide module-slide" id="folie-15" aria-label="Folie 15: Aufgabe 2: Bedingte Anweisung" aria-hidden="true">
+    <header>Aufgabe 2: Bedingte Anweisung</header>
     <div class="resource single" style="--link-size:61px">
     <a class="resource-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer">bycs.link/Inf-10</a>
-    <p class="code reveal-step" data-step="1"><span class="code-label">Lehrercode für Sicherungsblatt Programmierung 2:</span> <strong class="code-value">M8KR-XQPT</strong></p>
+
     <a class="qr-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer" aria-label="QR-Code: https://bycs.link/Inf-10">
       <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNTI4IiBoZWlnaHQ9IjUyOCIgY2xhc3M9InNlZ25vIj48ZyB0cmFuc2Zvcm09InNjYWxlKDE2KSI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgzM3YzM2gtMzN6Ii8+PHBhdGggY2xhc3M9InFybGluZSIgc3Ryb2tlPSIjMDAwIiBkPSJNNCA0LjVoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMjUgMWgxbTUgMGgxbTEgMGgybTIgMGgxbTMgMGgxbTEgMGgxbTUgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDJtMyAwaDJtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTI1IDFoMW0xIDBoM20xIDBoMW0yIDBoMm0xIDBoMW0yIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMjUgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGg1bTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0yNSAxaDFtNSAwaDFtMiAwaDJtMSAwaDFtMyAwaDFtMSAwaDFtNSAwaDFtLTI1IDFoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMTQgMWgzbTEgMGgybS0xNyAxaDFtMiAwaDZtMSAwaDFtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtLTI1IDFoMW00IDBoMW0xIDBoM20yIDBoNG0xIDBoMW0xIDBoNW0tMjQgMWgybTEgMGg0bTMgMGgybTEgMGgxbTEgMGgzbTMgMGgxbTIgMGgxbS0yNSAxaDFtMSAwaDFtMSAwaDFtMyAwaDNtNSAwaDFtMSAwaDFtMiAwaDRtLTIzIDFoMW0zIDBoMW0yIDBoNG0zIDBoMW0xIDBoMm00IDBoMW0tMjUgMWgybTIgMGgxbTIgMGgzbTMgMGg0bTMgMGgxbTIgMGgxbS0yNCAxaDJtNCAwaDNtMiAwaDJtMSAwaDNtMSAwaDFtMSAwaDVtLTI1IDFoMW0xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMm0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0tMjUgMWgxbTEgMGg3bTMgMGgzbTEgMGg1bTEgMGgybS0xNiAxaDZtMiAwaDFtMyAwaDFtMSAwaDJtLTI0IDFoN20xIDBoMW0xIDBoNG0yIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0tMjUgMWgxbTUgMGgxbTEgMGgxbTMgMGgybTEgMGgybTMgMGgxbTMgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDZtLTIxIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW00IDBoMm00IDBoMm0tMjUgMWgxbTEgMGgzbTEgMGgxbTIgMGg0bTEgMGgxbTEgMGgxbTMgMGg1bS0yNSAxaDFtNSAwaDFtMyAwaDNtMSAwaDFtMiAwaDRtMSAwaDNtLTI1IDFoN20xIDBoNG0yIDBoM200IDBoMW0yIDBoMSIvPjwvZz48L3N2Zz4NCg==" alt="QR-Code für https://bycs.link/Inf-10">
     </a>
   </div><p class="module-instruction">Klicke auf Aufgabe 2.</p>
-  </section>
-<section class="slide module-slide" id="folie-14" aria-label="Folie 14: Aufgabe 3: Wiederholung Roboter: Quader" aria-hidden="true">
-    <header>Aufgabe 3: Wiederholung Roboter: Quader</header>
-    <div class="resource single" style="--link-size:61px">
-    <a class="resource-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer">bycs.link/Inf-10</a>
-
-    <a class="qr-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer" aria-label="QR-Code: https://bycs.link/Inf-10">
-      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNTI4IiBoZWlnaHQ9IjUyOCIgY2xhc3M9InNlZ25vIj48ZyB0cmFuc2Zvcm09InNjYWxlKDE2KSI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgzM3YzM2gtMzN6Ii8+PHBhdGggY2xhc3M9InFybGluZSIgc3Ryb2tlPSIjMDAwIiBkPSJNNCA0LjVoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMjUgMWgxbTUgMGgxbTEgMGgybTIgMGgxbTMgMGgxbTEgMGgxbTUgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDJtMyAwaDJtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTI1IDFoMW0xIDBoM20xIDBoMW0yIDBoMm0xIDBoMW0yIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMjUgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGg1bTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0yNSAxaDFtNSAwaDFtMiAwaDJtMSAwaDFtMyAwaDFtMSAwaDFtNSAwaDFtLTI1IDFoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMTQgMWgzbTEgMGgybS0xNyAxaDFtMiAwaDZtMSAwaDFtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtLTI1IDFoMW00IDBoMW0xIDBoM20yIDBoNG0xIDBoMW0xIDBoNW0tMjQgMWgybTEgMGg0bTMgMGgybTEgMGgxbTEgMGgzbTMgMGgxbTIgMGgxbS0yNSAxaDFtMSAwaDFtMSAwaDFtMyAwaDNtNSAwaDFtMSAwaDFtMiAwaDRtLTIzIDFoMW0zIDBoMW0yIDBoNG0zIDBoMW0xIDBoMm00IDBoMW0tMjUgMWgybTIgMGgxbTIgMGgzbTMgMGg0bTMgMGgxbTIgMGgxbS0yNCAxaDJtNCAwaDNtMiAwaDJtMSAwaDNtMSAwaDFtMSAwaDVtLTI1IDFoMW0xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMm0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0tMjUgMWgxbTEgMGg3bTMgMGgzbTEgMGg1bTEgMGgybS0xNiAxaDZtMiAwaDFtMyAwaDFtMSAwaDJtLTI0IDFoN20xIDBoMW0xIDBoNG0yIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0tMjUgMWgxbTUgMGgxbTEgMGgxbTMgMGgybTEgMGgybTMgMGgxbTMgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDZtLTIxIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW00IDBoMm00IDBoMm0tMjUgMWgxbTEgMGgzbTEgMGgxbTIgMGg0bTEgMGgxbTEgMGgxbTMgMGg1bS0yNSAxaDFtNSAwaDFtMyAwaDNtMSAwaDFtMiAwaDRtMSAwaDNtLTI1IDFoN20xIDBoNG0yIDBoM200IDBoMW0yIDBoMSIvPjwvZz48L3N2Zz4NCg==" alt="QR-Code für https://bycs.link/Inf-10">
-    </a>
-  </div><p class="module-instruction">Klicke auf Aufgabe 3.</p>
-  </section>
-<section class="slide module-slide" id="folie-15" aria-label="Folie 15: Aufgabe 4: Vererbung und Polymorphie" aria-hidden="true">
-    <header>Aufgabe 4: Vererbung und Polymorphie</header>
-    <div class="resource single" style="--link-size:61px">
-    <a class="resource-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer">bycs.link/Inf-10</a>
-
-    <a class="qr-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer" aria-label="QR-Code: https://bycs.link/Inf-10">
-      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNTI4IiBoZWlnaHQ9IjUyOCIgY2xhc3M9InNlZ25vIj48ZyB0cmFuc2Zvcm09InNjYWxlKDE2KSI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgzM3YzM2gtMzN6Ii8+PHBhdGggY2xhc3M9InFybGluZSIgc3Ryb2tlPSIjMDAwIiBkPSJNNCA0LjVoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMjUgMWgxbTUgMGgxbTEgMGgybTIgMGgxbTMgMGgxbTEgMGgxbTUgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDJtMyAwaDJtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTI1IDFoMW0xIDBoM20xIDBoMW0yIDBoMm0xIDBoMW0yIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMjUgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGg1bTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0yNSAxaDFtNSAwaDFtMiAwaDJtMSAwaDFtMyAwaDFtMSAwaDFtNSAwaDFtLTI1IDFoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMTQgMWgzbTEgMGgybS0xNyAxaDFtMiAwaDZtMSAwaDFtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtLTI1IDFoMW00IDBoMW0xIDBoM20yIDBoNG0xIDBoMW0xIDBoNW0tMjQgMWgybTEgMGg0bTMgMGgybTEgMGgxbTEgMGgzbTMgMGgxbTIgMGgxbS0yNSAxaDFtMSAwaDFtMSAwaDFtMyAwaDNtNSAwaDFtMSAwaDFtMiAwaDRtLTIzIDFoMW0zIDBoMW0yIDBoNG0zIDBoMW0xIDBoMm00IDBoMW0tMjUgMWgybTIgMGgxbTIgMGgzbTMgMGg0bTMgMGgxbTIgMGgxbS0yNCAxaDJtNCAwaDNtMiAwaDJtMSAwaDNtMSAwaDFtMSAwaDVtLTI1IDFoMW0xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMm0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0tMjUgMWgxbTEgMGg3bTMgMGgzbTEgMGg1bTEgMGgybS0xNiAxaDZtMiAwaDFtMyAwaDFtMSAwaDJtLTI0IDFoN20xIDBoMW0xIDBoNG0yIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0tMjUgMWgxbTUgMGgxbTEgMGgxbTMgMGgybTEgMGgybTMgMGgxbTMgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDZtLTIxIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW00IDBoMm00IDBoMm0tMjUgMWgxbTEgMGgzbTEgMGgxbTIgMGg0bTEgMGgxbTEgMGgxbTMgMGg1bS0yNSAxaDFtNSAwaDFtMyAwaDNtMSAwaDFtMiAwaDRtMSAwaDNtLTI1IDFoN20xIDBoNG0yIDBoM200IDBoMW0yIDBoMSIvPjwvZz48L3N2Zz4NCg==" alt="QR-Code für https://bycs.link/Inf-10">
-    </a>
-  </div><p class="module-instruction">Klicke auf Aufgabe 4.</p>
-  </section>
-<section class="slide module-slide" id="folie-16" aria-label="Folie 16: Aufgabe 5: Vererbung programmieren: Tiere" aria-hidden="true">
-    <header>Aufgabe 5: Vererbung programmieren: Tiere</header>
-    <div class="resource single" style="--link-size:61px">
-    <a class="resource-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer">bycs.link/Inf-10</a>
-
-    <a class="qr-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer" aria-label="QR-Code: https://bycs.link/Inf-10">
-      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNTI4IiBoZWlnaHQ9IjUyOCIgY2xhc3M9InNlZ25vIj48ZyB0cmFuc2Zvcm09InNjYWxlKDE2KSI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgzM3YzM2gtMzN6Ii8+PHBhdGggY2xhc3M9InFybGluZSIgc3Ryb2tlPSIjMDAwIiBkPSJNNCA0LjVoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMjUgMWgxbTUgMGgxbTEgMGgybTIgMGgxbTMgMGgxbTEgMGgxbTUgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDJtMyAwaDJtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTI1IDFoMW0xIDBoM20xIDBoMW0yIDBoMm0xIDBoMW0yIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMjUgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGg1bTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0yNSAxaDFtNSAwaDFtMiAwaDJtMSAwaDFtMyAwaDFtMSAwaDFtNSAwaDFtLTI1IDFoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMTQgMWgzbTEgMGgybS0xNyAxaDFtMiAwaDZtMSAwaDFtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtLTI1IDFoMW00IDBoMW0xIDBoM20yIDBoNG0xIDBoMW0xIDBoNW0tMjQgMWgybTEgMGg0bTMgMGgybTEgMGgxbTEgMGgzbTMgMGgxbTIgMGgxbS0yNSAxaDFtMSAwaDFtMSAwaDFtMyAwaDNtNSAwaDFtMSAwaDFtMiAwaDRtLTIzIDFoMW0zIDBoMW0yIDBoNG0zIDBoMW0xIDBoMm00IDBoMW0tMjUgMWgybTIgMGgxbTIgMGgzbTMgMGg0bTMgMGgxbTIgMGgxbS0yNCAxaDJtNCAwaDNtMiAwaDJtMSAwaDNtMSAwaDFtMSAwaDVtLTI1IDFoMW0xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMm0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0tMjUgMWgxbTEgMGg3bTMgMGgzbTEgMGg1bTEgMGgybS0xNiAxaDZtMiAwaDFtMyAwaDFtMSAwaDJtLTI0IDFoN20xIDBoMW0xIDBoNG0yIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0tMjUgMWgxbTUgMGgxbTEgMGgxbTMgMGgybTEgMGgybTMgMGgxbTMgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDZtLTIxIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW00IDBoMm00IDBoMm0tMjUgMWgxbTEgMGgzbTEgMGgxbTIgMGg0bTEgMGgxbTEgMGgxbTMgMGg1bS0yNSAxaDFtNSAwaDFtMyAwaDNtMSAwaDFtMiAwaDRtMSAwaDNtLTI1IDFoN20xIDBoNG0yIDBoM200IDBoMW0yIDBoMSIvPjwvZz48L3N2Zz4NCg==" alt="QR-Code für https://bycs.link/Inf-10">
-    </a>
-  </div><p class="module-instruction">Klicke auf Aufgabe 5.</p>
-  </section>
-<section class="slide module-slide" id="folie-17" aria-label="Folie 17: Aufgabe 6: Erweiterte Klassenkarte" aria-hidden="true">
-    <header>Aufgabe 6: Erweiterte Klassenkarte</header>
-    <div class="resource single" style="--link-size:61px">
-    <a class="resource-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer">bycs.link/Inf-10</a>
-
-    <a class="qr-link" href="https://bycs.link/Inf-10" target="_blank" rel="noopener noreferrer" aria-label="QR-Code: https://bycs.link/Inf-10">
-      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNTI4IiBoZWlnaHQ9IjUyOCIgY2xhc3M9InNlZ25vIj48ZyB0cmFuc2Zvcm09InNjYWxlKDE2KSI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgzM3YzM2gtMzN6Ii8+PHBhdGggY2xhc3M9InFybGluZSIgc3Ryb2tlPSIjMDAwIiBkPSJNNCA0LjVoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMjUgMWgxbTUgMGgxbTEgMGgybTIgMGgxbTMgMGgxbTEgMGgxbTUgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDJtMyAwaDJtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTI1IDFoMW0xIDBoM20xIDBoMW0yIDBoMm0xIDBoMW0yIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMjUgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGg1bTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0yNSAxaDFtNSAwaDFtMiAwaDJtMSAwaDFtMyAwaDFtMSAwaDFtNSAwaDFtLTI1IDFoN20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoN20tMTQgMWgzbTEgMGgybS0xNyAxaDFtMiAwaDZtMSAwaDFtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtLTI1IDFoMW00IDBoMW0xIDBoM20yIDBoNG0xIDBoMW0xIDBoNW0tMjQgMWgybTEgMGg0bTMgMGgybTEgMGgxbTEgMGgzbTMgMGgxbTIgMGgxbS0yNSAxaDFtMSAwaDFtMSAwaDFtMyAwaDNtNSAwaDFtMSAwaDFtMiAwaDRtLTIzIDFoMW0zIDBoMW0yIDBoNG0zIDBoMW0xIDBoMm00IDBoMW0tMjUgMWgybTIgMGgxbTIgMGgzbTMgMGg0bTMgMGgxbTIgMGgxbS0yNCAxaDJtNCAwaDNtMiAwaDJtMSAwaDNtMSAwaDFtMSAwaDVtLTI1IDFoMW0xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMm0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0tMjUgMWgxbTEgMGg3bTMgMGgzbTEgMGg1bTEgMGgybS0xNiAxaDZtMiAwaDFtMyAwaDFtMSAwaDJtLTI0IDFoN20xIDBoMW0xIDBoNG0yIDBoMW0xIDBoMW0xIDBoMW0zIDBoMW0tMjUgMWgxbTUgMGgxbTEgMGgxbTMgMGgybTEgMGgybTMgMGgxbTMgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDZtLTIxIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW00IDBoMm00IDBoMm0tMjUgMWgxbTEgMGgzbTEgMGgxbTIgMGg0bTEgMGgxbTEgMGgxbTMgMGg1bS0yNSAxaDFtNSAwaDFtMyAwaDNtMSAwaDFtMiAwaDRtMSAwaDNtLTI1IDFoN20xIDBoNG0yIDBoM200IDBoMW0yIDBoMSIvPjwvZz48L3N2Zz4NCg==" alt="QR-Code für https://bycs.link/Inf-10">
-    </a>
-  </div><p class="module-instruction">Klicke auf Aufgabe 6.</p>
   </section>
     <nav aria-label="Foliennavigation">
       <button id="open-presenter" type="button" title="Referentenansicht in einem zweiten Fenster öffnen">Referentenansicht</button>
@@ -537,7 +538,7 @@
         const total = stepCount(index);
         if (step < total) showPresenterSlide(nextStage, index, step + 1);
         else showPresenterSlide(nextStage, index + 1, 0);
-        const stepLabel = slides[index].classList.contains('question-slide') ? 'Frage' : slides[index].classList.contains('repeat-slide') || slides[index].classList.contains('link-summary-slide') ? 'Einblendungen' : 'Lehrercodes';
+        const stepLabel = slides[index].classList.contains('question-slide') ? 'Frage' : slides[index].classList.contains('relationship-summary-slide') ? 'Darstellung' : slides[index].classList.contains('repeat-slide') || slides[index].classList.contains('link-summary-slide') ? 'Einblendungen' : 'Lehrercodes';
         status.value = 'Folie ' + (index + 1) + ' / ' + slides.length + ' · ' + stepLabel + ' ' + step + ' / ' + total;
         presenterPrevious.disabled = index === 0 && step === 0;
         presenterNext.disabled = index === slides.length - 1 && step === total;
