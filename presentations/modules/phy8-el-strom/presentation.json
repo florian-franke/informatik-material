@@ -1,0 +1,22 @@
+{
+  "id": "phy8-el-strom",
+  "outputHtml": "phy8/1-El-Strom/phy8-el-strom.html",
+  "resources": {
+    "aufgabe3": {
+      "url": "https://bycs.link/Phy8",
+      "displayUrl": "bycs.link/Phy8",
+      "websitePath": "faecher/physik/klasse-8/1-El-Strom/aufgabe3.html",
+      "qr": "qr/Phy8.svg"
+    }
+  },
+  "slides": [
+    {
+      "kind": "module",
+      "title": "Aufgabe 3: Escape-Room „Waffelalarm“",
+      "resources": [
+        "aufgabe3"
+      ],
+      "instruction": "Klicke auf Aufgabe 3."
+    }
+  ]
+}
