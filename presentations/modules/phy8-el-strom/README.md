@@ -6,7 +6,7 @@ das sagt die Lehrkraft an, die Folie nennt nur die Aufgabe.
 
 Link und QR-Code verwenden den gemeinsamen Klassenlink `bycs.link/Phy8`
 (`qr/Phy8.svg`, codiert genau `https://bycs.link/Phy8`). Der Kurzlink muss auf
-die Aufgabenübersicht `https://www.florian-franke.org/faecher/physik/klasse-8/`
+die Aufgabenübersicht `https://franke-schule.de/faecher/physik/klasse-8/`
 zeigen; die Folie nennt deshalb die zu öffnende Aufgabe.
 
 Der Escape-Room besitzt kein Sicherungsblatt. Die Folie blendet daher keinen

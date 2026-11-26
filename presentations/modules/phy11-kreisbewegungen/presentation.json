@@ -68,8 +68,8 @@
       "codeLabel": "Lehrercode für Sicherungsblatt 8 (vorgemerkt)"
     },
     "wdh2-quiz": {
-      "url": "https://www.florian-franke.org/faecher/physik/klasse-11/1-Kreisbewegungen/wdh2-quiz.html",
-      "displayUrl": "www.florian-franke.org/faecher/physik/klasse-11/1-Kreisbewegungen/wdh2-quiz.html",
+      "url": "https://franke-schule.de/faecher/physik/klasse-11/1-Kreisbewegungen/wdh2-quiz.html",
+      "displayUrl": "franke-schule.de/faecher/physik/klasse-11/1-Kreisbewegungen/wdh2-quiz.html",
       "websitePath": "faecher/physik/klasse-11/1-Kreisbewegungen/wdh2-quiz.html",
       "qr": "qr/wdh2-quiz.svg"
     },
@@ -100,8 +100,8 @@
       "qr": "qr/quiz3.svg"
     },
     "aufgabe4-quiz": {
-      "url": "https://www.florian-franke.org/faecher/physik/klasse-11/1-Kreisbewegungen/aufgabe4-quiz.html",
-      "displayUrl": "www.florian-franke.org/faecher/physik/klasse-11/1-Kreisbewegungen/aufgabe4-quiz.html",
+      "url": "https://franke-schule.de/faecher/physik/klasse-11/1-Kreisbewegungen/aufgabe4-quiz.html",
+      "displayUrl": "franke-schule.de/faecher/physik/klasse-11/1-Kreisbewegungen/aufgabe4-quiz.html",
       "websitePath": "faecher/physik/klasse-11/1-Kreisbewegungen/aufgabe4-quiz.html",
       "qr": "qr/quiz4.svg"
     },

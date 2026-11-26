@@ -12,7 +12,7 @@ Für Informatik 7 gilt außerdem das
 ## Ziel und Ausgabe
 
 - Grundlage sind vorhandene Unterrichtsmaterialien und Lernmodule von
-  `florian-franke.org`, deren Dateien im benachbarten Repository `../unterricht`
+  `franke-schule.de`, deren Dateien im benachbarten Repository `../unterricht`
   liegen. Quellen und Lehrercodes müssen vor der Übernahme inhaltlich geprüft
   werden.
 - Die bevorzugte Ausgabe ist eine eigenständige HTML-Datei im fachlich
