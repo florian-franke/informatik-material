@@ -1,0 +1,53 @@
+% Gemeinsame Inhalte für Arbeitsblatt und Musterlösung „Kontrollstrukturen kombinieren“
+% Struktogramme: \StruktoX{Breite}; Welten: \WeltX{Zellgröße}
+
+% ----- Aufgabe 1: Flur -----
+\newcommand\StruktoA[1]{\begin{struktogramm}{#1}
+  \nsLoop{rechts kein Hindernis ist}{%
+    \nsIf{Liegt auf dem aktuellen\nsbr Feld eine Murmel?}{\nsCmd{Hebe die Murmel auf.}}{\nsCmd{Lege eine Murmel ab.}}%
+    \nsIf{Ist das aktuelle Feld markiert?}{\nsCmd{Färbe das aktuelle Feld.}}{}%
+    \nsCmd{Gehe ein Feld nach rechts.}}
+\end{struktogramm}}
+\newcommand\WeltAvorher[1]{\welt{#1}{{R,M,K,MK,-,W}}}
+\newcommand\WeltAnachher[1]{\welt{#1}{{M,-,MKF,KF,R,W}}}
+
+% ----- Aufgabe 2: zum Loch (fehlerhaft mit 3 Fehlern / korrigiert) -----
+\newcommand\StruktoBfalsch[1]{\begin{struktogramm}{#1}
+  \nsLoop[1]{der Roboter auf einem Loch steht}{%
+    \nsIf{Liegt auf dem aktuellen\nsbr Feld eine Murmel?}{\nsCmd{Hebe die Murmel auf.}\nsCmd[2]{Gehe ein Feld nach unten.}}{}%
+    \nsCmd[3]{Lege eine Murmel ab.}}
+\end{struktogramm}}
+\newcommand\StruktoBrichtig[2][gruen]{\begin{struktogramm}[#1]{#2}
+  \nsLoop{der Roboter nicht auf einem Loch steht}{%
+    \nsIf{Liegt auf dem aktuellen\nsbr Feld eine Murmel?}{\nsCmd{Hebe die Murmel auf.}}{}%
+    \nsCmd{Gehe ein Feld nach unten.}}
+  \nsCmd{Lege eine Murmel ab.}
+\end{struktogramm}}
+\newcommand\WeltBeins[1]{\welt{#1}{{R},{-},{M},{-},{L}}}
+\newcommand\WeltBzwei[1]{\welt{#1}{{R},{M},{M},{L}}}
+
+% ----- Aufgabe 3: Spalte nach oben -----
+\newcommand\StruktoC[2][gruen]{\begin{struktogramm}[#1]{#2}
+  \nsLoop{oben kein Hindernis ist}{%
+    \nsIf{Ist das aktuelle Feld markiert?}{\nsCmd{Färbe das aktuelle Feld.}}{}%
+    \nsCmd{Gehe ein Feld nach oben.}}
+  \nsCmd{Lege eine Murmel ab.}
+\end{struktogramm}}
+\newcommand\StruktoCalt[1]{\begin{struktogramm}{#1}
+  \nsLoop{oben kein Hindernis ist}{%
+    \nsIf{Ist das aktuelle Feld markiert?}{\nsCmd{Färbe das aktuelle Feld.}}{}%
+    \nsCmd{Gehe ein Feld nach oben.}}
+  \nsIf{Ist das aktuelle Feld markiert?}{\nsCmd{Färbe das aktuelle Feld.}}{}%
+  \nsCmd{Lege eine Murmel ab.}
+\end{struktogramm}}
+\newcommand\WeltCeins[1]{\welt{#1}{{W},{-},{K},{-},{K},{R}}}
+\newcommand\WeltCzwei[1]{\welt{#1}{{W},{-},{K},{RK}}}
+\newcommand\WeltCeinsNachher[1]{\welt{#1}{{W},{RM},{KF},{-},{KF},{-}}}
+\newcommand\WeltCzweiNachher[1]{\welt{#1}{{W},{RM},{KF},{KF}}}
+
+% ----- Bonus -----
+\newcommand\StruktoBonus[1]{\begin{struktogramm}{#1}
+  \nsLoop{rechts kein Hindernis ist}{\nsCmd{Gehe ein Feld nach rechts.}}
+  \nsIf{Liegt auf dem aktuellen\nsbr Feld eine Murmel?}{\nsCmd{Hebe die Murmel auf.}}{\nsCmd{Lege eine Murmel ab.}}
+\end{struktogramm}}
+\newcommand\BonusText{Am Ende hat der Roboter genau \textbf{4 Schritte} gemacht, steht direkt vor einer Mauer und hat dabei \textbf{eine Murmel aufgehoben}.}

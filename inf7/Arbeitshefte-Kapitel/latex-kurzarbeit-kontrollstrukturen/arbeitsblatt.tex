@@ -1,0 +1,58 @@
+% Arbeitsblatt „Kontrollstrukturen kombinieren“ (Inf 7, Übung zur Kurzarbeit)
+% Kopfangaben laut arbeitsblaetter.json / MANIFEST-ARBEITSBLAETTER.md (Wurzelordner)
+\def\abFach{Informatik 7}
+\def\abThema{Algorithmik}
+\def\abNummer{}
+\input{../../../vorlagen/latex/ab-vorlage.tex}
+\input{inhalt.tex}
+
+\begin{document}
+
+\abTitel{Kontrollstrukturen kombinieren}
+\erinnerungKontrollstrukturen
+
+\aufgabe{1. Beschreibe das Struktogramm}
+Der Roboter hat genug Murmeln dabei. Beschreibe in ganzen Sätzen, was er macht. Gehe auf die Wiederholung und auf \textbf{beide} Bedingungen ein: Was passiert, wenn die Bedingung wahr ist, was, wenn sie falsch ist? Wann hört der Roboter auf? Was passiert mit dem Feld direkt vor der Mauer?
+
+\noindent\begin{minipage}[t]{0.3\linewidth}\karte{\bild{Beispiel: ein Flur}{\WeltAvorher{7.4mm}}}\end{minipage}\hfill
+\begin{minipage}[t]{0.67\linewidth}\StruktoA{\linewidth}\end{minipage}
+
+\kaestchenRest
+
+\newpage
+\aufgabe{2. Finde und korrigiere die Fehler}
+Der Roboter soll nach unten gehen, bis er auf einem Loch steht. Unterwegs soll er jede Murmel aufheben, die auf seinem Weg liegt. Auf dem Loch angekommen, legt er eine Murmel ab. Das Programm soll für beide Fälle funktionieren.
+
+\noindent\begin{minipage}[t]{0.2\linewidth}\karte{\bild{Fall 1}{\WeltBeins{7.5mm}}\hspace{4mm}\bild{Fall 2}{\WeltBzwei{7.5mm}}}\end{minipage}\hfill
+\begin{minipage}[t]{0.76\linewidth}\StruktoBfalsch{\linewidth}\end{minipage}
+
+\textbf{a)} Das Struktogramm enthält \textbf{genau 3 Fehler}. Markiere sie im Struktogramm und erkläre jeweils kurz, was der Roboter falsch machen würde.
+\kaestchen{55mm}
+
+\textbf{b)} Zeichne das korrigierte Struktogramm.
+\punkteRest
+
+\newpage
+\aufgabe{3. Entwirf ein Struktogramm}
+\noindent\begin{minipage}[t]{0.76\linewidth}
+Der Roboter steht unten in einer Spalte. Er soll nach oben gehen, bis über ihm eine Mauer ist. Unterwegs färbt er jedes markierte Feld. Oben angekommen legt er eine Murmel ab. Das Programm soll für beide Fälle funktionieren.
+
+Dein Struktogramm muss enthalten:
+\ankreuzliste{\item genau eine bedingte Wiederholung (\textit{wiederhole solange \dots})
+  \item in der Wiederholung mindestens eine bedingte Anweisung
+  \item außerhalb der Wiederholung noch eine Anweisung oder bedingte Anweisung}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.2\linewidth}\raggedleft\karte{\bild{Fall 1}{\WeltCeins{7mm}}\hspace{4mm}\bild{Fall 2}{\WeltCzwei{7mm}}}\end{minipage}
+
+\sbox\abbox{\begin{minipage}{\dimexpr\linewidth-8mm}%
+  {\color{blau}\bfseries\fontsize{13}{16}\selectfont$\bigstar$ Für die Schnellen: Zeichne die passende Welt\par}\vspace{2mm}
+  {\def\nsbr{\\}\begin{minipage}[t]{0.54\linewidth}\StruktoBonus{\linewidth}\end{minipage}}\hfill
+  \begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\raggedright\BonusText{} Zeichne in das Raster eine Startsituation (Roboter, Mauer, Murmel), die zu Struktogramm und Beschreibung passt. Verwende die Symbole unten.\end{minipage}\par\vspace{3mm}
+  \welt[skizze]{9mm}{{-,-,-,-,-,-,-,-,-,-},{-,-,-,-,-,-,-,-,-,-}}\par\vspace{2.5mm}
+  \symbollegende
+\end{minipage}}
+\punkteRest[\dimexpr\bonushoehe+8mm\relax]
+\vspace{1mm}
+\bonuskastenAusBox
+
+\end{document}

@@ -1,0 +1,220 @@
+% ab-vorlage.tex – gemeinsame LaTeX-Vorlage für Arbeitsblätter (Inf 7, Phy 7, Phy 8)
+% Regeln: MANIFEST-ARBEITSBLAETTER.md im Wurzelordner von informatik-material.
+%
+% Vor \input dieser Datei im Dokument setzen:
+%   \def\abFach{Informatik 7}   \def\abThema{Algorithmik}
+%   \def\abNummer{}             leer = ohne AB-Nummer, sonst z. B. \def\abNummer{3}
+%   \def\abLoesung{}            nur in Musterlösungen (Kopf rechts: „Musterlösung | fra“)
+%   \def\abKuerzel{fra}         optional, Standard: fra
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,left=16mm,right=16mm,top=19mm,bottom=20mm,headheight=14pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{xcolor,tikz,amssymb,xstring,fancyhdr,lastpage,enumitem,calc}
+\usetikzlibrary{calc}
+
+% ---------- Farben ----------
+\definecolor{blau}{HTML}{005999}
+\definecolor{tinte}{HTML}{182C3D}
+\definecolor{grau}{HTML}{556575}
+\definecolor{rand}{HTML}{9BB4C8}
+\definecolor{rasterlinie}{HTML}{C3D6E4}
+\definecolor{punkt}{HTML}{8FA5B6}
+\definecolor{merkfill}{HTML}{FFF6E5}
+\definecolor{merkrand}{HTML}{E8A33D}
+\definecolor{kartefill}{HTML}{EAF3F9}
+\definecolor{kartenrand}{HTML}{C3D6E4}
+\definecolor{fehler}{HTML}{C0392B}
+\definecolor{gruen}{HTML}{1E7D46}
+\definecolor{gefaerbt}{HTML}{FFD45C}
+\definecolor{mauer}{HTML}{A8693D}
+\definecolor{mauerfuge}{HTML}{6E3F1F}
+\definecolor{murmel}{HTML}{F39C33}
+\definecolor{murmelrand}{HTML}{B8661A}
+\definecolor{markierung}{HTML}{8A4B1C}
+\definecolor{roboterhell}{HTML}{BFE0F5}
+\definecolor{roboterlinie}{HTML}{2B4A63}
+
+% ---------- Kopf und Fuß ----------
+\ifdefined\abFach\else\def\abFach{Informatik 7}\fi
+\ifdefined\abThema\else\def\abThema{Algorithmik}\fi
+\ifdefined\abNummer\else\def\abNummer{}\fi
+\ifdefined\abKuerzel\else\def\abKuerzel{fra}\fi
+\newif\ifabloesung
+\ifdefined\abLoesung\abloesungtrue\fi
+\newcommand\abKopfLinks{\if\relax\detokenize\expandafter{\abNummer}\relax\else AB~\abNummer\ |\ \fi\abFach\ |\ \abThema}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\footrulewidth{0.4pt}
+\renewcommand\headrule{{\color{rand}\hrule height\headrulewidth width\headwidth}}
+\renewcommand\footrule{{\color{rand}\hrule height\footrulewidth width\headwidth}\vskip1.6mm}
+\fancyhead[L]{\color{blau}\bfseries\fontsize{8.5}{10}\selectfont\MakeUppercase{\abKopfLinks}}
+\fancyhead[R]{\color{blau}\fontsize{8.5}{10}\selectfont\ifabloesung Musterlösung\ |\ \fi\abKuerzel}
+\fancyfoot[L]{\color{grau}\fontsize{7.5}{9}\selectfont Gestaltung nach dem Arbeitsheft von Dr.~Wolfgang Pfeffer und Patrick Löffler}
+\fancyfoot[R]{\color{grau}\fontsize{7.5}{9}\selectfont\thepage\ / \pageref{LastPage}}
+
+\setlength\parindent{0pt}
+\setlength\parskip{1.6mm}
+\AtBeginDocument{\color{tinte}\fontsize{10.5}{14.5}\selectfont}
+
+% ---------- Überschriften und Kästen ----------
+\newcommand\abTitel[1]{{\color{blau}\bfseries\fontsize{23}{27}\selectfont #1\par}\vspace{1mm}}
+\newcommand\aufgabe[1]{\par\vspace{2.5mm}{\color{blau}\bfseries\fontsize{13}{16}\selectfont #1\par}}
+\newcommand\klein{\color{grau}\fontsize{9}{12}\selectfont}
+\newsavebox\abbox
+% Merksatz-/Erinnerungskasten (beige, oranger Rand)
+\newenvironment{merkkasten}[1]{\par\noindent\begin{lrbox}{\abbox}\begin{minipage}{\dimexpr\linewidth-8mm-0.8pt}%
+  {\color{blau}\bfseries\fontsize{10.5}{13}\selectfont #1}\par\vspace{1mm}}%
+  {\end{minipage}\end{lrbox}{\setlength\fboxsep{4mm}\setlength\fboxrule{0.4pt}\fcolorbox{merkrand}{merkfill}{\usebox\abbox}}\par}
+% Situationskarte (hellblau, abgerundet), oben bündig
+\newcommand\karte[1]{\sbox\abbox{#1}\tikz[baseline=(k.north)]\node(k)[fill=kartefill,draw=kartenrand,rounded corners=3mm,inner sep=2.8mm]{\usebox\abbox};}
+% Bonus-Kasten (gestrichelt orange)
+% Inhalt vorher mit \sbox\abbox{\begin{minipage}{\dimexpr\linewidth-8mm}...\end{minipage}} setzen; Höhe: \bonushoehe.
+% Rahmen wird getrennt gezeichnet, damit die Strichelung nicht auf den Inhalt übergeht.
+\newcommand\bonuskastenAusBox{\par\noindent\begin{tikzpicture}
+  \node(b)[inner sep=3.6mm,outer sep=0pt]{\usebox\abbox};
+  \begin{scope}\draw[merkrand,dashed,line width=0.8pt,rounded corners=3mm] (b.north west) rectangle (b.south east);\end{scope}
+\end{tikzpicture}\par}
+\newcommand\bonuskasten[1]{\sbox\abbox{\begin{minipage}{\dimexpr\linewidth-8mm}#1\end{minipage}}\bonuskastenAusBox}
+\newcommand\bonushoehe{\dimexpr\ht\abbox+\dp\abbox+7.2mm+1.6pt\relax}
+% Bild mit Beschriftung darunter
+\newcommand\bild[2]{\begin{tabular}[b]{@{}c@{}}#2\\[0.6mm]{\color{grau}\fontsize{7.5}{9}\selectfont #1}\end{tabular}}
+
+% ---------- Schreibflächen ----------
+\newlength\abrest
+% Kästchenraster (5 mm) bzw. Punktraster (4 mm) mit Höhe #1
+\newcommand\kaestchen[1]{\par\noindent\begin{tikzpicture}
+  \pgfmathsetmacro\abh{floor((#1)/5mm)*5mm}
+  \draw[rasterlinie,line width=0.35pt,step=5mm] (0,0) grid (\linewidth-0.4pt,\abh pt);
+  \draw[rasterlinie,line width=0.35pt] (0,0) rectangle (\linewidth-0.4pt,\abh pt);
+\end{tikzpicture}\par}
+\newcommand\punkte[1]{\par\noindent\begin{tikzpicture}
+  \draw[rasterlinie,line width=0.4pt] (0,0) rectangle (\linewidth-0.4pt,#1);
+  \pgfmathtruncatemacro\abnx{floor(\linewidth/4mm)}
+  \pgfmathtruncatemacro\abny{floor((#1)/4mm)}
+  \pgfmathsetmacro\abox{(\linewidth-\abnx*4mm)/2+2mm}
+  \pgfmathsetmacro\aboy{((#1)-\abny*4mm)/2+2mm}
+  \foreach \i in {1,...,\abnx}{\foreach \j in {1,...,\abny}{\fill[punkt] (\abox pt+\i*4mm-4mm,\aboy pt+\j*4mm-4mm) circle (0.22mm);}}
+\end{tikzpicture}\par}
+% ... bis zum Seitenende (optional: Platz #1 unten freihalten)
+\newcommand\kaestchenRest[1][0pt]{\par\setlength\abrest{\dimexpr\pagegoal-\pagetotal-\parskip-#1-2mm}\kaestchen{\abrest}}
+\newcommand\punkteRest[1][0pt]{\par\setlength\abrest{\dimexpr\pagegoal-\pagetotal-\parskip-#1-2mm}\punkte{\abrest}}
+\newcommand\ankreuzliste[1]{\begin{itemize}[label={\color{blau}$\square$},leftmargin=5mm,itemsep=0.3mm,topsep=0.5mm]#1\end{itemize}}
+
+% ---------- Struktogramme (Nassi-Shneiderman) ----------
+% \begin{struktogramm}[Rahmenfarbe]{Breite} ... \end{struktogramm}
+%   \nsCmd[Fehlernr.]{Anweisung}
+%   \nsIf[Fehlernr.]{Bedingung}{WAHR-Zweig}{FALSCH-Zweig}   (leerer Zweig wird durchgekreuzt)
+%   \nsLoop[Fehlernr.]{Bedingung}{Rumpf}                     („wiederhole solange …“)
+% Fehlernummern werden nur in Musterlösungen rot markiert.
+\newlength\nsw \newlength\nsind \newlength\nshalf \newlength\nsh \newlength\nsifh
+\setlength\nsind{7mm}
+\setlength\nsifh{15mm}
+\newlength\nsxsep \setlength\nsxsep{3mm}
+\newbox\nsA \newbox\nsB \newbox\nsbox
+\newif\ifnsfirst
+\newcommand\nsfont{\fontsize{10}{12.5}\selectfont}
+\tikzset{ns text/.style={inner xsep=\nsxsep,inner ysep=2.1mm,outer sep=0pt,font=\nsfont,text width=\dimexpr\nsw-2\nsxsep\relax}}
+% Bedingungen werden nicht automatisch umbrochen. \nsbr in der Bedingung = Leerzeichen;
+% in schmalen Struktogrammen mit {\def\nsbr{\\} ...} an dieser Stelle umbrechen.
+\newcommand\nsbr{ }
+\newcommand\nsSep{\ifnsfirst\nsfirstfalse\else\hrule\fi}
+\newcommand\nsMark[2]{\ifabloesung\if\relax\detokenize{#2}\relax\else
+  \draw[fehler,line width=1.2pt] ([shift={(0.6pt,-0.6pt)}]#1.north west) rectangle ([shift={(-0.6pt,0.6pt)}]#1.south east);
+  \node[overlay,circle,fill=fehler,text=white,inner sep=0.4mm,minimum size=4.4mm,font=\bfseries\fontsize{7.5}{8}\selectfont] at ([xshift=-3.6mm]#1.east) {#2};\fi\fi}
+\newcommand\nsCmd[2][]{\nsSep\hbox{\tikz{\node(n)[ns text,align=center]{#2};\nsMark{n}{#1}}}}
+\newcommand\nsLoop[3][]{\nsSep
+  \hbox{\tikz{\node(n)[ns text,align=left]{wiederhole solange #2};\nsMark{n}{#1}}}%
+  \hbox{\kern\nsind\vrule\vbox{\offinterlineskip\hrule\nsfirsttrue\setlength\nsw{\dimexpr\nsw-\nsind-0.4pt}#3}}}
+\newcommand\nsIf[4][]{\nsSep
+  \hbox{\tikz{\path[use as bounding box] (0,0) rectangle (\nsw,-\nsifh);
+    \draw[line width=0.4pt] (0,0)--(0.5\nsw,-\nsifh)--(\nsw,0);
+    \node[anchor=north,align=center,inner sep=0pt,font=\nsfont] at (0.5\nsw,-1.3mm) {#2};
+    \node[anchor=south west,inner sep=0pt,font=\bfseries\fontsize{7}{8}\selectfont] at (1.6mm,-\nsifh+1mm) {WAHR};
+    \node[anchor=south east,inner sep=0pt,font=\bfseries\fontsize{7}{8}\selectfont] at (\nsw-1.6mm,-\nsifh+1mm) {FALSCH};
+    \coordinate (n) at (0,0);
+    \ifabloesung\if\relax\detokenize{#1}\relax\else
+      \draw[fehler,line width=1.2pt] (0.6pt,-0.6pt) rectangle (\nsw-0.6pt,-\nsifh+0.6pt);
+      \node[circle,fill=fehler,text=white,inner sep=0.4mm,minimum size=4.4mm,font=\bfseries\fontsize{7.5}{8}\selectfont] at (\nsw-14mm,-\nsifh+3.2mm) {#1};\fi\fi}}%
+  \hrule
+  \setlength\nshalf{\dimexpr(\nsw-0.4pt)/2\relax}%
+  \setbox\nsA\vbox{\offinterlineskip\nsfirsttrue\setlength\nsw{\nshalf}#3}%
+  \setbox\nsB\vbox{\offinterlineskip\nsfirsttrue\setlength\nsw{\nshalf}#4}%
+  \setlength\nsh{7mm}%
+  \ifdim\dimexpr\ht\nsA+\dp\nsA\relax>\nsh \setlength\nsh{\dimexpr\ht\nsA+\dp\nsA}\fi
+  \ifdim\dimexpr\ht\nsB+\dp\nsB\relax>\nsh \setlength\nsh{\dimexpr\ht\nsB+\dp\nsB}\fi
+  \hbox{\vbox to\nsh{\vfil\box\nsA\vfil}\vrule
+    \if\relax\detokenize{#4}\relax
+      \vbox to\nsh{\hbox{\tikz{\path[use as bounding box] (0,0) rectangle (\nshalf,\nsh);
+        \draw[grau,line width=0.35pt] (0,0)--(\nshalf,\nsh) (0,\nsh)--(\nshalf,0);}}}%
+    \else\vbox to\nsh{\vfil\box\nsB\vfil}\fi}}
+\newenvironment{struktogramm}[2][tinte]{\def\nsrahmen{#1}\setbox\nsbox\vbox\bgroup\offinterlineskip\nsfirsttrue
+  \setlength\nsw{\dimexpr#2-1.6pt\relax}\color{tinte}}%
+  {\egroup\tikz[baseline=(s.north)]\node(s)[inner sep=0.4pt,outer sep=0pt,draw=\nsrahmen,line width=0.8pt]{\box\nsbox};}
+
+% ---------- Roboterwelt ----------
+% \welt[farbe|skizze]{Zellgröße}{{Zeile 1},{Zeile 2},...}; Zeile = Zellcodes mit Komma getrennt
+% Zellcodes (kombinierbar): R Roboter, M Murmel, K markiert, F gefärbt, L Loch, W Mauer, - leer
+\newcommand\welt[3][farbe]{\begin{tikzpicture}[x=#2/40,y=-#2/40]
+  \foreach \zeile [count=\y from 0] in {#3}{\foreach \zelle [count=\x from 0] in \zeile{%
+    \begin{scope}[shift={(\x*40,\y*40)}]\csname abzelle@#1\endcsname{\zelle}\end{scope}}}
+\end{tikzpicture}}
+\newcommand\abhat[1]{\IfSubStr{\abcode}{#1}}
+\makeatletter
+\newcommand\abzelle@farbe[1]{\edef\abcode{#1}%
+  \abhat{W}{\fill[mauer] (1,1) rectangle (39,39);
+    \draw[mauerfuge,line width=0.3pt] (1,1) rectangle (39,39) (1,14)--(39,14) (1,27)--(39,27) (20,1)--(20,14) (11,14)--(11,27) (29,14)--(29,27) (20,27)--(20,39);}{%
+  \abhat{F}{\filldraw[fill=gefaerbt,draw=rand,line width=0.3pt] (0,0) rectangle (40,40);}{\draw[rand,line width=0.3pt] (0,0) rectangle (40,40);}%
+  \abhat{L}{\fill[black] (20,20) circle[radius=11];}{}%
+  \abhat{K}{\fill[markierung] (34,29)--(38,33)--(34,37)--(30,33)--cycle;}{}%
+  \abhat{M}{\abhat{R}{\filldraw[fill=murmel,draw=murmelrand,line width=0.3pt] (31,31) circle[radius=5.5];}%
+    {\filldraw[fill=murmel,draw=murmelrand,line width=0.4pt] (20,20) circle[radius=8];}}{}%
+  \abhat{R}{\begin{scope}[roboterlinie,line width=0.45pt]
+    \draw (20,4)--(20,9); \fill (20,4) circle[radius=2];
+    \filldraw[fill=roboterhell,rounded corners=0.8pt] (9,9) rectangle (31,26);
+    \fill (15.5,16.5) circle[radius=2] (24.5,16.5) circle[radius=2];
+    \draw (16,21.5)--(24,21.5);
+    \fill[rounded corners=0.5pt] (11,28) rectangle (29,33);\end{scope}}{}}}
+% Zeichenbare Symbole: Roboter = Quadrat mit Smiley, Mauer = Kreuz, Murmel = Kreis,
+% markiert = kleines Kreuz in der Ecke, gefärbt = Schraffur, Loch = ausgemalter Kreis
+\newcommand\abzelle@skizze[1]{\edef\abcode{#1}%
+  \draw[rand,line width=0.3pt] (0,0) rectangle (40,40);
+  \abhat{W}{\draw[tinte,line width=0.6pt] (3,3) rectangle (37,37) (3,3)--(37,37) (3,37)--(37,3);}{%
+  \abhat{F}{\foreach \k in {8,16,24,32,40}{\draw[tinte,line width=0.3pt] (0,\k)--(\k,0);}
+    \foreach \k in {48,56,64,72}{\draw[tinte,line width=0.3pt] ({\k-40},40)--(40,{\k-40});}}{}%
+  \abhat{L}{\fill[tinte] (20,20) circle[radius=10];}{}%
+  \abhat{K}{\draw[tinte,line width=0.5pt,line cap=round] (31,31)--(37,37) (31,37)--(37,31);}{}%
+  \abhat{M}{\abhat{R}{\filldraw[fill=white,draw=tinte,line width=0.55pt] (8,33) circle[radius=4.5];}%
+    {\filldraw[fill=white,draw=tinte,line width=0.6pt] (20,20) circle[radius=9];}}{}%
+  \abhat{R}{\begin{scope}[tinte,line width=0.6pt]
+    \filldraw[fill=white] (9,6) rectangle (31,28);
+    \fill (16,14) circle[radius=1.7] (24,14) circle[radius=1.7];
+    \draw[line cap=round] (14.5,19.5) .. controls (17,24) and (23,24) .. (25.5,19.5);\end{scope}}{}}}
+\makeatother
+% Legende der zeichenbaren Symbole
+\newcommand\symbollegende{{\color{grau}\bfseries\fontsize{8.5}{10}\selectfont So zeichnest du:}\par\vspace{0.6mm}
+  {\fontsize{8.5}{10}\selectfont\renewcommand\arraystretch{1.5}\begin{tabular}{@{}l@{\hspace{1.5mm}}l@{\hspace{6mm}}l@{\hspace{1.5mm}}l@{\hspace{6mm}}l@{\hspace{1.5mm}}l@{}}
+  \raisebox{-1.8mm}{\welt[skizze]{6.5mm}{{R}}} & Roboter: Quadrat mit Smiley &
+  \raisebox{-1.8mm}{\welt[skizze]{6.5mm}{{W}}} & Mauer: Feld mit Kreuz &
+  \raisebox{-1.8mm}{\welt[skizze]{6.5mm}{{M}}} & Murmel: Kreis \\
+  \raisebox{-1.8mm}{\welt[skizze]{6.5mm}{{K}}} & markiert: kleines Kreuz in der Ecke &
+  \raisebox{-1.8mm}{\welt[skizze]{6.5mm}{{F}}} & gefärbt: schraffiert &
+  \raisebox{-1.8mm}{\welt[skizze]{6.5mm}{{L}}} & Loch: ausgemalter Kreis
+  \end{tabular}}}
+% Erinnerungskasten mit den drei Kontrollstruktur-Mustern
+\newcommand\erinnerungKontrollstrukturen{\begin{merkkasten}{Erinnerung}
+  \renewcommand\nsfont{\fontsize{8}{10}\selectfont}\setlength\nsifh{10mm}\setlength\nsind{5mm}\setlength\nsxsep{1.2mm}%
+  \tikzset{ns text/.append style={inner ysep=1.3mm}}%
+  \begin{minipage}[t]{0.3\linewidth}{\klein\bfseries\fontsize{8}{10}\selectfont Bedingte Wiederholung}\par\vspace{1mm}
+    \begin{struktogramm}{\linewidth}\nsLoop{Bedingung}{\nsCmd{Sequenz}}\end{struktogramm}\end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}{\klein\bfseries\fontsize{8}{10}\selectfont Einseitig bedingte Anweisung}\par\vspace{1mm}
+    \begin{struktogramm}{\linewidth}\nsIf{Bedingung erfüllt?}{\nsCmd{Anweisung(en)}}{}\end{struktogramm}\end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}{\klein\bfseries\fontsize{8}{10}\selectfont Zweiseitig bedingte Anweisung}\par\vspace{1mm}
+    \begin{struktogramm}{\linewidth}\nsIf{Bedingung erfüllt?}{\nsCmd{Anweisung(en) 1}}{\nsCmd{Anweisung(en) 2}}\end{struktogramm}\end{minipage}
+  \par\vspace{1.5mm}{\fontsize{9.5}{13}\selectfont Die Bedingung einer Wiederholung wird \textbf{vor jedem Durchlauf} geprüft. Solange sie wahr ist, wird die Sequenz ausgeführt. Ist sie falsch, geht das Programm nach der Wiederholung weiter.}
+\end{merkkasten}}

@@ -1,0 +1,33 @@
+{
+  "beschreibung": "Kopfangaben und Nummerierung der Arbeitsblätter (Inf7, Phy7, Phy8). Regeln: MANIFEST-ARBEITSBLAETTER.md",
+  "vorlage": "vorlagen/latex/ab-vorlage.tex",
+  "kuerzel": "fra",
+  "nummerierung": false,
+  "kopfFormat": "AB {ab} | {fach} | {thema}",
+  "kopfFormatOhneNummer": "{fach} | {thema}",
+  "faecher": {
+    "inf7": {
+      "fach": "Informatik 7"
+    },
+    "phy7": {
+      "fach": "Physik 7"
+    },
+    "phy8": {
+      "fach": "Physik 8"
+    }
+  },
+  "blaetter": [
+    {
+      "id": "Inf7-Kurzarbeit-Uebung-Kontrollstrukturen",
+      "fach": "inf7",
+      "thema": "Algorithmik",
+      "titel": "Kontrollstrukturen kombinieren",
+      "ab": null,
+      "quelle": "inf7/Arbeitshefte-Kapitel/latex-kurzarbeit-kontrollstrukturen/",
+      "pdf": [
+        "inf7/Arbeitshefte-Kapitel/Inf7-Kurzarbeit-Uebung-Kontrollstrukturen-Arbeitsblatt.pdf",
+        "inf7/Arbeitshefte-Kapitel/Inf7-Kurzarbeit-Uebung-Kontrollstrukturen-Musterloesung.pdf"
+      ]
+    }
+  ]
+}

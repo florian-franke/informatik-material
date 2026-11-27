@@ -1,0 +1,54 @@
+% Musterlösung „Kontrollstrukturen kombinieren“ (Inf 7, Übung zur Kurzarbeit)
+\def\abFach{Informatik 7}
+\def\abThema{Algorithmik}
+\def\abNummer{}
+\def\abLoesung{}
+\input{../../../vorlagen/latex/ab-vorlage.tex}
+\input{inhalt.tex}
+
+\begin{document}
+\setlength\nsifh{12mm}% breite Struktogramme: flachere Bedingungsköpfe
+
+\abTitel{Kontrollstrukturen kombinieren}
+
+\aufgabe{1. Beschreibe das Struktogramm}
+\StruktoA{\linewidth}
+
+Der Roboter wiederholt die folgenden Schritte, \textbf{solange rechts von ihm kein Hindernis} ist. Zuerst prüft er, ob auf seinem Feld eine Murmel liegt. \textbf{Wenn ja}, hebt er sie auf, \textbf{sonst} legt er eine Murmel ab. Danach prüft er, ob das Feld markiert ist. \textbf{Wenn ja}, färbt er es, sonst macht er hier nichts. Dann geht er ein Feld nach rechts.
+
+Die Bedingung wird vor jedem Durchlauf geprüft. Sobald rechts eine Mauer ist, hört der Roboter auf. Das Feld \textbf{direkt vor der Mauer} wird deshalb nicht mehr bearbeitet: Der Roboter steht dort, verändert es aber nicht.
+
+{\klein Kurz gesagt: Auf jedem Feld bis vor die Mauer wird „Murmel / keine Murmel“ vertauscht, markierte Felder werden gefärbt.}
+
+{\centering\karte{\bild{vorher}{\WeltAvorher{6.5mm}}\quad\raisebox{3.5mm}{\color{blau}\Large$\rightarrow$}\quad\bild{nachher}{\WeltAnachher{6.5mm}}}\par}
+
+\aufgabe{2. Finde und korrigiere die Fehler}
+{\setlength\nsifh{15mm}\def\nsbr{\\}%
+\noindent\begin{minipage}[t]{0.485\linewidth}\StruktoBfalsch{\linewidth}\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}\StruktoBrichtig{\linewidth}\end{minipage}\par}
+
+\begin{enumerate}[label={\color{fehler}\bfseries\arabic*.},leftmargin=6mm,itemsep=0.8mm,topsep=1mm]
+\item \textbf{Bedingung der Wiederholung verdreht:} Es muss „solange der Roboter \textbf{nicht} auf einem Loch steht“ heißen. So läuft die Schleife gar nicht, weil der Roboter am Start nicht auf einem Loch steht.
+\item \textbf{„Gehe ein Feld nach unten.“ steht im WAHR-Zweig:} Der Roboter würde nur weitergehen, wenn auf seinem Feld eine Murmel liegt. Auf einem leeren Feld bleibt er für immer stehen (Endlosschleife). Der Schritt gehört nach der bedingten Anweisung in die Wiederholung.
+\item \textbf{„Lege eine Murmel ab.“ steht in der Wiederholung:} Der Roboter würde auf jedem Feld eine Murmel ablegen. Die Anweisung gehört \textbf{nach} die Wiederholung, also aufs Loch.
+\end{enumerate}
+
+\newpage
+\aufgabe{3. Entwirf ein Struktogramm}
+\noindent\begin{minipage}[t]{0.68\linewidth}\StruktoC{\linewidth}\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}\raggedleft\karte{\bild{Fall 1 nachher}{\WeltCeinsNachher{6.5mm}}\hspace{3mm}\bild{Fall 2 nachher}{\WeltCzweiNachher{6.5mm}}}\end{minipage}
+
+Die Wiederholung läuft, solange über dem Roboter keine Mauer ist. In jedem Durchlauf wird das aktuelle Feld geprüft und – falls markiert – gefärbt, dann geht der Roboter nach oben. \textbf{Außerhalb} der Wiederholung (danach) legt er die Murmel ab.
+
+{\klein Hinweis: Das oberste Feld wird in der Schleife nicht mehr geprüft. In beiden Fällen ist es nicht markiert, daher reicht die Lösung oben. Soll auch ein markiertes oberstes Feld gefärbt werden, ergänzt man nach der Wiederholung dieselbe bedingte Anweisung noch einmal:}
+
+\StruktoCalt{\linewidth}
+
+\aufgabe{$\bigstar$ Für die Schnellen: Zeichne die passende Welt}
+\noindent{\def\nsbr{\\}\setlength\nsifh{15mm}\begin{minipage}[t]{0.54\linewidth}\StruktoBonus{\linewidth}\end{minipage}}\hfill
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\raggedright\welt[skizze]{8mm}{{R,-,-,-,M,W,-,-,-}}\par\vspace{1.5mm}
+Der Roboter startet \textbf{4 Felder} vor der Mauer. Auf dem Feld direkt vor der Mauer liegt eine Murmel, die er nach der Wiederholung aufhebt.
+
+{\klein Weitere Murmeln auf den Feldern dazwischen sind erlaubt – sie spielen keine Rolle, weil der Roboter in der Wiederholung nur geht. Ohne Murmel vor der Mauer würde er eine ablegen statt aufheben.}\end{minipage}
+
+\end{document}
