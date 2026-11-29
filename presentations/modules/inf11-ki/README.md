@@ -5,12 +5,13 @@ Sie enthält die 16 aktuellen Kacheln aus
 `../unterricht/faecher/informatik/klasse-11/index.html` in ihrer Reihenfolge,
 zusätzlich das Quiz zu Aufgabe 3a und die Themenfolie Codierung und
 Verschlüsselung. Die Kachel „Sicherungsblätter für die Cryptocastle“ erhält
-je Skriptteil eine eigene Folie. Insgesamt sind es 19 Folien mit 13
+je Skriptteil eine eigene Folie. Insgesamt sind es 20 Folien mit 14
 Lehrercode-Einblendungen.
 
-Stand 22. November 2026: Jeder Teil des Cryptocastle-Skripts hat einen eigenen
-Lehrercode und eine eigene Folie: Teil 1 **M4KW-DTC2**, Teil 2 **M7RZ-DWCP**.
-Beide Folien verweisen auf die Sammelseite. Der frühere Sammelcode
+Stand 29. November 2026: Jeder Teil des Cryptocastle-Skripts hat einen eigenen
+Lehrercode und eine eigene Folie: Teil 1 **M4KW-DTC2**, Teil 2 **M7RZ-DWCP**,
+Teil 3 **M5HQ-DNCM** (Häufigkeitsanalyse und Kasiski-Test). Alle drei Folien
+verweisen auf die Sammelseite. Der frühere Sammelcode
 **M9VT-DRCK** gilt nicht mehr. Die Folie zu Codierung, Aufgabe 1 zeigt
 weiterhin den Code **M6LN-DH2T** des Sicherungsblatts CuV 1.
 
