@@ -118,6 +118,18 @@
       "qr": "qr/Phy11.svg",
       "teacherCode": "R2WB-DTM8",
       "codeLabel": "Lehrercode für Sicherungsblatt Photovoltaik 3"
+    },
+    "energie-eva": {
+      "url": "https://bycs.link/Phy11",
+      "displayUrl": "bycs.link/Phy11",
+      "websitePath": "faecher/physik/klasse-11/3-Energie/eva-energieversorgung.html",
+      "qr": "qr/Phy11.svg"
+    },
+    "energie-aufgabe1": {
+      "url": "https://bycs.link/Phy11",
+      "displayUrl": "bycs.link/Phy11",
+      "websitePath": "faecher/physik/klasse-11/3-Energie/aufgabe1.html",
+      "qr": "qr/Phy11.svg"
     }
   },
   "slides": [
@@ -249,6 +261,22 @@
         "photovoltaik-aufgabe3"
       ],
       "instruction": "Öffne Photovoltaik, Aufgabe 3."
+    },
+    {
+      "kind": "module",
+      "title": "Energieversorgung – EVA-Phase mit Escape Room",
+      "resources": [
+        "energie-eva"
+      ],
+      "instruction": "Öffne die EVA-Phase."
+    },
+    {
+      "kind": "module",
+      "title": "Energieversorgung – Aufgabe 1: Energie wird entwertet",
+      "resources": [
+        "energie-aufgabe1"
+      ],
+      "instruction": "Öffne Energie, Aufgabe 1."
     }
   ]
 }

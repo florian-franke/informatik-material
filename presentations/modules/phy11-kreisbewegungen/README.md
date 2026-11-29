@@ -1,9 +1,13 @@
 # Aufgabenpräsentation Physik 11
 
-16 Folien: acht Aufgaben zu Kreisbewegungen, der Test zu Wiederholung 2,
-vier Quiz- bzw. Wiederholungsfolien zu den Aufgaben 3 bis 5 und
+18 Folien: acht Aufgaben zu Kreisbewegungen, der Test zu Wiederholung 2,
+vier Quiz- bzw. Wiederholungsfolien zu den Aufgaben 3 bis 5,
 die Photovoltaik-Aufgaben 1 „Solarzellen untersuchen“, 2 „Virtuelles
-Experiment: Maximum Power Point“ und 3 „Wie funktioniert eine Solarzelle?“ (Codes beim ersten Weiter-Klick: Aufgabe 2 **R4HC-DLPW**, Aufgabe 3 **R2WB-DTM8**).
+Experiment: Maximum Power Point“ und 3 „Wie funktioniert eine Solarzelle?“ (Codes beim ersten Weiter-Klick: Aufgabe 2 **R4HC-DLPW**, Aufgabe 3 **R2WB-DTM8**)
+sowie aus Energieversorgung die EVA-Phase mit Escape Room und Aufgabe 1
+„Energie wird entwertet“ (beide ohne Lehrercode). Die einzelne
+Einführungsfolie zum Thema liegt getrennt unter
+`phy11/3-Energie/phy11-einfuehrung-energieversorgung.html`.
 
 Die sieben bereits aktiven Sicherungsblatt-Codes wurden mit den `unlockSolution`-Aufrufen der
 jeweiligen Aufgaben im benachbarten Repository `../unterricht` und dessen
@@ -34,7 +38,7 @@ und `../unterricht/faecher/physik/klasse-11/2-Photovoltaik/aufgabe2.html`
 abgeglichen.
 
 Ausgabe: `phy11/1-Kreisbewegungen/phy11-kreisbewegungen.html`.
-Die Präsentation enthält 23 Zustände einschließlich der acht Code-Einblendungen
+Die Präsentation enthält 28 Zustände einschließlich der zehn Code-Einblendungen
 und funktioniert offline. Verlinkte Lernmodule benötigen Internetzugriff.
 
 Erzeugen und prüfen, vom Repository-Wurzelordner:
