@@ -1,0 +1,500 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Häufigkeitsanalyse · Inf11 Cryptocastle Skript 3a</title><style>
+:root{--scale:1;--ink:#102f53;--blue:#2e62ed;--navy:#174a63;--lightblue:#eaf3f7;--orange:#b96a2b;--lightorange:#f6e7da;--green:#477a63;--midgray:#66727a;--answer:#174ea6}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%}body{display:grid;place-items:center;overflow:hidden;background:#142235;font-family:Arial,sans-serif;color:var(--ink)}#shell{width:calc(1280px * var(--scale));height:calc(720px * var(--scale))}#deck{position:relative;width:1280px;height:720px;transform:scale(var(--scale));transform-origin:top left}.slide{display:none;position:absolute;inset:0;overflow:hidden;background:#f7fbff}.slide.active{display:block}header{height:65px;padding:14px 455px 0 30px;background:var(--blue);color:white;font-size:31px;line-height:1.2;white-space:nowrap}.prompt{position:absolute;left:30px;right:30px;top:86px;margin:0;font-size:28px;font-weight:bold;line-height:1.25}.reveal-step{visibility:hidden}.reveal-step.revealed{visibility:visible}
+nav{position:absolute;right:18px;top:11px;display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;background:#ffffffeb;font:16px Arial}nav button{min-width:38px;height:34px;padding:0 9px;border:1px solid #8c99a8;border-radius:5px;background:white;color:#182737;font:16px Arial;cursor:pointer}nav output{min-width:62px;text-align:center}button:disabled{opacity:.4;cursor:default}#presenter-shell{display:none}body.presenter-mode{display:block;overflow:auto;color:white}body.presenter-mode #shell{display:none}body.presenter-mode #presenter-shell{display:block;width:100%;padding:20px 24px 28px}.presenter-toolbar{display:flex;align-items:center;gap:16px;margin-bottom:18px}.presenter-toolbar h1{margin:0 auto 0 0;font-size:24px}.presenter-toolbar button{padding:9px 14px;font:17px Arial}.presenter-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}.presenter-panel{min-width:0}.presenter-panel h2{font-size:20px;font-weight:normal}.presenter-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#26364a}.presenter-stage .slide{display:block;width:1280px;height:720px;inset:0 auto auto 0;transform-origin:top left;color:var(--ink)}.presenter-empty{display:grid;place-items:center;height:100%;color:#ccd6e1;font-size:20px}.presenter-notes{font-size:23px;line-height:1.45;margin-top:25px;max-width:1100px}@media(max-width:900px){.presenter-grid{grid-template-columns:1fr}.presenter-toolbar{flex-wrap:wrap}}@media print{@page{size:13.333in 7.5in;margin:0}html,body{width:auto;height:auto;overflow:visible;display:block;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#shell,#deck{width:1280px;height:auto;transform:none}.slide,.slide.active{display:block;position:relative;width:1280px;height:720px;break-after:page}.slide:last-of-type{break-after:auto}.reveal-step{visibility:visible}nav,#presenter-shell,.controls{display:none!important}}
+
+header{padding-right:460px;font-size:29px}
+.prompt{font-size:27px;line-height:1.24;right:30px}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:bold;letter-spacing:.04em}
+:root{--wrong:#a3332b}
+
+/* Folie 1 */
+.principle-steps{position:absolute;left:30px;top:178px;width:620px;margin:0;padding-left:34px;font-size:25px;line-height:1.3;color:var(--answer)}
+.principle-steps>li{margin-bottom:20px}
+.principle-steps b{color:var(--ink)}
+.principle-steps ol{margin:6px 0 0;padding-left:30px}
+.principle-steps ol li{margin-bottom:4px}
+.de-chart{position:absolute;left:680px;top:166px;width:560px;margin:0}
+.de-chart figcaption{font-size:22px;font-weight:bold;color:var(--navy);margin-bottom:8px}
+.de-chart svg{display:block}
+.bar{fill:var(--blue)}.bar-top{fill:var(--orange)}
+.bar-letter{font:bold 24px Arial,sans-serif;fill:var(--navy)}
+.bar-value{font:21px Arial,sans-serif;fill:var(--navy)}
+.e-mark{fill:none;stroke:var(--orange);stroke-width:4}
+.e-callout{position:absolute;left:680px;top:654px;width:560px;padding:6px 12px;border:3px solid var(--orange);border-radius:8px;background:var(--lightorange);font-size:22px;color:#6d3400}
+
+/* Folie 2 */
+.c-cipher{position:absolute;left:40px;top:136px}
+.c-row{display:flex;gap:18px;margin-bottom:6px}
+.c-group{display:flex;gap:2px}
+.c-cell{display:grid;place-items:center;width:32px;height:40px;border:2px solid var(--orange);border-radius:4px;background:var(--lightorange);color:#7a3e10;font:bold 24px Consolas,"Courier New",monospace}
+.c-cell.counted{background:white}
+.c-cell.cur{outline:4px solid var(--green);outline-offset:1px;background:#daeee0}
+.animation-status{position:absolute;margin:0;font-size:22px;font-weight:bold;line-height:1.25;color:var(--navy)}
+.caesar-status{left:40px;top:234px;right:40px}
+.vchart{position:absolute;left:40px;top:270px;width:884px;height:236px;display:flex;align-items:flex-end;border-bottom:3px solid var(--navy)}
+.vcol{width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.vcount{font-size:20px;font-weight:bold;color:var(--navy);height:24px}
+.vbar{width:24px;background:var(--blue);transition:height .1s}
+.vlabel{position:absolute;bottom:-34px;font:bold 24px Consolas,"Courier New",monospace;color:var(--navy)}
+.vcol.max .vbar{background:var(--orange)}
+.vcol.max .vlabel,.vcol.max .vcount{color:var(--orange)}
+.shift-bracket{position:absolute;left:40px;top:538px;overflow:visible}
+.caesar-slide .animation-controls{bottom:14px}
+.shift-bracket path{fill:none;stroke:var(--green);stroke-width:4;stroke-linejoin:round}
+.shift-bracket text{font:bold 22px Arial,sans-serif;fill:var(--green)}
+.c-side{position:absolute;left:960px;top:270px;width:290px;font-size:24px;line-height:1.3;color:var(--answer)}
+.c-side b{color:var(--ink)}
+.c-assume{padding:10px 12px;border:3px solid var(--green);border-radius:8px;background:#eef6f1}
+.c-check{margin-top:22px}
+.c-plain{position:absolute;left:40px;top:597px;font-size:22px;color:var(--navy)}
+.c-plain .mono{font-size:26px;color:var(--green)}
+.animation-controls{position:absolute;right:24px;bottom:18px;display:flex;gap:10px;align-items:center}
+.animation-controls button{min-width:112px;padding:8px 14px;border:2px solid var(--navy);border-radius:7px;background:white;color:var(--navy);font:bold 20px Arial,sans-serif;cursor:pointer}
+.animation-controls button:disabled{opacity:.45;cursor:default}
+.animation-controls button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+
+/* Folie 3 */
+.bf-line{position:absolute;left:40px;right:40px;top:176px;font-size:25px;line-height:1.3}
+.cmp-row{position:absolute;left:40px;top:250px;display:flex;align-items:center;gap:6px}
+.cmp-row.second{top:400px}
+.cmp-label{width:254px;font-size:24px;font-weight:bold;color:var(--navy);line-height:1.2}
+.cmp-label small{font-size:21px;font-weight:normal}
+.cmp-arrow{width:50px;text-align:center;font-size:34px;color:var(--midgray)}
+.letter-cell{display:grid;place-items:center;width:52px;height:52px;border:2px solid var(--navy);border-radius:6px;background:white;color:var(--navy);font:bold 32px Consolas,"Courier New",monospace}
+.letter-cell.out-cell{border-color:var(--blue);background:#e9efff;color:var(--answer)}
+.cmp-text{position:absolute;left:830px;width:410px;font-size:23px;line-height:1.3;color:var(--answer)}
+.cmp-text b{color:var(--ink)}
+.cmp-text-1{top:232px}.cmp-text-2{top:372px}
+.merke-box{position:absolute;left:40px;right:40px;top:566px;padding:12px 18px;border:3px solid var(--navy);border-radius:10px;background:#f2f3f4;font-size:24px;line-height:1.3}
+
+/* Folie 4 */
+.freq-tables{position:absolute;left:30px;top:168px;width:960px;display:flex;gap:15px;align-items:flex-start}
+.freq{border-collapse:collapse;width:310px;font-size:22px}
+.freq th{background:var(--navy);color:white;font-size:20px;padding:7px 6px;text-align:left}
+.freq td{border-bottom:1px solid #b2c8d5;padding:5px 8px;height:40px}
+.freq td:nth-child(2){font-weight:bold;color:var(--navy)}
+.freq tbody tr:nth-child(even){background:#edf3f7}
+.tool-slide.solved .freq-tables{display:none}
+.qr-col{position:absolute;right:20px;top:160px;width:250px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.qr{display:flex;flex-direction:column;align-items:center;color:var(--ink);text-decoration:none;font-size:20px;text-align:center;line-height:1.2}
+.qr img{display:block;width:150px;height:150px;image-rendering:pixelated;margin-bottom:4px}
+.tool-slide .animation-controls{position:static;flex-wrap:wrap;justify-content:center;width:250px;margin-top:6px}
+.tool-stage{position:absolute;left:30px;top:156px;width:960px;height:556px}
+.proc-steps{display:flex;gap:8px;margin:0;padding:0;list-style:none;counter-reset:phase}
+.proc-steps li{counter-increment:phase;padding:4px 10px;border:2px solid #b2c8d5;border-radius:16px;background:white;font-size:20px;color:var(--midgray)}
+.proc-steps li:before{content:counter(phase) " ";font-weight:bold}
+.proc-steps li.revealed{color:var(--navy);border-color:var(--navy)}
+.proc-steps li.now{background:var(--navy);color:white}
+.tool-text{margin-top:8px;padding:6px 12px;border:2px solid #b2c8d5;border-radius:8px;background:white;font:bold 22px/31px Consolas,"Courier New",monospace;color:var(--navy);white-space:pre}
+.t-ch.dec{color:var(--green)}
+.t-ch.probe{color:var(--orange);text-decoration:underline dashed}
+.t-ch.wrong{color:var(--wrong);text-decoration:line-through}
+.t-ch.cur{outline:3px solid var(--green);background:#daeee0}
+.t-word.hl{background:#fde9a8;outline:2px solid var(--orange);border-radius:3px}
+.tool-status{position:static;margin:6px 0 2px;min-height:28px}
+.tool-chart{display:block}
+.chart-title{font:bold 20px Arial,sans-serif;fill:var(--navy)}
+.row-letter{font:bold 21px Consolas,"Courier New",monospace;fill:var(--navy)}
+.ct-bar{fill:var(--blue)}.ct-row.top .ct-bar{fill:var(--orange)}
+.de-bar{fill:var(--blue)}.de-bar.bar-top{fill:var(--orange)}
+.ct-count,.de-value{font:20px Arial,sans-serif;fill:var(--navy)}
+.row-mark{fill:transparent;stroke:none}
+:is(.ct-row,.de-row).mapped .row-mark{fill:#e3f1e8}
+:is(.ct-row,.de-row).probed .row-mark{fill:var(--lightorange)}
+.ct-row.focus .row-mark{stroke:var(--green);stroke-width:3}
+.map-line{stroke:var(--green);stroke-width:3}
+.map-line.focus{stroke-width:5}
+.map-line.probe{stroke:var(--orange);stroke-dasharray:8 6}
+.map-line.wrong{stroke:var(--wrong)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{.animation-controls{display:none}}
+</style></head><body><div id="shell"><main id="deck"><section class="slide question-slide principle-slide" id="folie-1" data-notes="Quelle: Sicherungsblatt Teil 3, Abschnitt 1 (Definition, Diagramme, Vorgehen); PPTX-Folie 8, Fragen 1 und 2. Korrektur: Die PPTX spricht von „symmetrischen“ Verfahren; die einfache Häufigkeitsanalyse greift monoalphabetische Verschlüsselungen an. Drei Weiter-Schritte: Name und al-Kindi, Grundidee mit Hervorhebung des E-Balkens, Vorgehen. Typische Fehler: „Das häufigste Zeichen ist sicher E“ – es liefert nur eine Vermutung; Verwechslung mit Brute Force." aria-label="1 Das Prinzip der Häufigkeitsanalyse"><header>1 Das Prinzip der Häufigkeitsanalyse</header><p class="prompt"><b>Nenne</b> das Verfahren, mit dem man monoalphabetische Verschlüsselungen ohne Schlüssel knacken kann, und <b>erkläre</b> sein Prinzip.</p><ol class="principle-steps"><li class="reveal-step " data-step="1"><b>Häufigkeitsanalyse</b>, zuerst beschrieben von al&#8209;Kindi (9. Jh.)</li><li class="reveal-step " data-step="2">Buchstaben kommen unterschiedlich oft vor, im Deutschen <b>E</b> mit Abstand am häufigsten. Monoalphabetisch wird jeder Buchstabe immer gleich ersetzt: Das <b>Häufigkeitsmuster bleibt erhalten</b>.</li><li class="reveal-step " data-step="3"><b>Vorgehen:</b><ol><li>Zeichen im Geheimtext zählen.</li><li>Häufigstes → E, zweithäufigstes → N … probeweise ersetzen.</li><li>Wortmuster ergänzen, Fehler korrigieren.</li></ol></li></ol><figure class="de-chart"><figcaption>Häufigste Buchstaben im Deutschen</figcaption><svg viewBox="0 0 560 446" width="560" height="446" role="img" aria-label="Balkendiagramm: E 17,40 %, N 9,78 %, I 7,55 %, S 7,27 %, R 7,00 %, A 6,51 %, T 6,15 %, D 5,08 %, H 4,76 %, U 4,35 %"><rect x="2" y="3" width="554" height="40" rx="6" class="reveal-step e-mark" data-step="2"/><text class="bar-letter" x="18" y="33" text-anchor="middle">E</text><rect class="bar bar-top" x="42" y="10" width="400.2" height="30"/><text class="bar-value" x="452.2" y="33">17,40 %</text><text class="bar-letter" x="18" y="77" text-anchor="middle">N</text><rect class="bar " x="42" y="54" width="224.9" height="30"/><text class="bar-value" x="276.9" y="77">9,78 %</text><text class="bar-letter" x="18" y="121" text-anchor="middle">I</text><rect class="bar " x="42" y="98" width="173.7" height="30"/><text class="bar-value" x="225.7" y="121">7,55 %</text><text class="bar-letter" x="18" y="165" text-anchor="middle">S</text><rect class="bar " x="42" y="142" width="167.2" height="30"/><text class="bar-value" x="219.2" y="165">7,27 %</text><text class="bar-letter" x="18" y="209" text-anchor="middle">R</text><rect class="bar " x="42" y="186" width="161.0" height="30"/><text class="bar-value" x="213.0" y="209">7,00 %</text><text class="bar-letter" x="18" y="253" text-anchor="middle">A</text><rect class="bar " x="42" y="230" width="149.7" height="30"/><text class="bar-value" x="201.7" y="253">6,51 %</text><text class="bar-letter" x="18" y="297" text-anchor="middle">T</text><rect class="bar " x="42" y="274" width="141.5" height="30"/><text class="bar-value" x="193.5" y="297">6,15 %</text><text class="bar-letter" x="18" y="341" text-anchor="middle">D</text><rect class="bar " x="42" y="318" width="116.8" height="30"/><text class="bar-value" x="168.8" y="341">5,08 %</text><text class="bar-letter" x="18" y="385" text-anchor="middle">H</text><rect class="bar " x="42" y="362" width="109.5" height="30"/><text class="bar-value" x="161.5" y="385">4,76 %</text><text class="bar-letter" x="18" y="429" text-anchor="middle">U</text><rect class="bar " x="42" y="406" width="100.0" height="30"/><text class="bar-value" x="152.1" y="429">4,35 %</text></svg></figure><div class="reveal-step e-callout" data-step="2">Häufigstes Geheimtextzeichen steht vermutlich für <b>E</b>.</div></section>
+<section class="slide question-slide caesar-slide" id="folie-2" data-notes="Zu Sicherungsblatt Teil 3, Abschnitt 2. Neues Beispiel, nicht aus dem Skript (dort 48 Zeichen, Verschiebung 7). Vier Weiter-Schritte: Zählanimation, Annahme O ↦ E mit Verschiebung 14 − 4 = 10, Klartext, Kontrolle. Start/Pause, Schritt (Zählen als eine Phase) und Neu starten. Häufigkeiten: O 11, B 9, D 6, N 4, V 4, E 3, K 3, S 3, X 3, Q 2, W 2, C 1, J 1, L 1, M 1, R 1, U 1. Klartext: DER SCHATZ DER RITTER LIEGT IN DEM KELLER UNTER DER ALTEN BURGMAUER. Typische Fehler: Verschiebung in falsche Richtung; 4 − 14 rechnen; A = 1 statt 0; bei Gleichstand (N/V) raten, statt am Text zu prüfen." aria-label="2 Cäsar mit einem Treffer knacken"><header>2 Cäsar mit einem Treffer knacken</header><p class="prompt"><b>Entschlüssele</b> den Cäsar-Geheimtext mithilfe einer Häufigkeitsanalyse.</p><div class="c-cipher"><div class="c-row"><span class="c-group"><span class="c-cell" data-i="0">N</span><span class="c-cell" data-i="1">O</span><span class="c-cell" data-i="2">B</span><span class="c-cell" data-i="3">C</span><span class="c-cell" data-i="4">M</span><span class="c-cell" data-i="5">R</span><span class="c-cell" data-i="6">K</span><span class="c-cell" data-i="7">D</span></span><span class="c-group"><span class="c-cell" data-i="8">J</span><span class="c-cell" data-i="9">N</span><span class="c-cell" data-i="10">O</span><span class="c-cell" data-i="11">B</span><span class="c-cell" data-i="12">B</span><span class="c-cell" data-i="13">S</span><span class="c-cell" data-i="14">D</span><span class="c-cell" data-i="15">D</span></span><span class="c-group"><span class="c-cell" data-i="16">O</span><span class="c-cell" data-i="17">B</span><span class="c-cell" data-i="18">V</span><span class="c-cell" data-i="19">S</span><span class="c-cell" data-i="20">O</span><span class="c-cell" data-i="21">Q</span><span class="c-cell" data-i="22">D</span><span class="c-cell" data-i="23">S</span></span><span class="c-group"><span class="c-cell" data-i="24">X</span><span class="c-cell" data-i="25">N</span><span class="c-cell" data-i="26">O</span><span class="c-cell" data-i="27">W</span><span class="c-cell" data-i="28">U</span><span class="c-cell" data-i="29">O</span><span class="c-cell" data-i="30">V</span><span class="c-cell" data-i="31">V</span></span></div><div class="c-row"><span class="c-group"><span class="c-cell" data-i="32">O</span><span class="c-cell" data-i="33">B</span><span class="c-cell" data-i="34">E</span><span class="c-cell" data-i="35">X</span><span class="c-cell" data-i="36">D</span><span class="c-cell" data-i="37">O</span><span class="c-cell" data-i="38">B</span><span class="c-cell" data-i="39">N</span></span><span class="c-group"><span class="c-cell" data-i="40">O</span><span class="c-cell" data-i="41">B</span><span class="c-cell" data-i="42">K</span><span class="c-cell" data-i="43">V</span><span class="c-cell" data-i="44">D</span><span class="c-cell" data-i="45">O</span><span class="c-cell" data-i="46">X</span><span class="c-cell" data-i="47">L</span></span><span class="c-group"><span class="c-cell" data-i="48">E</span><span class="c-cell" data-i="49">B</span><span class="c-cell" data-i="50">Q</span><span class="c-cell" data-i="51">W</span><span class="c-cell" data-i="52">K</span><span class="c-cell" data-i="53">E</span><span class="c-cell" data-i="54">O</span><span class="c-cell" data-i="55">B</span></span></div></div><p class="reveal-step animation-status caesar-status" data-step="1"></p><div class="vchart" aria-label="Häufigkeiten im Geheimtext"><div class="vcol" data-letter="A"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">A</span></div><div class="vcol" data-letter="B"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">B</span></div><div class="vcol" data-letter="C"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">C</span></div><div class="vcol" data-letter="D"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">D</span></div><div class="vcol" data-letter="E"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">E</span></div><div class="vcol" data-letter="F"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">F</span></div><div class="vcol" data-letter="G"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">G</span></div><div class="vcol" data-letter="H"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">H</span></div><div class="vcol" data-letter="I"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">I</span></div><div class="vcol" data-letter="J"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">J</span></div><div class="vcol" data-letter="K"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">K</span></div><div class="vcol" data-letter="L"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">L</span></div><div class="vcol" data-letter="M"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">M</span></div><div class="vcol" data-letter="N"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">N</span></div><div class="vcol" data-letter="O"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">O</span></div><div class="vcol" data-letter="P"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">P</span></div><div class="vcol" data-letter="Q"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">Q</span></div><div class="vcol" data-letter="R"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">R</span></div><div class="vcol" data-letter="S"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">S</span></div><div class="vcol" data-letter="T"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">T</span></div><div class="vcol" data-letter="U"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">U</span></div><div class="vcol" data-letter="V"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">V</span></div><div class="vcol" data-letter="W"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">W</span></div><div class="vcol" data-letter="X"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">X</span></div><div class="vcol" data-letter="Y"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">Y</span></div><div class="vcol" data-letter="Z"><span class="vcount"></span><span class="vbar"></span><span class="vlabel">Z</span></div></div><svg class="shift-bracket reveal-step" data-step="2" viewBox="0 0 884 56" width="884" height="56" aria-hidden="true"><path d="M153 4 V20 H493 V4"/><path class="tip" d="M146 12 L153 2 L160 12"/><text x="323" y="47" text-anchor="middle">O ↦ E: 14 − 4 = 10 Stellen</text></svg><div class="c-side"><div class="reveal-step c-assume" data-step="2">Annahme: <b>O ↦ E</b><br>Verschiebung<br>14 − 4 = <b>10</b></div><div class="reveal-step c-check" data-step="4">Kontrolle: B ↦ R, D ↦ T sind häufige Buchstaben. Bei Cäsar genügt <b>ein Treffer</b>.</div></div><div class="reveal-step c-plain" data-step="3">Alle Buchstaben 10 Stellen zurück:<br><span class="mono">DER SCHATZ DER RITTER LIEGT IN DEM KELLER UNTER DER ALTEN BURGMAUER</span></div><div class="reveal-step animation-controls" data-step="1"><button type="button" data-animation="play">Start</button><button type="button" data-animation="step">Schritt</button><button type="button" data-animation="restart" title="Diesen Ablauf neu starten">Neu starten</button></div></section>
+<section class="slide question-slide limits-slide" id="folie-3" data-notes="Quelle: Sicherungsblatt Teil 3, Abschnitt 3 (Zuordnungsalphabet, EEEE-Vergleich, Merke: Sicherheit und Grenzen, Vergleichstabelle). Das Skript nutzt für Vigenère den Schlüssel TURM (XYVQ), die Folie BURG. Vier Weiter-Schritte. 26! = 403 291 461 126 605 635 584 000 000 ≈ 4 · 10²⁶. Beliebige Zuordnung aus dem Skript (QWERTZ…): E ↦ T. Vigenère: E = 4; +1 → F, +20 → Y, +17 → V, +6 → K. Der Kasiski-Test kommt im Escape-Room nicht vor und wird nicht behandelt. Typische Fehler: großer Schlüsselraum = sicher; Häufigkeitsanalyse funktioniere bei jedem Verfahren." aria-label="3 Großer Schlüsselraum – trotzdem unsicher?"><header>3 Großer Schlüsselraum – trotzdem unsicher?</header><p class="prompt"><b>Begründe</b>, warum eine beliebige Zuordnung trotz sehr vieler Schlüssel mit der Häufigkeitsanalyse knackbar ist, Vigenère aber nicht direkt.</p><div class="reveal-step bf-line" data-step="1"><b>Brute Force scheidet aus:</b> 26 · 25 · 24 · … · 1 = <b>26! ≈ 4 · 10²⁶</b> Zuordnungen (Cäsar: nur 26).</div><div class="cmp-row mono-row"><span class="cmp-label">Beliebige Zuordnung<br><small>Skript: E ↦ T</small></span><span class="letter-cell plain-cell">E</span><span class="letter-cell plain-cell">E</span><span class="letter-cell plain-cell">E</span><span class="letter-cell plain-cell">E</span><span class="cmp-arrow">→</span><span class="letter-cell out-cell"><span class="reveal-step" data-step="2">T</span></span><span class="letter-cell out-cell"><span class="reveal-step" data-step="2">T</span></span><span class="letter-cell out-cell"><span class="reveal-step" data-step="2">T</span></span><span class="letter-cell out-cell"><span class="reveal-step" data-step="2">T</span></span></div><div class="reveal-step cmp-text cmp-text-1" data-step="2">Gleiches E → immer <b>T</b>. Das Häufigkeitsmuster bleibt erhalten, nur die Buchstaben heißen anders.</div><div class="cmp-row mono-row second"><span class="cmp-label">Vigenère<br><small>Schlüssel BURG</small></span><span class="letter-cell plain-cell">E</span><span class="letter-cell plain-cell">E</span><span class="letter-cell plain-cell">E</span><span class="letter-cell plain-cell">E</span><span class="cmp-arrow">→</span><span class="letter-cell out-cell"><span class="reveal-step" data-step="3">F</span></span><span class="letter-cell out-cell"><span class="reveal-step" data-step="3">Y</span></span><span class="letter-cell out-cell"><span class="reveal-step" data-step="3">V</span></span><span class="letter-cell out-cell"><span class="reveal-step" data-step="3">K</span></span></div><div class="reveal-step cmp-text cmp-text-2" data-step="3">E wird zu <b>F, Y, V, K</b>. Die Häufigkeiten verwischen, die Häufigkeitsanalyse greift <b>nicht direkt</b>.</div><div class="reveal-step merke-box" data-step="4"><b>Merke:</b> Ein großer Schlüsselraum allein macht ein Verfahren nicht sicher. Entscheidend ist, ob der Geheimtext Muster verrät. Die Häufigkeitsanalyse liefert Hinweise und braucht einen langen Text.</div></section>
+<section class="slide question-slide tool-slide" id="folie-4" data-notes="Zu Sicherungsblatt Teil 3, Abschnitt 4; nach PPTX-Folie 8 (Überschrift korrigiert: monoalphabetisch statt „symmetrisch“). Zuerst knobeln die Schülerinnen und Schüler mit dem Werkzeug tools.info-bw.de/haeufigkeitsanalyse; die Seite zeigt beim ersten Aufruf eine Bot-Abfrage, die sie selbst bestätigen. Der zweite QR-Code enthält den Geheimtext als Text. Fünf Weiter-Schritte animieren das Vorgehen: Zählen, Häufigste zuordnen, Wortmuster, Probieren und Korrigieren (O ↦ s verworfen, O ↦ t), Ergänzen. Häufigkeiten: R 44, E 36, A 16, O 15, N 14, X 14, H 13, S 13, M 12, L 12, G 5, F 2, T 2, C 1, Y 1, B 1, P 1, J 1, U 1 (204 Buchstaben). Zuordnung: r→e, e→n, a→i, o→t, n→s, x→d, h→r, s→l, m→a, l→u, g→z, f→c, t→g, c→o, y→w, b→f, p→k, j→h, u→m. Klartext: Eine interessante Reise in unser Land ist selten laut oder wild. In stiller Natur sind alte Ruinen und sanfte Alleen zu entdecken. An der einen Seite liegen Seen, an der anderen dichte Linden. Reisende nutzen den Tag, um zu lernen, zu lesen und zu rasten. Kein Escape-Room-Rätselcode. Typische Fehler: nach R ↦ e eine Cäsar-Verschiebung annehmen; Groß- und Kleinschreibung im Werkzeug als verschiedene Zeichen werten." aria-label="4 Monoalphabetische Verschlüsselung knacken"><header>4 Monoalphabetische Verschlüsselung knacken</header><p class="prompt"><b>Führe</b> mit dem Werkzeug eine Häufigkeitsanalyse des verschlüsselten Textes durch und <b>entschlüssele</b> ihn.</p><div class="freq-tables"><table class="freq"><thead><tr><th>Platz</th><th>Buchstabe</th><th>Anteil</th></tr></thead><tbody><tr><td>1.</td><td>E</td><td>17,40 %</td></tr><tr><td>2.</td><td>N</td><td>9,78 %</td></tr><tr><td>3.</td><td>I</td><td>7,55 %</td></tr><tr><td>4.</td><td>S</td><td>7,27 %</td></tr><tr><td>5.</td><td>R</td><td>7,00 %</td></tr><tr><td>6.</td><td>A</td><td>6,51 %</td></tr><tr><td>7.</td><td>T</td><td>6,15 %</td></tr><tr><td>8.</td><td>D</td><td>5,08 %</td></tr><tr><td>9.</td><td>H</td><td>4,76 %</td></tr></tbody></table><table class="freq"><thead><tr><th>Platz</th><th>Buchstabe</th><th>Anteil</th></tr></thead><tbody><tr><td>10.</td><td>U</td><td>4,35 %</td></tr><tr><td>11.</td><td>L</td><td>3,44 %</td></tr><tr><td>12.</td><td>C</td><td>3,06 %</td></tr><tr><td>13.</td><td>G</td><td>3,01 %</td></tr><tr><td>14.</td><td>M</td><td>2,53 %</td></tr><tr><td>15.</td><td>O</td><td>2,51 %</td></tr><tr><td>16.</td><td>B</td><td>1,89 %</td></tr><tr><td>17.</td><td>W</td><td>1,89 %</td></tr><tr><td>18.</td><td>F</td><td>1,66 %</td></tr></tbody></table><table class="freq"><thead><tr><th>Platz</th><th>Buchstabe</th><th>Anteil</th></tr></thead><tbody><tr><td>19.</td><td>K</td><td>1,21 %</td></tr><tr><td>20.</td><td>Z</td><td>1,13 %</td></tr><tr><td>21.</td><td>P</td><td>0,79 %</td></tr><tr><td>22.</td><td>V</td><td>0,67 %</td></tr><tr><td>23.</td><td>J</td><td>0,27 %</td></tr><tr><td>24.</td><td>Y</td><td>0,04 %</td></tr><tr><td>25.</td><td>X</td><td>0,03 %</td></tr><tr><td>26.</td><td>Q</td><td>0,02 %</td></tr></tbody></table></div><div class="tool-stage reveal-step" data-step="1"><ol class="proc-steps"><li class="reveal-step" data-step="1" data-now="1">Zählen</li><li class="reveal-step" data-step="2" data-now="2">Häufigste zuordnen</li><li class="reveal-step" data-step="3" data-now="3">Wortmuster</li><li class="reveal-step" data-step="4" data-now="4">Probieren &amp; korrigieren</li><li class="reveal-step" data-step="5" data-now="5">Ergänzen</li></ol><div class="tool-text" aria-label="Geheimtext; entschlüsselte Zeichen klein, unbekannte groß"><div class="t-line"><span class="t-word" data-w="raer"><span class="t-ch" data-c="r" data-n="0">R</span><span class="t-ch" data-c="a" data-n="1">A</span><span class="t-ch" data-c="e" data-n="2">E</span><span class="t-ch" data-c="r" data-n="3">R</span></span> <span class="t-word" data-w="aeorhrnnmeor"><span class="t-ch" data-c="a" data-n="4">A</span><span class="t-ch" data-c="e" data-n="5">E</span><span class="t-ch" data-c="o" data-n="6">O</span><span class="t-ch" data-c="r" data-n="7">R</span><span class="t-ch" data-c="h" data-n="8">H</span><span class="t-ch" data-c="r" data-n="9">R</span><span class="t-ch" data-c="n" data-n="10">N</span><span class="t-ch" data-c="n" data-n="11">N</span><span class="t-ch" data-c="m" data-n="12">M</span><span class="t-ch" data-c="e" data-n="13">E</span><span class="t-ch" data-c="o" data-n="14">O</span><span class="t-ch" data-c="r" data-n="15">R</span></span> <span class="t-word" data-w="hranr"><span class="t-ch" data-c="h" data-n="16">H</span><span class="t-ch" data-c="r" data-n="17">R</span><span class="t-ch" data-c="a" data-n="18">A</span><span class="t-ch" data-c="n" data-n="19">N</span><span class="t-ch" data-c="r" data-n="20">R</span></span> <span class="t-word" data-w="ae"><span class="t-ch" data-c="a" data-n="21">A</span><span class="t-ch" data-c="e" data-n="22">E</span></span> <span class="t-word" data-w="lenrh"><span class="t-ch" data-c="l" data-n="23">L</span><span class="t-ch" data-c="e" data-n="24">E</span><span class="t-ch" data-c="n" data-n="25">N</span><span class="t-ch" data-c="r" data-n="26">R</span><span class="t-ch" data-c="h" data-n="27">H</span></span> <span class="t-word" data-w="smex"><span class="t-ch" data-c="s" data-n="28">S</span><span class="t-ch" data-c="m" data-n="29">M</span><span class="t-ch" data-c="e" data-n="30">E</span><span class="t-ch" data-c="x" data-n="31">X</span></span> <span class="t-word" data-w="ano"><span class="t-ch" data-c="a" data-n="32">A</span><span class="t-ch" data-c="n" data-n="33">N</span><span class="t-ch" data-c="o" data-n="34">O</span></span> <span class="t-word" data-w="nrsore"><span class="t-ch" data-c="n" data-n="35">N</span><span class="t-ch" data-c="r" data-n="36">R</span><span class="t-ch" data-c="s" data-n="37">S</span><span class="t-ch" data-c="o" data-n="38">O</span><span class="t-ch" data-c="r" data-n="39">R</span><span class="t-ch" data-c="e" data-n="40">E</span></span> <span class="t-word" data-w="smlo"><span class="t-ch" data-c="s" data-n="41">S</span><span class="t-ch" data-c="m" data-n="42">M</span><span class="t-ch" data-c="l" data-n="43">L</span><span class="t-ch" data-c="o" data-n="44">O</span></span> <span class="t-word" data-w="cxrh"><span class="t-ch" data-c="c" data-n="45">C</span><span class="t-ch" data-c="x" data-n="46">X</span><span class="t-ch" data-c="r" data-n="47">R</span><span class="t-ch" data-c="h" data-n="48">H</span></span> <span class="t-word" data-w="yasx"><span class="t-ch" data-c="y" data-n="49">Y</span><span class="t-ch" data-c="a" data-n="50">A</span><span class="t-ch" data-c="s" data-n="51">S</span><span class="t-ch" data-c="x" data-n="52">X</span></span>.</div><div class="t-line"><span class="t-word" data-w="ae"><span class="t-ch" data-c="a" data-n="53">A</span><span class="t-ch" data-c="e" data-n="54">E</span></span> <span class="t-word" data-w="noassrh"><span class="t-ch" data-c="n" data-n="55">N</span><span class="t-ch" data-c="o" data-n="56">O</span><span class="t-ch" data-c="a" data-n="57">A</span><span class="t-ch" data-c="s" data-n="58">S</span><span class="t-ch" data-c="s" data-n="59">S</span><span class="t-ch" data-c="r" data-n="60">R</span><span class="t-ch" data-c="h" data-n="61">H</span></span> <span class="t-word" data-w="emolh"><span class="t-ch" data-c="e" data-n="62">E</span><span class="t-ch" data-c="m" data-n="63">M</span><span class="t-ch" data-c="o" data-n="64">O</span><span class="t-ch" data-c="l" data-n="65">L</span><span class="t-ch" data-c="h" data-n="66">H</span></span> <span class="t-word" data-w="naex"><span class="t-ch" data-c="n" data-n="67">N</span><span class="t-ch" data-c="a" data-n="68">A</span><span class="t-ch" data-c="e" data-n="69">E</span><span class="t-ch" data-c="x" data-n="70">X</span></span> <span class="t-word" data-w="msor"><span class="t-ch" data-c="m" data-n="71">M</span><span class="t-ch" data-c="s" data-n="72">S</span><span class="t-ch" data-c="o" data-n="73">O</span><span class="t-ch" data-c="r" data-n="74">R</span></span> <span class="t-word" data-w="hlaere"><span class="t-ch" data-c="h" data-n="75">H</span><span class="t-ch" data-c="l" data-n="76">L</span><span class="t-ch" data-c="a" data-n="77">A</span><span class="t-ch" data-c="e" data-n="78">E</span><span class="t-ch" data-c="r" data-n="79">R</span><span class="t-ch" data-c="e" data-n="80">E</span></span> <span class="t-word" data-w="lex"><span class="t-ch" data-c="l" data-n="81">L</span><span class="t-ch" data-c="e" data-n="82">E</span><span class="t-ch" data-c="x" data-n="83">X</span></span> <span class="t-word" data-w="nmebor"><span class="t-ch" data-c="n" data-n="84">N</span><span class="t-ch" data-c="m" data-n="85">M</span><span class="t-ch" data-c="e" data-n="86">E</span><span class="t-ch" data-c="b" data-n="87">B</span><span class="t-ch" data-c="o" data-n="88">O</span><span class="t-ch" data-c="r" data-n="89">R</span></span> <span class="t-word" data-w="mssrre"><span class="t-ch" data-c="m" data-n="90">M</span><span class="t-ch" data-c="s" data-n="91">S</span><span class="t-ch" data-c="s" data-n="92">S</span><span class="t-ch" data-c="r" data-n="93">R</span><span class="t-ch" data-c="r" data-n="94">R</span><span class="t-ch" data-c="e" data-n="95">E</span></span> <span class="t-word" data-w="gl"><span class="t-ch" data-c="g" data-n="96">G</span><span class="t-ch" data-c="l" data-n="97">L</span></span> <span class="t-word" data-w="reoxrfpre"><span class="t-ch" data-c="r" data-n="98">R</span><span class="t-ch" data-c="e" data-n="99">E</span><span class="t-ch" data-c="o" data-n="100">O</span><span class="t-ch" data-c="x" data-n="101">X</span><span class="t-ch" data-c="r" data-n="102">R</span><span class="t-ch" data-c="f" data-n="103">F</span><span class="t-ch" data-c="p" data-n="104">P</span><span class="t-ch" data-c="r" data-n="105">R</span><span class="t-ch" data-c="e" data-n="106">E</span></span>.</div><div class="t-line"><span class="t-word" data-w="me"><span class="t-ch" data-c="m" data-n="107">M</span><span class="t-ch" data-c="e" data-n="108">E</span></span> <span class="t-word" data-w="xrh"><span class="t-ch" data-c="x" data-n="109">X</span><span class="t-ch" data-c="r" data-n="110">R</span><span class="t-ch" data-c="h" data-n="111">H</span></span> <span class="t-word" data-w="raere"><span class="t-ch" data-c="r" data-n="112">R</span><span class="t-ch" data-c="a" data-n="113">A</span><span class="t-ch" data-c="e" data-n="114">E</span><span class="t-ch" data-c="r" data-n="115">R</span><span class="t-ch" data-c="e" data-n="116">E</span></span> <span class="t-word" data-w="nraor"><span class="t-ch" data-c="n" data-n="117">N</span><span class="t-ch" data-c="r" data-n="118">R</span><span class="t-ch" data-c="a" data-n="119">A</span><span class="t-ch" data-c="o" data-n="120">O</span><span class="t-ch" data-c="r" data-n="121">R</span></span> <span class="t-word" data-w="sartre"><span class="t-ch" data-c="s" data-n="122">S</span><span class="t-ch" data-c="a" data-n="123">A</span><span class="t-ch" data-c="r" data-n="124">R</span><span class="t-ch" data-c="t" data-n="125">T</span><span class="t-ch" data-c="r" data-n="126">R</span><span class="t-ch" data-c="e" data-n="127">E</span></span> <span class="t-word" data-w="nrre"><span class="t-ch" data-c="n" data-n="128">N</span><span class="t-ch" data-c="r" data-n="129">R</span><span class="t-ch" data-c="r" data-n="130">R</span><span class="t-ch" data-c="e" data-n="131">E</span></span>, <span class="t-word" data-w="me"><span class="t-ch" data-c="m" data-n="132">M</span><span class="t-ch" data-c="e" data-n="133">E</span></span> <span class="t-word" data-w="xrh"><span class="t-ch" data-c="x" data-n="134">X</span><span class="t-ch" data-c="r" data-n="135">R</span><span class="t-ch" data-c="h" data-n="136">H</span></span> <span class="t-word" data-w="mexrhre"><span class="t-ch" data-c="m" data-n="137">M</span><span class="t-ch" data-c="e" data-n="138">E</span><span class="t-ch" data-c="x" data-n="139">X</span><span class="t-ch" data-c="r" data-n="140">R</span><span class="t-ch" data-c="h" data-n="141">H</span><span class="t-ch" data-c="r" data-n="142">R</span><span class="t-ch" data-c="e" data-n="143">E</span></span> <span class="t-word" data-w="xafjor"><span class="t-ch" data-c="x" data-n="144">X</span><span class="t-ch" data-c="a" data-n="145">A</span><span class="t-ch" data-c="f" data-n="146">F</span><span class="t-ch" data-c="j" data-n="147">J</span><span class="t-ch" data-c="o" data-n="148">O</span><span class="t-ch" data-c="r" data-n="149">R</span></span> <span class="t-word" data-w="saexre"><span class="t-ch" data-c="s" data-n="150">S</span><span class="t-ch" data-c="a" data-n="151">A</span><span class="t-ch" data-c="e" data-n="152">E</span><span class="t-ch" data-c="x" data-n="153">X</span><span class="t-ch" data-c="r" data-n="154">R</span><span class="t-ch" data-c="e" data-n="155">E</span></span>.</div><div class="t-line"><span class="t-word" data-w="hranrexr"><span class="t-ch" data-c="h" data-n="156">H</span><span class="t-ch" data-c="r" data-n="157">R</span><span class="t-ch" data-c="a" data-n="158">A</span><span class="t-ch" data-c="n" data-n="159">N</span><span class="t-ch" data-c="r" data-n="160">R</span><span class="t-ch" data-c="e" data-n="161">E</span><span class="t-ch" data-c="x" data-n="162">X</span><span class="t-ch" data-c="r" data-n="163">R</span></span> <span class="t-word" data-w="elogre"><span class="t-ch" data-c="e" data-n="164">E</span><span class="t-ch" data-c="l" data-n="165">L</span><span class="t-ch" data-c="o" data-n="166">O</span><span class="t-ch" data-c="g" data-n="167">G</span><span class="t-ch" data-c="r" data-n="168">R</span><span class="t-ch" data-c="e" data-n="169">E</span></span> <span class="t-word" data-w="xre"><span class="t-ch" data-c="x" data-n="170">X</span><span class="t-ch" data-c="r" data-n="171">R</span><span class="t-ch" data-c="e" data-n="172">E</span></span> <span class="t-word" data-w="omt"><span class="t-ch" data-c="o" data-n="173">O</span><span class="t-ch" data-c="m" data-n="174">M</span><span class="t-ch" data-c="t" data-n="175">T</span></span>, <span class="t-word" data-w="lu"><span class="t-ch" data-c="l" data-n="176">L</span><span class="t-ch" data-c="u" data-n="177">U</span></span> <span class="t-word" data-w="gl"><span class="t-ch" data-c="g" data-n="178">G</span><span class="t-ch" data-c="l" data-n="179">L</span></span> <span class="t-word" data-w="srhere"><span class="t-ch" data-c="s" data-n="180">S</span><span class="t-ch" data-c="r" data-n="181">R</span><span class="t-ch" data-c="h" data-n="182">H</span><span class="t-ch" data-c="e" data-n="183">E</span><span class="t-ch" data-c="r" data-n="184">R</span><span class="t-ch" data-c="e" data-n="185">E</span></span>, <span class="t-word" data-w="gl"><span class="t-ch" data-c="g" data-n="186">G</span><span class="t-ch" data-c="l" data-n="187">L</span></span> <span class="t-word" data-w="srnre"><span class="t-ch" data-c="s" data-n="188">S</span><span class="t-ch" data-c="r" data-n="189">R</span><span class="t-ch" data-c="n" data-n="190">N</span><span class="t-ch" data-c="r" data-n="191">R</span><span class="t-ch" data-c="e" data-n="192">E</span></span> <span class="t-word" data-w="lex"><span class="t-ch" data-c="l" data-n="193">L</span><span class="t-ch" data-c="e" data-n="194">E</span><span class="t-ch" data-c="x" data-n="195">X</span></span> <span class="t-word" data-w="gl"><span class="t-ch" data-c="g" data-n="196">G</span><span class="t-ch" data-c="l" data-n="197">L</span></span> <span class="t-word" data-w="hmnore"><span class="t-ch" data-c="h" data-n="198">H</span><span class="t-ch" data-c="m" data-n="199">M</span><span class="t-ch" data-c="n" data-n="200">N</span><span class="t-ch" data-c="o" data-n="201">O</span><span class="t-ch" data-c="r" data-n="202">R</span><span class="t-ch" data-c="e" data-n="203">E</span></span>.</div></div><p class="animation-status tool-status" aria-live="polite"></p><svg class="tool-chart" viewBox="0 0 960 306" width="960" height="306" role="img" aria-label="Links die zehn häufigsten Geheimtextzeichen, rechts die zehn häufigsten Buchstaben im Deutschen; Linien zeigen Zuordnungen"><text class="chart-title" x="0" y="20">Geheimtext: Anzahl</text><text class="chart-title" x="560" y="20">Deutsch: Anteil</text><g class="map-lines"></g><g class="ct-row" data-c="r"><rect class="row-mark" x="2" y="33" width="344" height="26" rx="4"/><text class="row-letter" x="16" y="53" text-anchor="middle">R</text><rect class="ct-bar" x="36" y="36" width="0" height="20"/><text class="ct-count" x="44" y="53"></text></g><g class="ct-row" data-c="e"><rect class="row-mark" x="2" y="60" width="344" height="26" rx="4"/><text class="row-letter" x="16" y="80" text-anchor="middle">E</text><rect class="ct-bar" x="36" y="63" width="0" height="20"/><text class="ct-count" x="44" y="80"></text></g><g class="ct-row" data-c="a"><rect class="row-mark" x="2" y="87" width="344" height="26" rx="4"/><text class="row-letter" x="16" y="107" text-anchor="middle">A</text><rect class="ct-bar" x="36" y="90" width="0" height="20"/><text class="ct-count" x="44" y="107"></text></g><g class="ct-row" data-c="o"><rect class="row-mark" x="2" y="114" width="344" height="26" rx="4"/><text class="row-letter" x="16" y="134" text-anchor="middle">O</text><rect class="ct-bar" x="36" y="117" width="0" height="20"/><text class="ct-count" x="44" y="134"></text></g><g class="ct-row" data-c="n"><rect class="row-mark" x="2" y="141" width="344" height="26" rx="4"/><text class="row-letter" x="16" y="161" text-anchor="middle">N</text><rect class="ct-bar" x="36" y="144" width="0" height="20"/><text class="ct-count" x="44" y="161"></text></g><g class="ct-row" data-c="x"><rect class="row-mark" x="2" y="168" width="344" height="26" rx="4"/><text class="row-letter" x="16" y="188" text-anchor="middle">X</text><rect class="ct-bar" x="36" y="171" width="0" height="20"/><text class="ct-count" x="44" y="188"></text></g><g class="ct-row" data-c="h"><rect class="row-mark" x="2" y="195" width="344" height="26" rx="4"/><text class="row-letter" x="16" y="215" text-anchor="middle">H</text><rect class="ct-bar" x="36" y="198" width="0" height="20"/><text class="ct-count" x="44" y="215"></text></g><g class="ct-row" data-c="s"><rect class="row-mark" x="2" y="222" width="344" height="26" rx="4"/><text class="row-letter" x="16" y="242" text-anchor="middle">S</text><rect class="ct-bar" x="36" y="225" width="0" height="20"/><text class="ct-count" x="44" y="242"></text></g><g class="ct-row" data-c="m"><rect class="row-mark" x="2" y="249" width="344" height="26" rx="4"/><text class="row-letter" x="16" y="269" text-anchor="middle">M</text><rect class="ct-bar" x="36" y="252" width="0" height="20"/><text class="ct-count" x="44" y="269"></text></g><g class="ct-row" data-c="l"><rect class="row-mark" x="2" y="276" width="344" height="26" rx="4"/><text class="row-letter" x="16" y="296" text-anchor="middle">L</text><rect class="ct-bar" x="36" y="279" width="0" height="20"/><text class="ct-count" x="44" y="296"></text></g><g class="de-row" data-p="e"><rect class="row-mark" x="564" y="33" width="394" height="26" rx="4"/><text class="row-letter" x="578" y="53" text-anchor="middle">E</text><rect class="de-bar bar-top" x="598" y="36" width="261.0" height="20"/><text class="de-value" x="867.0" y="53">17,40 %</text></g><g class="de-row" data-p="n"><rect class="row-mark" x="564" y="60" width="394" height="26" rx="4"/><text class="row-letter" x="578" y="80" text-anchor="middle">N</text><rect class="de-bar " x="598" y="63" width="146.7" height="20"/><text class="de-value" x="752.7" y="80">9,78 %</text></g><g class="de-row" data-p="i"><rect class="row-mark" x="564" y="87" width="394" height="26" rx="4"/><text class="row-letter" x="578" y="107" text-anchor="middle">I</text><rect class="de-bar " x="598" y="90" width="113.3" height="20"/><text class="de-value" x="719.3" y="107">7,55 %</text></g><g class="de-row" data-p="s"><rect class="row-mark" x="564" y="114" width="394" height="26" rx="4"/><text class="row-letter" x="578" y="134" text-anchor="middle">S</text><rect class="de-bar " x="598" y="117" width="109.0" height="20"/><text class="de-value" x="715.0" y="134">7,27 %</text></g><g class="de-row" data-p="r"><rect class="row-mark" x="564" y="141" width="394" height="26" rx="4"/><text class="row-letter" x="578" y="161" text-anchor="middle">R</text><rect class="de-bar " x="598" y="144" width="105.0" height="20"/><text class="de-value" x="711.0" y="161">7,00 %</text></g><g class="de-row" data-p="a"><rect class="row-mark" x="564" y="168" width="394" height="26" rx="4"/><text class="row-letter" x="578" y="188" text-anchor="middle">A</text><rect class="de-bar " x="598" y="171" width="97.6" height="20"/><text class="de-value" x="703.6" y="188">6,51 %</text></g><g class="de-row" data-p="t"><rect class="row-mark" x="564" y="195" width="394" height="26" rx="4"/><text class="row-letter" x="578" y="215" text-anchor="middle">T</text><rect class="de-bar " x="598" y="198" width="92.3" height="20"/><text class="de-value" x="698.3" y="215">6,15 %</text></g><g class="de-row" data-p="d"><rect class="row-mark" x="564" y="222" width="394" height="26" rx="4"/><text class="row-letter" x="578" y="242" text-anchor="middle">D</text><rect class="de-bar " x="598" y="225" width="76.2" height="20"/><text class="de-value" x="682.2" y="242">5,08 %</text></g><g class="de-row" data-p="h"><rect class="row-mark" x="564" y="249" width="394" height="26" rx="4"/><text class="row-letter" x="578" y="269" text-anchor="middle">H</text><rect class="de-bar " x="598" y="252" width="71.4" height="20"/><text class="de-value" x="677.4" y="269">4,76 %</text></g><g class="de-row" data-p="u"><rect class="row-mark" x="564" y="276" width="394" height="26" rx="4"/><text class="row-letter" x="578" y="296" text-anchor="middle">U</text><rect class="de-bar " x="598" y="279" width="65.3" height="20"/><text class="de-value" x="671.3" y="296">4,35 %</text></g></svg></div><div class="qr-col"><a class="qr" href="https://tools.info-bw.de/haeufigkeitsanalyse/" target="_blank" rel="noopener noreferrer"><img src="data:image/png;base64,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" alt="QR-Code zum Werkzeug Häufigkeitsanalyse"><b>Werkzeug</b><span>tools.info-bw.de/<br>haeufigkeitsanalyse</span></a><div class="qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAexklEQVR4Xu2d4WLbug6Db9//oXeXZWdxHZv6AFFu02B/I8sSCIKglKwfv37/+1/+BYEg8JYIfEQA3jLu2XQQ+INABCBECAJvjEAE4I2Dn60HgQhAOBAE3hiBCMAbBz9bDwIRgHAgCLwxAhGANw5+th4EIgDhQBB4YwQiAG8c/Gw9CEQAwoEg8MYIRADeOPjZehCIAIQDQeCNEYgAvHHws/UgEAEIB4LAGyMwJQAfHx9Loat+qbx/N/1Vc/WcO+ceBIrLfs3b55TPtu+n7749Q/Gl42bIQN9xBS7bfdB1KXjO4HT2LOX/E1dnfg6skM3ZdBf4VYJs3xEBeCBViZErOBUHaKwjAMcoRgDg/2sSB/AgkJt0EYA7AkrB+MpiWQlvWwvgKlBln905V4C9Yi1d1YyuzRU/hegl2TYtY7V3xS1e7eBc0aSOStl7x5wRAIg4TTLlPCACcNxywJD8GRYBuKNl87PrDMBdQBzAfN9NsY8DYNJSOcg4gA2GHRYkAhABOOqnWarGAfyHEy0CT/m2ygHQPlyxwVdfk23BcntWWjEUO+v25O5ztK+nSXtkWd3YukVoxfs65qwwVHKFxmLZGUAEYNybXW3JIwDMbXUkspKsK3IlAnCCAAV7/3gcwDGgK/B0k0exwV+Z5F1cct3PNpIv6wCqBFVI6Z4i04MipcpXLcenoBXfwFSSAFcJ4X0uKSmebjvi4uJySTnbou9QhBHH9lXPACIAxyF2id6VWBGAsVOKA9hgpKgarRJUUZWDt0rRFTGqHEccwJyoUX7Q6ngb53IpDgD+UCgCoJN+BdHjAMaVeyQc9MYnDmCBA6iCQ6uuUsnd961YCyXeiMBnnyuEdfdH1+a2OMoNiCuwHQeLlFd7d2Lj8lPOAChwrqXres5NkBWHlW7S0QRRMHPXQp+LAJw4nAjAOYVWJ6uSIBGAe5zsSrdrSV3XRJ/ram2rcyH3wHU757JrQKrM7mGJCzANYNUOVGvek9StPF1ErwhE+36lBaBObITh2bqp+9hbZIWPlCNKjDqSVckVut8IwAYphVyfVLSoLhGAB1I0sSrxVWKkOCwqlG4iu8+5Ih0BOEnsDhKOqleHXVeqSyVGlNhKdVmdWBEAlr4dohIHEAdwyDZ6os2oeh/VIb5xAA/Ev5UAKESgY7v6fErmvI+RK3geCxrFhfJfGWc7xq5bAGWxdGwSMgl5Q4Am1qvwhfJfGRcBgP/f3KuQJOv8ueKnJDYd+yUCQBfXNU7p/84OxtzEcvegXKG5QazW5vaJHc9V61JwUeY5i7syh+s4XI585XNTh4BXLzwCoCPekciKMNEbggiAHssVT0QAYOvggq8QXUk0up4IwBgp1xWuiNd4tb0jIgARgENGdQiHa7sVirtXi9t3RAAUxDdjaa9kTt9yb3x7N12nSyb3uT0u9AtESitELfkVMXJxcp+je1Iq+WphVEST7q88I+q6BlSsLl24G/gViq4knXMQdXsmAnDMDJcHHTzbzxEBiAN44lUXQSMAEYC3dwBVElR9G1V798c5lV2n71baEfd9iuV3BYdaZmUtbk9Osa/irnxG33dF/Fry4bu1ABEAvQpe3XJEAHQZuBozusKpWwB6uEYXM+qDWxTvgv8Yojx0MW8dVhAoDuAeqTgAJUMXnwHEAcQBKIe4lLpKklMO0nfvCxstECvm38855QDoAt2+m1a9IxU/W5tyW9FRId0+mGKrjFtxWPlEKOGPiJyt3cWsa3+u06Q3Ra4YKbGmYyMAkLBu0Fwy0wAq47oSxJ2HCrqLmbuuCkO65lER6igmSqzp2AhABOCwD3aTglbBq23wClFx3Y9bTGhSK+O+RAAouRQydRxIKr0nJZTbcnSRq7KzCr7ddn0/X0f1VuLnChA9H1Ccw3YtV4tDBGCDvkKgCMAdOIrDqCpFAI7xpK3DCN9TAZ/5HgB9qUISV2HjAMYJ2eVGqopFOREHcIxUHMCvX/+QUSxqBCACoDi4tAB/+dLlANwqX/W6KwK6ogoqVc8VKuqMlMpKk8CNw4pqpsxZnX/QmHUVoRWuqWV/EYCPUy64BzkdiVUlcpfYdqxT6d07+tkIwHHUXK62HQJ2kZJWSGXDdM6u6tmRWBGA+R65pULCa+Lbuyqe/XgHoFh5137RpK+qBH13tZ/bZ9SSKxWyIiwll7s/5TnFFp/N6xYMJbZ0ncpaKpwoP0fcUmLx31j73V0tQARAt2aUoEp1ccijPqOsOwIwRrdDgCIAG5yVKjEOz33Eit5TSaQ4gHEclMpKHRzlx94VKs9FAE7QchPZfa4KWgTggY4iXHEAYyn4EQLQsYkxVPMjVvTkyqrc92/fodg9egDqXvW5rZ8iqLRaK3voEDEl7jQOypwKD06FuOsMIALAQhcBGFt5RRwqYXSTriOxFGF0c6djnV9yDchSZc0oNwGVLxBVK3ffHwdwLBwRgLk8aRMAZRnugRZVdCXJWlS0uCtWxIDaUuWMowMz5WxE4cHZWMXK0/dd4Sq2a1Fi1PEcxeHJmXS1AMoCIgB3tBRX4X6LLgKgtxyuq+hIZFc4lPz7tM4IwOPHRzaIcQAudIfPxQE8YOlwqKWDiwBEAI7cCM1o9wDLbY3chEgLcIz4sjMAt5+t7BftRRVr7dq9jv3t90NtPn03TWJ1HG0rqv3RWCri5IrRClFR9kfxd9f5JQ6AkpSOG4HkkjICMEL2+XMXa0pgtw+OABixXNUC0MSm40Zbc0kZARghGwE4Q+hVhGqZA6BJ5x7qdCk6naerddgCrvSe9PqSVtJ94N21dIl0hYsrxFS+VuzdbXG+U3swdQYQAbiHkibufqxSQdyr0w4xigAwmXGFmQpjtQr33RGADapxAA8wqgPJqlqzVKn/N2HXMSqVtePANQ4A/qFLN6DUuo8CQeeJAEQARi5tRRX+EQ5AAcZtHWh1USqB23tSUXFxqURNseR0rLsf23oKf6WZJohSaFxc6H7p/Ps4u8+5udHWArhEV4LmbvJqAtF1Ko7DteSUUBEA5n4iABt2U9IoSd5x2BUH8EAgAnDHoktsIwAn2UWJRqvjbZxySr6iyldz0kOkmf1W7Qndr/J++j46Jy0QRwl6tr8ViaxwlxYoZU6XZx3xmmoBKAmpao76ITqPAr4b0AjAWAYiAMcYdV0bRwAa3EgEQCfpOPXvIyIAOrbKF5YiABEAOdFo8lK3Vc0XAfjhAkAD/NWHgLQloOOU6qbYvSqZ6C3Afg7aqlxdeUbt3ll1o5yrcBi9m8as6zzCjXuLSP+exP5BPA1GBOA4xBS//SFZ13OuOHRYz1ESRgDuCNAYUWf3hHsEYP7PkVMFV0ivVHL6fqXKU8cxUT8+LZu6L0X8qFApt03VmdGKPfwIAVDs2HasS9gq0VzC0uCO2gMaUOV9bh/uYrE6RlTQVglqh/gpokLxXMLrKxxABOCBQARgrh2i/fnIEq+OQwSgiACtPHEAxyBS/BQ3MkqYs89XxCgO4LhgxAFszisVhaV3/V1Wmtp3JXloP6vYYkVIIgDPCChuhGJ9Oa9nWgCaMMp1iav+tILR5BwlktsnrjhEUohIhcRdJ40DTYjRfO6h4Gjes89drCvcXU66e/h05hAB0O3W7YkIwBz9IgAP/CIAkEsdpHHB7rLrbmWlh1Yj5xIHAMl2MiwOAOJHE83tefbLoOKgJPIrzklxv+FHxyox+mQvi7+YVLWFV7eMFIc9ZpQfo+eU98P0w8Pafg3oVh6FXB1ARQB066nEKAJwnHsdzg9ntTAwAmDeLFREd+16x5yKSNKxEYBj0YwDKJRmBbnonJUAxgHEAbhudWTlKe+UFkcRGaHw/xs65QDchHSvbtzK6q6T2ln3PMIJ2Kh3r9biil8Hfu5eR8m64jbGdWLb5zoOC0eYdYhDBAD+GFIRrY7A0GqikCQCoFt5BbMIwAaBFQoYB3AH2BUjhcxuZR0J0uznyh6qhKwO5eIAZqM0eN4FnwZUseTu6Wy1RTd53LVQsVWu3jraH0WoKOUUd+W2Lu66lbWd4UtjqXC8dJOrvglILWzXhjuCrRzORACOEaDiRxN+hugdnFDWGQGAaMUB3IFSKnIHmZX3xQFAMsO29+qCSFc/dQhIX7IfFwGIALjcUapsh2gq61TW9iNaAJrIigCsCJrbZlRnDlWFvJoIdH903Mh2rziroI5DcTGvuE7aWirCtOwMIAJwh7Y6mVYCRfFU3ufOWYnfKyaWcr5DBVwpVi5mtAgpPPsktjOHgJRccQAsPBTPCMADT5pYEYBjDi47A1DU8Sw9uojeca3TsR8mA+NRHfvZOxda9SoxH6/8fARtT9x1lja4+NWia8kV7q5oJ2ksIgAFUvRKawUpryAsdRwr1jI6ZzhLihVYdwlqRyK7wkET/knAZ1oAlxg0iAoY1AoqQEUAxmi5yRMBOLHkOzdCc2UcqbQAMkYRgDFkEYDeRFaK3jg64xFTLUBH8JVrncpibT/rUk1qkbvOB+g8LkmU52hs3fhVZwlu/Ch+yvmHixk90xin6GNEF9af8mimBaAkUQ5Srk462sa4AVXITAmskNLtS2lsu0hJ407jNWox6PsUrN05qQh0YR0BgIh3BDQCwMCmWEcAHgi0YDbjALqCcTaPor600lVzKp8proalgD+KOgf3DdQN3OZXBO8sZlfc2dPzHQUzd+9uaxsBOImOksgVEVySdBBBIV4EYIyWwonxbMcjOuKuxDICEAH4g4BCGofccQAMtQjABqcOUqYFYMTrwNpt5/bPuUlQVbOO/cUBHEd46hqwizSM5vUol3i0/1LWSFsHZc1KFVbWSsYqPfnqsxEFh9U3N8paCM6jMd/uFiACMO4FO6rXyOaPiDP7eQTgpHqavyFw4xEBKJBTqunZNF2KHgcwFkY3CZQYxQGMUV7WAlBrrSSuEvzx1u8j6PuVHnKFAFC31VUlKNYUv1E8qFNS4rB954p1XoE1vaUa4Xta9FZ9DyACcEeAEtsN4P4dV5BydWLtsaBJ8BOxpnt3+RMHYP5hEBqYn0jKCMCxe3Tv5SlH3Fux0j3GAfxC4qlYz7QACNJPgzqSgM6hr+7xBL2uVFoOuu5vLQB0EzOWlSrsCqD2pHHXUpGvw1XQ+bvi8Cp2fcU6V2CtiJMiMsvPACIAxxDTw7Tb0xGAY2utJMV2LOWk4u7oWpSzGIUj3e1X2xkABbur8ihXPB1KGQdwbINXVNaueFFORgCorBXjrlAxt/9y7TqtyC58lKB70VSSzq0YNJ6vkqwr1qlU+YojLj/d2H5ySV2HgJQwFXlHiRQBOEZoxaEjjeeKxFIEbsXe3WSlibzCTbpxuKQFUA5LVoBPA6NYQRdwp0eNA3jc1Cgx6qiQSrJSnilzunwZFdP/Po8AbJBSyBUBuAPXgcOMwMUBzMXhEgGoeiWqVKPWgVrWLntJDyHdBFH2Q9dyBdb03EQ5/3DXTd+hCH/lKpSYne3J5YuN0RVnABEAPTwKmSIAx/hGAMa8iwPYfBVYqQQ06VxFjwCMyTsaEQEYIfT7tyozDsA99Bgv6z5CSQJ64NOV5NXhDBWHUVtz9o6rHZUrYvv9uXyhz1WxpZzr4h0Vn9H7Vp9xRACgA6gIpBBPIUYE4LkQKOLqCldH4VHiTMfScZLYxQGwK6YIgEKrcU+uJGccwNgRK3h+KiwRgAjAjRBd32qjQqkQNgLwggJAg6b0idWcHe+ryOv23UpiudZTWTet4y7WK+JAxUKxyHSdXXPS99H47M8OKEZP+bbKAbgb/k7Eqw4WabJGABillUQ7m1GZg/Kza076PoaWdjZSurIIwAfCPA7gAZMr0rQ92I+j1a0rWc8OX0frWoELxYxitMwBVOBUp+TuZxSYUdBosJFKHAxShMMNIsXCPUFXEouuZXXbMopXdb1Gr96UPbiOkfLT5U7bNWAE4JgOEYBj56AkzyiZ//ucJtltfATgbxvR1QJEACIAo0SlCWpXM+EPdUQAIgBPfKUEHRF9+3kcQBzADQHKLaVNq3hGOdrWAigLpz2WcoJON+z2qF1Vie69Yz97q7ufk55MK2cAdGx19uPGSGkr6DqVtXRxpCOxKX8iABukOkhRJdmo96RBU8ZRYabjqlZvVOmo7VaSjmKxwom5IjbiSATgLwJxAJTe5+NoYtNxEYDzliYO4KSaKuSiICrVerXVvbq6uJWH9qGjJHdlyb0nX/Gc6zJoC6cUL4XL23VTXpd77boFUDZ8tolRz1o9V9kmCpQSCEpKN5mu/n6E0j9HAO4IfDVfKK8jAJvrIcWNuKKiEOMsOBGAY6utFBo3QWj86Li9WHQ5Rnd/nwppHMB5TxcBuCNA27KRM6CuqSvJ3QShiU3HvYUAKBbS7UWVd9DKuiLJ6ZyjhKnmOWuH3OSpWhWF6HRPKxzO/t2u4NA9KOM6xEiJLV1b2zWgkpwRABqexzjauigkoYlNxym7igAwtFaLWARgE4eu5IkDGJM7AjDGSGkd3DZtSgDObCjbmt5fdqihW80UwlI3pKzFtZBVjGzSFN+5p1/2UVygu86OvSsxou/r2nsLJ2YOASMAdwTcgCrkagn2LnHdxKLrXiGaSnGhCVnNSfdanT/cPqPfH9jP47Z+FKc4gKIFoASKAByfVUQAGC7UMVYiY4t5HMBxkK5QdKW6xAHQmnY8rhKjOAATW1r5qI0xlzF8jKoj3c/ohR3vUzCjfbdCdDrnd8JshX1WhIOKtCL8I67Nfj7VAtDgK2Se3dDR8x0Jqayr430KZjRZIwAPBNxkpXGh4xTRUjhIx0YANkhRQRuBGwEYIfT8eQdmSjJFAO5oTQmAUlEoJehpKSXM6L0uEUbznn1O91eRuUuotu/ownM7p2J1qzgo85zhrsyhjKU8oPtTnENHzCIADT8UoiS4jYsA3NHak5cmiFLlO8TIfd/+Obq/CEDxxzpXVKw4gOOEVEStu+pW4uAmpFLVlbEUpwgARIpWyA7786cHigM4rMgwXOUwJZFogkQAHgh05MBUC9CRPFdYQbrOis3VdZB7VVS9T7GClTOie1f2566bioqyFoqTwrOqdVj9vqp1cMWv5PXvDT3+PC6N0N9xLrlcwioV5SyI7nZXkNJNJAUHN0bUiS0hZfGVZVdsIwDHbIsDgKIXAWBAuQJLq24E4Bu1AIplZvTx/2TT6oqlCACt7MqcbmJVboGuU4lzxzq7qvWK/VXutRIx1/W6c9J8m3IACjHogqpEdj9bQYQOwYkAPCJDDwFpDz7iGxUqpd1yk9Vt06gYLTsDiADcEVCqrCtilLD7mChrcwilWHLKlziAk34d/j8MI/H7JFQzh4A0oMqCOhJEIT1NLKVaU8ehzEnXGQFgbKN4xgEwPKVRrt3reG6/UGrlKWFGCUgFbjSPBPjfwW5lrdaizEmt7urCMnJtbqw71q3g6XDgKZarHAAFQ9lwBGAu5ArWV8eP7kxxd1VL41Z2uk5XwLtiRNe57BDwagJRcYgDeCDgVmSK9QoyRwBoarNxUwLQFQy21DWjOsisiEqHvVQO3twYVdWTins1rhKHrudoe3fF+9y10OdcXkUAit8CUHGIABy7iq7E6rDyrhAqQkXPd5S1RADWFP5/s9IkX0EEd2txAExwaPJ0CVUEADLatStwemlYBGAMlxIvWt0UQY0DuCOw4uDykhbADfYKZXb7VyUJxil1HNCrKxZdpxsHBTOX3K7gbPekOKqr+ePiQmMbAdggtRrsfVCULwLRgK4Q2wgAQ38Ff1bM+Un8Zr4H4Kovfc4l3v45WolWgx0BOI+oiz3lUsWBOAAmcNIo2ltXyaqQgo5Vqi615FRg9n3c1c8pWNO9K3NSAim4UEvuzkl5NerRt+t0vx+hrIViPdUCuODTjdBxI/Dd01maBAq5KmF08aTPKclK967MSUmp4En37s7ZxcEIgNFrd4EfAThOExcX2ppRe+62bCNBccX2U48s/AKP7jcOAIIaAXhQ0SUzxVBpjSIAdwTcA9cfIwC0z1fsl6uirhV0E4QmwX6cm8hVVXIrecdzFPd9wigHby7P3OdGzoJ8fsX+yDpGY6bOAFYAHAEYhez5CyEdiaw4ACroXXO6PHOfG0dgPCICAP+//apCulVWqbpxAHe0upK1w6m48VOsdYcTc91P1/7GMjQe0eYA3GS9gnju2iiZXRFz16VUF7oH6rz2Vl7Zu3IXP6bufQR1I0qybscqff6Km5OO/ZV7/4ovArmkpGB0kZmuU0mCDmJHAB4oUk5EAI4RiAOAfxdFSTpFgM6IqVRLmgSK2+pyJ1U1rQS2QyjpHLQNvM1HxyocoGc4dD/KuAhABOAPX1zCKu5HETVKYip+cQAv4gBoxXADun+Oqi9V/lFCuO9z+8vV/WxHAo4EaPXeFWFy9+seOrrPUQH9dg4gAnBHoMuuRwDuCCg3BFVrEgHYoENto6KwEYAIgOLSaKWLACxoATqUckWlqwiktA6ucLlVl5JZ2R9tXbri4LY41d5p1aUFae8Irtg7ja1y7dhSLGeuASMA47C6AR3P/BjhCtXqZF2RWIqAU1FZsU5FjDoKBhXJPSZTZwARgHGaRgCOhUpJEEpud84IwJjHwxHKPTkVDiWgVO2VCuJW1g5FHwK+GeCuMw7gDmIEQGEbHOv2ni19ze7nxpToT/ao+NkyFRyKw+jdbhWk4kDHwfAfDnP3QAVVOeirrtfcqzf3uRlMZ59tawFGBD4LopsgbiVXnIrrQOi9tZJ0bvLQd9BxM4Rz9xABmEG9fjYCUHwTMAJwbJFdOkYAXOTWPTclANTyKFWXVvauitVRrd3wKO7HxZq2VMpatnMqsaWCqhycuqJC+aOsxeUBjVHlsikOT3PMXAO6pLQXC/+PAUq0GxgRgHGVp8myx1NpC6nN389JueQKVQSgkLUIwJzmK1XXxZpWF2UtcQBzca+epoJ2m4NyonTVcQC//uHjJoFLB+V9NNjKnFUiu8KhuIUz3JSqSxMmDuAY7akzAJdAHVcwbkAV9aXr7LKlbtK59tkVLgXDs7FXtGmuGHbw2sW26yqTvj8CsEHKBT8C8EDArchUVJSkVsY6QqU4FZqQLgcp7vt1RAAiAJSbaBwlYhzAMZwvKwCIHZODKGkUZa5uAWg/S0k/s316BvCk8PDmpHpOWTfFs6M6K2umsVT2Sl3LaE4a2yWYzRwCjjbW/XkE4I6oIjiUXEoyUeJX5zRLyAz/4lTXXikOozygMVqCWQTg/BaAVg0lIUdkIL2o8j5Krq6kiANYJ9IRAPjjnLQAj3SOAIwTkjpLRbxXiPS3E4AVwG1BXgGiUuncakbXvQK/rkOk7yQcSuKdjXWLQvVuJSHdK2U3HyhmU7cAKwjsbngFYSMA4+qpCCrtmVfwKgJwjH4EAB4cKQdacQC0/jzGVWKrz/b8RARgsQBQ0o+C2WGV9u+ga1OSfEU1o4eOyv46nBHFT3EDSkJWrnDF/qi1p+MUzl8R2+072hyAS5KKNC5JFBA/gSH8T0IRgBGt+Z/Rus1Ebb9yxkH7d4Vn1Kko+eAKiSt+EYATZsQBPIBpIRdsryIAH6daRV2hIjgRgAjAsHxHAI4higPY4NLRryuWjtrEIbuNAbbCLmgrqLU1tik/osTPXbd7G1OdHcgb/fvAV3LQbW1L3H+D+/gqnIhKBGAM2Iq2wk2k8Wr1EREAHbOuJyZS998Slh0CUqVUCETn7AK4o4JEAFg06EGYi2dHsihnFWzXc6M69vRjBIDaxK7q6b6Pihg9/Lnt5+q1uMk6R/dxT67EluKr3BBU73djtJ2zEj8X2wjABjmanF+RdJQICknofpUkoIdkLmHdPtjFRdl7BMBIpq4WYIXCrgiom3QRgDgARcSowMYBGKIVB8DuranYUbIejaN9sJI8HYfblVNR1kKF38XwRwrAHgwaUNoXKmBTgipzKr3uahejWGTq0rqEg8ZTcaE0IbsOK+l5i8ufCAD8L7NcUkYAHtSMANyxUJJaGeuIQAQgAnBIyo7q6dpgV2yVA8IVrrBD4FxH5ST/HzFa9UUge0EwIZX5qYp22bbKJm4/c92Bsk5Kyi48V7QctOVRkqdjnZRXCrZ0r7dxLn8+8TMCwP5PQDfY7nMuEVxxUEjqVujVYhQBUKL4tx2JAEQAVNpEAPReXsX4aLx7e1AWkwhABEAlZwQgAnB4cKQSaTReuZ5xSVn15NS+K++mh2sjbLo/V+wz3YMSP3puoux79TpXtGn7OavDSgWLs7Fth4Adi9nPoRBIScKztbpJoLybknIFntWc7t4VwlIyK3gqezoTGYVnNC5dZzEUM7qup3h1tQDuApQA0qsbdy1uEiiEjQDco3MFDvQdEQA3Y/JcEAgCL43AVAvw0jvP4oNAEJj7IlDwCwJB4LURiAN47fhl9UFgCoEIwBR8eTgIvDYCEYDXjl9WHwSmEIgATMGXh4PAayMQAXjt+GX1QWAKgQjAFHx5OAi8NgIRgNeOX1YfBKYQiABMwZeHg8BrIxABeO34ZfVBYAqBCMAUfHk4CLw2AhGA145fVh8EphD4P1uZf8L8T53WAAAAAElFTkSuQmCC" alt="QR-Code mit dem verschlüsselten Text"><b>Verschlüsselter Text</b></div><div class="reveal-step animation-controls" data-step="1"><button type="button" data-animation="play">Start</button><button type="button" data-animation="step">Schritt</button><button type="button" data-animation="restart" title="Diesen Ablauf neu starten">Neu starten</button></div></div></section>
+    <nav aria-label="Präsentationssteuerung">
+      <button id="open-presenter" type="button" title="Referentenansicht in einem zweiten Fenster öffnen">Referentenansicht</button>
+      <button id="previous" type="button" aria-label="Vorheriger Schritt">Zurück</button>
+      <output id="counter" aria-live="polite"></output>
+      <button id="next" type="button" aria-label="Nächster Schritt">Weiter</button>
+    </nav>
+  </main></div>
+  <div id="presenter-shell">
+    <div class="presenter-toolbar">
+      <h1>Referentenansicht</h1>
+      <output id="presenter-status" aria-live="polite"></output>
+      <button id="presenter-previous" type="button">Zurück</button>
+      <button id="presenter-next" type="button">Weiter</button>
+    </div>
+    <div class="presenter-grid">
+      <section class="presenter-panel" aria-label="Aktuelle Folie">
+        <h2>Aktuelle Folie</h2>
+        <div class="presenter-stage" id="presenter-current-stage"></div>
+      </section>
+      <section class="presenter-panel" aria-label="Nächste Folie">
+        <h2>Nächste Folie</h2>
+        <div class="presenter-stage" id="presenter-next-stage"></div>
+      </section>
+    </div>
+    <div class="presenter-notes" id="presenter-notes"></div>
+  </div>
+  <script>
+// Animations are sequences of semantic frames. Navigation, presenter previews
+// and reduced motion render the final frame of the current outer step.
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Folie 2: Cäsar-Geheimtext zählen ----------
+const CAESAR = 'NOBCMRKDJNOBBSDDOBVSOQDSXNOWUOVVOBEXDOBNOBKVDOXLEBQWKEOB';
+function caesarFrames(step) {
+  if (step !== 1) return [];
+  return [...Array.from({ length: CAESAR.length }, (_, i) => ({ count: i + 1, ms: 110, group: 'count' })), { count: CAESAR.length, done: true, ms: 600 }];
+}
+const lastCaesarFrame = step => caesarFrames(step).length - 1;
+function renderCaesar(root, step, frameIndex) {
+  const frame = step === 1 ? caesarFrames(1)[Math.max(0, frameIndex)] : null;
+  const counted = step === 0 ? 0 : step >= 2 ? CAESAR.length : frameIndex < 0 ? 0 : frame.count;
+  const done = step >= 2 || Boolean(frame?.done);
+  const counts = {};
+  for (const c of CAESAR.slice(0, counted)) counts[c] = (counts[c] || 0) + 1;
+  root.querySelectorAll('.c-cell').forEach((cell, i) => {
+    cell.classList.toggle('cur', step === 1 && !done && i === counted - 1);
+    cell.classList.toggle('counted', i < counted);
+  });
+  root.querySelectorAll('.vcol').forEach(col => {
+    const n = counts[col.dataset.letter] || 0;
+    col.querySelector('.vbar').style.height = `${n * 18}px`;
+    col.querySelector('.vcount').textContent = n ? String(n) : '';
+    col.classList.toggle('max', done && col.dataset.letter === 'O');
+  });
+  const status = root.querySelector('.caesar-status');
+  status.textContent = step === 0 ? '' : done ? 'Fertig gezählt: O kommt 11-mal vor, B 9-mal, D 6-mal.' : `Zählen: Zeichen ${counted} von ${CAESAR.length} ist ${CAESAR[counted - 1]}.`;
+  root.dataset.counted = String(counted);
+}
+
+// ---------- Folie 4: Vorgehen der Häufigkeitsanalyse ----------
+const TOOL_TEXT = [
+  'Raer aeorhrnnmeor Hranr ae lenrh Smex ano nrsore smlo cxrh yasx.',
+  'Ae noassrh Emolh naex msor Hlaere lex nmebor Mssrre gl reoxrfpre.',
+  'Me xrh raere Nraor sartre Nrre, me xrh mexrhre xafjor Saexre.',
+  'Hranrexr elogre xre Omt, lu gl srhere, gl srnre lex gl hmnore.'
+];
+const TOOL_LETTERS = TOOL_TEXT.join('').toLowerCase().replace(/[^a-z]/g, '');
+const CT_TOP = ['r', 'e', 'a', 'o', 'n', 'x', 'h', 's', 'm', 'l'];
+const DE_TOP = ['e', 'n', 'i', 's', 'r', 'a', 't', 'd', 'h', 'u'];
+const LONG_WORD = 'aeorhrnnmeor';
+function toolFrames(step) {
+  if (step === 1) return [
+    ...Array.from({ length: TOOL_LETTERS.length }, (_, i) => ({ count: i + 1, ms: 28, group: 'count', status: `Zählen: ${i + 1} von ${TOOL_LETTERS.length} Buchstaben.` })),
+    { count: TOOL_LETTERS.length, done: true, ms: 700, status: 'Ergebnis: R 44-mal, E 36-mal, A 16-mal … von 204 Buchstaben.' }
+  ];
+  if (step === 2) return [
+    { map: { r: 'e' }, focus: 'r', ms: 1500, status: 'Häufigstes Zeichen R ↦ e, den häufigsten Buchstaben im Deutschen.' },
+    { map: { e: 'n' }, focus: 'e', ms: 1500, status: 'Zweithäufigstes Zeichen E ↦ n.' },
+    { map: { a: 'i' }, focus: 'a', ms: 1700, status: 'Dritthäufigstes Zeichen A ↦ i. Das erste Wort heißt jetzt »eine«.' },
+    { ms: 900, status: 'Kein Cäsar: R ↦ e wäre 13 zurück, E ↦ n aber 9 vor. Also beliebige Zuordnung.' }
+  ];
+  if (step === 3) return [
+    { words: ['xrh'], ms: 1700, status: 'Wortmuster: »XeH« steht zweimal da, vermutlich »der«.' },
+    { words: ['xrh'], map: { x: 'd', h: 'r' }, ms: 1500, status: 'Also X ↦ d und H ↦ r.' },
+    { words: ['lex'], ms: 1700, status: 'Jetzt steht zweimal »Lnd« da, vermutlich »und«.' },
+    { words: ['lex'], map: { l: 'u' }, ms: 900, status: 'Also L ↦ u.' }
+  ];
+  if (step === 4) return [
+    { words: [LONG_WORD], probe: { o: 's' }, focus: 'o', ms: 1800, status: 'Probeweise nach Rang: O (Platz 4) ↦ s.' },
+    { words: [LONG_WORD], wrong: true, ms: 1800, status: '»insereNNMnse« ergibt kein Wort. Annahme verwerfen!' },
+    { words: [LONG_WORD], unprobe: 'o', map: { o: 't' }, focus: 'o', ms: 1800, status: 'Korrektur: O ↦ t ergibt »intereNNMnte«.' },
+    { words: [LONG_WORD], map: { n: 's', m: 'a' }, ms: 900, status: 'Das passt zu »interessante«: N ↦ s und M ↦ a.' }
+  ];
+  if (step === 5) return [
+    { words: ['gl', 'cxrh', 'yasx'], map: { g: 'z', c: 'o', y: 'w', s: 'l' }, ms: 2200, status: 'Weitere Wortmuster: »zu« (G ↦ z), »oder« (C ↦ o), »wild« (Y ↦ w, S ↦ l).' },
+    { words: ['nmebor', 'reoxrfpre', 'sartre', 'xafjor', 'lu'], map: { b: 'f', f: 'c', p: 'k', t: 'g', j: 'h', u: 'm' }, ms: 900, status: 'Rest: sanfte, entdecken, liegen, dichte, um. Der Klartext ist vollständig.' }
+  ];
+  return [];
+}
+const lastToolFrame = step => toolFrames(step).length - 1;
+function toolState(step, frameIndex) {
+  const st = { counted: 0, done: false, map: {}, probe: {}, wrong: false, words: [], focus: null, status: '' };
+  for (let s = 1; s <= step; s++) {
+    const frames = toolFrames(s);
+    const last = s < step ? frames.length - 1 : frameIndex;
+    for (let k = 0; k <= last && k < frames.length; k++) {
+      const f = frames[k];
+      st.words = f.words ?? [];
+      st.focus = f.focus ?? null;
+      st.wrong = Boolean(f.wrong) || (st.wrong && !f.unprobe && Object.keys(st.probe).length > 0);
+      if (f.count) st.counted = f.count;
+      if (f.done) st.done = true;
+      if (f.map) Object.assign(st.map, f.map);
+      if (f.probe) Object.assign(st.probe, f.probe);
+      if (f.unprobe) { delete st.probe[f.unprobe]; st.wrong = false; }
+      st.status = f.status;
+    }
+  }
+  return st;
+}
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const ROW = (i) => 46 + i * 27;
+function renderTool(root, step, frameIndex) {
+  const st = toolState(step, frameIndex);
+  const counts = {};
+  for (const c of TOOL_LETTERS.slice(0, st.counted)) counts[c] = (counts[c] || 0) + 1;
+  root.querySelectorAll('.t-ch').forEach(span => {
+    const c = span.dataset.c, n = Number(span.dataset.n);
+    span.classList.remove('dec', 'probe', 'wrong', 'cur');
+    if (st.map[c]) { span.textContent = st.map[c]; span.classList.add('dec'); }
+    else if (st.probe[c]) { span.textContent = st.probe[c]; span.classList.add('probe'); if (st.wrong) span.classList.add('wrong'); }
+    else span.textContent = c.toUpperCase();
+    if (step === 1 && !st.done && n === st.counted - 1) span.classList.add('cur');
+  });
+  root.querySelectorAll('.t-word').forEach(w => w.classList.toggle('hl', st.words.includes(w.dataset.w)));
+  root.querySelectorAll('.ct-row').forEach(row => {
+    const c = row.dataset.c, n = counts[c] || 0;
+    row.querySelector('.ct-bar').setAttribute('width', String(n * 6));
+    const label = row.querySelector('.ct-count');
+    label.textContent = n ? String(n) : '';
+    label.setAttribute('x', String(36 + n * 6 + 8));
+    row.classList.toggle('top', st.done && c === 'r');
+    row.classList.toggle('mapped', Boolean(st.map[c]));
+    row.classList.toggle('probed', Boolean(st.probe[c]));
+    row.classList.toggle('focus', st.focus === c);
+  });
+  const used = new Set(Object.values(st.map));
+  root.querySelectorAll('.de-row').forEach(row => {
+    const p = row.dataset.p;
+    row.classList.toggle('mapped', used.has(p));
+    row.classList.toggle('probed', Object.values(st.probe).includes(p));
+  });
+  const lines = root.querySelector('.map-lines');
+  lines.replaceChildren();
+  const addLine = (c, p, cls) => {
+    const i = CT_TOP.indexOf(c), j = DE_TOP.indexOf(p);
+    if (i < 0 || j < 0) return;
+    const line = document.createElementNS(SVG_NS, 'line');
+    line.setAttribute('x1', '362'); line.setAttribute('y1', String(ROW(i)));
+    line.setAttribute('x2', '556'); line.setAttribute('y2', String(ROW(j)));
+    line.setAttribute('class', cls);
+    lines.append(line);
+  };
+  Object.entries(st.map).forEach(([c, p]) => addLine(c, p, 'map-line' + (st.focus === c ? ' focus' : '')));
+  Object.entries(st.probe).forEach(([c, p]) => addLine(c, p, 'map-line probe' + (st.wrong ? ' wrong' : '')));
+  root.querySelector('.tool-status').textContent = step ? st.status : '';
+  root.dataset.counted = String(st.counted);
+  root.dataset.decoded = Object.keys(st.map).sort().join('');
+}
+
+// ---------- Gemeinsame Animationssteuerung ----------
+function makeController(root, render, getFrames, canPlay) {
+  let outer = 0, frame = -1, playing = false, timer = 0;
+  const playButton = root.querySelector('[data-animation="play"]');
+  const stepButton = root.querySelector('[data-animation="step"]');
+  const final = () => getFrames(outer).length - 1;
+  const update = () => {
+    playButton.textContent = playing ? 'Pause' : frame >= final() ? 'Nochmal' : 'Start';
+    playButton.disabled = final() < 0;
+    stepButton.disabled = frame >= final();
+    root.querySelector('[data-animation="restart"]').disabled = final() < 0;
+    root.dataset.animationPlaying = String(playing);
+    root.dataset.animationFrame = String(frame);
+  };
+  function pause() { playing = false; clearTimeout(timer); update(); }
+  function draw() { render(root, outer, frame); update(); }
+  function finish() { pause(); frame = final(); draw(); }
+  function tick() {
+    if (!playing) return;
+    if (frame >= final()) { pause(); return; }
+    frame++; draw();
+    if (frame >= final()) { pause(); return; }
+    timer = setTimeout(tick, getFrames(outer)[frame]?.ms ?? 700);
+  }
+  function play() {
+    if (reducedMotion()) { finish(); return; }
+    if (frame >= final()) frame = -1;
+    playing = true; tick();
+  }
+  root.querySelector('.animation-controls').addEventListener('click', event => {
+    const button = event.target.closest('button'); if (!button) return;
+    const action = button.dataset.animation;
+    if (action === 'play') playing ? pause() : play();
+    if (action === 'step') {
+      pause();
+      if (frame < final()) {
+        frame++;
+        const frames = getFrames(outer);
+        // Das Zählen gilt beim manuellen Vorführen als eine einzige Phase.
+        while (frame < final() && frames[frame].group && frames[frame + 1]?.group === frames[frame].group) frame++;
+        draw();
+      }
+    }
+    if (action === 'restart') { pause(); frame = -1; draw(); play(); }
+  });
+  return {
+    sync(step, fresh) {
+      if (step === outer && !fresh) return;
+      pause(); outer = step;
+      if (fresh && canPlay(step) && !reducedMotion()) { frame = -1; play(); }
+      else { frame = final(); draw(); }
+    }, finish, pause
+  };
+}
+const caesarController = makeController(document.querySelector('.caesar-slide'), renderCaesar, caesarFrames, step => step === 1);
+const toolController = makeController(document.querySelector('.tool-slide'), renderTool, toolFrames, step => step >= 1);
+renderCaesar(document.querySelector('.caesar-slide'), 0, -1);
+renderTool(document.querySelector('.tool-slide'), 0, -1);
+
+    // ---------- Foliensteuerung (Vorlage Inf11-Wiederholungspräsentationen) ----------
+    const slides = [...document.querySelectorAll('.slide')];
+    const presenterMode = new URLSearchParams(location.search).get('presenter') === '1';
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const counter = document.getElementById('counter');
+    let current = 0;
+    let revealed = 0;
+    let presenterWindow = null;
+    const stepCount = index => Math.max(0, ...[...slides[index].querySelectorAll('.reveal-step')].map(item => Number(item.dataset.step)));
+    addEventListener('beforeprint', () => { caesarController.finish(); toolController.finish(); });
+    addEventListener('afterprint', () => show(current, revealed, false));
+    function fit() {
+      const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+      document.documentElement.style.setProperty('--scale', Math.max(0.1, scale));
+    }
+    function sendPresenterState() {
+      if (!presenterMode && presenterWindow && !presenterWindow.closed) {
+        presenterWindow.postMessage({ channel: 'module-presentation', type: 'state', index: current, revealed }, '*');
+      }
+    }
+    function show(index, step = 0, updateHash = true) {
+      const oldIndex = current, oldRevealed = revealed;
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      revealed = Math.max(0, Math.min(stepCount(current), step));
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === current);
+        slide.classList.toggle('solved', i === current && revealed > 0);
+        slide.dataset.revealed = i === current ? revealed : 0;
+        slide.setAttribute('aria-hidden', String(i !== current));
+        slide.querySelectorAll('.reveal-step').forEach(item => {
+          item.setAttribute('aria-hidden', String(!(i === current && Number(item.dataset.step) <= revealed)));
+          item.classList.toggle('revealed', i === current && Number(item.dataset.step) <= revealed);
+        });
+        slide.querySelectorAll('[data-now]').forEach(item => item.classList.toggle('now', i === current && Number(item.dataset.now) === revealed));
+      });
+      const fresh = updateHash && oldIndex === current && revealed === oldRevealed + 1;
+      caesarController.sync(current === 1 ? revealed : 0, fresh && current === 1);
+      toolController.sync(current === 3 ? revealed : 0, fresh && current === 3);
+      counter.value = (current + 1) + ' / ' + slides.length;
+      previous.disabled = current === 0 && revealed === 0;
+      next.disabled = current === slides.length - 1 && revealed === stepCount(current);
+      if (updateHash) history.replaceState(null, '', '#folie-' + (current + 1) + (revealed ? '-schritt-' + revealed : ''));
+      sendPresenterState();
+    }
+    function advance() {
+      if (revealed < stepCount(current)) show(current, revealed + 1);
+      else if (current < slides.length - 1) show(current + 1);
+    }
+    function back() {
+      if (revealed > 0) show(current, revealed - 1);
+      else if (current > 0) show(current - 1, stepCount(current - 1));
+    }
+    function scalePresenterSlides() {
+      document.querySelectorAll('.presenter-stage').forEach(stage => {
+        const slide = stage.querySelector('.slide');
+        if (slide) slide.style.transform = 'scale(' + stage.clientWidth / 1280 + ')';
+      });
+    }
+    function showPresenterSlide(stage, index, step) {
+      if (index >= slides.length) {
+        const empty = document.createElement('div');
+        empty.className = 'presenter-empty';
+        empty.textContent = 'Keine weitere Folie';
+        stage.replaceChildren(empty);
+        return;
+      }
+      const clone = slides[index].cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.add('active');
+      clone.classList.toggle('solved', step > 0);
+      clone.dataset.revealed = step;
+      clone.setAttribute('aria-hidden', 'false');
+      clone.querySelectorAll('.reveal-step').forEach(item => {
+        item.setAttribute('aria-hidden', String(Number(item.dataset.step) > step));
+        item.classList.toggle('revealed', Number(item.dataset.step) <= step);
+      });
+      clone.querySelectorAll('[data-now]').forEach(item => item.classList.toggle('now', Number(item.dataset.now) === step));
+      if (index === 1) renderCaesar(clone, step, lastCaesarFrame(step));
+      if (index === 3) renderTool(clone, step, lastToolFrame(step));
+      stage.replaceChildren(clone);
+      scalePresenterSlides();
+    }
+    if (presenterMode) {
+      document.body.classList.add('presenter-mode');
+      const currentStage = document.getElementById('presenter-current-stage');
+      const nextStage = document.getElementById('presenter-next-stage');
+      const status = document.getElementById('presenter-status');
+      const presenterPrevious = document.getElementById('presenter-previous');
+      const presenterNext = document.getElementById('presenter-next');
+      presenterPrevious.disabled = true;
+      presenterNext.disabled = true;
+      function renderPresenter(index, step) {
+        showPresenterSlide(currentStage, index, step);
+        const total = stepCount(index);
+        if (step < total) showPresenterSlide(nextStage, index, step + 1);
+        else showPresenterSlide(nextStage, index + 1, 0);
+        document.getElementById('presenter-notes').textContent = slides[index].dataset.notes;
+        status.value = 'Folie ' + (index + 1) + ' / ' + slides.length + ' · ' + (step ? 'Lösung' + (total > 1 ? ' ' + step + ' / ' + total : '') : 'Aufgabe');
+        presenterPrevious.disabled = index === 0 && step === 0;
+        presenterNext.disabled = index === slides.length - 1 && step === total;
+      }
+      addEventListener('message', event => {
+        if (event.source !== window.opener || event.data?.channel !== 'module-presentation' || event.data.type !== 'state') return;
+        renderPresenter(event.data.index, event.data.revealed);
+      });
+      presenterPrevious.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'back' }, '*'));
+      presenterNext.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'advance' }, '*'));
+      addEventListener('keydown', event => {
+        const command = ['ArrowRight', 'PageDown', ' '].includes(event.key) ? 'advance' : ['ArrowLeft', 'PageUp'].includes(event.key) ? 'back' : null;
+        if (command) {
+          event.preventDefault();
+          window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command }, '*');
+        }
+      });
+      new ResizeObserver(scalePresenterSlides).observe(currentStage);
+      new ResizeObserver(scalePresenterSlides).observe(nextStage);
+      window.opener?.postMessage({ channel: 'module-presentation', type: 'ready' }, '*');
+    } else {
+      previous.addEventListener('click', back);
+      next.addEventListener('click', advance);
+      document.getElementById('open-presenter').addEventListener('click', () => {
+        if (presenterWindow && !presenterWindow.closed) {
+          presenterWindow.focus();
+          sendPresenterState();
+          return;
+        }
+        const presenterUrl = new URL(location.href);
+        presenterUrl.searchParams.set('presenter', '1');
+        presenterUrl.hash = '';
+        presenterWindow = window.open(presenterUrl.href, 'module-presenter', 'width=1400,height=850');
+        if (presenterWindow) presenterWindow.focus();
+      });
+      addEventListener('message', event => {
+        if (event.source !== presenterWindow || event.data?.channel !== 'module-presentation') return;
+        if (event.data.type === 'ready') sendPresenterState();
+        if (event.data.type === 'command' && event.data.command === 'advance') advance();
+        if (event.data.type === 'command' && event.data.command === 'back') back();
+      });
+      addEventListener('keydown', event => {
+        if (event.target.closest('button') && [' ', 'Enter'].includes(event.key)) return;
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); advance(); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); back(); }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1, stepCount(slides.length - 1));
+      });
+      addEventListener('hashchange', () => {
+        const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+        if (match) show(Number(match[1]) - 1, Number(match[2] ?? 0), false);
+      });
+      addEventListener('resize', fit);
+      fit();
+      const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+      show(match ? Number(match[1]) - 1 : 0, match ? Number(match[2] ?? 0) : 0, false);
+    }
+
+</script></body></html>

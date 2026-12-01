@@ -10,7 +10,7 @@ Lehrercode-Einblendungen.
 
 Stand 29. November 2026: Jeder Teil des Cryptocastle-Skripts hat einen eigenen
 Lehrercode und eine eigene Folie: Teil 1 **M4KW-DTC2**, Teil 2 **M7RZ-DWCP**,
-Teil 3 **M5HQ-DNCM** (Häufigkeitsanalyse und Kasiski-Test). Alle drei Folien
+Teil 3 **M5HQ-DNCM** (Häufigkeitsanalyse). Alle drei Folien
 verweisen auf die Sammelseite. Der frühere Sammelcode
 **M9VT-DRCK** gilt nicht mehr. Die Folie zu Codierung, Aufgabe 1 zeigt
 weiterhin den Code **M6LN-DH2T** des Sicherungsblatts CuV 1.
