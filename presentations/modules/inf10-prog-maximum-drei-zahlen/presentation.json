@@ -1,0 +1,139 @@
+{
+  "id": "inf10-prog-maximum-drei-zahlen",
+  "title": "Informatik 10 · Programmierung · Aufgabe 2 · Maximum von drei Zahlen",
+  "outputHtml": "inf10/2-Programmierung/2-Bedingte-Anweisung/Inf10-Lernmodul-2-Maximum-von-drei-Zahlen.html",
+  "sources": [
+    "../unterricht/faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe2.html",
+    "../unterricht/faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/sicherungsblatt-aufgabe-2-loesungen.tex"
+  ],
+  "values": ["a = 12", "b = 47", "c = 18"],
+  "pairs": {
+    "1": "#0B5CAD",
+    "2": "#B45309",
+    "3": "#047857",
+    "4": "#A21CAF",
+    "5": "#B91C1C",
+    "6": "#475569"
+  },
+  "slides": [
+    {
+      "title": "1 · Die drei Bedingungen",
+      "notes": "• Wie viele Zahlen vergleicht eine Bedingung wie a > b? (Immer genau zwei.)\n• Was weißt du, wenn a > b den Wert true hat? (b kann nicht die größte Zahl sein. Nur a und c bleiben übrig.)\n• Welchen Weg nimmt das Programm mit 12, 47 und 18? (a > b ist false, b > c ist true. Die größte Zahl ist b.)",
+      "elements": [
+        { "kind": "text", "x": 50, "y": 152, "w": 1180, "text": "Gesucht ist die größte der drei Zahlen. Ein Vergleich prüft immer nur zwei Zahlen." },
+        { "kind": "paths", "label": "Entscheidungsweg: bei true nach links, bei false nach rechts", "d": ["M 500 340 L 340 420", "M 780 340 L 940 420"] },
+        { "kind": "text", "x": 272, "y": 350, "w": 110, "class": "branch right", "text": "`true`" },
+        { "kind": "text", "x": 898, "y": 350, "w": 110, "class": "branch", "text": "`false`" },
+        { "kind": "box", "x": 400, "y": 220, "w": 480, "h": 120 },
+        { "kind": "box", "x": 100, "y": 420, "w": 480, "h": 120 },
+        { "kind": "box", "x": 700, "y": 420, "w": 480, "h": 120 },
+        { "kind": "text", "x": 400, "y": 233, "w": 480, "from": 1, "class": "center", "text": "Ist a größer als b?" },
+        { "kind": "text", "x": 400, "y": 280, "w": 480, "from": 2, "class": "center condition", "text": "a > b" },
+        { "kind": "text", "x": 100, "y": 433, "w": 480, "from": 3, "class": "center", "text": "Ist a auch größer als c?" },
+        { "kind": "text", "x": 100, "y": 480, "w": 480, "from": 4, "class": "center condition", "text": "a > c" },
+        { "kind": "text", "x": 700, "y": 433, "w": 480, "from": 5, "class": "center", "text": "Ist b größer als c?" },
+        { "kind": "text", "x": 700, "y": 480, "w": 480, "from": 6, "class": "center condition", "text": "b > c" },
+        { "kind": "text", "x": 100, "y": 588, "w": 1080, "from": 7, "class": "center rule", "text": "Nach zwei Vergleichen steht die größte Zahl fest." }
+      ]
+    },
+    {
+      "title": "2 · Das Gerüst mit if, else if und else",
+      "notes": "• Zu welcher Klammer gehört die schließende Klammer vor else if? (Zu Paar 1, der öffnenden Klammer hinter if (a > b).)\n• Warum stehen in der Zeile mit else if zwei geschweifte Klammern? (Die erste beendet den if-Teil, die zweite öffnet den nächsten Zweig.)\n• Was fehlt im ersten Zweig noch? (Der Vergleich von a mit c.)",
+      "elements": [
+        {
+          "kind": "code", "name": "main", "x": 50, "y": 146, "w": 700, "h": 530, "size": 29, "row": 43, "focusEnd": 10,
+          "lines": [
+            { "from": 1, "parts": ["if (a > b) ", { "brace": "{", "pair": 1, "from": 2 }] },
+            { "from": 3, "parts": ["    // a ist größer als b, c fehlt noch"] },
+            { "from": 2, "parts": [{ "brace": "}", "pair": 1 }, { "text": " else if (b > c) ", "from": 4 }, { "brace": "{", "pair": 2, "from": 5 }] },
+            { "from": 6, "parts": ["    System.out.println(b);"] },
+            { "from": 5, "parts": [{ "brace": "}", "pair": 2 }, { "text": " else ", "from": 7 }, { "brace": "{", "pair": 3, "from": 8 }] },
+            { "from": 9, "parts": ["    System.out.println(c);"] },
+            { "from": 8, "parts": [{ "brace": "}", "pair": 3 }] }
+          ]
+        },
+        { "kind": "text", "x": 790, "y": 178, "w": 440, "from": 2, "until": 4, "class": "side", "text": "Erst beide Klammern, dann der Inhalt." },
+        { "kind": "text", "x": 790, "y": 264, "w": 440, "from": 5, "until": 7, "class": "side", "text": "In dieser Zeile endet Paar 1 und beginnt Paar 2." },
+        { "kind": "text", "x": 790, "y": 350, "w": 440, "from": 8, "until": 10, "class": "side", "text": "Nach `else` steht keine Bedingung." },
+        { "kind": "text", "x": 790, "y": 190, "w": 440, "from": 10, "class": "side rule", "text": "Jede Klammer, die aufgeht, muss auch wieder zugehen. `}` steht genau unter dem Anfang der Zeile mit `{`." }
+      ]
+    },
+    {
+      "title": "3 · Verschachteln und einrücken",
+      "notes": "• Wo steht das neue if/else? (Im if-Teil, also zwischen den beiden Klammern von Paar 1.)\n• Wie viele Klammerpaare sind bei System.out.println(a); offen? (Zwei, Paar 1 und Paar 4. Deshalb stehen dort 8 Leerzeichen.)\n• Was unterscheidet die Langform von der Kurzform? (Im else-Teil steht ein weiteres if/else. Der else-Teil hat das eigene Klammerpaar 6. Das Programm arbeitet gleich.)",
+      "elements": [
+        {
+          "kind": "code", "name": "main", "x": 50, "y": 146, "w": 700, "h": 530, "size": 29, "row": 43, "focusEnd": 7, "levelsFrom": 7, "levelsUntil": 8, "checkStep": 8,
+          "lines": [
+            { "from": 0, "parts": ["if (a > b) ", { "brace": "{", "pair": 1 }] },
+            { "from": 0, "until": 1, "parts": ["    // a ist größer als b, c fehlt noch"] },
+            { "from": 1, "dotsUntil": 7, "parts": ["    if (a > c) ", { "brace": "{", "pair": 4, "from": 2 }] },
+            { "from": 3, "dotsUntil": 7, "parts": ["        System.out.println(a);"] },
+            { "from": 2, "parts": ["    ", { "brace": "}", "pair": 4 }, { "text": " else ", "from": 4 }, { "brace": "{", "pair": 5, "from": 5 }] },
+            { "from": 6, "dotsUntil": 7, "parts": ["        System.out.println(c);"] },
+            { "from": 5, "parts": ["    ", { "brace": "}", "pair": 5 }] },
+            { "from": 0, "parts": [{ "brace": "}", "pair": 1 }, " else if (b > c) ", { "brace": "{", "pair": 2 }] },
+            { "from": 0, "parts": ["    System.out.println(b);"] },
+            { "from": 0, "parts": [{ "brace": "}", "pair": 2 }, " else ", { "brace": "{", "pair": 3 }] },
+            { "from": 0, "parts": ["    System.out.println(c);"] },
+            { "from": 0, "parts": [{ "brace": "}", "pair": 3 }] }
+          ]
+        },
+        { "kind": "text", "x": 790, "y": 221, "w": 440, "from": 1, "until": 7, "class": "side", "text": "Der if-Teil enthält selbst ein if/else. Das heißt **Verschachtelung**." },
+        { "kind": "text", "x": 790, "y": 190, "w": 440, "from": 7, "until": 8, "class": "side", "text": "Jedes offene Klammerpaar rückt den Inhalt um 4 Leerzeichen ein." },
+        { "kind": "text", "x": 790, "y": 190, "w": 440, "from": 8, "until": 9, "class": "side rule", "text": "5 Klammern auf, 5 Klammern zu." },
+        { "kind": "text", "x": 780, "y": 150, "w": 460, "from": 9, "class": "small strong", "text": "Langform auf dem Sicherungsblatt" },
+        {
+          "kind": "code", "name": "long", "x": 780, "y": 194, "w": 460, "h": 310, "size": 23, "row": 37, "from": 9, "fragment": true,
+          "lines": [
+            { "from": 9, "parts": [{ "brace": "}", "pair": 1 }, " else ", { "brace": "{", "pair": 6 }] },
+            { "from": 9, "parts": ["    if (b > c) ", { "brace": "{", "pair": 2 }] },
+            { "from": 9, "parts": ["        System.out.println(b);"] },
+            { "from": 9, "parts": ["    ", { "brace": "}", "pair": 2 }, " else ", { "brace": "{", "pair": 3 }] },
+            { "from": 9, "parts": ["        System.out.println(c);"] },
+            { "from": 9, "parts": ["    ", { "brace": "}", "pair": 3 }] },
+            { "from": 9, "parts": [{ "brace": "}", "pair": 6 }] }
+          ]
+        },
+        { "kind": "text", "x": 780, "y": 526, "w": 460, "from": 9, "class": "small", "text": "`else if` ist die Kurzform. Klammerpaar 6 entfällt." }
+      ]
+    },
+    {
+      "title": "4 · Alternative mit VerUNDung (&&)",
+      "notes": "• Wann ist a > b && a > c false? (Sobald mindestens eine der beiden Bedingungen false ist.)\n• Warum genügt danach b > c? (a ist dann nicht allein die größte Zahl. Die größte Zahl steht also in b oder c.)\n• Was wäre mit b > a && b > c? (Bei 47, 47 und 18 wären beide Bedingungen false. Das Programm gäbe fälschlich 18 aus.)",
+      "elements": [
+        {
+          "kind": "code", "name": "main", "x": 50, "y": 146, "w": 500, "h": 450, "size": 24, "row": 37,
+          "lines": [
+            { "from": 0, "parts": ["if (", { "text": "a > b", "mark": "solid", "markFrom": 2 }, ") ", { "brace": "{", "pair": 1 }] },
+            { "from": 0, "parts": ["    if (", { "text": "a > c", "mark": "dashed", "markFrom": 2 }, ") ", { "brace": "{", "pair": 4 }] },
+            { "from": 0, "parts": ["        System.out.println(a);"] },
+            { "from": 0, "parts": ["    ", { "brace": "}", "pair": 4 }, " else ", { "brace": "{", "pair": 5 }] },
+            { "from": 0, "parts": ["        System.out.println(c);"] },
+            { "from": 0, "parts": ["    ", { "brace": "}", "pair": 5 }] },
+            { "from": 0, "parts": [{ "brace": "}", "pair": 1 }, " else if (b > c) ", { "brace": "{", "pair": 2 }] },
+            { "from": 0, "parts": ["    System.out.println(b);"] },
+            { "from": 0, "parts": [{ "brace": "}", "pair": 2 }, " else ", { "brace": "{", "pair": 3 }] },
+            { "from": 0, "parts": ["    System.out.println(c);"] },
+            { "from": 0, "parts": [{ "brace": "}", "pair": 3 }] }
+          ]
+        },
+        {
+          "kind": "code", "name": "und", "x": 590, "y": 146, "w": 640, "h": 302, "size": 24, "row": 37, "focusEnd": 5,
+          "lines": [
+            { "from": 2, "parts": ["if (", { "text": "a > b", "mark": "solid", "markFrom": 2 }, " && ", { "text": "a > c", "mark": "dashed", "markFrom": 2 }, ") ", { "brace": "{", "pair": 1 }] },
+            { "from": 2, "parts": ["    System.out.println(a);"] },
+            { "from": 2, "parts": [{ "brace": "}", "pair": 1 }, { "text": " else if (b > c) ", "from": 3 }, { "brace": "{", "pair": 2, "from": 3 }] },
+            { "from": 3, "parts": ["    System.out.println(b);"] },
+            { "from": 3, "parts": [{ "brace": "}", "pair": 2 }, { "text": " else ", "from": 4 }, { "brace": "{", "pair": 3, "from": 4 }] },
+            { "from": 4, "parts": ["    System.out.println(c);"] },
+            { "from": 4, "parts": [{ "brace": "}", "pair": 3 }] }
+          ]
+        },
+        { "kind": "text", "x": 590, "y": 464, "w": 640, "from": 1, "class": "small", "text": "`a > b && a > c` ist nur dann `true`, wenn **beide** Bedingungen `true` sind." },
+        { "kind": "text", "x": 590, "y": 544, "w": 640, "from": 5, "class": "small", "text": "Ist die erste Bedingung `false`, ist b oder c die größte Zahl. Deshalb genügt danach `b > c`." },
+        { "kind": "text", "x": 590, "y": 624, "w": 660, "from": 6, "class": "small strong", "text": "3 statt 5 Klammerpaare, keine Verschachtelung." }
+      ]
+    }
+  ]
+}

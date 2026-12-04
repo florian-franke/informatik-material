@@ -1,0 +1,241 @@
+{
+  "id": "inf10-prog-aufgabe-2-bedingte-anweisung",
+  "outputHtml": "inf10/2-Programmierung/Wiederholungspräsentationen/Inf10-Lernmodul-2-Bedingte-Anweisung.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe2.html (Reiter 1 bis 3, Randnotiz zu else if aus Reiter 4) und sicherungsblatt-aufgabe-2-loesungen.tex (Abschnitte 1 bis 4); Gestaltung nach presentations/modules/inf10-prog-aufgabe-1-spielstand/",
+  "solutionReveal": "step-by-step",
+  "inlineCode": true,
+  "slides": [
+    {
+      "kind": "code-struktogram",
+      "title": "Einseitig bedingte Anweisung (if)",
+      "nodes": [
+        { "condition": "alter < 6", "then": ["gib \"Eintritt frei\" aus"] }
+      ],
+      "code": {
+        "language": "java",
+        "lines": [
+          "if (alter < 6) {",
+          "    System.out.println(\"Eintritt frei\");",
+          "}"
+        ],
+        "branchLines": { "if": [1] }
+      },
+      "rule": "Ist die Bedingung `false`, wird der if-Teil übersprungen."
+    },
+    {
+      "kind": "code-struktogram",
+      "title": "Zweiseitig bedingte Anweisung (if, else)",
+      "nodes": [
+        { "condition": "alter < 6", "then": ["gib \"Eintritt frei\" aus"], "else": ["gib \"5 Euro\" aus"] }
+      ],
+      "code": {
+        "language": "java",
+        "lines": [
+          "if (alter < 6) {",
+          "    System.out.println(\"Eintritt frei\");",
+          "} else {",
+          "    System.out.println(\"5 Euro\");",
+          "}"
+        ],
+        "branchLines": { "if": [1], "else": [3] }
+      },
+      "rule": "Ist die Bedingung `true`, läuft der if-Teil, sonst der else-Teil. Es läuft immer genau ein Zweig."
+    },
+    {
+      "kind": "code-struktogram",
+      "title": "Weitere Bedingungen (if, else if, else)",
+      "nodes": [
+        {
+          "condition": "alter < 6",
+          "split": 0.36,
+          "then": ["gib \"Eintritt frei\" aus"],
+          "else": [
+            { "condition": "alter < 18", "then": ["gib \"3 Euro\" aus"], "else": ["gib \"5 Euro\" aus"] }
+          ]
+        }
+      ],
+      "code": {
+        "language": "java",
+        "lines": [
+          "if (alter < 6) {",
+          "    System.out.println(\"Eintritt frei\");",
+          "} else if (alter < 18) {",
+          "    System.out.println(\"3 Euro\");",
+          "} else {",
+          "    System.out.println(\"5 Euro\");",
+          "}"
+        ],
+        "branchLines": { "if": [1, 3], "else": [5] }
+      },
+      "rule": "Die Bedingungen werden von oben nach unten geprüft. Es läuft nur der erste Zweig, dessen Bedingung `true` ist, sonst der else-Teil."
+    },
+    {
+      "kind": "question",
+      "title": "1 · Programm beschreiben",
+      "question": "Beschreibe, wie das Programm abläuft und was es ausgibt.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          "int akku = 15;",
+          "if (akku > 20) {",
+          "    System.out.println(\"Akku reicht.\");",
+          "} else {",
+          "    System.out.println(\"Bitte laden.\");",
+          "}"
+        ],
+        "struktogram": [
+          "akku = 15",
+          { "condition": "akku > 20", "then": ["gib \"Akku reicht.\" aus"], "else": ["gib \"Bitte laden.\" aus"] }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          { "text": "Zeile 1: `akku` wird deklariert und mit 15 initialisiert.", "highlightLine": 0 },
+          { "text": "Zeile 2: Die Bedingung `akku > 20` bedeutet 15 > 20 und ergibt `false`.", "highlightLine": 1 },
+          { "text": "Zeile 5: Der else-Teil läuft. Die Ausgabe ist `Bitte laden.`", "highlightLine": 4 },
+          "Das Programm enthält eine zweiseitig bedingte Anweisung."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "2 · Ausgabe beschreiben",
+      "question": "Beschreibe, was das Programm ausgibt, und begründe die Ausgabe.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          "int sterne = 2;",
+          "if (sterne >= 3); {",
+          "    System.out.println(\"Level geschafft!\");",
+          "}",
+          "System.out.println(\"Spielende\");"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Die Ausgabe ist `Level geschafft!` und danach `Spielende`.",
+          { "text": "Zeile 2: 2 >= 3 ergibt `false`. Der Strichpunkt beendet die bedingte Anweisung aber sofort; sie tut nichts.", "highlightLine": 1 },
+          { "text": "Zeile 3: Der Block gehört nicht mehr zur bedingten Anweisung und läuft immer.", "highlightLine": 2 },
+          "Richtig ist `if (sterne >= 3) {`. Dann erscheint nur `Spielende`."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "3 · Lücken ergänzen",
+      "lead": "In `heim` und `gast` stehen die Tore der beiden Mannschaften. Beide haben 2 Tore.",
+      "question": "Ergänze die Lücken so, dass der Code zum Struktogramm passt.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          ["if (heim ", { "answer": ">" }, " gast) {"],
+          "    System.out.println(\"Heimsieg\");",
+          ["} ", { "answer": "else if" }, " (heim ", { "answer": "==" }, " gast) {"],
+          "    System.out.println(\"Unentschieden\");",
+          ["} ", { "answer": "else" }, " {"],
+          "    System.out.println(\"Gastsieg\");",
+          "}"
+        ],
+        "struktogram": [
+          {
+            "condition": "heim größer als gast",
+            "split": 0.3,
+            "then": ["gib \"Heimsieg\" aus"],
+            "else": [
+              { "condition": "heim gleich gast", "then": ["gib \"Unentschieden\" aus"], "else": ["gib \"Gastsieg\" aus"] }
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "code-fill",
+        "note": "Ausgabe: `Unentschieden`. `==` vergleicht, ein einzelnes `=` ist eine Wertzuweisung und im `if` ein Fehler."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "4 · Größeren Wert ausgeben",
+      "lead": "In `wurf1` und `wurf2` stehen zwei Wurfweiten in Metern als ganze Zahlen.",
+      "question": "Schreibe eine zweiseitig bedingte Anweisung, die die größere der beiden Wurfweiten ausgibt. Sind beide gleich, soll die Weite genau einmal erscheinen.",
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "if (wurf1 > wurf2) {",
+          "    System.out.println(wurf1);",
+          "} else {",
+          "    System.out.println(wurf2);",
+          "}"
+        ],
+        "note": "Bei gleichen Weiten läuft der else-Teil. Auch `wurf1 >= wurf2` ist richtig, ebenso `wurf1 < wurf2` mit vertauschten Ausgaben."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "5 · Vom Struktogramm zum Code",
+      "lead": "`preis` ist eine ganze Zahl.",
+      "question": "Schreibe den Java-Code zum Struktogramm.",
+      "context": {
+        "kind": "struktogram",
+        "nodes": [
+          "preis = 40",
+          { "condition": "preis >= 30", "then": ["preis = preis - 5"] },
+          "gib \"Preis: \" + preis aus"
+        ]
+      },
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "int preis = 40;",
+          "if (preis >= 30) {",
+          "    preis = preis - 5;",
+          "}",
+          "System.out.println(\"Preis: \" + preis);"
+        ],
+        "note": "Ausgabe: `Preis: 35`. Der `false`-Zweig ist leer, deshalb genügt eine einseitig bedingte Anweisung ohne else-Teil."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "6 · Vom Code zum Struktogramm",
+      "lead": "In `grad` steht die Temperatur von Wasser in °C.",
+      "question": "Zeichne das Struktogramm zum Java-Code.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "if (grad < 0) {",
+          "    System.out.println(\"fest\");",
+          "} else if (grad < 100) {",
+          "    System.out.println(\"flüssig\");",
+          "} else {",
+          "    System.out.println(\"gasförmig\");",
+          "}"
+        ]
+      },
+      "solution": {
+        "kind": "struktogram",
+        "notation": "java",
+        "nodes": [
+          {
+            "condition": "grad < 0",
+            "split": 0.3,
+            "then": ["gib \"fest\" aus"],
+            "else": [
+              { "condition": "grad < 100", "then": ["gib \"flüssig\" aus"], "else": ["gib \"gasförmig\" aus"] }
+            ]
+          }
+        ],
+        "note": "`else if` wird im Struktogramm zu einer weiteren bedingten Anweisung im `false`-Zweig."
+      }
+    }
+  ]
+}

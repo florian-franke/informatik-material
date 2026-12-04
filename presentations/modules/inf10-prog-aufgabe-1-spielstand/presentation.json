@@ -1,0 +1,104 @@
+{
+  "id": "inf10-prog-aufgabe-1-spielstand",
+  "outputHtml": "inf10/2-Programmierung/Wiederholungspräsentationen/Inf10-Lernmodul-1-Spielstand.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe1.html (Reiter 6 Spielstand und Merksatz Reiter 5) und musterloesung-aufgabe-1-und-2.tex (6a Spielstand); Gestaltung nach presentations/modules/inf10-prog-aufgabe-1-variablen/",
+  "solutionReveal": "step-by-step",
+  "inlineCode": true,
+  "slides": [
+    {
+      "kind": "question",
+      "title": "1 · Spielstand beschreiben",
+      "lead": "Mia hat 120 Punkte in `punkte1`, Ben 95 in `punkte2` und Ali 140 in `punkte3`.",
+      "question": "Beschreibe, was die drei Anweisungen berechnen und speichern.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          "int gesamt = punkte1 + punkte2 + punkte3;",
+          "double durchschnitt = gesamt / 3.0;",
+          "boolean highscoreGeknackt = punkte3 > 130;"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          { "text": "Zeile 1: `gesamt` speichert die Summe 120 + 95 + 140 = 355.", "highlightLine": 0 },
+          { "text": "Zeile 2: `durchschnitt` speichert 355 / 3.0, also ungefähr 118.33 als Kommazahl.", "highlightLine": 1 },
+          { "text": "Zeile 3: `punkte3 > 130` ergibt `true`, weil 140 größer als 130 ist. `highscoreGeknackt` speichert diesen Wahrheitswert.", "highlightLine": 2 }
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "2 · Vierte Spielerin ergänzen",
+      "lead": "Als vierte Spielerin kommt Lea mit 110 Punkten dazu.",
+      "question": "Ergänze die Lücken so, dass das Programm Lea speichert und den Durchschnitt aller vier Punktestände als Kommazahl berechnet.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          ["String spieler4 = ", { "answer": "\"Lea\"" }, ";"],
+          [{ "answer": "int" }, " punkte4 = 110;"],
+          ["int gesamt = punkte1 + punkte2 + punkte3 + ", { "answer": "punkte4" }, ";"],
+          [{ "answer": "double" }, " durchschnitt = gesamt / ", { "answer": "4.0" }, ";"],
+          "System.out.println(durchschnitt);"
+        ]
+      },
+      "solution": {
+        "kind": "code-fill",
+        "note": "Ausgabe: `116.25`. Mit `gesamt / 4` würde Java ganzzahlig teilen und nur 116 speichern."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "3 · Highscore prüfen",
+      "lead": "Ben hat 95 Punkte in `punkte2`. Der bisherige Highscore liegt bei 130 Punkten.",
+      "question": "Ergänze die Lücken so, dass der Highscore gespeichert wird und `benGeknackt` speichert, ob Ben mehr Punkte als der Highscore hat.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          [{ "answer": "int" }, " ", { "answer": "highscore" }, " = 130;"],
+          [{ "answer": "boolean" }, " benGeknackt = punkte2 ", { "answer": ">" }, " highscore;"],
+          "System.out.println(\"Ben: \" + benGeknackt);"
+        ]
+      },
+      "solution": {
+        "kind": "code-fill",
+        "note": "Ausgabe: `Ben: false`. Weil 95 nicht größer als 130 ist, ergibt der Vergleich `false`."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "4 · Punkte vergeben",
+      "lead": "Eine neue Spielerin startet mit 0 Punkten und erhält danach 15 Bonuspunkte.",
+      "question": "Schreibe Codezeilen, die die Variable `punkte` deklarieren und mit dem Wert 0 initialisieren und den Wert anschließend um 15 erhöhen.",
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "int punkte = 0;",
+          "punkte = punkte + 15;"
+        ],
+        "note": "In Zeile 2 rechnet Java rechts mit dem alten Wert 0 und speichert 15 links in `punkte`. Davor steht kein Datentyp mehr, weil `punkte` schon deklariert ist."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "5 · Satz ausgeben",
+      "lead": "Alis Name steht in `spieler3`, die 140 Punkte stehen in `punkte3`.",
+      "question": "Schreibe eine Codezeile, die mithilfe dieser Variablen den Satz `Ali hat 140 Punkte.` ausgibt.",
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "System.out.println(spieler3 + \" hat \" + punkte3 + \" Punkte.\");"
+        ],
+        "note": "Steht bei `+` ein Text, hängt Java die Werte aneinander. Die Leerzeichen stehen deshalb innerhalb der Anführungszeichen."
+      }
+    }
+  ]
+}

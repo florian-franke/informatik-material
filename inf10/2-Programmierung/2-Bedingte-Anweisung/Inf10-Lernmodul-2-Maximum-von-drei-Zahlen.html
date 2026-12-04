@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informatik 10 · Programmierung · Aufgabe 2 · Maximum von drei Zahlen</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--scale:1;--ink:#152f4b;--blue:#225ec7}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}
+body{display:grid;place-items:center;overflow:hidden;background:#142235;font-family:Arial,sans-serif;color:var(--ink)}
+#shell{width:calc(1280px * var(--scale));height:calc(720px * var(--scale))}
+#deck{position:relative;width:1280px;height:720px;transform:scale(var(--scale));transform-origin:top left}
+.slide{display:none;position:absolute;inset:0;overflow:hidden;background:#f7fbff;color:var(--ink)}.slide.active{display:block}
+header{position:absolute;left:0;top:0;right:0;height:84px;background:var(--blue);color:#fff;padding:18px 50px}
+h1{margin:0;font-size:40px;line-height:1.2;letter-spacing:-.02em}
+code,.code-box,.condition{font-family:Consolas,'Courier New',monospace}
+.values{position:absolute;left:0;right:0;top:84px;height:46px;padding:0 50px;display:flex;gap:56px;align-items:center;background:#e5eefb}.values code{font-size:26px;font-weight:bold}
+p{position:absolute;margin:0;text-wrap:balance;font-size:30px;line-height:1.35}p code{white-space:nowrap}.small{font-size:25px;line-height:1.3}.strong,.rule{font-weight:bold}.center{text-align:center}.right{text-align:right}
+.side{padding-left:20px;border-left:5px solid #9bb1c9}.condition{font-size:36px;font-weight:bold}.branch{font-size:28px;font-weight:bold}
+.box{position:absolute;background:#fff;border:2.5px solid #5b7796;border-radius:10px}.paths{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none}.paths path{fill:none;stroke:#5b7796;stroke-width:3}
+.code-box{position:absolute;background:#f5f7f9;border:1.5px solid #b9c7d5;border-radius:8px;color:#1e2935;line-height:var(--row)}
+.code-area{position:absolute;left:1.9em;top:30px;right:0;bottom:0}
+.code-line{position:absolute;left:0;top:0;height:var(--row);white-space:pre}
+.code-line i{color:#51657b}
+.brace{position:relative;display:inline-block;color:var(--pair);font-weight:bold;border-radius:4px}
+.brace::after{content:attr(data-pair);position:absolute;top:50%;width:1.3em;height:1.3em;margin-top:-.65em;border-radius:50%;background:var(--pair);color:#fff;font:bold .64em/1.3em Arial,sans-serif;text-align:center}
+.brace.open::after{left:calc(100% + .35em)}.brace.close::after{right:calc(100% + .35em)}
+.brace.focus{background:color-mix(in srgb,var(--pair) 24%,white)}
+.rail{position:absolute;border:solid var(--pair);border-width:2px 0 0 2px;pointer-events:none}.rail.focus{border-width:4px 0 0 4px}
+.dots{position:absolute;left:0;top:0;color:#7a8b9c;font-weight:bold}.dots::before{content:attr(data-dots)}
+.level{position:absolute;top:-30px;bottom:0;width:4ch;background:#edf2f6}.level-1{background:#e0e8ef}.level-2{background:#d3dee8}
+.level::before{content:attr(data-level);position:absolute;left:0;right:0;top:3px;text-align:center;font:bold 20px/24px Arial,sans-serif;color:#33475b}
+[data-mark].marked{text-decoration:underline 2px;text-underline-offset:4px}[data-mark=dashed].marked{text-decoration-style:dashed}
+[data-from],[data-until]{visibility:hidden}.shown{visibility:inherit}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@keyframes glow{0%,100%{background:transparent;box-shadow:none}30%,70%{background:color-mix(in srgb,var(--pair) 45%,white);box-shadow:0 0 0 5px color-mix(in srgb,var(--pair) 45%,white)}}
+.animate .code-line{transition:transform .35s ease}.animate .rail{transition:top .35s ease,height .35s ease}
+.animate .part.new{animation:write .35s .2s both}
+.animate p.new,.animate .brace.new,.animate .rail.new,.animate .level.new,.animate .dots.new,.animate .code-box.new{animation:appear .35s .2s both}
+.animate .code-box.new *{animation:none}
+.animate .brace.check{animation:glow .6s calc(var(--order) * .55s) both}
+nav{position:absolute;bottom:5px;right:20px;display:flex;align-items:center;gap:9px;padding:2px 8px;font-size:16px}
+nav button,.toolbar button{border:1px solid #8b9db0;background:#fff;border-radius:4px;padding:5px 12px;color:var(--ink);font:16px Arial;cursor:pointer}button:disabled{opacity:.4;cursor:default}#counter{min-width:118px;text-align:center}
+#presenter-shell{display:none}.presenter-mode{display:block;overflow:auto;color:#fff}.presenter-mode #shell{display:none}.presenter-mode #presenter-shell{display:block;padding:22px}
+.toolbar{display:flex;gap:20px;align-items:center;margin-bottom:20px}.toolbar h2{font-size:24px;margin:0 auto 0 0}.presenter-grid{display:grid;grid-template-columns:2fr 1fr;gap:22px}.panel h2{font-size:20px;font-weight:normal}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#263b51}.stage .slide{display:block;width:1280px;height:720px;inset:0 auto auto 0;transform-origin:top left}.notes{max-width:1100px;font-size:22px;line-height:1.5;white-space:pre-line}.empty{display:grid;place-items:center;height:100%}
+@media(max-width:850px){.presenter-grid{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}}
+@media print{@page{size:13.333in 7.5in;margin:0}html,body{display:block;width:auto;height:auto;overflow:visible;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}#shell,#deck{width:1280px;height:auto;transform:none}.slide,.slide.active{display:block;position:relative;width:1280px;height:720px;break-after:page}.slide:last-of-type{break-after:auto}nav,#presenter-shell{display:none!important}}
+</style></head><body><div id="shell"><main id="deck"><section class="slide" id="folie-1" aria-label="1 · Die drei Bedingungen" data-notes="• Wie viele Zahlen vergleicht eine Bedingung wie a &gt; b? (Immer genau zwei.)
+• Was weißt du, wenn a &gt; b den Wert true hat? (b kann nicht die größte Zahl sein. Nur a und c bleiben übrig.)
+• Welchen Weg nimmt das Programm mit 12, 47 und 18? (a &gt; b ist false, b &gt; c ist true. Die größte Zahl ist b.)"><header><h1>1 · Die drei Bedingungen</h1></header><div class="values"><code>a = 12</code><code>b = 47</code><code>c = 18</code></div><p class="" style="left:50px;top:152px;width:1180px;">Gesucht ist die größte der drei Zahlen. Ein Vergleich prüft immer nur zwei Zahlen.</p>
+<svg class="paths" viewBox="0 0 1280 720" role="img" aria-label="Entscheidungsweg: bei true nach links, bei false nach rechts"><path d="M 500 340 L 340 420"/><path d="M 780 340 L 940 420"/></svg>
+<p class="branch right" style="left:272px;top:350px;width:110px;"><code>true</code></p>
+<p class="branch" style="left:898px;top:350px;width:110px;"><code>false</code></p>
+<div class="box" style="left:400px;top:220px;width:480px;height:120px;"></div>
+<div class="box" style="left:100px;top:420px;width:480px;height:120px;"></div>
+<div class="box" style="left:700px;top:420px;width:480px;height:120px;"></div>
+<p class="center" style="left:400px;top:233px;width:480px;" data-from="1">Ist a größer als b?</p>
+<p class="center condition" style="left:400px;top:280px;width:480px;" data-from="2">a &gt; b</p>
+<p class="center" style="left:100px;top:433px;width:480px;" data-from="3">Ist a auch größer als c?</p>
+<p class="center condition" style="left:100px;top:480px;width:480px;" data-from="4">a &gt; c</p>
+<p class="center" style="left:700px;top:433px;width:480px;" data-from="5">Ist b größer als c?</p>
+<p class="center condition" style="left:700px;top:480px;width:480px;" data-from="6">b &gt; c</p>
+<p class="center rule" style="left:100px;top:588px;width:1080px;" data-from="7">Nach zwei Vergleichen steht die größte Zahl fest.</p></section>
+<section class="slide" id="folie-2" aria-label="2 · Das Gerüst mit if, else if und else" data-notes="• Zu welcher Klammer gehört die schließende Klammer vor else if? (Zu Paar 1, der öffnenden Klammer hinter if (a &gt; b).)
+• Warum stehen in der Zeile mit else if zwei geschweifte Klammern? (Die erste beendet den if-Teil, die zweite öffnet den nächsten Zweig.)
+• Was fehlt im ersten Zweig noch? (Der Vergleich von a mit c.)"><header><h1>2 · Das Gerüst mit if, else if und else</h1></header><div class="values"><code>a = 12</code><code>b = 47</code><code>c = 18</code></div><div class="code-box" data-name="main" data-focus-end="10" style="left:50px;top:146px;width:700px;height:530px;font-size:29px;--row:43px"><div class="code-area"><span class="rail" data-pair="1" data-open="0" data-close="2" data-from="2" style="--pair:#0B5CAD;left:0ch;width:12ch"></span><span class="rail" data-pair="2" data-open="2" data-close="4" data-from="5" style="--pair:#B45309;left:0ch;width:19ch"></span><span class="rail" data-pair="3" data-open="4" data-close="6" data-from="8" style="--pair:#047857;left:0ch;width:8ch"></span><div class="code-line" data-row="0" data-from="1"><span class="part" data-from="1"><b>if</b> (a &gt; b) </span><span class="brace open" data-pair="1" style="--pair:#0B5CAD" data-from="2">{</span>
+</div><div class="code-line" data-row="1" data-from="3"><span class="part" data-from="3"><i>    // a ist größer als b, c fehlt noch</i></span>
+</div><div class="code-line" data-row="2" data-from="2"><span class="brace close" data-pair="1" style="--pair:#0B5CAD" data-from="2">}</span><span class="part" data-from="4"> <b>else</b> <b>if</b> (b &gt; c) </span><span class="brace open" data-pair="2" style="--pair:#B45309" data-from="5">{</span>
+</div><div class="code-line" data-row="3" data-from="6"><span class="part" data-from="6">    System.out.println(b);</span>
+</div><div class="code-line" data-row="4" data-from="5"><span class="brace close" data-pair="2" style="--pair:#B45309" data-from="5">}</span><span class="part" data-from="7"> <b>else</b> </span><span class="brace open" data-pair="3" style="--pair:#047857" data-from="8">{</span>
+</div><div class="code-line" data-row="5" data-from="9"><span class="part" data-from="9">    System.out.println(c);</span>
+</div><div class="code-line" data-row="6" data-from="8"><span class="brace close" data-pair="3" style="--pair:#047857" data-from="8">}</span>
+</div></div></div>
+<p class="side" style="left:790px;top:178px;width:440px;" data-from="2" data-until="4">Erst beide Klammern, dann der Inhalt.</p>
+<p class="side" style="left:790px;top:264px;width:440px;" data-from="5" data-until="7">In dieser Zeile endet Paar 1 und beginnt Paar 2.</p>
+<p class="side" style="left:790px;top:350px;width:440px;" data-from="8" data-until="10">Nach <code>else</code> steht keine Bedingung.</p>
+<p class="side rule" style="left:790px;top:190px;width:440px;" data-from="10">Jede Klammer, die aufgeht, muss auch wieder zugehen. <code>}</code> steht genau unter dem Anfang der Zeile mit <code>{</code>.</p></section>
+<section class="slide" id="folie-3" aria-label="3 · Verschachteln und einrücken" data-notes="• Wo steht das neue if/else? (Im if-Teil, also zwischen den beiden Klammern von Paar 1.)
+• Wie viele Klammerpaare sind bei System.out.println(a); offen? (Zwei, Paar 1 und Paar 4. Deshalb stehen dort 8 Leerzeichen.)
+• Was unterscheidet die Langform von der Kurzform? (Im else-Teil steht ein weiteres if/else. Der else-Teil hat das eigene Klammerpaar 6. Das Programm arbeitet gleich.)"><header><h1>3 · Verschachteln und einrücken</h1></header><div class="values"><code>a = 12</code><code>b = 47</code><code>c = 18</code></div><div class="code-box" data-name="main" data-focus-end="7" data-check-step="8" style="left:50px;top:146px;width:700px;height:530px;font-size:29px;--row:43px"><div class="code-area"><span class="level level-0" data-level="0"  data-from="7" data-until="8" style="left:0ch"></span><span class="level level-1" data-level="1"  data-from="7" data-until="8" style="left:4ch"></span><span class="level level-2" data-level="2"  data-from="7" data-until="8" style="left:8ch"></span><span class="rail" data-pair="1" data-open="0" data-close="7" style="--pair:#0B5CAD;left:0ch;width:12ch"></span><span class="rail" data-pair="2" data-open="7" data-close="9" style="--pair:#B45309;left:0ch;width:19ch"></span><span class="rail" data-pair="3" data-open="9" data-close="11" style="--pair:#047857;left:0ch;width:8ch"></span><span class="rail" data-pair="4" data-open="2" data-close="4" data-from="2" style="--pair:#A21CAF;left:4ch;width:12ch"></span><span class="rail" data-pair="5" data-open="4" data-close="6" data-from="5" style="--pair:#B91C1C;left:4ch;width:8ch"></span><div class="code-line" data-row="0"><span class="part"><b>if</b> (a &gt; b) </span><span class="brace open" data-pair="1" style="--pair:#0B5CAD">{</span>
+</div><div class="code-line" data-row="1" data-until="1"><span class="part"><i>    // a ist größer als b, c fehlt noch</i></span>
+</div><div class="code-line" data-row="2" data-from="1"><span class="dots" data-dots="····" data-from="1" data-until="7"></span><span class="part" data-from="1">    <b>if</b> (a &gt; c) </span><span class="brace open" data-pair="4" style="--pair:#A21CAF" data-from="2">{</span>
+</div><div class="code-line" data-row="3" data-from="3"><span class="dots" data-dots="········" data-from="3" data-until="7"></span><span class="part" data-from="3">        System.out.println(a);</span>
+</div><div class="code-line" data-row="4" data-from="2"><span class="part" data-from="2">    </span><span class="brace close" data-pair="4" style="--pair:#A21CAF" data-from="2">}</span><span class="part" data-from="4"> <b>else</b> </span><span class="brace open" data-pair="5" style="--pair:#B91C1C" data-from="5">{</span>
+</div><div class="code-line" data-row="5" data-from="6"><span class="dots" data-dots="········" data-from="6" data-until="7"></span><span class="part" data-from="6">        System.out.println(c);</span>
+</div><div class="code-line" data-row="6" data-from="5"><span class="part" data-from="5">    </span><span class="brace close" data-pair="5" style="--pair:#B91C1C" data-from="5">}</span>
+</div><div class="code-line" data-row="7"><span class="brace close" data-pair="1" style="--pair:#0B5CAD">}</span><span class="part"> <b>else</b> <b>if</b> (b &gt; c) </span><span class="brace open" data-pair="2" style="--pair:#B45309">{</span>
+</div><div class="code-line" data-row="8"><span class="part">    System.out.println(b);</span>
+</div><div class="code-line" data-row="9"><span class="brace close" data-pair="2" style="--pair:#B45309">}</span><span class="part"> <b>else</b> </span><span class="brace open" data-pair="3" style="--pair:#047857">{</span>
+</div><div class="code-line" data-row="10"><span class="part">    System.out.println(c);</span>
+</div><div class="code-line" data-row="11"><span class="brace close" data-pair="3" style="--pair:#047857">}</span>
+</div></div></div>
+<p class="side" style="left:790px;top:221px;width:440px;" data-from="1" data-until="7">Der if-Teil enthält selbst ein if/else. Das heißt <strong>Verschachtelung</strong>.</p>
+<p class="side" style="left:790px;top:190px;width:440px;" data-from="7" data-until="8">Jedes offene Klammerpaar rückt den Inhalt um 4 Leerzeichen ein.</p>
+<p class="side rule" style="left:790px;top:190px;width:440px;" data-from="8" data-until="9">5 Klammern auf, 5 Klammern zu.</p>
+<p class="small strong" style="left:780px;top:150px;width:460px;" data-from="9">Langform auf dem Sicherungsblatt</p>
+<div class="code-box" data-name="long" data-fragment data-from="9" style="left:780px;top:194px;width:460px;height:310px;font-size:23px;--row:37px"><div class="code-area"><span class="rail" data-pair="2" data-open="1" data-close="3" data-from="9" style="--pair:#B45309;left:4ch;width:12ch"></span><span class="rail" data-pair="3" data-open="3" data-close="5" data-from="9" style="--pair:#047857;left:4ch;width:8ch"></span><span class="rail" data-pair="6" data-open="0" data-close="6" data-from="9" style="--pair:#475569;left:0ch;width:8ch"></span><div class="code-line" data-row="0" data-from="9"><span class="brace close" data-pair="1" style="--pair:#0B5CAD" data-from="9">}</span><span class="part" data-from="9"> <b>else</b> </span><span class="brace open" data-pair="6" style="--pair:#475569" data-from="9">{</span>
+</div><div class="code-line" data-row="1" data-from="9"><span class="part" data-from="9">    <b>if</b> (b &gt; c) </span><span class="brace open" data-pair="2" style="--pair:#B45309" data-from="9">{</span>
+</div><div class="code-line" data-row="2" data-from="9"><span class="part" data-from="9">        System.out.println(b);</span>
+</div><div class="code-line" data-row="3" data-from="9"><span class="part" data-from="9">    </span><span class="brace close" data-pair="2" style="--pair:#B45309" data-from="9">}</span><span class="part" data-from="9"> <b>else</b> </span><span class="brace open" data-pair="3" style="--pair:#047857" data-from="9">{</span>
+</div><div class="code-line" data-row="4" data-from="9"><span class="part" data-from="9">        System.out.println(c);</span>
+</div><div class="code-line" data-row="5" data-from="9"><span class="part" data-from="9">    </span><span class="brace close" data-pair="3" style="--pair:#047857" data-from="9">}</span>
+</div><div class="code-line" data-row="6" data-from="9"><span class="brace close" data-pair="6" style="--pair:#475569" data-from="9">}</span>
+</div></div></div>
+<p class="small" style="left:780px;top:526px;width:460px;" data-from="9"><code>else if</code> ist die Kurzform. Klammerpaar 6 entfällt.</p></section>
+<section class="slide" id="folie-4" aria-label="4 · Alternative mit VerUNDung (&amp;&amp;)" data-notes="• Wann ist a &gt; b &amp;&amp; a &gt; c false? (Sobald mindestens eine der beiden Bedingungen false ist.)
+• Warum genügt danach b &gt; c? (a ist dann nicht allein die größte Zahl. Die größte Zahl steht also in b oder c.)
+• Was wäre mit b &gt; a &amp;&amp; b &gt; c? (Bei 47, 47 und 18 wären beide Bedingungen false. Das Programm gäbe fälschlich 18 aus.)"><header><h1>4 · Alternative mit VerUNDung (&amp;&amp;)</h1></header><div class="values"><code>a = 12</code><code>b = 47</code><code>c = 18</code></div><div class="code-box" data-name="main" style="left:50px;top:146px;width:500px;height:450px;font-size:24px;--row:37px"><div class="code-area"><span class="rail" data-pair="1" data-open="0" data-close="6" style="--pair:#0B5CAD;left:0ch;width:12ch"></span><span class="rail" data-pair="2" data-open="6" data-close="8" style="--pair:#B45309;left:0ch;width:19ch"></span><span class="rail" data-pair="3" data-open="8" data-close="10" style="--pair:#047857;left:0ch;width:8ch"></span><span class="rail" data-pair="4" data-open="1" data-close="3" style="--pair:#A21CAF;left:4ch;width:12ch"></span><span class="rail" data-pair="5" data-open="3" data-close="5" style="--pair:#B91C1C;left:4ch;width:8ch"></span><div class="code-line" data-row="0"><span class="part"><b>if</b> (</span><span class="part" data-mark="solid" data-mark-from="2">a &gt; b</span><span class="part">) </span><span class="brace open" data-pair="1" style="--pair:#0B5CAD">{</span>
+</div><div class="code-line" data-row="1"><span class="part">    <b>if</b> (</span><span class="part" data-mark="dashed" data-mark-from="2">a &gt; c</span><span class="part">) </span><span class="brace open" data-pair="4" style="--pair:#A21CAF">{</span>
+</div><div class="code-line" data-row="2"><span class="part">        System.out.println(a);</span>
+</div><div class="code-line" data-row="3"><span class="part">    </span><span class="brace close" data-pair="4" style="--pair:#A21CAF">}</span><span class="part"> <b>else</b> </span><span class="brace open" data-pair="5" style="--pair:#B91C1C">{</span>
+</div><div class="code-line" data-row="4"><span class="part">        System.out.println(c);</span>
+</div><div class="code-line" data-row="5"><span class="part">    </span><span class="brace close" data-pair="5" style="--pair:#B91C1C">}</span>
+</div><div class="code-line" data-row="6"><span class="brace close" data-pair="1" style="--pair:#0B5CAD">}</span><span class="part"> <b>else</b> <b>if</b> (b &gt; c) </span><span class="brace open" data-pair="2" style="--pair:#B45309">{</span>
+</div><div class="code-line" data-row="7"><span class="part">    System.out.println(b);</span>
+</div><div class="code-line" data-row="8"><span class="brace close" data-pair="2" style="--pair:#B45309">}</span><span class="part"> <b>else</b> </span><span class="brace open" data-pair="3" style="--pair:#047857">{</span>
+</div><div class="code-line" data-row="9"><span class="part">    System.out.println(c);</span>
+</div><div class="code-line" data-row="10"><span class="brace close" data-pair="3" style="--pair:#047857">}</span>
+</div></div></div>
+<div class="code-box" data-name="und" data-focus-end="5" style="left:590px;top:146px;width:640px;height:302px;font-size:24px;--row:37px"><div class="code-area"><span class="rail" data-pair="1" data-open="0" data-close="2" data-from="2" style="--pair:#0B5CAD;left:0ch;width:21ch"></span><span class="rail" data-pair="2" data-open="2" data-close="4" data-from="3" style="--pair:#B45309;left:0ch;width:19ch"></span><span class="rail" data-pair="3" data-open="4" data-close="6" data-from="4" style="--pair:#047857;left:0ch;width:8ch"></span><div class="code-line" data-row="0" data-from="2"><span class="part" data-from="2"><b>if</b> (</span><span class="part" data-from="2" data-mark="solid" data-mark-from="2">a &gt; b</span><span class="part" data-from="2"> &amp;&amp; </span><span class="part" data-from="2" data-mark="dashed" data-mark-from="2">a &gt; c</span><span class="part" data-from="2">) </span><span class="brace open" data-pair="1" style="--pair:#0B5CAD" data-from="2">{</span>
+</div><div class="code-line" data-row="1" data-from="2"><span class="part" data-from="2">    System.out.println(a);</span>
+</div><div class="code-line" data-row="2" data-from="2"><span class="brace close" data-pair="1" style="--pair:#0B5CAD" data-from="2">}</span><span class="part" data-from="3"> <b>else</b> <b>if</b> (b &gt; c) </span><span class="brace open" data-pair="2" style="--pair:#B45309" data-from="3">{</span>
+</div><div class="code-line" data-row="3" data-from="3"><span class="part" data-from="3">    System.out.println(b);</span>
+</div><div class="code-line" data-row="4" data-from="3"><span class="brace close" data-pair="2" style="--pair:#B45309" data-from="3">}</span><span class="part" data-from="4"> <b>else</b> </span><span class="brace open" data-pair="3" style="--pair:#047857" data-from="4">{</span>
+</div><div class="code-line" data-row="5" data-from="4"><span class="part" data-from="4">    System.out.println(c);</span>
+</div><div class="code-line" data-row="6" data-from="4"><span class="brace close" data-pair="3" style="--pair:#047857" data-from="4">}</span>
+</div></div></div>
+<p class="small" style="left:590px;top:464px;width:640px;" data-from="1"><code>a &gt; b &amp;&amp; a &gt; c</code> ist nur dann <code>true</code>, wenn <strong>beide</strong> Bedingungen <code>true</code> sind.</p>
+<p class="small" style="left:590px;top:544px;width:640px;" data-from="5">Ist die erste Bedingung <code>false</code>, ist b oder c die größte Zahl. Deshalb genügt danach <code>b &gt; c</code>.</p>
+<p class="small strong" style="left:590px;top:624px;width:660px;" data-from="6">3 statt 5 Klammerpaare, keine Verschachtelung.</p></section><nav aria-label="Foliennavigation"><button id="open-presenter">Referentenansicht</button><button id="previous" aria-label="Zurück">‹</button><output id="counter" aria-live="polite"></output><button id="next" aria-label="Weiter">›</button></nav></main></div>
+<div id="presenter-shell"><div class="toolbar"><h2>Referentenansicht</h2><output id="presenter-status"></output><button id="presenter-previous">Zurück</button><button id="presenter-next">Weiter</button></div><div class="presenter-grid"><section class="panel"><h2>Aktuelle Folie</h2><div class="stage" id="presenter-current-stage"></div></section><section class="panel"><h2>Nächster Klick</h2><div class="stage" id="presenter-next-stage"></div></section></div><h2>Gesprächsimpulse und Hinweise</h2><div class="notes" id="presenter-notes"></div></div>
+<script>(function client() {
+  const CHANNEL = 'maximum-drei-zahlen';
+  const $ = s => document.querySelector(s);
+  const slides = [...document.querySelectorAll('#deck>.slide')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0, step = 0, presenter = null, timer = 0;
+  const total = i => Math.max(0, ...[...slides[i].querySelectorAll('[data-from]')].map(e => Number(e.dataset.from)));
+  const isOn = (e, s) => Number(e.dataset.from ?? 0) <= s && s < Number(e.dataset.until ?? Infinity);
+
+  // Zeichnet genau den Zustand eines Schritts, unabhängig davon, welcher vorher sichtbar war.
+  function paint(slide, s) {
+    slide.querySelectorAll('[data-from],[data-until]').forEach(e => {
+      const on = isOn(e, s);
+      e.classList.toggle('shown', on);
+      e.classList.toggle('new', on && s > 0 && Number(e.dataset.from ?? 0) === s);
+      if (on) e.removeAttribute('aria-hidden'); else e.setAttribute('aria-hidden', 'true');
+    });
+    slide.querySelectorAll('.rail,.dots,.level').forEach(e => e.setAttribute('aria-hidden', 'true'));
+    slide.querySelectorAll('[data-mark]').forEach(e => e.classList.toggle('marked', Number(e.dataset.markFrom) <= s));
+    slide.querySelectorAll('.code-box').forEach(box => {
+      const height = parseFloat(box.style.getPropertyValue('--row'));
+      const rows = [];
+      let row = 0;
+      box.querySelectorAll('.code-line').forEach(line => {
+        rows.push(row);
+        line.style.transform = 'translateY(' + row * height + 'px)';
+        if (isOn(line, s)) row++;
+      });
+      const braces = [...box.querySelectorAll('.brace')];
+      const newest = s < Number(box.dataset.focusEnd ?? 0) ? Math.max(0, ...braces.map(b => Number(b.dataset.from ?? 0)).filter(n => n <= s)) : 0;
+      const focused = e => newest > 0 && Number(e.dataset.from ?? 0) === newest;
+      const order = [...new Set(braces.map(b => b.dataset.pair))];
+      braces.forEach(b => {
+        b.classList.toggle('focus', focused(b));
+        b.classList.toggle('check', Number(box.dataset.checkStep) === s);
+        b.style.setProperty('--order', order.indexOf(b.dataset.pair));
+      });
+      box.querySelectorAll('.rail').forEach(rail => {
+        const open = rows[rail.dataset.open], close = rows[rail.dataset.close];
+        rail.classList.toggle('focus', focused(rail));
+        rail.style.top = (open + 1) * height - 3 + 'px';
+        rail.style.height = Math.max(0, close - open - 1) * height + 6 + 'px';
+      });
+    });
+  }
+  function fit() {
+    document.documentElement.style.setProperty('--scale', Math.min(innerWidth / 1280, innerHeight / 720));
+    document.querySelectorAll('.stage').forEach(stage => {
+      if (stage.firstElementChild?.classList.contains('slide')) stage.firstElementChild.style.transform = 'scale(' + stage.clientWidth / 1280 + ')';
+    });
+  }
+  function send() { if (presenter && !presenter.closed) presenter.postMessage({ channel: CHANNEL, type: 'state', index: current, step }, '*'); }
+  function stopAnimation() { clearTimeout(timer); timer = 0; slides.forEach(s => s.classList.remove('animate')); }
+  function show(i, s = 0, hash = true, animate = false) {
+    const running = timer !== 0;
+    stopAnimation();
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    step = Math.max(0, Math.min(total(current), s));
+    if (animate && !running && !reduced.matches) {
+      const slide = slides[current];
+      slide.classList.add('animate');
+      slide.getBoundingClientRect();
+      timer = setTimeout(stopAnimation, slide.querySelector('[data-check-step="' + step + '"]') ? 2900 : 600);
+    }
+    slides.forEach((slide, n) => {
+      slide.classList.toggle('active', n === current);
+      slide.setAttribute('aria-hidden', String(n !== current));
+      paint(slide, n === current ? step : 0);
+    });
+    $('#counter').value = (current + 1) + ' / ' + slides.length + ' · ' + step + '/' + total(current);
+    $('#previous').disabled = current === 0 && step === 0;
+    $('#next').disabled = current === slides.length - 1 && step === total(current);
+    if (hash) history.replaceState(null, '', '#folie-' + (current + 1) + '-schritt-' + step);
+    send();
+  }
+  const commands = {
+    advance() { if (step < total(current)) show(current, step + 1, true, true); else if (current < slides.length - 1) show(current + 1); },
+    back() { if (step > 0) show(current, step - 1); else if (current > 0) show(current - 1, total(current - 1)); },
+    home() { show(0); },
+    end() { show(slides.length - 1, total(slides.length - 1)); },
+  };
+  const isPresenter = new URLSearchParams(location.search).get('presenter') === '1';
+  function cloneTo(stage, i, s) {
+    if (i >= slides.length) { stage.innerHTML = '<div class="empty">Keine weitere Folie</div>'; return; }
+    const clone = slides[i].cloneNode(true);
+    clone.removeAttribute('id');
+    clone.classList.remove('animate');
+    clone.classList.add('active');
+    clone.setAttribute('aria-hidden', 'false');
+    paint(clone, s);
+    stage.replaceChildren(clone);
+    fit();
+  }
+  function renderPresenter(i, s) {
+    const more = s < total(i);
+    cloneTo($('#presenter-current-stage'), i, s);
+    cloneTo($('#presenter-next-stage'), more ? i : i + 1, more ? s + 1 : 0);
+    $('#presenter-status').value = 'Folie ' + (i + 1) + ' / ' + slides.length + ' · Schritt ' + s + ' / ' + total(i);
+    $('#presenter-notes').textContent = slides[i].dataset.notes;
+    $('#presenter-previous').disabled = i === 0 && s === 0;
+    $('#presenter-next').disabled = i === slides.length - 1 && !more;
+  }
+  function fromHash() {
+    const m = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+    show(m ? Number(m[1]) - 1 : 0, m ? Number(m[2] ?? 0) : 0, false);
+  }
+  const command = name => isPresenter ? window.opener?.postMessage({ channel: CHANNEL, type: 'command', command: name }, '*') : commands[name]();
+  addEventListener('beforeprint', () => { stopAnimation(); slides.forEach((slide, i) => paint(slide, total(i))); });
+  addEventListener('afterprint', () => show(current, step, false));
+  if (isPresenter) {
+    document.body.classList.add('presenter-mode');
+    fromHash();
+    renderPresenter(current, step);
+    $('#presenter-previous').onclick = () => command('back');
+    $('#presenter-next').onclick = () => command('advance');
+    window.opener?.postMessage({ channel: CHANNEL, type: 'ready' }, '*');
+    new ResizeObserver(fit).observe($('#presenter-current-stage'));
+  } else {
+    $('#previous').onclick = commands.back;
+    $('#next').onclick = commands.advance;
+    $('#open-presenter').onclick = () => {
+      if (presenter && !presenter.closed) { presenter.focus(); send(); return; }
+      const url = new URL(location.href);
+      url.searchParams.set('presenter', '1');
+      presenter = window.open(url.href, CHANNEL + '-presenter', 'width=1450,height=950');
+    };
+    addEventListener('hashchange', fromHash);
+    fromHash();
+    fit();
+  }
+  addEventListener('resize', fit);
+  addEventListener('message', event => {
+    const d = event.data;
+    if (d?.channel !== CHANNEL) return;
+    if (isPresenter && event.source === window.opener && d.type === 'state') renderPresenter(d.index, d.step);
+    else if (!isPresenter && event.source === presenter) {
+      if (d.type === 'ready') send();
+      if (d.type === 'command' && Object.hasOwn(commands, d.command)) commands[d.command]();
+    }
+  });
+  addEventListener('keydown', event => {
+    if (['Enter', ' '].includes(event.key) && event.target.closest?.('button')) return;
+    const name = { ArrowRight: 'advance', PageDown: 'advance', ' ': 'advance', ArrowLeft: 'back', PageUp: 'back', Home: 'home', End: 'end' }[event.key];
+    if (!name) return;
+    event.preventDefault();
+    command(name);
+  });
+})();</script></body></html>

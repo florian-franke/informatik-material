@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 166">
+  <rect x="1" y="1" width="338" height="164" rx="8" fill="#fff" stroke="#b2d1e4" stroke-width="2"/>
+  <path d="M19 114h302" stroke="#102f53" stroke-width="2"/>
+  <path d="M55 114Q114 20 194 114" fill="none" stroke="#116452" stroke-width="4" stroke-dasharray="8 6"/>
+  <path d="M55 114Q166 -63 281 114" fill="none" stroke="#2e62ed" stroke-width="4"/>
+  <circle cx="55" cy="114" r="5" fill="#102f53"/>
+  <circle cx="194" cy="114" r="5" fill="#116452"/>
+  <circle cx="281" cy="114" r="5" fill="#2e62ed"/>
+  <g text-anchor="middle" font-size="24">
+    <text x="55" y="147" fill="#102f53" font-family="Arial, sans-serif">Abwurf</text>
+    <text x="194" y="147" fill="#116452" font-family="Consolas, monospace">wurf1</text>
+    <text x="281" y="147" fill="#1944bf" font-family="Consolas, monospace">wurf2</text>
+  </g>
+</svg>

@@ -61,8 +61,8 @@
       "codeLabel": "Lehrercode für Sicherungsblatt 7"
     },
     "aufgabe3-quiz": {
-      "url": "https://bycs.link/Inf-10-A3-quiz",
-      "displayUrl": "bycs.link/Inf-10-A3-quiz",
+      "url": "https://franke-schule.de/faecher/informatik/klasse-10/1-Datenbanken/aufgabe3-quiz.html",
+      "displayUrl": "franke-schule.de/…/aufgabe3-quiz.html",
       "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe3-quiz.html",
       "qr": "qr/aufgabe3-quiz.svg"
     },
@@ -96,6 +96,12 @@
       "teacherCode": "M3JF-XW2T",
       "codeLabel": "Lehrercode für Sicherungsblatt Programmierung 1"
     },
+    "programmierung-aufgabe1-spielstand": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe1-spielstand.html"
+    },
     "programmierung-aufgabe2": {
       "url": "https://bycs.link/Inf-10",
       "displayUrl": "bycs.link/Inf-10",
@@ -103,6 +109,22 @@
       "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe2.html",
       "teacherCode": "M7TD-XNPF",
       "codeLabel": "Lehrercode für Sicherungsblatt Programmierung 2"
+    },
+    "programmierung-aufgabe3": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe3.html",
+      "teacherCode": "M2GF-X7MV",
+      "codeLabel": "Lehrercode für Sicherungsblatt Programmierung 3"
+    },
+    "programmierung-aufgabe4": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe4.html",
+      "teacherCode": "M8JL-XR7F",
+      "codeLabel": "Lehrercode für Sicherungsblatt Programmierung 4"
     },
     "aufgabe10": {
       "url": "https://bycs.link/Inf-10",
@@ -119,6 +141,24 @@
       "websitePath": "faecher/informatik/klasse-10/1-Datenbanken/aufgabe11.html",
       "teacherCode": "M7QV-X3L5",
       "codeLabel": "Lehrercode für Sicherungsblatt 11"
+    },
+    "python": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/index.html"
+    },
+    "python-aufgabe1": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-1-Programmierung-mit-Python/aufgabe1.html"
+    },
+    "python-aufgabe2": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-1-Programmierung-mit-Python/aufgabe2.html"
     }
   },
   "slides": [
@@ -236,11 +276,59 @@
     },
     {
       "kind": "module",
+      "title": "Aufgabe 1+: Projekt Spielstand",
+      "resources": [
+        "programmierung-aufgabe1-spielstand"
+      ],
+      "instruction": "Klicke auf Aufgabe 1+."
+    },
+    {
+      "kind": "module",
       "title": "Aufgabe 2: Bedingte Anweisung",
       "resources": [
         "programmierung-aufgabe2"
       ],
       "instruction": "Klicke auf Aufgabe 2."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 3: Bedingte Wiederholung (while)",
+      "resources": [
+        "programmierung-aufgabe3"
+      ],
+      "instruction": "Klicke auf Aufgabe 3."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 4: Die for-Wiederholung",
+      "resources": [
+        "programmierung-aufgabe4"
+      ],
+      "instruction": "Klicke auf Aufgabe 4."
+    },
+    {
+      "kind": "module",
+      "title": "Programmierung mit Python – für die Schnellen",
+      "resources": [
+        "python"
+      ],
+      "instruction": "Öffne das Thema Python."
+    },
+    {
+      "kind": "module",
+      "title": "Python-Aufgabe 1: Variablen, Werte und Typen",
+      "resources": [
+        "python-aufgabe1"
+      ],
+      "instruction": "Klicke auf Python-Aufgabe 1."
+    },
+    {
+      "kind": "module",
+      "title": "Python-Aufgabe 2: Bedingte Anweisung",
+      "resources": [
+        "python-aufgabe2"
+      ],
+      "instruction": "Klicke auf Python-Aufgabe 2."
     }
   ]
 }

@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informatik 10 · Programmierung · Aufgabe 2 · Bedingte Anweisung</title>
+  <style>
+    :root { --scale: 1; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body { display: grid; place-items: center; overflow: hidden; background: #142235; }
+    #shell { width: calc(1280px * var(--scale)); height: calc(720px * var(--scale)); }
+    #deck { width: 1280px; height: 720px; position: relative; transform: scale(var(--scale)); transform-origin: top left; }
+    .slide { display: none; position: absolute; inset: 0; overflow: hidden; background: linear-gradient(90deg, #148fe5, #d5efff); }
+    .slide.active { display: block; }
+    .slide header { height: 65px; padding: 11px 30px 0; background: #2e62ed; color: #fff; font: 35px/1.2 Arial, sans-serif; }
+    .resource { position: absolute; inset: 0; font-family: 'Times New Roman', serif; color: #000; }
+    .resource-link { position: absolute; display: flex; align-items: center; height: 86px; padding: 0 10px; border: 2px solid #000; background: #fff; color: #000; font-size: var(--link-size); line-height: 1; text-decoration: none; white-space: nowrap; }
+    .resource-link:hover, .resource-link:focus-visible { text-decoration: underline; }
+    .code { position: absolute; margin: 0; font-size: 48px; line-height: 1.2; white-space: nowrap; }
+    .reveal-step { visibility: hidden; }
+    .reveal-step.revealed { visibility: visible; }
+    .qr-link { position: absolute; display: block; }
+    .qr-link img { display: block; width: 100%; height: 100%; }
+    .resource.single .resource-link { left: 10px; top: 335px; width: 734px; height: 88px; }
+    .resource.single .code { left: 20px; top: 434px; font-size: 40px; }
+    .resource.single .qr-link { left: 752px; top: 96px; width: 512px; height: 512px; }
+    .resource.top .resource-link { left: 72px; top: 167px; width: 758px; }
+    .resource.top .code { left: 95px; top: 259px; font-size: 30px; }
+    .resource.top .qr-link { left: 912px; top: 95px; width: 250px; height: 250px; }
+    .resource.bottom .resource-link { left: 72px; top: 486px; width: 758px; }
+    .resource.bottom .code { left: 95px; top: 572px; font-size: 30px; }
+    .resource.bottom .qr-link { left: 910px; top: 382px; width: 300px; height: 300px; }
+    .module-slide .resource.single .resource-link { left: 72px; top: 228px; width: 730px; }
+    .module-slide .resource.single .qr-link { left: 880px; top: 170px; width: 320px; height: 320px; }
+    .module-instruction { position: absolute; left: 88px; top: 354px; margin: 0; font: 48px/1.2 Arial, sans-serif; }
+    .module-slide .resource.single .code { left: 88px; top: 436px; font: 34px/1.2 Arial, sans-serif; }
+    .code-label, .code-value { display: block; }
+    .code-value { width: fit-content; margin-top: 8px; padding: 2px 20px; border: 3px solid #000; background: #fff; font: 700 76px/1.05 Consolas, 'Courier New', monospace; letter-spacing: 4px; }
+    .resource.single .code-value { font-size: 104px; }
+    .module-slide .resource.single .code-value { font-size: 120px; }
+    .visual-figure { position: absolute; margin: 0; }
+    .visual-figure img { display: block; width: 100%; height: auto; }
+    .visual-slide.login-button .visual-figure { left: 380px; top: 235px; width: 520px; }
+    .visual-slide.login-form .visual-figure { left: 120px; top: 190px; width: 1040px; }
+    .visual-slide.task .visual-figure { left: 165px; top: 180px; width: 950px; box-shadow: 0 6px 18px #0b4a7540; }
+    .visual-code { left: 135px; top: 405px; font: 68px/1.2 Arial, sans-serif; }
+    .visual-code strong { font-family: Consolas, monospace; letter-spacing: 3px; }
+    .question-slide { color: #102f53; font-family: Arial, sans-serif; }
+    .question-text { position: absolute; left: 88px; right: 88px; top: 160px; font: 40px/1.2 Arial, sans-serif; }
+    .question-lead { margin: 0 0 22px; font-size: 31px; }
+    .question-prompt { margin: 0; font-weight: 700; }
+    .question-solution { position: absolute; left: 88px; right: 88px; top: 365px; min-height: 220px; padding: 24px 32px; border-left: 8px solid #2e62ed; background: #fff; box-shadow: 0 6px 18px #0b4a7540; font: 32px/1.3 Arial, sans-serif; }
+    .question-solution h2 { margin: 0 0 15px; font-size: 26px; color: #2e62ed; }
+    .question-solution ul { margin: 0; padding-left: 36px; }
+    .question-solution li + li { margin-top: 10px; }
+    .with-robot-board { background: #fffefb; }
+    .with-robot-board .question-text { left: 60px; right: 60px; top: 108px; font-size: 34px; }
+    .with-robot-board .question-lead { font-size: 29px; margin-bottom: 14px; font-weight: normal; }
+    .robot-review-board { position: absolute; left: 50px; top: 260px; width: 590px; height: 365px; margin: 0; display: flex; align-items: center; }
+    .robot-review-board img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .with-robot-board .question-solution { left: 695px; right: 50px; top: 248px; padding: 0; border: 0; background: transparent; box-shadow: none; min-height: 0; }
+    .with-robot-board .question-solution h2 { font-size: 25px; margin: 0 0 12px; }
+    .struktogram { border: 2px solid #19334b; background: #fff; font: 28px/1.15 Arial, sans-serif; color: #19334b; }
+    .ns-node + .ns-node { border-top: 2px solid #19334b; }
+    .ns-command, .ns-loop-head { padding: 10px 17px; }
+    .ns-loop-head { background: #d8f1f0; }
+    .ns-loop-body { margin-left: 25px; border-left: 2px solid #19334b; border-top: 2px solid #19334b; }
+    .ns-if-head { position: relative; height: 106px; background: #edf4fb; }
+    .ns-if-head svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ns-if-head path { fill: none; stroke: #19334b; stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .ns-condition { position: absolute; top: 10px; left: 10px; right: 10px; text-align: center; font-size: 26px; }
+    .ns-true, .ns-false { position: absolute; bottom: 9px; font-size: 24px; }
+    .ns-true { left: 25px; }
+    .ns-false { right: 25px; }
+    .ns-branches { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid #19334b; }
+    .ns-branches > div + div { border-left: 2px solid #19334b; }
+    .ns-branches .ns-command { padding: 12px 13px; font-size: 26px; }
+    .ns-empty { text-align: center; }
+    .conditional-rule { position: absolute; left: 60px; top: 280px; width: 550px; font: 29px/1.3 Arial, sans-serif; }
+    .conditional-rule img { width: 330px; height: auto; display: block; margin-bottom: 32px; }
+    .conditional-rule ul { margin: 0; padding-left: 28px; }
+    .conditional-rule li + li { margin-top: 16px; }
+    .with-conditional-rule .question-solution { top: 300px; }
+    .link-summary-slide { background: #fffefb; color: #102f53; font-family: Arial, sans-serif; }
+    .link-summary-slide a { color: #16639c; text-underline-offset: 8px; }
+    .summary-main-link { position: absolute; left: 95px; top: 230px; margin: 0; font-size: 78px; font-weight: bold; }
+    .summary-extra-link { position: absolute; left: 95px; top: 435px; margin: 0; font-size: 40px; }
+    .with-summary-tasks .summary-main-link { top: 118px; font-size: 72px; }
+    .summary-tasks { position: absolute; left: 95px; right: 95px; top: 245px; font-size: 32px; line-height: 1.25; }
+    .summary-tasks p { margin: 0 0 15px; }
+    .summary-tasks ol { margin: 0; padding-left: 43px; }
+    .summary-tasks li + li { margin-top: 7px; }
+    .with-summary-tasks .summary-extra-link { top: 575px; }
+    .with-data-flow .question-text, .with-data-flow-solution .question-text { top: 105px; font-size: 35px; }
+    .with-data-flow .question-lead, .with-data-flow-solution .question-lead { margin-bottom: 14px; font-size: 29px; }
+    .dfd-context { position: absolute; left: 70px; top: 258px; width: 610px; height: 420px; margin: 0; }
+    .dfd-svg { display: block; width: 100%; height: 100%; overflow: visible; font: 27px Arial, sans-serif; fill: #102f53; }
+    .dfd-svg ellipse { fill: #fff; stroke: #193653; stroke-width: 2.5; }
+    .dfd-edge { fill: none; stroke: #193653; stroke-width: 2.5; }
+    .dfd-number { fill: #2e62ed; font-weight: bold; }
+    .with-data-flow .question-solution { left: 710px; right: 65px; top: 270px; min-height: 0; padding: 20px 24px; font-size: 29px; }
+    .with-data-flow .question-solution li + li { margin-top: 17px; }
+    .with-data-flow-solution .question-solution { left: 70px; right: 65px; top: 258px; height: 420px; padding: 0; border: 0; background: none; box-shadow: none; }
+    .with-data-flow-solution .question-solution h2 { display: none; }
+    .with-data-flow-solution .dfd-svg { width: 610px; }
+    .dfd-term { position: absolute; left: 645px; right: 0; top: 90px; margin: 0; padding: 20px 14px; background: #fff; font: 27px/1.6 Consolas, 'Courier New', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .with-tree-paths .question-text { top: 115px; font-size: 36px; }
+    .with-tree-paths .question-lead { margin-bottom: 14px; }
+    .tree-paths { position: absolute; left: 88px; right: 88px; top: 306px; display: grid; gap: 18px; font: 27px/1.1 Arial, sans-serif; }
+    .tree-path { display: grid; grid-template-columns: 135px 360px 105px 1fr; gap: 20px; align-items: center; }
+    .tree-path strong { color: #102f53; font-size: 30px; }
+    .tree-test, .tree-result { display: grid; place-items: center; min-height: 62px; padding: 8px 12px; border: 2px solid #193653; background: #fff; text-align: center; }
+    .tree-answer { color: #193653; font-weight: bold; text-align: center; }
+    .tree-answer::after { content: '→'; margin-left: 6px; }
+    .with-tree-paths .question-solution { top: 510px; min-height: 170px; padding: 17px 28px; font-size: 26px; }
+    .with-tree-paths .question-solution h2 { margin-bottom: 7px; font-size: 23px; }
+    .with-tree-paths .question-solution li + li { margin-top: 3px; }
+    .with-fill-table .question-text { top: 108px; font-size: 35px; }
+    .with-fill-table .question-lead { margin-bottom: 12px; font-size: 28px; }
+    .fill-table-wrap { position: absolute; left: 88px; right: 88px; top: 315px; font: 27px/1.15 Arial, sans-serif; }
+    .fill-table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 6px 18px #0b4a7540; }
+    .fill-table th, .fill-table td { height: 54px; padding: 6px 15px; border: 2px solid #97b5cc; text-align: center; }
+    .fill-table th { background: #eaf3f7; color: #102f53; font-size: 25px; }
+    .fill-table th:first-child, .fill-table td:first-child { width: 38%; text-align: left; }
+    .fill-table .answer-cell { position: relative; }
+    .fill-table .blank-slot { color: #6c8193; }
+    .fill-table .filled { position: absolute; inset: 0; display: grid; place-items: center; background: #fff; color: #143b60; }
+    .fill-table .corrected { color: #143b60; }
+    .fill-table .correction-cell:has(.corrected.revealed) .wrong { text-decoration: line-through; color: #8b4850; }
+    .table-note { margin: 14px 0 0; font-size: 28px; font-weight: bold; }
+    .with-cloze .question-text { top: 108px; font-size: 35px; }
+    .cloze-context { position: absolute; left: 88px; right: 88px; top: 280px; font: 35px/1.6 Arial, sans-serif; }
+    .cloze-context > p { margin: 0 0 28px; }
+    .cloze-slot { display: inline-grid; min-width: 100px; padding: 0 12px; border-bottom: 2px solid #102f53; vertical-align: baseline; text-align: center; white-space: nowrap; }
+    .cloze-placeholder, .cloze-answer { grid-area: 1 / 1; }
+    .cloze-slot:has(.cloze-answer.revealed) .cloze-placeholder { visibility: hidden; }
+    .cloze-context .cloze-note { margin-top: 32px; font-size: 28px; font-weight: bold; }
+    .with-fish-tree .question-text { top: 92px; font-size: 32px; }
+    .with-fish-tree .question-lead { margin-bottom: 12px; font-size: 26px; }
+    .with-fish-tree .question-solution { top: 300px; min-height: 382px; padding: 8px 15px; }
+    .with-fish-tree .question-solution h2 { margin: 0; font-size: 23px; }
+    .fish-tree-svg { display: block; width: 100%; height: 340px; overflow: visible; font-family: Arial, sans-serif; }
+    .fish-tree-svg line { stroke: #193653; stroke-width: 2.5; }
+    .fish-tree-svg .decision rect { fill: #eaf3f7; stroke: #193653; stroke-width: 2.5; }
+    .fish-tree-svg .leaf rect { fill: #f2f3f4; stroke: #66727a; stroke-width: 2.5; }
+    .fish-tree-svg g text { fill: #102f53; font-size: 23px; font-weight: bold; text-anchor: middle; }
+    .fish-tree-svg .edge-label { fill: #102f53; font-size: 19px; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5; stroke-linejoin: round; }
+    .with-schema .question-text { top: 105px; font-size: 35px; }
+    .with-schema .question-lead { margin-bottom: 14px; font-size: 29px; }
+    .with-schema .question-solution { top: 300px; min-height: 370px; padding: 15px 32px; }
+    .with-schema .question-solution h2 { margin-bottom: 7px; font-size: 24px; }
+    .schema-code { margin: 0; font: 29px/1.18 Consolas, 'Courier New', monospace; white-space: pre; }
+    .schema-note { margin: 9px 0 0; font-size: 26px; font-weight: bold; }
+    .with-sql-context .question-text { top: 118px; font-size: 38px; }
+    .sql-context { position: absolute; left: 88px; right: 88px; top: 285px; margin: 0; padding: 20px 28px; background: #fff; box-shadow: 0 6px 18px #0b4a7540; color: #102f53; font: 31px/1.24 Consolas, 'Courier New', monospace; }
+    .with-sql-context .question-solution { top: 485px; min-height: 190px; padding: 16px 28px; font-size: 27px; }
+    .with-sql-context .question-solution h2 { margin-bottom: 8px; font-size: 23px; }
+    .with-sql-context .question-solution li + li { margin-top: 5px; }
+    .with-sql-solution .question-text { top: 135px; font-size: 38px; }
+    .with-sql-solution .question-lead { margin-bottom: 15px; font-size: 30px; }
+    .with-sql-solution .question-solution { top: 335px; min-height: 305px; padding: 20px 30px; }
+    .with-sql-solution .question-solution h2 { margin-bottom: 12px; font-size: 24px; }
+    .sql-code { margin: 0; color: #102f53; font: 31px/1.25 Consolas, 'Courier New', monospace; white-space: pre; }
+    .with-sql-context.with-sql-solution .question-text { top: 118px; }
+    .with-sql-context.with-sql-solution .question-solution { top: 485px; min-height: 190px; padding: 16px 28px; }
+    .with-sql-context.with-sql-solution .question-solution h2 { margin-bottom: 8px; font-size: 23px; }
+    .with-sql-context.with-sql-solution .sql-code { font-size: 27px; line-height: 1.24; }
+    .sql-note { margin: 16px 0 0; font-size: 27px; }
+    .with-source-tables .question-text { top: 105px; font-size: 35px; }
+    .with-source-tables .question-lead { margin-bottom: 10px; font-size: 27px; }
+    .source-tables { position: absolute; left: 70px; right: 70px; top: 250px; display: grid; grid-template-columns: repeat(var(--table-count), minmax(0, 1fr)); gap: 24px; align-items: start; }
+    .source-table { width: 100%; border-collapse: collapse; background: #fff; font: 26px/1.15 Arial, sans-serif; }
+    .source-table caption { padding: 0 0 12px; color: #102f53; text-align: left; font-size: 29px; font-weight: bold; }
+    .source-table th, .source-table td { height: 42px; padding: 5px 10px; border: 2px solid #97b5cc; text-align: left; white-space: nowrap; }
+    .source-table th { background: #eaf3f7; font-size: 24px; }
+    .source-table .numeric-cell { text-align: right; }
+    .source-tables.tables-fit-content { display: flex; justify-content: center; }
+    .source-tables.tables-fit-content .source-table { width: max-content; }
+    .column-key { display: block; margin-top: 3px; font-size: 18px; font-weight: normal; }
+    .with-compact-tables .question-text { top: 100px; font-size: 33px; }
+    .with-compact-tables .question-lead { font-size: 26px; margin-bottom: 12px; }
+    .with-compact-tables > .source-tables { top: 230px; }
+    .with-compact-tables > .source-tables .source-table caption { font-size: 27px; padding-bottom: 10px; }
+    .with-compact-tables > .source-tables .source-table th { font-size: 23px; }
+    .with-compact-tables > .source-tables .source-table td { height: 37px; font-size: 25px; padding: 3px 10px; }
+    .with-source-tables.with-compact-tables .question-solution { top: 530px; font-size: 27px; }
+    .with-compact-tables:has(> .source-tables tr:nth-child(4)):not(:has(> .source-tables tr:nth-child(5))) .question-solution { top: 490px; }
+    .with-compact-tables:not(:has(> .source-tables tr:nth-child(4))) .question-solution { top: 450px; }
+    .with-source-tables .question-solution { top: 520px; min-height: 0; padding: 16px 28px; font-size: 28px; }
+    .with-source-tables .question-solution h2 { margin-bottom: 8px; font-size: 23px; }
+    .with-source-tables .question-solution li + li { margin-top: 5px; }
+    .with-table-solution .question-solution { top: 235px; min-height: 0; }
+    .with-source-tables.with-compact-tables.with-table-solution .question-solution { top: 235px; }
+    .with-table-solution .question-solution .source-tables { position: static; }
+    .with-table-solution .question-solution .source-table caption { font-size: 26px; }
+    .with-table-solution .question-solution .source-table th, .with-table-solution .question-solution .source-table td { height: 49px; text-align: left; }
+    .with-table-solution:has(.question-solution.revealed) > .source-tables { visibility: hidden; }
+    .class-diagram { display: flex; align-items: center; justify-content: center; margin: 12px 0 0; }
+    .class-box { display: grid; place-items: center; width: 255px; height: 105px; border: 3px solid #193653; background: #f5faff; font-weight: bold; text-align: center; }
+    .class-relation { display: flex; align-items: center; justify-content: space-between; width: 250px; height: 3px; background: #193653; }
+    .class-relation span { position: relative; top: -23px; background: #fff; padding: 0 5px; font-size: 29px; }
+
+    .inline-code { padding: 0 .18em; border-radius: 4px; background: #eaf3f7; font-family: Consolas, 'Courier New', monospace; font-size: .95em; white-space: nowrap; }
+    .question-prompt .inline-code { background: #ffffffb3; }
+    .java-keyword { color: #0b4fb3; font-weight: bold; }
+    .java-string { color: #a3410f; }
+    .java-number { color: #116452; }
+    .java-builtin { color: #6a3d9a; }
+    .java-comment { color: #5c7080; font-style: italic; }
+    .code-line { display: block; position: relative; }
+    .code-line > .code-text, .code-line > .code-line-number { position: relative; }
+    .code-mark { position: absolute; inset: 0 -12px; border-radius: 4px; background: #ffe39a; box-shadow: inset 5px 0 0 #e0a800; }
+    .code-highlight { background: #ffe39a; }
+    .code-line-number { display: inline-block; width: 1.4em; margin-right: .7em; color: #7a8ea3; text-align: right; }
+    .with-code-context .question-text { left: 60px; right: 60px; top: 100px; font-size: 34px; }
+    .with-code-context .question-lead { margin-bottom: 12px; font-size: 27px; }
+    .code-context { position: absolute; left: 60px; width: 600px; top: 255px; margin: 0; padding: 16px 24px; background: #fff; box-shadow: 0 6px 18px #0b4a7540; color: #102f53; font: 23px/1.55 Consolas, 'Courier New', monospace; white-space: pre; }
+    .with-code-context .question-solution { left: 680px; right: 40px; top: 255px; min-height: 0; padding: 14px 24px 16px; font-size: 24px; line-height: 1.3; }
+    .with-code-context .question-solution h2 { margin-bottom: 8px; font-size: 22px; }
+    .with-code-context .question-solution ul { padding-left: 26px; }
+    .with-code-context .question-solution li + li { margin-top: 12px; }
+    .with-code-context .question-solution .inline-code { font-size: .9em; }
+    .with-code-stacked .code-context { right: 60px; width: auto; top: 205px; padding: 12px 24px; }
+    .with-code-stacked:has(.question-lead) .code-context { top: 245px; }
+    .with-code-stacked .question-solution { left: 60px; right: 60px; top: auto; bottom: 24px; padding: 12px 26px 14px; }
+    .with-code-stacked .question-solution li + li { margin-top: 6px; }
+    .with-code-solution .question-text { top: 96px; font-size: 34px; }
+    .with-code-solution .question-solution { top: 260px; min-height: 0; padding: 16px 30px 18px; }
+    .with-code-solution .question-solution h2 { margin-bottom: 10px; font-size: 24px; }
+    .code-solution { margin: 0; color: #102f53; font: 29px/1.35 Consolas, 'Courier New', monospace; white-space: pre; }
+    .code-note { margin: 16px 0 0; font-size: 26px; line-height: 1.3; }
+    .fill-table .code-cell { text-align: left; }
+    .fill-table .code-cell code { color: #102f53; font: 26px/1.2 Consolas, 'Courier New', monospace; white-space: pre; }
+
+    .code-fill-context { position: absolute; left: 60px; right: 60px; top: 250px; }
+    .with-code-fill:has(.question-lead) .code-fill-context { top: 290px; }
+    .code-fill-context .code-context { position: static; width: auto; padding: 14px 26px; font-size: 27px; line-height: 1.6; }
+    .code-gap { display: inline-grid; min-width: 10ch; padding: 0 .3ch; border-bottom: 3px solid #55718d; text-align: center; vertical-align: baseline; line-height: 1.3; }
+    .code-gap-placeholder, .code-gap-answer { grid-area: 1 / 1; }
+    .code-gap-placeholder::before { content: '\200b'; }
+    .code-gap-answer { font-weight: normal; }
+    .code-gap:has(.code-gap-answer.revealed) { border-bottom-color: #116452; background: #e0f4ed; }
+    .code-fill-note { margin: 18px 0 0; color: #102f53; font: bold 27px/1.3 Arial, sans-serif; }
+
+    .code-struktogram { display: flex; flex-direction: column; color: #19334b; font: 22px/1.2 Consolas, 'Courier New', monospace; }
+    .cs-cell { outline: 2px solid #19334b; outline-offset: -1px; background: #fff; }
+    .cs-command { display: grid; place-items: center; flex: 1 0 auto; min-height: 50px; padding: 8px 10px; text-align: center; text-wrap: balance; }
+    .code-struktogram > .cs-command { flex: 0 0 auto; }
+    .cs-literal { white-space: nowrap; }
+    .cs-if, .cs-branch { display: flex; flex-direction: column; flex: 1 0 auto; min-width: 0; }
+    .cs-branches { display: grid; flex: 1 0 auto; }
+    .cs-head { position: relative; flex: 0 0 auto; height: 88px; }
+    .cs-head svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .cs-head path { fill: none; stroke: #19334b; stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .cs-condition { position: absolute; top: 6px; transform: translateX(-50%); white-space: nowrap; }
+    .cs-true, .cs-false { position: absolute; bottom: 6px; color: #17324d; font-size: 20px; }
+    .cs-true { left: 10px; }
+    .cs-false { right: 10px; }
+    .cs-if-branch { background: #e8f5ef; }
+    .cs-else-branch { background: #fff3d6; }
+    .code-struktogram-row { display: grid; grid-template-columns: var(--code-width, 540px) minmax(0, 1fr); gap: 34px; }
+    .code-struktogram-row:has(.with-line-numbers) { --code-width: 595px; gap: 28px; }
+    .code-struktogram-row .code-context, .code-struktogram-row .struktogram-code { position: static; width: auto; margin: 0; padding: 14px 24px; font: 22px/1.5 Consolas, 'Courier New', monospace; }
+    .with-code-context > .code-struktogram-row { position: absolute; left: 60px; right: 60px; top: 170px; }
+    .with-code-context:has(.question-lead) > .code-struktogram-row { top: 215px; }
+    .with-code-context:has(> .code-struktogram-row) .question-solution { left: 60px; right: 60px; top: auto; bottom: 24px; padding: 12px 26px 14px; }
+    .with-code-context:has(> .code-struktogram-row) .question-solution li + li { margin-top: 5px; }
+    .with-code-fill .code-fill-context:has(.code-struktogram-row) { top: 215px; }
+    .with-code-context.with-code-struktogram-solution .code-context { width: 530px; font-size: 22px; }
+    .with-code-struktogram-solution .question-solution { left: 625px; right: 50px; }
+    .struktogram-note { margin: 16px 0 0; font: 25px/1.3 Arial, sans-serif; }
+    .struktogram-context { position: absolute; left: 60px; width: 530px; top: 255px; }
+    .with-struktogram-context .question-text { left: 60px; right: 60px; top: 100px; font-size: 34px; }
+    .with-struktogram-context .question-lead { margin-bottom: 12px; font-size: 27px; }
+    .with-struktogram-context .question-solution { left: 625px; right: 50px; top: 255px; min-height: 0; padding: 14px 24px 16px; }
+    .with-struktogram-context .code-solution { font-size: 24px; line-height: 1.45; }
+    .with-struktogram-context .code-note { font-size: 25px; }
+    .code-struktogram-slide { color: #102f53; font-family: Arial, sans-serif; }
+    .code-struktogram-slide .code-struktogram-row { position: absolute; left: 50px; right: 50px; top: 135px; grid-template-columns: minmax(0, 1fr) 540px; gap: 34px; align-items: start; }
+    .code-struktogram-slide .struktogram-code { background: #fff; box-shadow: 0 6px 18px #0b4a7540; color: #102f53; white-space: pre; }
+    .code-struktogram-slide .cs-head { height: 104px; }
+    .code-struktogram-slide .cs-command { min-height: 76px; }
+    .struktogram-code .cs-if-branch, .struktogram-code .cs-else-branch { margin: 0 -12px; padding: 0 12px; }
+    .code-struktogram-rule { position: absolute; left: 50px; right: 50px; top: 480px; margin: 0; padding: 18px 28px; border-left: 8px solid #2e62ed; background: #fff; box-shadow: 0 6px 18px #0b4a7540; font: bold 30px/1.35 Arial, sans-serif; }
+
+    .sequence-line { position: absolute; left: 66px; right: 66px; top: 430px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: Arial, sans-serif; }
+    .sequence-item { display: flex; align-items: center; justify-content: center; gap: 12px; width: 330px; height: 135px; padding: 16px; border: 2px solid #000; background: #fff; font-size: 30px; text-align: center; white-space: nowrap; }
+    .sequence-item.current { border: 6px solid #2e62ed; font-weight: bold; }
+    .sequence-number { font-size: 42px; }
+    .sequence-arrow { color: #17355b; font-size: 49px; line-height: 1; }
+    .repeat-slide { font-family: Arial, sans-serif; color: #102f53; }
+    .repeat-slide header { font-size: 32px; padding-right: 280px; }
+    .repeat-board { position: absolute; left: 100px; top: 105px; width: 1080px; margin: 0; }
+    .repeat-board img { display: block; width: 100%; height: auto; }
+    .robot-block { display: flex; align-items: center; justify-content: center; min-height: 51px; border-radius: 11px; background: #824aa9; box-shadow: 0 4px 0 #5e337f; color: white; font-size: 26px; white-space: nowrap; }
+    .repeat-start { position: absolute; left: 92px; top: 398px; display: flex; gap: 18px; }
+    .repeat-start .robot-block { width: 275px; }
+    .repeat-many { position: absolute; left: 92px; right: 92px; top: 477px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px 12px; }
+    .repeat-many .robot-block { min-width: 0; font-size: 22px; }
+    .repeat-punchline { position: absolute; left: 92px; bottom: 23px; margin: 0; font-size: 35px; font-weight: 700; }
+    .repeat-solution { position: absolute; left: 150px; right: 150px; top: 405px; display: flex; align-items: center; gap: 130px; }
+    .loop-shell { width: 500px; min-height: 190px; border-radius: 13px; background: #3bb2b2; box-shadow: 0 6px 0 #238787; }
+    .loop-head { padding: 20px 30px 10px; color: #fff; font-size: 42px; }
+    .loop-head strong { display: inline-block; min-width: 70px; padding: 0 7px; border-radius: 8px; background: #e8f4f5; color: #103c43; text-align: center; }
+    .loop-body { min-height: 95px; padding: 10px 30px 22px 65px; }
+    .loop-body .robot-block { width: 350px; height: 60px; }
+    .repeat-payoff { display: grid; justify-items: start; color: #102f53; }
+    .repeat-payoff strong { font-size: 92px; line-height: 1; }
+    .repeat-payoff span { margin-left: 10px; font-size: 34px; font-weight: bold; }
+    .repeat-payoff small { margin-top: 14px; font-size: 29px; }
+    .repeat-rule-note { position: absolute; left: 150px; bottom: 30px; margin: 0; font-size: 33px; font-weight: 700; }
+    .repeat-task-instruction { margin: 52px 88px 0; font-size: 39px; line-height: 1.25; }
+    .repeat-task-list { display: grid; gap: 16px; margin: 45px 100px 0 142px; padding: 0; font-size: 33px; }
+    .repeat-task-list li { padding: 10px 20px 10px 12px; }
+    .repeat-task-list li.current { background: #fff; border-left: 9px solid #2e62ed; font-weight: bold; }
+    nav { position: absolute; right: 18px; top: 11px; display: flex; gap: 8px; align-items: center; padding: 5px 8px; border-radius: 8px; background: #ffffffeb; font: 16px Arial, sans-serif; }
+    nav button { min-width: 38px; height: 34px; border: 1px solid #8c99a8; border-radius: 5px; background: #fff; color: #182737; font: 21px Arial, sans-serif; cursor: pointer; }
+    nav #open-presenter { width: auto; padding: 0 10px; font-size: 16px; }
+    nav button:disabled { opacity: .4; cursor: default; }
+    nav output { min-width: 52px; text-align: center; }
+    #presenter-shell { display: none; }
+    body.presenter-mode { display: block; overflow: auto; color: #fff; font-family: Arial, sans-serif; }
+    body.presenter-mode #shell { display: none; }
+    body.presenter-mode #presenter-shell { display: block; width: 100%; padding: 20px 24px 28px; }
+    .presenter-toolbar { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+    .presenter-toolbar h1 { margin: 0 auto 0 0; font-size: 24px; }
+    .presenter-toolbar output { font-size: 17px; }
+    .presenter-toolbar button { min-width: 96px; padding: 9px 14px; border: 1px solid #aebccd; border-radius: 6px; background: #fff; color: #182737; font: 17px Arial, sans-serif; cursor: pointer; }
+    .presenter-toolbar button:disabled { opacity: .4; cursor: default; }
+    .presenter-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; }
+    .presenter-panel { min-width: 0; }
+    .presenter-notes { grid-column: 1 / -1; padding: 14px 18px; border-left: 4px solid #70b7ff; background: #26364a; font-size: 18px; line-height: 1.45; }
+    .presenter-notes[hidden] { display: none; }
+    .presenter-panel h2 { margin: 0 0 10px; font-size: 20px; font-weight: normal; }
+    .presenter-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #26364a; box-shadow: 0 8px 24px #0006; }
+    .presenter-stage .slide { display: block; width: 1280px; height: 720px; inset: 0 auto auto 0; transform-origin: top left; }
+    .presenter-empty { display: grid; place-items: center; height: 100%; color: #ccd6e1; font-size: 20px; }
+    @media (max-width: 900px) { .presenter-grid { grid-template-columns: 1fr; } .presenter-toolbar { flex-wrap: wrap; } }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { width: auto; height: auto; overflow: visible; display: block; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #shell, #deck { width: 1280px; height: auto; transform: none; }
+      .slide, .slide.active { display: block; position: relative; width: 1280px; height: 720px; break-after: page; page-break-after: always; }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+      .reveal-step { visibility: visible; }
+      .with-table-solution > .source-tables { visibility: hidden; }
+      .fill-table .blank-slot { visibility: hidden; }
+      .fill-table .wrong { text-decoration: line-through; }
+      nav { display: none; }
+      #presenter-shell { display: none !important; }
+    }
+  /* Scoped to this deck by the module builder. Coordinates use the 1280 × 720 canvas. */
+/* Folien über data-folie (vom Bauskript gesetzt), nicht über #folie-N: Die Referentenansicht
+   kopiert die Folien ohne id, das Layout soll dort genauso wirken. */
+/* Aufgabe 2: Platz für die Zeile `System.out.println("Level geschafft!");`. */
+.slide.question-slide[data-folie="5"] .code-context { top: 190px; font-size: 21px; }
+.slide.question-slide[data-folie="5"] .question-solution { top: 190px; }
+/* Die Skizzen sind sofort sichtbar. Auf Folie 7 steht die Lösung daneben. */
+.task-sketch { position: absolute; display: block; }
+.slide.question-slide[data-folie="6"] .task-sketch { left: 460px; bottom: 20px; width: 360px; }
+.slide.question-slide[data-folie="7"] .question-text { top: 92px; font-size: 32px; }
+.slide.question-slide[data-folie="7"] .question-lead { margin-bottom: 10px; font-size: 27px; }
+.slide.question-slide[data-folie="7"] .question-solution { top: 275px; right: 452px; }
+.slide.question-slide[data-folie="7"] .task-sketch { top: 275px; right: 88px; width: 340px; }
+/* Aufgaben 5 und 6: Ausgangsdarstellung und Lösung rücken an den Auftrag. */
+.slide.question-slide[data-folie="8"] .struktogram-context, .slide.question-slide[data-folie="8"] .question-solution,
+.slide.question-slide[data-folie="9"] .code-context, .slide.question-slide[data-folie="9"] .question-solution { top: 220px; }
+
+  </style>
+</head>
+<body>
+  <div id="shell"><main id="deck"><section class="slide relationship-summary-slide code-struktogram-slide active" id="folie-1" data-folie="1" aria-label="Folie 1: Einseitig bedingte Anweisung (if)" >
+    <header>Einseitig bedingte Anweisung (if)</header>
+    <div class="code-struktogram-row"><div class="code-struktogram" role="group" aria-label="Struktogramm"><div class="cs-if"><div class="cs-cell cs-head"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L500 100 L1000 0"/></svg><span class="cs-condition" style="left:50%">alter &lt; 6</span><span class="cs-true">true</span><span class="cs-false">false</span></div><div class="cs-branches" style="grid-template-columns:0.5fr 0.5fr"><div class="cs-branch"><div class="cs-cell cs-command cs-if-branch"><span>gib <span class="cs-literal">&quot;Eintritt frei&quot;</span> aus</span></div></div><div class="cs-branch"><div class="cs-cell cs-command cs-empty cs-else-branch" aria-label="Keine Anweisung"><span>–</span></div></div></div></div></div><pre class="struktogram-code"><code><span class="code-line"><span class="java-keyword">if</span> (alter &lt; <span class="java-number">6</span>) {</span><span class="code-line cs-if-branch">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;Eintritt frei&quot;</span>);</span><span class="code-line">}</span></code></pre></div>
+      <p class="code-struktogram-rule">Ist die Bedingung <code class="inline-code">false</code>, wird der if-Teil übersprungen.</p>
+  </section>
+<section class="slide relationship-summary-slide code-struktogram-slide" id="folie-2" data-folie="2" aria-label="Folie 2: Zweiseitig bedingte Anweisung (if, else)" aria-hidden="true">
+    <header>Zweiseitig bedingte Anweisung (if, else)</header>
+    <div class="code-struktogram-row"><div class="code-struktogram" role="group" aria-label="Struktogramm"><div class="cs-if"><div class="cs-cell cs-head"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L500 100 L1000 0"/></svg><span class="cs-condition" style="left:50%">alter &lt; 6</span><span class="cs-true">true</span><span class="cs-false">false</span></div><div class="cs-branches" style="grid-template-columns:0.5fr 0.5fr"><div class="cs-branch"><div class="cs-cell cs-command cs-if-branch"><span>gib <span class="cs-literal">&quot;Eintritt frei&quot;</span> aus</span></div></div><div class="cs-branch"><div class="cs-cell cs-command cs-else-branch"><span>gib <span class="cs-literal">&quot;5 Euro&quot;</span> aus</span></div></div></div></div></div><pre class="struktogram-code"><code><span class="code-line"><span class="java-keyword">if</span> (alter &lt; <span class="java-number">6</span>) {</span><span class="code-line cs-if-branch">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;Eintritt frei&quot;</span>);</span><span class="code-line">} <span class="java-keyword">else</span> {</span><span class="code-line cs-else-branch">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;5 Euro&quot;</span>);</span><span class="code-line">}</span></code></pre></div>
+      <p class="code-struktogram-rule">Ist die Bedingung <code class="inline-code">true</code>, läuft der if-Teil, sonst der else-Teil. Es läuft immer genau ein Zweig.</p>
+  </section>
+<section class="slide relationship-summary-slide code-struktogram-slide" id="folie-3" data-folie="3" aria-label="Folie 3: Weitere Bedingungen (if, else if, else)" aria-hidden="true">
+    <header>Weitere Bedingungen (if, else if, else)</header>
+    <div class="code-struktogram-row"><div class="code-struktogram" role="group" aria-label="Struktogramm"><div class="cs-if"><div class="cs-cell cs-head"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L360 100 L1000 0"/></svg><span class="cs-condition" style="left:45.8%">alter &lt; 6</span><span class="cs-true">true</span><span class="cs-false">false</span></div><div class="cs-branches" style="grid-template-columns:0.36fr 0.64fr"><div class="cs-branch"><div class="cs-cell cs-command cs-if-branch"><span>gib <span class="cs-literal">&quot;Eintritt frei&quot;</span> aus</span></div></div><div class="cs-branch"><div class="cs-if"><div class="cs-cell cs-head"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L500 100 L1000 0"/></svg><span class="cs-condition" style="left:50%">alter &lt; 18</span><span class="cs-true">true</span><span class="cs-false">false</span></div><div class="cs-branches" style="grid-template-columns:0.5fr 0.5fr"><div class="cs-branch"><div class="cs-cell cs-command cs-if-branch"><span>gib <span class="cs-literal">&quot;3 Euro&quot;</span> aus</span></div></div><div class="cs-branch"><div class="cs-cell cs-command cs-else-branch"><span>gib <span class="cs-literal">&quot;5 Euro&quot;</span> aus</span></div></div></div></div></div></div></div></div><pre class="struktogram-code"><code><span class="code-line"><span class="java-keyword">if</span> (alter &lt; <span class="java-number">6</span>) {</span><span class="code-line cs-if-branch">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;Eintritt frei&quot;</span>);</span><span class="code-line">} <span class="java-keyword">else</span> <span class="java-keyword">if</span> (alter &lt; <span class="java-number">18</span>) {</span><span class="code-line cs-if-branch">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;3 Euro&quot;</span>);</span><span class="code-line">} <span class="java-keyword">else</span> {</span><span class="code-line cs-else-branch">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;5 Euro&quot;</span>);</span><span class="code-line">}</span></code></pre></div>
+      <p class="code-struktogram-rule">Die Bedingungen werden von oben nach unten geprüft. Es läuft nur der erste Zweig, dessen Bedingung <code class="inline-code">true</code> ist, sonst der else-Teil.</p>
+  </section>
+<section class="slide question-slide with-code-context" id="folie-4" data-folie="4" aria-label="Folie 4: 1 · Programm beschreiben" aria-hidden="true">
+    <header>1 · Programm beschreiben</header>
+    <div class="question-text">
+      <p class="question-prompt">Beschreibe, wie das Programm abläuft und was es ausgibt.</p></div><div class="code-struktogram-row"><pre class="code-context with-line-numbers"><code><span class="code-line"><span class="code-mark reveal-step" data-step="1" aria-hidden="true"></span><span class="code-line-number" aria-hidden="true">1</span><span class="code-text"><span class="java-keyword">int</span> akku = <span class="java-number">15</span>;</span></span><span class="code-line"><span class="code-mark reveal-step" data-step="2" aria-hidden="true"></span><span class="code-line-number" aria-hidden="true">2</span><span class="code-text"><span class="java-keyword">if</span> (akku &gt; <span class="java-number">20</span>) {</span></span><span class="code-line"><span class="code-line-number" aria-hidden="true">3</span><span class="code-text">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;Akku reicht.&quot;</span>);</span></span><span class="code-line"><span class="code-line-number" aria-hidden="true">4</span><span class="code-text">} <span class="java-keyword">else</span> {</span></span><span class="code-line"><span class="code-mark reveal-step" data-step="3" aria-hidden="true"></span><span class="code-line-number" aria-hidden="true">5</span><span class="code-text">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;Bitte laden.&quot;</span>);</span></span><span class="code-line"><span class="code-line-number" aria-hidden="true">6</span><span class="code-text">}</span></span></code></pre><div class="code-struktogram" role="group" aria-label="Struktogramm"><div class="cs-cell cs-command"><span>akku = 15</span></div><div class="cs-if"><div class="cs-cell cs-head"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L500 100 L1000 0"/></svg><span class="cs-condition" style="left:50%">akku &gt; 20</span><span class="cs-true">true</span><span class="cs-false">false</span></div><div class="cs-branches" style="grid-template-columns:0.5fr 0.5fr"><div class="cs-branch"><div class="cs-cell cs-command"><span>gib <span class="cs-literal">&quot;Akku reicht.&quot;</span> aus</span></div></div><div class="cs-branch"><div class="cs-cell cs-command"><span>gib <span class="cs-literal">&quot;Bitte laden.&quot;</span> aus</span></div></div></div></div></div></div><div class="question-solution reveal-step" data-step="1"><h2>Lösung</h2><ul><li class="reveal-step" data-step="1">Zeile 1: <code class="inline-code">akku</code> wird deklariert und mit 15 initialisiert.</li><li class="reveal-step" data-step="2">Zeile 2: Die Bedingung <code class="inline-code">akku &gt; 20</code> bedeutet 15 &gt; 20 und ergibt <code class="inline-code">false</code>.</li><li class="reveal-step" data-step="3">Zeile 5: Der else-Teil läuft. Die Ausgabe ist <code class="inline-code">Bitte laden.</code></li><li class="reveal-step" data-step="4">Das Programm enthält eine zweiseitig bedingte Anweisung.</li></ul></div>
+  </section>
+<section class="slide question-slide with-code-context" id="folie-5" data-folie="5" aria-label="Folie 5: 2 · Ausgabe beschreiben" aria-hidden="true">
+    <header>2 · Ausgabe beschreiben</header>
+    <div class="question-text">
+      <p class="question-prompt">Beschreibe, was das Programm ausgibt, und begründe die Ausgabe.</p></div><pre class="code-context with-line-numbers"><code><span class="code-line"><span class="code-line-number" aria-hidden="true">1</span><span class="code-text"><span class="java-keyword">int</span> sterne = <span class="java-number">2</span>;</span></span><span class="code-line"><span class="code-mark reveal-step" data-step="2" aria-hidden="true"></span><span class="code-line-number" aria-hidden="true">2</span><span class="code-text"><span class="java-keyword">if</span> (sterne &gt;= <span class="java-number">3</span>); {</span></span><span class="code-line"><span class="code-mark reveal-step" data-step="3" aria-hidden="true"></span><span class="code-line-number" aria-hidden="true">3</span><span class="code-text">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;Level geschafft!&quot;</span>);</span></span><span class="code-line"><span class="code-line-number" aria-hidden="true">4</span><span class="code-text">}</span></span><span class="code-line"><span class="code-line-number" aria-hidden="true">5</span><span class="code-text"><span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;Spielende&quot;</span>);</span></span></code></pre><div class="question-solution reveal-step" data-step="1"><h2>Lösung</h2><ul><li class="reveal-step" data-step="1">Die Ausgabe ist <code class="inline-code">Level geschafft!</code> und danach <code class="inline-code">Spielende</code>.</li><li class="reveal-step" data-step="2">Zeile 2: 2 &gt;= 3 ergibt <code class="inline-code">false</code>. Der Strichpunkt beendet die bedingte Anweisung aber sofort; sie tut nichts.</li><li class="reveal-step" data-step="3">Zeile 3: Der Block gehört nicht mehr zur bedingten Anweisung und läuft immer.</li><li class="reveal-step" data-step="4">Richtig ist <code class="inline-code">if (sterne &gt;= 3) {</code>. Dann erscheint nur <code class="inline-code">Spielende</code>.</li></ul></div>
+  </section>
+<section class="slide question-slide with-code-context with-code-fill" id="folie-6" data-folie="6" aria-label="Folie 6: 3 · Lücken ergänzen" aria-hidden="true">
+    <header>3 · Lücken ergänzen</header>
+    <div class="question-text"><p class="question-lead">In <code class="inline-code">heim</code> und <code class="inline-code">gast</code> stehen die Tore der beiden Mannschaften. Beide haben 2 Tore.</p>
+      <p class="question-prompt">Ergänze die Lücken so, dass der Code zum Struktogramm passt.</p></div><div class="code-fill-context"><div class="code-struktogram-row"><pre class="code-context"><code><span class="code-line"><span class="code-text"><span class="java-keyword">if</span> (heim <span class="code-gap"><span class="code-gap-placeholder" aria-hidden="true"></span><strong class="code-gap-answer reveal-step" data-step="1">&gt;</strong></span> gast) {</span></span><span class="code-line"><span class="code-text">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;Heimsieg&quot;</span>);</span></span><span class="code-line"><span class="code-text">} <span class="code-gap"><span class="code-gap-placeholder" aria-hidden="true"></span><strong class="code-gap-answer reveal-step" data-step="2"><span class="java-keyword">else</span> <span class="java-keyword">if</span></strong></span> (heim <span class="code-gap"><span class="code-gap-placeholder" aria-hidden="true"></span><strong class="code-gap-answer reveal-step" data-step="3">==</strong></span> gast) {</span></span><span class="code-line"><span class="code-text">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;Unentschieden&quot;</span>);</span></span><span class="code-line"><span class="code-text">} <span class="code-gap"><span class="code-gap-placeholder" aria-hidden="true"></span><strong class="code-gap-answer reveal-step" data-step="4"><span class="java-keyword">else</span></strong></span> {</span></span><span class="code-line"><span class="code-text">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;Gastsieg&quot;</span>);</span></span><span class="code-line"><span class="code-text">}</span></span></code></pre><div class="code-struktogram" role="group" aria-label="Struktogramm"><div class="cs-if"><div class="cs-cell cs-head"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L300 100 L1000 0"/></svg><span class="cs-condition" style="left:44%">heim größer als gast</span><span class="cs-true">true</span><span class="cs-false">false</span></div><div class="cs-branches" style="grid-template-columns:0.3fr 0.7fr"><div class="cs-branch"><div class="cs-cell cs-command"><span>gib <span class="cs-literal">&quot;Heimsieg&quot;</span> aus</span></div></div><div class="cs-branch"><div class="cs-if"><div class="cs-cell cs-head"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L500 100 L1000 0"/></svg><span class="cs-condition" style="left:50%">heim gleich gast</span><span class="cs-true">true</span><span class="cs-false">false</span></div><div class="cs-branches" style="grid-template-columns:0.5fr 0.5fr"><div class="cs-branch"><div class="cs-cell cs-command"><span>gib <span class="cs-literal">&quot;Unentschieden&quot;</span> aus</span></div></div><div class="cs-branch"><div class="cs-cell cs-command"><span>gib <span class="cs-literal">&quot;Gastsieg&quot;</span> aus</span></div></div></div></div></div></div></div></div></div><p class="code-fill-note reveal-step" data-step="5">Ausgabe: <code class="inline-code">Unentschieden</code>. <code class="inline-code">==</code> vergleicht, ein einzelnes <code class="inline-code">=</code> ist eine Wertzuweisung und im <code class="inline-code">if</code> ein Fehler.</p></div>
+  
+    <img class="task-sketch" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTEyIj4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iMzU4IiBoZWlnaHQ9IjExMCIgcng9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2IyZDFlNCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHJlY3QgeD0iMTUiIHk9IjExIiB3aWR0aD0iMTk1IiBoZWlnaHQ9IjkwIiByeD0iNSIgZmlsbD0iIzEwMmY1MyIvPgogIDxwYXRoIGQ9Ik0xMTIgMjN2NjYiIHN0cm9rZT0iIzdlYTdjMyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGcgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIj4KICAgIDx0ZXh0IHg9IjY0IiB5PSI0MCIgZm9udC1zaXplPSIyNCI+SGVpbTwvdGV4dD4KICAgIDx0ZXh0IHg9IjE2MSIgeT0iNDAiIGZvbnQtc2l6ZT0iMjQiPkdhc3Q8L3RleHQ+CiAgICA8dGV4dCB4PSI2NCIgeT0iODQiIGZvbnQtc2l6ZT0iMzkiIGZvbnQtd2VpZ2h0PSJib2xkIj4yPC90ZXh0PgogICAgPHRleHQgeD0iMTYxIiB5PSI4NCIgZm9udC1zaXplPSIzOSIgZm9udC13ZWlnaHQ9ImJvbGQiPjI8L3RleHQ+CiAgPC9nPgogIDxwYXRoIGQ9Ik0yNTMgMzJoODV2NTVoLTg1WiIgZmlsbD0iI2VhZjRmYiIgc3Ryb2tlPSIjMTAyZjUzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjcwIDM0djUxbTE3LTUxdjUxbTE3LTUxdjUxbTE3LTUxdjUxTTI1NSA0OWg4MW0tODEgMTloODEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdlYTdjMyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8cGF0aCBkPSJNMjMwIDkyaDExNiIgc3Ryb2tlPSIjMTAyZjUzIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjI1NSIgY3k9Ijc5IiByPSIxMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTAyZjUzIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJtMjU1IDcyIDYgNC0yIDdoLThsLTItN1oiIGZpbGw9IiMxMDJmNTMiLz4KICA8cGF0aCBkPSJtMjU1IDcydi02bTYgMTAgNi0ybS04IDkgNCA2bS0xMi02LTQgNm0yLTEzLTYtMiIgc3Ryb2tlPSIjMTAyZjUzIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8L3N2Zz4K" alt="Fußballtor und Anzeigetafel mit je 2 Toren für Heim und Gast">
+</section>
+<section class="slide question-slide with-code-solution" id="folie-7" data-folie="7" aria-label="Folie 7: 4 · Größeren Wert ausgeben" aria-hidden="true">
+    <header>4 · Größeren Wert ausgeben</header>
+    <div class="question-text"><p class="question-lead">In <code class="inline-code">wurf1</code> und <code class="inline-code">wurf2</code> stehen zwei Wurfweiten in Metern als ganze Zahlen.</p>
+      <p class="question-prompt">Schreibe eine zweiseitig bedingte Anweisung, die die größere der beiden Wurfweiten ausgibt. Sind beide gleich, soll die Weite genau einmal erscheinen.</p></div><div class="question-solution reveal-step" data-step="1"><h2>Lösung</h2><pre class="code-solution"><code><span class="code-line reveal-step" data-step="1"><span class="java-keyword">if</span> (wurf1 &gt; wurf2) {</span><span class="code-line reveal-step" data-step="2">    <span class="java-builtin">System.out.println</span>(wurf1);</span><span class="code-line reveal-step" data-step="3">} <span class="java-keyword">else</span> {</span><span class="code-line reveal-step" data-step="4">    <span class="java-builtin">System.out.println</span>(wurf2);</span><span class="code-line reveal-step" data-step="5">}</span></code></pre><p class="code-note reveal-step" data-step="6">Bei gleichen Weiten läuft der else-Teil. Auch <code class="inline-code">wurf1 &gt;= wurf2</code> ist richtig, ebenso <code class="inline-code">wurf1 &lt; wurf2</code> mit vertauschten Ausgaben.</p></div>
+  
+    <img class="task-sketch" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNDAgMTY2Ij4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iMzM4IiBoZWlnaHQ9IjE2NCIgcng9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2IyZDFlNCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTE5IDExNGgzMDIiIHN0cm9rZT0iIzEwMmY1MyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTU1IDExNFExMTQgMjAgMTk0IDExNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTE2NDUyIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjggNiIvPgogIDxwYXRoIGQ9Ik01NSAxMTRRMTY2IC02MyAyODEgMTE0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyZTYyZWQiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxjaXJjbGUgY3g9IjU1IiBjeT0iMTE0IiByPSI1IiBmaWxsPSIjMTAyZjUzIi8+CiAgPGNpcmNsZSBjeD0iMTk0IiBjeT0iMTE0IiByPSI1IiBmaWxsPSIjMTE2NDUyIi8+CiAgPGNpcmNsZSBjeD0iMjgxIiBjeT0iMTE0IiByPSI1IiBmaWxsPSIjMmU2MmVkIi8+CiAgPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNCI+CiAgICA8dGV4dCB4PSI1NSIgeT0iMTQ3IiBmaWxsPSIjMTAyZjUzIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiPkFid3VyZjwvdGV4dD4KICAgIDx0ZXh0IHg9IjE5NCIgeT0iMTQ3IiBmaWxsPSIjMTE2NDUyIiBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSI+d3VyZjE8L3RleHQ+CiAgICA8dGV4dCB4PSIyODEiIHk9IjE0NyIgZmlsbD0iIzE5NDRiZiIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiPnd1cmYyPC90ZXh0PgogIDwvZz4KPC9zdmc+Cg==" alt="Zwei Würfe vom selben Abwurfpunkt. Wurf 2 landet weiter entfernt als Wurf 1.">
+</section>
+<section class="slide question-slide with-code-solution with-struktogram-context" id="folie-8" data-folie="8" aria-label="Folie 8: 5 · Vom Struktogramm zum Code" aria-hidden="true">
+    <header>5 · Vom Struktogramm zum Code</header>
+    <div class="question-text"><p class="question-lead"><code class="inline-code">preis</code> ist eine ganze Zahl.</p>
+      <p class="question-prompt">Schreibe den Java-Code zum Struktogramm.</p></div><div class="struktogram-context"><div class="code-struktogram" role="group" aria-label="Struktogramm"><div class="cs-cell cs-command"><span>preis = 40</span></div><div class="cs-if"><div class="cs-cell cs-head"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L500 100 L1000 0"/></svg><span class="cs-condition" style="left:50%">preis &gt;= 30</span><span class="cs-true">true</span><span class="cs-false">false</span></div><div class="cs-branches" style="grid-template-columns:0.5fr 0.5fr"><div class="cs-branch"><div class="cs-cell cs-command"><span>preis = preis - 5</span></div></div><div class="cs-branch"><div class="cs-cell cs-command cs-empty" aria-label="Keine Anweisung"><span>–</span></div></div></div></div><div class="cs-cell cs-command"><span>gib <span class="cs-literal">&quot;Preis: &quot;</span> + preis aus</span></div></div></div><div class="question-solution reveal-step" data-step="1"><h2>Lösung</h2><pre class="code-solution"><code><span class="code-line reveal-step" data-step="1"><span class="java-keyword">int</span> preis = <span class="java-number">40</span>;</span><span class="code-line reveal-step" data-step="2"><span class="java-keyword">if</span> (preis &gt;= <span class="java-number">30</span>) {</span><span class="code-line reveal-step" data-step="3">    preis = preis - <span class="java-number">5</span>;</span><span class="code-line reveal-step" data-step="4">}</span><span class="code-line reveal-step" data-step="5"><span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;Preis: &quot;</span> + preis);</span></code></pre><p class="code-note reveal-step" data-step="6">Ausgabe: <code class="inline-code">Preis: 35</code>. Der <code class="inline-code">false</code>-Zweig ist leer, deshalb genügt eine einseitig bedingte Anweisung ohne else-Teil.</p></div>
+  </section>
+<section class="slide question-slide with-code-context with-code-struktogram-solution" id="folie-9" data-folie="9" aria-label="Folie 9: 6 · Vom Code zum Struktogramm" aria-hidden="true">
+    <header>6 · Vom Code zum Struktogramm</header>
+    <div class="question-text"><p class="question-lead">In <code class="inline-code">grad</code> steht die Temperatur von Wasser in °C.</p>
+      <p class="question-prompt">Zeichne das Struktogramm zum Java-Code.</p></div><pre class="code-context"><code><span class="code-line"><span class="code-text"><span class="java-keyword">if</span> (grad &lt; <span class="java-number">0</span>) {</span></span><span class="code-line"><span class="code-text">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;fest&quot;</span>);</span></span><span class="code-line"><span class="code-text">} <span class="java-keyword">else</span> <span class="java-keyword">if</span> (grad &lt; <span class="java-number">100</span>) {</span></span><span class="code-line"><span class="code-text">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;flüssig&quot;</span>);</span></span><span class="code-line"><span class="code-text">} <span class="java-keyword">else</span> {</span></span><span class="code-line"><span class="code-text">    <span class="java-builtin">System.out.println</span>(<span class="java-string">&quot;gasförmig&quot;</span>);</span></span><span class="code-line"><span class="code-text">}</span></span></code></pre><div class="question-solution reveal-step" data-step="1"><h2>Lösung</h2><div class="code-struktogram" role="group" aria-label="Lösung als Struktogramm"><div class="cs-if"><div class="cs-cell cs-head reveal-step" data-step="1"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L300 100 L1000 0"/></svg><span class="cs-condition" style="left:44%">grad &lt; 0</span><span class="cs-true">true</span><span class="cs-false">false</span></div><div class="cs-branches" style="grid-template-columns:0.3fr 0.7fr"><div class="cs-branch"><div class="cs-cell cs-command reveal-step" data-step="2"><span>gib <span class="cs-literal">&quot;fest&quot;</span> aus</span></div></div><div class="cs-branch"><div class="cs-if"><div class="cs-cell cs-head reveal-step" data-step="3"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L500 100 L1000 0"/></svg><span class="cs-condition" style="left:50%">grad &lt; 100</span><span class="cs-true">true</span><span class="cs-false">false</span></div><div class="cs-branches" style="grid-template-columns:0.5fr 0.5fr"><div class="cs-branch"><div class="cs-cell cs-command reveal-step" data-step="4"><span>gib <span class="cs-literal">&quot;flüssig&quot;</span> aus</span></div></div><div class="cs-branch"><div class="cs-cell cs-command reveal-step" data-step="5"><span>gib <span class="cs-literal">&quot;gasförmig&quot;</span> aus</span></div></div></div></div></div></div></div></div><p class="struktogram-note reveal-step" data-step="6"><code class="inline-code">else if</code> wird im Struktogramm zu einer weiteren bedingten Anweisung im <code class="inline-code">false</code>-Zweig.</p></div>
+  </section>
+    <nav aria-label="Foliennavigation">
+      <button id="open-presenter" type="button" title="Referentenansicht in einem zweiten Fenster öffnen">Referentenansicht</button>
+      <button id="previous" type="button" aria-label="Vorherige Folie">‹</button>
+      <output id="counter" aria-live="polite"></output>
+      <button id="next" type="button" aria-label="Nächster Schritt">›</button>
+    </nav>
+  </main></div>
+  <div id="presenter-shell">
+    <div class="presenter-toolbar">
+      <h1>Referentenansicht</h1>
+      <output id="presenter-status" aria-live="polite"></output>
+      <button id="presenter-previous" type="button">Zurück</button>
+      <button id="presenter-next" type="button">Weiter</button>
+    </div>
+    <div class="presenter-grid">
+      <section class="presenter-panel" aria-label="Aktuelle Folie">
+        <h2>Aktuelle Folie</h2>
+        <div class="presenter-stage" id="presenter-current-stage"></div>
+      </section>
+      <section class="presenter-panel" aria-label="Nächste Folie">
+        <h2>Nächste Folie</h2>
+        <div class="presenter-stage" id="presenter-next-stage"></div>
+      </section>
+      <section class="presenter-notes" id="presenter-notes" aria-label="Sprechernotiz" hidden></section>
+    </div>
+  </div>
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const presenterMode = new URLSearchParams(location.search).get('presenter') === '1';
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const counter = document.getElementById('counter');
+    let current = 0;
+    let revealed = 0;
+    let presenterWindow = null;
+    const stepCount = index => Math.max(0, ...[...slides[index].querySelectorAll('.reveal-step')].map(item => Number(item.dataset.step)));
+    function fit() {
+      const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+      document.documentElement.style.setProperty('--scale', Math.max(0.1, scale));
+    }
+    function sendPresenterState() {
+      if (presenterWindow && !presenterWindow.closed) {
+        presenterWindow.postMessage({ channel: 'module-presentation', type: 'state', index: current, revealed }, '*');
+      }
+    }
+    function show(index, step = 0, updateHash = true) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      revealed = Math.max(0, Math.min(stepCount(current), step));
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === current);
+        slide.setAttribute('aria-hidden', String(i !== current));
+        slide.querySelectorAll('.reveal-step').forEach(item => {
+          item.classList.toggle('revealed', i === current && Number(item.dataset.step) <= revealed);
+        });
+      });
+      counter.value = (current + 1) + ' / ' + slides.length;
+      previous.disabled = current === 0 && revealed === 0;
+      next.disabled = current === slides.length - 1 && revealed === stepCount(current);
+      if (updateHash) history.replaceState(null, '', '#folie-' + (current + 1) + (revealed ? '-schritt-' + revealed : ''));
+      sendPresenterState();
+    }
+    function advance() {
+      if (revealed < stepCount(current)) show(current, revealed + 1);
+      else if (current < slides.length - 1) show(current + 1);
+    }
+    function back() {
+      if (revealed > 0) show(current, revealed - 1);
+      else if (current > 0) show(current - 1, stepCount(current - 1));
+    }
+    function scalePresenterSlides() {
+      document.querySelectorAll('.presenter-stage').forEach(stage => {
+        const slide = stage.querySelector('.slide');
+        if (slide) slide.style.transform = 'scale(' + stage.clientWidth / 1280 + ')';
+      });
+    }
+    function showPresenterSlide(stage, index, step) {
+      if (index >= slides.length) {
+        const empty = document.createElement('div');
+        empty.className = 'presenter-empty';
+        empty.textContent = 'Keine weitere Folie';
+        stage.replaceChildren(empty);
+        return;
+      }
+      const clone = slides[index].cloneNode(true);
+      clone.removeAttribute('id');
+      // SVG references must point to this preview, not to the hidden main deck.
+      const svgIds = new Map();
+      clone.querySelectorAll('svg [id]').forEach(element => {
+        const originalId = element.id;
+        element.id = stage.id + '-' + originalId;
+        svgIds.set(originalId, element.id);
+      });
+      clone.querySelectorAll('svg, svg *').forEach(element => {
+        [...element.attributes].forEach(attribute => {
+          const value = attribute.value.replace(/url\(#([^)]+)\)/g, (match, id) =>
+            svgIds.has(id) ? 'url(#' + svgIds.get(id) + ')' : match);
+          if (value !== attribute.value) element.setAttribute(attribute.name, value);
+        });
+      });
+      clone.classList.add('active');
+      clone.setAttribute('aria-hidden', 'false');
+      clone.querySelectorAll('.reveal-step').forEach(item => {
+        item.classList.toggle('revealed', Number(item.dataset.step) <= step);
+      });
+      stage.replaceChildren(clone);
+      scalePresenterSlides();
+    }
+    if (presenterMode) {
+      document.body.classList.add('presenter-mode');
+      const currentStage = document.getElementById('presenter-current-stage');
+      const nextStage = document.getElementById('presenter-next-stage');
+      const status = document.getElementById('presenter-status');
+      const notes = document.getElementById('presenter-notes');
+      const presenterPrevious = document.getElementById('presenter-previous');
+      const presenterNext = document.getElementById('presenter-next');
+      presenterPrevious.disabled = true;
+      presenterNext.disabled = true;
+      function renderPresenter(index, step) {
+        showPresenterSlide(currentStage, index, step);
+        const note = slides[index].dataset.speakerNote;
+        notes.hidden = !note;
+        notes.textContent = note ?? '';
+        const total = stepCount(index);
+        if (step < total) showPresenterSlide(nextStage, index, step + 1);
+        else showPresenterSlide(nextStage, index + 1, 0);
+        const stepLabel = slides[index].classList.contains('question-slide') ? 'Frage' : slides[index].classList.contains('relationship-summary-slide') ? 'Darstellung' : slides[index].classList.contains('repeat-slide') || slides[index].classList.contains('link-summary-slide') ? 'Einblendungen' : 'Lehrercodes';
+        status.value = 'Folie ' + (index + 1) + ' / ' + slides.length + ' · ' + stepLabel + ' ' + step + ' / ' + total;
+        presenterPrevious.disabled = index === 0 && step === 0;
+        presenterNext.disabled = index === slides.length - 1 && step === total;
+      }
+      addEventListener('message', event => {
+        if (event.source !== window.opener || event.data?.channel !== 'module-presentation' || event.data.type !== 'state') return;
+        renderPresenter(event.data.index, event.data.revealed);
+      });
+      presenterPrevious.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'back' }, '*'));
+      presenterNext.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'advance' }, '*'));
+      addEventListener('keydown', event => {
+        const command = ['ArrowRight', 'PageDown', ' '].includes(event.key) ? 'advance' : ['ArrowLeft', 'PageUp'].includes(event.key) ? 'back' : null;
+        if (command) {
+          event.preventDefault();
+          window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command }, '*');
+        }
+      });
+      new ResizeObserver(scalePresenterSlides).observe(currentStage);
+      new ResizeObserver(scalePresenterSlides).observe(nextStage);
+      window.opener?.postMessage({ channel: 'module-presentation', type: 'ready' }, '*');
+    } else {
+      previous.addEventListener('click', back);
+      next.addEventListener('click', advance);
+      document.getElementById('open-presenter').addEventListener('click', () => {
+        if (presenterWindow && !presenterWindow.closed) {
+          presenterWindow.focus();
+          sendPresenterState();
+          return;
+        }
+        const presenterUrl = new URL(location.href);
+        presenterUrl.searchParams.set('presenter', '1');
+        presenterUrl.hash = '';
+        presenterWindow = window.open(presenterUrl.href, 'module-presenter', 'width=1400,height=850');
+        if (presenterWindow) presenterWindow.focus();
+      });
+      addEventListener('message', event => {
+        if (event.source !== presenterWindow || event.data?.channel !== 'module-presentation') return;
+        if (event.data.type === 'ready') sendPresenterState();
+        if (event.data.type === 'command' && event.data.command === 'advance') advance();
+        if (event.data.type === 'command' && event.data.command === 'back') back();
+      });
+      addEventListener('keydown', event => {
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); advance(); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); back(); }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1, stepCount(slides.length - 1));
+      });
+      addEventListener('hashchange', () => {
+        const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+        if (match) show(Number(match[1]) - 1, Number(match[2] ?? 0), false);
+      });
+      addEventListener('resize', fit);
+      fit();
+      const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+      show(match ? Number(match[1]) - 1 : 0, match ? Number(match[2] ?? 0) : 0, false);
+    }
+  </script>
+</body>
+</html>

@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderDataFlow } from './data-flow-diagram.mjs';
-import { renderStruktogram } from './struktogram.mjs';
+import { renderStruktogram, renderCodeStruktogram, codeStruktogramStyles } from './struktogram.mjs';
 import { renderRelationships, renderRecursiveRelationship, relationshipStyles } from './relationship-diagram.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -43,7 +43,7 @@ const richText = value => manifest.inlineCode
   : escapeHtml(value);
 
 // Java-Hervorhebung für context/solution.kind "code" und codeColumns in Ausfülltabellen.
-const javaKeywords = new Set(['int', 'double', 'String', 'boolean', 'true', 'false']);
+const javaKeywords = new Set(['int', 'double', 'String', 'boolean', 'true', 'false', 'if', 'else']);
 function highlightJava(line) {
   return String(line).split(/("(?:[^"\\]|\\.)*"|\/\/.*$|\b[A-Za-z_]\w*(?:\.\w+)*\b|\b\d+(?:\.\d+)?\b)/).map((part, index) => {
     if (index % 2 === 0) return escapeHtml(part);
@@ -56,6 +56,12 @@ function highlightJava(line) {
   }).join('');
 }
 const validCodeLines = lines => Array.isArray(lines) && lines.length > 0 && lines.every(line => typeof line === 'string' && line.trim());
+// Optional (solution.kind "code-fill"): Eine Zeile des Code-Kontexts darf eine Teileliste sein,
+// Java-Text als Zeichenkette und { answer } für eine Lücke. Mindestens eine Zeile hat eine Lücke.
+const isCodeGap = part => Boolean(part) && typeof part === 'object' && typeof part.answer === 'string' && part.answer.trim() !== '';
+const validCodeFillLines = lines => Array.isArray(lines) && lines.length > 0 && lines.some(Array.isArray) &&
+  lines.every(line => (typeof line === 'string' && line.trim()) || (Array.isArray(line) && line.length > 0 &&
+    line.every(part => typeof part === 'string' || isCodeGap(part)) && line.some(isCodeGap)));
 
 const resources = new Map();
 const websiteRoot = path.resolve(workspaceDir, '../unterricht');
@@ -106,6 +112,54 @@ async function embedVisual(relativePath, slideNumber) {
 
 const nonEmptyText = value => typeof value === 'string' && value.trim();
 
+// Optional (context.kind "images"): ein oder zwei Bilder nebeneinander, sofort sichtbar.
+async function renderImageContext(context, slideNumber) {
+  if (!Array.isArray(context.images) || ![1, 2].includes(context.images.length) ||
+      !context.images.every(item => nonEmptyText(item?.image) && nonEmptyText(item.alt) &&
+        (item.caption === undefined || nonEmptyText(item.caption)))) {
+    throw new Error(`Folie ${slideNumber}: Ein oder zwei Bilder mit Alternativtext erforderlich`);
+  }
+  const figures = await Promise.all(context.images.map(async item =>
+    `<figure class="image-context-item"><img src="${await embedVisual(item.image, slideNumber)}" alt="${escapeHtml(item.alt)}">${item.caption === undefined ? '' : `<figcaption>${escapeHtml(item.caption)}</figcaption>`}</figure>`));
+  return `<div class="image-context" style="--image-count: ${context.images.length}">${figures.join('')}</div>`;
+}
+
+// Optional (solution.kind "columns"): zuerst alle Spaltenüberschriften gemeinsam, danach jede
+// Spalte mit Bild und Text einzeln; optional caption (mit der ersten Spalte) und note zuletzt.
+// Noch verborgene Spalten halten ihren Platz frei.
+async function renderColumnSolution(solution, slideNumber) {
+  if (!Array.isArray(solution.columns) || solution.columns.length < 2 || solution.columns.length > 4 ||
+      !solution.columns.every(column => nonEmptyText(column?.label) && nonEmptyText(column.image) &&
+        nonEmptyText(column.alt) && nonEmptyText(column.text)) ||
+      (solution.caption !== undefined && !nonEmptyText(solution.caption)) ||
+      (solution.note !== undefined && !nonEmptyText(solution.note))) {
+    throw new Error(`Folie ${slideNumber}: Spalten mit Überschrift, Bild und Text erforderlich`);
+  }
+  const step = value => stepwiseSolutions ? value : 1;
+  const columns = await Promise.all(solution.columns.map(async (column, columnIndex) =>
+    `<div class="solution-column"><p class="solution-column-label reveal-step" data-step="1">${richText(column.label)}</p><div class="solution-column-body reveal-step" data-step="${step(columnIndex + 2)}"><img src="${await embedVisual(column.image, slideNumber)}" alt="${escapeHtml(column.alt)}"><p>${richText(column.text)}</p></div></div>`));
+  const caption = solution.caption === undefined ? ''
+    : `<p class="solution-columns-caption reveal-step" data-step="${step(2)}">${richText(solution.caption)}</p>`;
+  const note = solution.note === undefined ? ''
+    : `<p class="solution-columns-note reveal-step" data-step="${step(solution.columns.length + 2)}">${richText(solution.note)}</p>`;
+  return `<div class="solution-columns" style="--column-count: ${solution.columns.length}">${columns.join('')}</div>${caption}${note}`;
+}
+
+// Optional (slide.leadMarks): Textstellen der Einleitung werden mit dem genannten Lösungsschritt
+// markiert. Jede Angabe { text, step } markiert alle Vorkommen von text.
+function renderLead(slide, slideNumber) {
+  if (slide.leadMarks === undefined) return richText(slide.lead);
+  if (!Array.isArray(slide.leadMarks) || !slide.leadMarks.length || !slide.leadMarks.every(mark =>
+    nonEmptyText(mark?.text) && Number.isInteger(mark.step) && mark.step >= 1 && slide.lead.includes(mark.text))) {
+    throw new Error(`Folie ${slideNumber}: Markierungen benötigen Text aus der Einleitung und einen Schritt`);
+  }
+  const steps = new Map(slide.leadMarks.map(mark => [mark.text, stepwiseSolutions ? mark.step : 1]));
+  const pattern = new RegExp(`(${slide.leadMarks.map(mark => mark.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`);
+  return slide.lead.split(pattern).map((part, partIndex) => partIndex % 2
+    ? `<span class="lead-mark">${richText(part)}<span class="lead-mark-bg reveal-step" data-step="${steps.get(part)}" aria-hidden="true"></span></span>`
+    : richText(part)).join('');
+}
+
 // Tabellenschemata nebeneinander: als Aufgabenkontext (mit einzeln
 // aufdeckbaren Bewertungen) oder als Lösung mit mehreren Möglichkeiten.
 function renderSchemaCards(schemas, slideNumber, { verdicts = false, stepCards = false } = {}) {
@@ -145,6 +199,15 @@ function renderQuestionSolution(solution, slideNumber) {
   }
   if (solution.kind === 'cards') return renderCardSolution(solution, slideNumber);
   if (solution.kind === 'table') return renderSourceTables({ tables: [solution], fitContent: solution.fitContent }, slideNumber);
+  // notation "java": Schreibweise der Sicherungsblätter, einzeln aufgedeckt, danach optional note.
+  if (solution.kind === 'struktogram' && solution.notation === 'java') {
+    const { html, lastStep } = renderCodeStruktogram(solution.nodes, slideNumber, {
+      label: 'Lösung als Struktogramm', ...(stepwiseSolutions ? { firstStep: 1 } : {}),
+    });
+    if (solution.note !== undefined && !nonEmptyText(solution.note)) throw new Error(`Folie ${slideNumber}: Ungültiger Hinweis`);
+    return html + (solution.note === undefined ? ''
+      : `<p class="struktogram-note reveal-step" data-step="${stepwiseSolutions ? lastStep + 1 : 1}">${richText(solution.note)}</p>`);
+  }
   if (solution.kind === 'struktogram') return renderStruktogram(solution.nodes, slideNumber);
   if (solution.kind === 'data-flow') {
     if (typeof solution.term !== 'string' || !solution.term.trim()) {
@@ -274,9 +337,11 @@ function renderCloze(context, solution, slideNumber) {
 // Kopf und Zeilen sind Text, leer ("") oder eine Teileliste wie im Lückentext: Zeichenketten
 // und { answer, step?, blank? }. Lücken ohne step werden fortlaufend aufgedeckt; blank: true
 // zeigt vor dem Aufdecken weder Platzhalter noch Unterstrich (leere Karte).
+// { strike, step } steht sofort da und wird beim genannten Schritt durchgestrichen.
 // labels: [{ target: "head" | "body", text, step }] beschriftet die Bereiche links der Karte.
 function renderCards(cards, slideNumber, { firstStep = 1, cardSteps = false } = {}) {
-  const validPart = part => typeof part === 'string' || (part && typeof part.answer === 'string' && part.answer.trim() &&
+  const validPart = part => typeof part === 'string' ||
+    (nonEmptyText(part?.strike) && Number.isInteger(part.step) && part.step > 0) || (part && typeof part.answer === 'string' && part.answer.trim() &&
     (part.step === undefined || (Number.isInteger(part.step) && part.step > 0)) &&
     (part.blank === undefined || typeof part.blank === 'boolean'));
   const validContent = content => typeof content === 'string' || (Array.isArray(content) && content.length > 0 && content.every(validPart));
@@ -299,6 +364,7 @@ function renderCards(cards, slideNumber, { firstStep = 1, cardSteps = false } = 
   const content = value => (typeof value === 'string' ? [value] : value).map(part => {
     if (typeof part === 'string') return escapeHtml(part);
     const step = stepOf(part.step);
+    if (part.strike) return `<span class="card-strike">${escapeHtml(part.strike)}<span class="card-strike-line reveal-step" data-step="${step}" aria-hidden="true"></span></span>`;
     return `<span class="card-gap${part.blank ? ' blank' : ''}"><span class="card-placeholder" aria-hidden="true">${part.blank ? '' : '…'}</span><strong class="card-answer reveal-step" data-step="${step}">${escapeHtml(part.answer)}</strong></span>`;
   }).join('');
   const html = cards.map((card, cardIndex) => {
@@ -361,6 +427,21 @@ async function renderSlide(slide, index) {
     content = `${diagram}
       <p class="recursive-emphasis"><strong>${escapeHtml(slide.emphasis)}</strong></p>
       <p class="recursive-explanation">${escapeHtml(slide.explanation)}<strong>${escapeHtml(slide.strongExplanation)}</strong></p>`;
+  } else if (slide.kind === 'code-struktogram') {
+    // Statische Folie: Struktogramm links, Java-Code rechts, Merksatz darunter. Kein Einblendschritt.
+    const branches = slide.code?.branchLines ?? {};
+    const branchOf = line => ['if', 'else'].find(branch => branches[branch]?.includes(line));
+    if (slide.code?.language !== 'java' || !validCodeLines(slide.code.lines) || !nonEmptyText(slide.rule) ||
+        !Object.entries(branches).every(([branch, lines]) => ['if', 'else'].includes(branch) && Array.isArray(lines) &&
+          lines.every(line => Number.isInteger(line) && line >= 0 && line < slide.code.lines.length))) {
+      throw new Error(`Folie ${index + 1}: Java-Code, Struktogramm und Merksatz erforderlich`);
+    }
+    // relationship-summary-slide: gleiche Beschriftung „Darstellung“ in der Referentenansicht.
+    slideClass = ' relationship-summary-slide code-struktogram-slide';
+    const lines = slide.code.lines.map((line, lineIndex) =>
+      `<span class="code-line${branchOf(lineIndex) ? ` cs-${branchOf(lineIndex)}-branch` : ''}">${highlightJava(line)}</span>`).join('');
+    content = `<div class="code-struktogram-row">${renderCodeStruktogram(slide.nodes, index + 1, { branchColors: true }).html}<pre class="struktogram-code"><code>${lines}</code></pre></div>
+      <p class="code-struktogram-rule">${richText(slide.rule)}</p>`;
   } else if (slide.kind === 'visual') {
     if (!['login-button', 'login-form', 'task'].includes(slide.visualStyle)) {
       throw new Error(`Folie ${index + 1}: Unbekannter Bildstil`);
@@ -399,6 +480,7 @@ async function renderSlide(slide, index) {
     const schemaContext = slide.context?.kind === 'schemas' ? slide.context : null;
     const codeContext = slide.context?.kind === 'code' ? slide.context : null;
     const cardContext = slide.context?.kind === 'cards' ? slide.context : null;
+    const imageContext = slide.context?.kind === 'images' ? slide.context : null;
     if (cardContext && ((cardContext.layout !== undefined && cardContext.layout !== 'right') ||
         (slide.solution?.kind === 'card-fill' && cardContext.layout !== undefined))) {
       throw new Error(`Folie ${index + 1}: Ungültige Kartenanordnung`);
@@ -406,7 +488,15 @@ async function renderSlide(slide, index) {
     if (slide.solution?.kind === 'card-fill' && !cardContext) {
       throw new Error(`Folie ${index + 1}: card-fill benötigt einen Karten-Kontext`);
     }
-    if (codeContext && (codeContext.language !== 'java' || !validCodeLines(codeContext.lines) ||
+    const struktogramContext = slide.context?.kind === 'struktogram' ? slide.context : null;
+    if (struktogramContext && slide.solution?.kind !== 'code') {
+      throw new Error(`Folie ${index + 1}: Struktogramm-Kontext benötigt eine Code-Lösung`);
+    }
+    const codeFill = slide.solution?.kind === 'code-fill';
+    if (codeFill && (!codeContext || (slide.solution.note !== undefined && (typeof slide.solution.note !== 'string' || !slide.solution.note.trim())))) {
+      throw new Error(`Folie ${index + 1}: code-fill benötigt einen Code-Kontext mit Lücken`);
+    }
+    if (codeContext && (codeContext.language !== 'java' || !(codeFill ? validCodeFillLines(codeContext.lines) : validCodeLines(codeContext.lines)) ||
         (codeContext.lineNumbers !== undefined && typeof codeContext.lineNumbers !== 'boolean') ||
         (codeContext.layout !== undefined && codeContext.layout !== 'stacked') ||
         (codeContext.highlightLines !== undefined && (!Array.isArray(codeContext.highlightLines) ||
@@ -441,7 +531,7 @@ async function renderSlide(slide, index) {
         !sqlContext.highlightLines.every(line => Number.isInteger(line) && line >= 0 && line < sqlContext.lines.length))) {
       throw new Error(`Folie ${index + 1}: Ungültige SQL-Markierung`);
     }
-    if (slide.context !== undefined && !fillTable && !cloze && !sqlContext && !sourceTables && !dataFlow && !robotBoard && !conditionalRule && !schemaContext && !codeContext && !cardContext &&
+    if (slide.context !== undefined && !fillTable && !cloze && !sqlContext && !sourceTables && !dataFlow && !robotBoard && !conditionalRule && !schemaContext && !codeContext && !cardContext && !struktogramContext && !imageContext &&
         (!Array.isArray(paths) || paths.length !== 2 ||
          !paths.every(path => ['name', 'test', 'answer', 'result'].every(key => typeof path[key] === 'string' && path[key].trim())))) {
       throw new Error(`Folie ${index + 1}: Ungültige Baum-Pfade`);
@@ -462,22 +552,40 @@ async function renderSlide(slide, index) {
     if (slide.solution?.kind === 'schemas') slideClass += ' with-schema-solution';
     if (codeContext) slideClass += ` with-code-context${codeContext.layout === 'stacked' ? ' with-code-stacked' : ''}`;
     if (slide.solution?.kind === 'code') slideClass += ' with-code-solution';
+    if (codeFill) slideClass += ' with-code-fill';
+    if (struktogramContext) slideClass += ' with-struktogram-context';
+    if (slide.solution?.kind === 'struktogram' && slide.solution.notation === 'java') slideClass += ' with-code-struktogram-solution';
     if (fillTable?.codeColumns !== undefined) slideClass += ' with-code-table';
     if (cardContext) slideClass += ` with-card-context${cardContext.layout === 'right' ? ' with-cards-right' : ''}`;
     if (slide.solution?.kind === 'card-fill') slideClass += ' with-card-fill';
     if (slide.solution?.kind === 'cards') slideClass += ' with-card-solution';
+    if (imageContext) slideClass += ' with-image-context';
+    if (slide.solution?.kind === 'columns') slideClass += ' with-column-solution';
+    if (slide.leadMarks !== undefined && slide.lead === undefined) throw new Error(`Folie ${index + 1}: Markierungen benötigen eine Einleitung`);
     const hasSolution = slide.solution !== undefined;
-    content = `<div class="question-text${hasSolution ? '' : ' reveal-step'}"${hasSolution ? '' : ' data-step="1"'}>${slide.lead ? `<p class="question-lead">${richText(slide.lead)}</p>` : ''}
+    content = `<div class="question-text${hasSolution ? '' : ' reveal-step'}"${hasSolution ? '' : ' data-step="1"'}>${slide.lead ? `<p class="question-lead">${renderLead(slide, index + 1)}</p>` : ''}
       <p class="question-prompt">${richText(slide.question)}</p></div>`;
     if (codeContext) {
       const highlighted = new Set(codeContext.highlightLines ?? []);
+      // Lücken (code-fill) werden in Leserichtung aufgedeckt, danach folgt der optionale Hinweis.
+      let gapStep = 0;
+      const codeText = line => typeof line === 'string' ? highlightJava(line) : line.map(part => typeof part === 'string'
+        ? highlightJava(part)
+        : `<span class="code-gap"><span class="code-gap-placeholder" aria-hidden="true"></span><strong class="code-gap-answer reveal-step" data-step="${stepwiseSolutions ? ++gapStep : 1}">${highlightJava(part.answer)}</strong></span>`).join('');
       const lines = codeContext.lines.map((line, lineIndex) => {
         const mark = stepMarks.has(lineIndex) ? `<span class="code-mark reveal-step" data-step="${stepMarks.get(lineIndex)}" aria-hidden="true"></span>` : '';
         const number = codeContext.lineNumbers ? `<span class="code-line-number" aria-hidden="true">${lineIndex + 1}</span>` : '';
-        return `<span class="code-line${highlighted.has(lineIndex) ? ' code-highlight' : ''}">${mark}${number}<span class="code-text">${highlightJava(line)}</span></span>`;
+        return `<span class="code-line${highlighted.has(lineIndex) ? ' code-highlight' : ''}">${mark}${number}<span class="code-text">${codeText(line)}</span></span>`;
       }).join('');
-      content += `<pre class="code-context${codeContext.lineNumbers ? ' with-line-numbers' : ''}"><code>${lines}</code></pre>`;
+      const codePre = `<pre class="code-context${codeContext.lineNumbers ? ' with-line-numbers' : ''}"><code>${lines}</code></pre>`;
+      // Optional: passendes Struktogramm rechts neben dem Code, sofort sichtbar.
+      const codeBlock = codeContext.struktogram === undefined ? codePre
+        : `<div class="code-struktogram-row">${codePre}${renderCodeStruktogram(codeContext.struktogram, index + 1).html}</div>`;
+      const fillNote = codeFill && slide.solution.note !== undefined
+        ? `<p class="code-fill-note reveal-step" data-step="${stepwiseSolutions ? gapStep + 1 : 1}">${richText(slide.solution.note)}</p>` : '';
+      content += codeFill ? `<div class="code-fill-context">${codeBlock}${fillNote}</div>` : codeBlock;
     }
+    if (struktogramContext) content += `<div class="struktogram-context">${renderCodeStruktogram(struktogramContext.nodes, index + 1).html}</div>`;
     if (paths) {
       content += `<div class="tree-paths" aria-label="Entscheidungswege der beiden Bäume">${paths.map(path =>
         `<div class="tree-path"><strong>${escapeHtml(path.name)}</strong><span class="tree-test">${escapeHtml(path.test)}</span><span class="tree-answer">${escapeHtml(path.answer)}</span><span class="tree-result">${escapeHtml(path.result)}</span></div>`
@@ -493,6 +601,7 @@ async function renderSlide(slide, index) {
     }
     if (sourceTables) content += renderSourceTables(sourceTables, index + 1);
     if (dataFlow) content += `<figure class="dfd-context">${renderDataFlow(dataFlow, index + 1, 'context')}</figure>`;
+    if (imageContext) content += await renderImageContext(imageContext, index + 1);
     if (robotBoard) content += `<figure class="robot-review-board"><img src="${await embedVisual(robotBoard.image, index + 1)}" alt="${escapeHtml(robotBoard.alt)}"></figure>`;
     if (conditionalRule) content += `<div class="conditional-rule"><img src="${await embedVisual(conditionalRule.image, index + 1)}" alt="${escapeHtml(conditionalRule.alt)}"><ul>${conditionalRule.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`;
     if (fillTable) content += renderFillTable(fillTable, slide.solution, index + 1);
@@ -509,9 +618,17 @@ async function renderSlide(slide, index) {
         note = `<p class="card-note reveal-step" data-step="${stepwiseSolutions ? maxStep + 1 : 1}">${richText(slide.solution.note)}</p>`;
       }
       content += `<div class="card-context">${cardsHtml}${note}</div>`;
+      // Optionaler Hinweis nach den Stichpunkten, über die ganze Breite am unteren Rand.
+      if (cardContext.layout === 'right' && slide.solution?.kind === 'bullets' && slide.solution.note !== undefined) {
+        if (!nonEmptyText(slide.solution.note)) throw new Error(`Folie ${index + 1}: Ungültiger Hinweis`);
+        content += `<p class="card-bottom-note reveal-step" data-step="${stepwiseSolutions ? slide.solution.items.length + 1 : 1}">${richText(slide.solution.note)}</p>`;
+      }
     }
-    if (hasSolution && !['table-fill', 'cloze-fill', 'schema-verdicts', 'card-fill'].includes(slide.solution.kind)) {
-      content += `<div class="question-solution reveal-step" data-step="1"><h2>${conditionalRule ? 'Struktogramm' : 'Lösung'}</h2>${renderQuestionSolution(slide.solution, index + 1)}</div>`;
+    if (hasSolution && !['table-fill', 'cloze-fill', 'schema-verdicts', 'card-fill', 'code-fill'].includes(slide.solution.kind)) {
+      const solutionHtml = slide.solution.kind === 'columns'
+        ? await renderColumnSolution(slide.solution, index + 1)
+        : renderQuestionSolution(slide.solution, index + 1);
+      content += `<div class="question-solution reveal-step" data-step="1"><h2>${conditionalRule ? 'Struktogramm' : 'Lösung'}</h2>${solutionHtml}</div>`;
     }
   } else if (slide.kind === 'link-summary') {
     for (const link of [slide.link, slide.additionalLink]) {
@@ -718,10 +835,61 @@ const cardStyles = `
     .card-solution { display: flex; align-items: center; gap: 44px; }
     .card-solution .model-card .card-box { box-shadow: none; }
 `;
+// Durchgestrichene Kartenzeilen und Hinweis unter Karte und Stichpunkten: nur bei Verwendung eingebunden.
+const cardStrikeStyles = `
+    .card-strike { position: relative; }
+    .card-strike:has(.card-strike-line.revealed) { color: #c43b47; }
+    .card-strike-line { position: absolute; left: -4px; right: -4px; top: 50%; height: 2px; background: #c43b47; }
+    @media print { .card-strike { color: #c43b47; } }
+`;
+const cardBottomNoteStyles = `
+    .card-bottom-note { position: absolute; left: 60px; right: 60px; bottom: 24px; margin: 0; padding: 12px 24px; border-left: 8px solid #f3b33d; background: #fff; color: #102f53; font: bold 27px/1.3 Arial, sans-serif; box-shadow: 0 6px 18px #0b4a7540; }
+`;
 const usesCards = manifest.slides.some(slide => slide.context?.kind === 'cards' || slide.solution?.kind === 'cards');
+// Lückencode (solution.kind "code-fill"): Code über die ganze Breite, Lücken gleich breit.
+const codeFillStyles = `
+    .code-fill-context { position: absolute; left: 60px; right: 60px; top: 250px; }
+    .with-code-fill:has(.question-lead) .code-fill-context { top: 290px; }
+    .code-fill-context .code-context { position: static; width: auto; padding: 14px 26px; font-size: 27px; line-height: 1.6; }
+    .code-gap { display: inline-grid; min-width: 10ch; padding: 0 .3ch; border-bottom: 3px solid #55718d; text-align: center; vertical-align: baseline; line-height: 1.3; }
+    .code-gap-placeholder, .code-gap-answer { grid-area: 1 / 1; }
+    .code-gap-placeholder::before { content: '\\200b'; }
+    .code-gap-answer { font-weight: normal; }
+    .code-gap:has(.code-gap-answer.revealed) { border-bottom-color: #116452; background: #e0f4ed; }
+    .code-fill-note { margin: 18px 0 0; color: #102f53; font: bold 27px/1.3 Arial, sans-serif; }
+`;
+const usesCodeFill = manifest.slides.some(slide => slide.solution?.kind === 'code-fill');
+// Bildkontext (context.kind "images"): Bilder oben nebeneinander, Lösung darunter über die ganze Breite.
+const imageContextStyles = `
+    .with-image-context .question-text { top: 78px; font-size: 32px; }
+    .image-context { position: absolute; left: 70px; right: 70px; top: 164px; display: grid; grid-template-columns: repeat(var(--image-count), minmax(0, 1fr)); gap: 28px; }
+    .image-context-item { margin: 0; padding: 8px 10px 4px; border: 1px solid #c7d8e8; border-radius: 8px; background: #fff; text-align: center; }
+    .image-context-item img { display: block; width: 100%; height: 165px; object-fit: contain; }
+    .image-context-item figcaption { margin-top: 2px; color: #102f53; font: bold 22px/1.2 Arial, sans-serif; }
+    .with-image-context .question-solution { top: 378px; bottom: 14px; min-height: 0; padding: 10px 28px; font-size: 24px; line-height: 1.25; }
+    .with-image-context .question-solution h2 { margin-bottom: 4px; font-size: 22px; }
+    .with-image-context .question-solution li + li { margin-top: 6px; }
+`;
+// Spaltenlösung (solution.kind "columns"): Überschriften gemeinsam, danach jede Spalte einzeln.
+const columnSolutionStyles = `
+    .with-column-solution .question-text { top: 90px; font-size: 34px; }
+    .with-column-solution .question-solution { left: 50px; right: 50px; top: 200px; bottom: 16px; min-height: 0; padding: 12px 24px; font-size: 24px; line-height: 1.25; }
+    .with-column-solution .question-solution h2 { margin-bottom: 4px; font-size: 22px; }
+    .solution-columns { display: grid; grid-template-columns: repeat(var(--column-count), minmax(0, 1fr)); gap: 24px; }
+    .solution-column-label { margin: 0 0 6px; color: #2e62ed; font: bold 28px/1.2 Arial, sans-serif; text-align: center; }
+    .solution-column-body img { display: block; width: 100%; height: 180px; object-fit: contain; }
+    .solution-column-body p { margin: 8px 0 0; }
+    .solution-columns-caption { margin: 6px 0 0; color: #4a6178; font-size: 20px; text-align: right; }
+    .solution-columns-note { margin: 8px 0 0; padding: 8px 16px; border-left: 6px solid #f3b33d; background: #fff8e6; font-weight: bold; }
+`;
+// Markierung in der Einleitung (slide.leadMarks): Hintergrund erscheint mit dem Lösungsschritt.
+const leadMarkStyles = `
+    .lead-mark { position: relative; isolation: isolate; }
+    .lead-mark-bg { position: absolute; inset: -1px -4px; z-index: -1; border-radius: 4px; background: #ffd76a; box-shadow: inset 0 -4px 0 #d97706; }
+`;
 
 const usesCode = manifest.inlineCode === true || manifest.slides.some(slide =>
-  slide.context?.kind === 'code' || slide.solution?.kind === 'code' || slide.context?.codeColumns !== undefined);
+  slide.context?.kind === 'code' || slide.solution?.kind === 'code' || slide.context?.codeColumns !== undefined || slide.kind === 'code-struktogram');
 
 const html = `<!doctype html>
 <html lang="de">
@@ -925,7 +1093,7 @@ const html = `<!doctype html>
     .class-box { display: grid; place-items: center; width: 255px; height: 105px; border: 3px solid #193653; background: #f5faff; font-weight: bold; text-align: center; }
     .class-relation { display: flex; align-items: center; justify-content: space-between; width: 250px; height: 3px; background: #193653; }
     .class-relation span { position: relative; top: -23px; background: #fff; padding: 0 5px; font-size: 29px; }
-${manifest.slides.some(slide => slide.solution?.kind === 'relationships' || slide.kind === 'relationship-summary') ? relationshipStyles : ''}${manifest.slides.some(slide => slide.context?.kind === 'schemas' || slide.solution?.kind === 'schemas' || slide.diagram?.kind === 'pair') ? schemaCardStyles : ''}${manifest.slides.some(slide => slide.context?.kind === 'sql' && slide.context.tables !== undefined) ? sqlTableStyles : ''}${usesCode ? codeStyles : ''}${usesCards ? cardStyles : ''}
+${manifest.slides.some(slide => slide.solution?.kind === 'relationships' || slide.kind === 'relationship-summary') ? relationshipStyles : ''}${manifest.slides.some(slide => slide.context?.kind === 'schemas' || slide.solution?.kind === 'schemas' || slide.diagram?.kind === 'pair') ? schemaCardStyles : ''}${manifest.slides.some(slide => slide.context?.kind === 'sql' && slide.context.tables !== undefined) ? sqlTableStyles : ''}${usesCode ? codeStyles : ''}${usesCodeFill ? codeFillStyles : ''}${usesCards ? cardStyles : ''}${slidesHtml.includes('class="card-strike"') ? cardStrikeStyles : ''}${slidesHtml.includes('class="card-bottom-note ') ? cardBottomNoteStyles : ''}${slidesHtml.includes('class="code-struktogram"') ? codeStruktogramStyles : ''}${slidesHtml.includes('class="image-context"') ? imageContextStyles : ''}${slidesHtml.includes('class="solution-columns"') ? columnSolutionStyles : ''}${slidesHtml.includes('class="lead-mark"') ? leadMarkStyles : ''}
     .sequence-line { position: absolute; left: 66px; right: 66px; top: 430px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: Arial, sans-serif; }
     .sequence-item { display: flex; align-items: center; justify-content: center; gap: 12px; width: 330px; height: 135px; padding: 16px; border: 2px solid #000; background: #fff; font-size: 30px; text-align: center; white-space: nowrap; }
     .sequence-item.current { border: 6px solid #2e62ed; font-weight: bold; }

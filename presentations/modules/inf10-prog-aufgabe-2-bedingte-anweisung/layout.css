@@ -1,0 +1,16 @@
+/* Scoped to this deck by the module builder. Coordinates use the 1280 × 720 canvas. */
+/* Folien über data-folie (vom Bauskript gesetzt), nicht über #folie-N: Die Referentenansicht
+   kopiert die Folien ohne id, das Layout soll dort genauso wirken. */
+/* Aufgabe 2: Platz für die Zeile `System.out.println("Level geschafft!");`. */
+.slide.question-slide[data-folie="5"] .code-context { top: 190px; font-size: 21px; }
+.slide.question-slide[data-folie="5"] .question-solution { top: 190px; }
+/* Die Skizzen sind sofort sichtbar. Auf Folie 7 steht die Lösung daneben. */
+.task-sketch { position: absolute; display: block; }
+.slide.question-slide[data-folie="6"] .task-sketch { left: 460px; bottom: 20px; width: 360px; }
+.slide.question-slide[data-folie="7"] .question-text { top: 92px; font-size: 32px; }
+.slide.question-slide[data-folie="7"] .question-lead { margin-bottom: 10px; font-size: 27px; }
+.slide.question-slide[data-folie="7"] .question-solution { top: 275px; right: 452px; }
+.slide.question-slide[data-folie="7"] .task-sketch { top: 275px; right: 88px; width: 340px; }
+/* Aufgaben 5 und 6: Ausgangsdarstellung und Lösung rücken an den Auftrag. */
+.slide.question-slide[data-folie="8"] .struktogram-context, .slide.question-slide[data-folie="8"] .question-solution,
+.slide.question-slide[data-folie="9"] .code-context, .slide.question-slide[data-folie="9"] .question-solution { top: 220px; }
