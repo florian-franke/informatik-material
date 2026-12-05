@@ -1,0 +1,11 @@
+# Signaturschlüssel niemals einchecken
+.signing/
+*.jks
+*.keystore
+keystore.properties
+# Build-Ausgaben
+build/
+app/build/
+.gradle/
+.kotlin/
+local.properties
