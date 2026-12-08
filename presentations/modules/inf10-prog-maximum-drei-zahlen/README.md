@@ -2,7 +2,7 @@
 
 Erklärpräsentation zu Reiter 4a des Java-Lernmoduls „Bedingte Anweisung“
 (Online-IDE). Sie baut den Code zur größten von drei Zahlen Schritt für Schritt
-auf. Schwerpunkt sind die geschweiften Klammern und die Verschachtelung. Sie
+auf. Schwerpunkt sind die geschweiften Klammern und die Lösung mit VerUNDung (`&&`); die Verschachtelung folgt als längere Alternative. Sie
 zeigt die vollständige Lösung von 4a. Der Auftrag steht in [PROMPT.md](PROMPT.md).
 
 Fachliche Quellen im benachbarten Repository `../unterricht`:
@@ -16,16 +16,16 @@ Fachliche Quellen im benachbarten Repository `../unterricht`:
    jeweils erst in Worten (7 Klicks).
 2. **Das Gerüst mit if, else if und else** – Klammerpaare 1 bis 3, beide Klammern
    eines Paars erscheinen gemeinsam (10 Klicks).
-3. **Verschachteln und einrücken** – inneres if/else mit den Paaren 4 und 5,
-   Einrückstufen, Klammerkontrolle, Vergleich mit der Langform des
-   Sicherungsblatts (9 Klicks).
-4. **Alternative mit VerUNDung (&&)** – neben der verschachtelten Fassung
-   (6 Klicks).
+3. **Beide Bedingungen mit VerUNDung (&&)** – das Gerüst aus Folie 2 wird zu
+   `if (a > b && a > c)` ergänzt, danach `System.out.println(a);`, die
+   Begründung für `b > c` und die Klammerkontrolle (4 Klicks).
+4. **Alternative: Verschachtelung** – zuerst `if (a > b)` und `if (a > c)`, dann
+   `System.out.println(a);`, danach der innere else-Teil und der Rest; am Ende
+   der Vergleich mit der Kurzform mit `&&` (10 Klicks).
 
-Insgesamt 36 Zustände (8 + 11 + 10 + 7). Die Einrückstreifen sind nur bei
-Schritt 7 der dritten Folie sichtbar, damit sie die Klammerkontrolle nicht stören.
+Insgesamt 35 Zustände (8 + 11 + 5 + 11).
 
-Auf Folie 4 bleibt die zweite Bedingung `b > c`. Die Fassung `b > a && b > c` gibt
+Auf Folie 3 bleibt die zweite Bedingung `b > c`. Die Fassung `b > a && b > c` gibt
 bei `a = 47`, `b = 47`, `c = 18` fälschlich 18 aus.
 
 ## Nutzung

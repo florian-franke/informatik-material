@@ -10,7 +10,7 @@ const executablePath = process.env.CODEX_BROWSER_EXECUTABLE;
 assert.ok(modules && executablePath, 'CODEX_PRESENTATION_NODE_MODULES und CODEX_BROWSER_EXECUTABLE setzen.');
 const { chromium } = await import(pathToFileURL(path.join(modules, 'playwright/index.mjs')).href);
 
-const STEPS = [7, 10, 9, 6];
+const STEPS = [7, 10, 4, 10];
 const EXPECTED = {
   nested: 'if (a > b) {\n    if (a > c) {\n        System.out.println(a);\n    } else {\n        System.out.println(c);\n    }\n} else if (b > c) {\n    System.out.println(b);\n} else {\n    System.out.println(c);\n}',
   und: 'if (a > b && a > c) {\n    System.out.println(a);\n} else if (b > c) {\n    System.out.println(b);\n} else {\n    System.out.println(c);\n}',
@@ -148,7 +148,7 @@ try {
       await page.screenshot({ path: path.join(out, `folie-${i + 1}-schritt-${String(s).padStart(2, '0')}.png`) });
     }
   }
-  assert.equal(states.length, 36);
+  assert.equal(states.length, 35);
   assert.ok(await page.locator('#next').isDisabled());
   const at = (i, s) => states.find(x => x.i === i - 1 && x.s === s).state;
 
@@ -159,24 +159,25 @@ try {
 
   // 3. Fachliche Prüfung am sichtbaren Code.
   const box = (i, s, name) => at(i, s).boxes.find(b => b.name === name);
-  const nested = codeOf(box(3, 9, 'main'));
-  const und = codeOf(box(4, 6, 'und'));
-  assert.equal(nested, EXPECTED.nested);
-  assert.equal(codeOf(box(4, 0, 'main')), nested);
+  const und = codeOf(box(3, 4, 'und'));
+  const nested = codeOf(box(4, 9, 'main'));
+  const kurz = codeOf(box(4, 10, 'kurz'));
   assert.equal(und, EXPECTED.und);
-  const long = nested.slice(0, nested.indexOf('} else if')) + codeOf(box(3, 9, 'long'));
-  for (const [name, java] of Object.entries({ nested, und, long })) checkMaximum(java, name);
-  assert.deepEqual(box(2, 10, 'main').lines, box(3, 0, 'main').lines, 'Folie 3 beginnt nicht wie Folie 2 endet');
-  assert.deepEqual(box(2, 10, 'main').rect, box(3, 0, 'main').rect);
+  assert.equal(nested, EXPECTED.nested);
+  assert.equal(codeOf(box(4, 10, 'main')), nested);
+  assert.equal(kurz, EXPECTED.und);
+  for (const [name, java] of Object.entries({ nested, und, kurz })) checkMaximum(java, name);
+  assert.deepEqual(box(2, 10, 'main').lines, box(3, 0, 'geruest').lines, 'Folie 3 beginnt nicht wie Folie 2 endet');
+  assert.deepEqual(box(2, 10, 'main').rect, box(3, 0, 'geruest').rect);
   assert.equal((nested.match(/\{/g) ?? []).length, 5);
   assert.equal((und.match(/\{/g) ?? []).length, 3);
   assert.deepEqual(at(1, 0).texts.filter(t => /[<>?]/.test(t)), [], 'Folie 1 zeigt Bedingungen zu früh');
-  for (const name of ['main', 'long', 'und']) for (const { state } of states) for (const b of state.boxes.filter(b => b.name === name)) assert.ok(b.size >= (name === 'main' && ['folie-2', 'folie-3'].includes(state.id) ? 26 : 20));
+  for (const name of ['main', 'geruest', 'und', 'kurz']) for (const { state } of states) for (const b of state.boxes.filter(b => b.name === name)) assert.ok(b.size >= (name === 'kurz' ? 20 : 26));
   let source = 'nicht vorhanden';
   const sheet = await fs.readFile(path.resolve(root, deck.sources[0]), 'utf8').catch(e => { if (e.code === 'ENOENT') return null; throw e; });
   if (sheet !== null) {
     const plain = sheet.replaceAll('\r\n', '\n').replaceAll('&gt;', '>').replaceAll('&lt;', '<');
-    assert.ok(plain.includes(`System.out.print("Die größte Zahl ist: ");\n${long}`), 'Langform entspricht nicht der Musterlösung 4a');
+    assert.ok(plain.includes(`System.out.print("Die größte Zahl ist: ");\n${und}`), 'Fassung mit && entspricht nicht der Musterlösung 4a');
     source = 'Musterlösung 4a stimmt überein';
   }
 
@@ -201,12 +202,12 @@ try {
   }
   await still.close();
 
-  // Die Einrückstreifen gehören nur zu Schritt 7 der dritten Folie.
-  for (const { i, s, state } of states) for (const b of state.boxes) assert.equal(b.levels, i === 2 && s === 7 && b.name === 'main' ? 3 : 0);
+  // Einrückstreifen kommen nicht mehr vor.
+  for (const { state } of states) for (const b of state.boxes) assert.equal(b.levels, 0);
 
   // 5. Animation läuft beim Vorwärtsgehen; ein weiterer Klick bricht sie sofort ab.
-  await page.evaluate(() => { location.hash = '#folie-3-schritt-1'; });
-  await page.waitForFunction(() => document.querySelector('#counter').value.startsWith('3 / 4 · 1/'));
+  await page.evaluate(() => { location.hash = '#folie-4-schritt-2'; });
+  await page.waitForFunction(() => document.querySelector('#counter').value.startsWith('4 / 4 · 2/'));
   const jump = await page.evaluate(() => {
     const line = [...document.querySelectorAll('.slide.active [data-name=main] .code-line')].at(-1);
     const top = () => line.getBoundingClientRect().top;
@@ -220,11 +221,11 @@ try {
   assert.ok(jump.running && jump.stopped);
   near(jump.start, jump.before, 2, 'Zeile springt statt zu gleiten');
   assert.ok(jump.end > jump.before + 80);
-  assert.deepEqual(await page.evaluate(readState), at(3, 3));
+  assert.deepEqual(await page.evaluate(readState), at(4, 4));
 
   // 6. Kopierter Code enthält weder Nummernmarken noch verborgene Teile.
-  await page.evaluate(() => { location.hash = '#folie-3-schritt-9'; });
-  await page.waitForFunction(() => document.querySelector('#counter').value.startsWith('3 / 4 · 9/'));
+  await page.evaluate(() => { location.hash = '#folie-4-schritt-9'; });
+  await page.waitForFunction(() => document.querySelector('#counter').value.startsWith('4 / 4 · 9/'));
   const copied = await page.evaluate(() => {
     getSelection().selectAllChildren(document.querySelector('.slide.active [data-name=main] .code-area'));
     const text = getSelection().toString();
@@ -252,7 +253,7 @@ try {
   assert.ok(await presenter.locator('#presenter-next').isDisabled());
   await presenter.screenshot({ path: path.join(out, 'referentenansicht.png'), fullPage: true });
   await presenter.keyboard.press('ArrowLeft');
-  await page.waitForFunction(() => document.querySelector('#counter').value.startsWith('4 / 4 · 5/'));
+  await page.waitForFunction(() => document.querySelector('#counter').value.startsWith('4 / 4 · 9/'));
   await presenter.close();
 
   // 8. Skalierung und Druck.
