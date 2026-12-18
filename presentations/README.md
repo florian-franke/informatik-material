@@ -5,18 +5,20 @@ Referentenansicht stehen in [MANIFEST-PRAESENTATION.md](MANIFEST-PRAESENTATION.m
 Für Wiederholungspräsentationen gilt außerdem das
 [Manifest im Wurzelordner](../manifest-wiederholungs-praesentationen.md).
 
-Die Präsentation `inf10-datenbanken` enthält je eine Folie für die elf
-Datenbank-Aufgaben der Klasse 10 und je eine Quizfolie zu Aufgaben 1 bis 3.
+Die Präsentation `inf10/inf10.html` enthält je eine Folie für die elf
+Datenbank-Aufgaben der Klasse 10 und eine Quizfolie zu Aufgabe 3.
 Jede Aufgabenfolie zeigt `bycs.link/Inf-10`, den QR-Code aus
 `modules/inf10-datenbanken/qr/Inf-10.svg` und die Anweisung, die betreffende Aufgabe zu
-öffnen. Die Quizfolien haben eigene Links und QR-Codes. Ihre Daten stehen in
+öffnen. Die Quizfolie hat einen eigenen Link mit QR-Code. Die Foliendaten stehen in
 `modules/inf10-datenbanken/presentation.json`. Die Folien 12 bis 14 aus
 `inf10/1-Datenbanken/Inf10-Instahub-mit-Website.pptx` sind die gestalterische
 Vorlage.
 
-Anschließend folgen „Thema Programmierung“ und sechs Aufgabenfolien zu
-Wiederholung, Roboter, Vererbung und erweiterter Klassenkarte. Auch diese
-Folien verwenden den Kurzlink zur Klassenübersicht `bycs.link/Inf-10`.
+Anschließend folgen „Thema Programmierung“ und acht Aufgabenfolien mit
+einblendbaren Lehrercodes. Die Aufgaben 1b, 2b, 3b und 4b führen das Projekt
+Spielstand fort und nutzen jeweils das Sicherungsblatt der zugehörigen
+a-Aufgabe. Die Programmierfolien und die zwei Python-Zusatzaufgaben verwenden
+den Kurzlink zur Klassenübersicht `bycs.link/Inf-10`.
 
 Die `inf10-abfrage-aufgabe-3-beziehungen` zeigt die Fragen 2 bis 6 der Abfrage
 zu Aufgabe 3. Jede Frage ist sofort sichtbar; der nächste Klick zeigt die Lösung.
@@ -36,6 +38,13 @@ schrittweisen Einblendungen. Gesprächsimpulse stehen in der Referentenansicht.
 Die Ausgabe liegt unter `inf10/1-Datenbanken/7-Verbund/einfuehrungs-praesentation.html`.
 Quelldaten, Bauanleitung und Prüfhinweise stehen im
 [Modulordner](modules/inf10-verbund-einfuehrung/README.md).
+
+Die Erklärpräsentation `inf10-prog-maximum-drei-zahlen` baut den Java-Code zur
+größten von drei Zahlen (Programmierung, Aufgabe 2, Reiter 4a) in vier Folien
+live auf. Geschweifte Klammern erscheinen paarweise mit Farbe, Nummer und
+Verbindungslinie. Die Ausgabe liegt unter
+`inf10/2-Programmierung/2-Bedingte-Anweisung/Inf10-Lernmodul-2-Maximum-von-drei-Zahlen.html`.
+Einzelheiten stehen im [Modulordner](modules/inf10-prog-maximum-drei-zahlen/README.md).
 
 Die Wiederholung `inf10-aufgabe-7-verbund` umfasst acht Aufgaben zu Lernmodul
 Aufgabe 7 und dem Sicherungsblatt. Sie nutzt die Song-Playlist-Daten für
@@ -91,9 +100,9 @@ Ein Weiter-Klick zeigt die gesamte Lösung, einschließlich DFD und Term.
 
 | Modul | Umfang | Kurzlink und QR-Datei |
 | --- | --- | --- |
-| `inf9-gesamtbestand` | Ausgabe `inf9/inf9.html`: 20 aktuelle Aufgaben (Tabellenkalkulation 1–5b, Datenbanken 1–6, Programmierung 1–2), 2 Themenfolien und 12 einblendbare Lehrercodes | `bycs.link/Inf9` und direkte Links zu Datenbanken 2–6, `modules/inf9-gesamtbestand/qr/`; [Bauanleitung](modules/inf9-gesamtbestand/README.md) |
+| `inf9-gesamtbestand` | Ausgabe `inf9/inf9.html`: 23 Aufgaben (Tabellenkalkulation 1–5b, Datenbanken 1–9, Programmierung 1–2), Exkurs Datenschutz, 2 Themenfolien und 15 einblendbare Lehrercodes | `bycs.link/Inf9` und direkte Links zu Datenbanken 2–5, `modules/inf9-gesamtbestand/qr/`; [Bauanleitung](modules/inf9-gesamtbestand/README.md) |
 | `inf9-tabellenkalkulation` | 12 Aufgaben zur Tabellenkalkulation mit 6 einblendbaren Lehrercodes (Teilquelle für `inf9-gesamtbestand`) | `bycs.link/Inf9`, `modules/inf9-tabellenkalkulation/qr/Inf9.svg`; [Bauanleitung](modules/inf9-tabellenkalkulation/README.md) |
-| `inf11-ki` | 16 aktuelle Kacheln aus KI sowie Codierung und Verschlüsselung, einschließlich Kontrollstrukturen (6.1), Perzeptron-Implementierung (6.2) und Cryptocastle-Sicherungsblättern (je Skriptteil eine Folie), Quiz zu 3a und Themenfolie Codierung; 14 einblendbare Lehrercodes | `bycs.link/Inf-11`, `modules/inf11-ki/qr/Inf-11.svg`; [Bauanleitung](modules/inf11-ki/README.md) |
+| `inf11-ki` | Ausgabe `inf11/inf11.html` mit 22 Folien zu KI sowie Codierung und Verschlüsselung, darunter CuV-Aufgaben 1 und 2, Cryptocastle-Sicherungsblätter 1–4 und 16 einblendbare Lehrercodes | `bycs.link/Inf-11`, `modules/inf11-ki/qr/Inf-11.svg`; [Bauanleitung](modules/inf11-ki/README.md) |
 | `phy11-kreisbewegungen` | 18 Folien: 8 Kreisbewegungsaufgaben mit Lehrercodes (Aufgabe 8 vorgemerkt), Test zu Wiederholung 2, 4 Quiz-/Wiederholungsfolien, Photovoltaik-Aufgaben 1 bis 3 (Aufgaben 2 und 3 mit Lehrercode) sowie Energieversorgung: EVA-Phase und Aufgabe 1 | `bycs.link/Phy11`, `modules/phy11-kreisbewegungen/qr/Phy11.svg`; weitere Links und Bauanleitung im [Modulordner](modules/phy11-kreisbewegungen/README.md) |
 
 `Phy11-Wdh4` führt zum Quiz zu Aufgabe 4 und Experiment. Der beigefügte

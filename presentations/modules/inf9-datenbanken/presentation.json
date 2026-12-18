@@ -70,6 +70,18 @@
       "websitePath": "faecher/informatik/klasse-9/2-Datenbanken/aufgabe8.html",
       "teacherCode": "M3KF-4RHT",
       "codeLabel": "Lehrercode für Sicherungsblatt Datenbanken 8"
+    },
+    "datenbanken-aufgabe9": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "qr": "qr/Inf9.svg",
+      "websitePath": "faecher/informatik/klasse-9/2-Datenbanken/aufgabe9.html"
+    },
+    "datenbanken-datenschutz": {
+      "url": "https://bycs.link/Inf9",
+      "displayUrl": "bycs.link/Inf9",
+      "qr": "qr/Inf9.svg",
+      "websitePath": "faecher/informatik/klasse-9/2-Datenbanken/datenschutz.html"
     }
   },
   "slides": [
@@ -144,6 +156,22 @@
         "datenbanken-aufgabe8"
       ],
       "instruction": "Klicke auf Aufgabe 8."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 9: Von der Klassenkarte zur eigenen Datenbank",
+      "resources": [
+        "datenbanken-aufgabe9"
+      ],
+      "instruction": "Klicke auf Aufgabe 9."
+    },
+    {
+      "kind": "module",
+      "title": "Exkurs: Datenschutz",
+      "resources": [
+        "datenbanken-datenschutz"
+      ],
+      "instruction": "Klicke auf Datenschutz."
     }
   ]
 }
