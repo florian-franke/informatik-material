@@ -2,7 +2,13 @@
 (function () {
   'use strict';
   var SP = window.SP, D = SP.D, h = SP.h, btn = SP.btn, tap = SP.tap, field = SP.field, esc = SP.esc, ses = SP.ses;
-  var COLW = 128, LEFTW = 330, HEADH = 46;
+  // Maße bei Zoom 100 %; die Klassenliste skaliert sie mit der gespeicherten Zoomstufe (SP.S.ui.listZoom)
+  var COLW = 128, LEFTW = 330, HEADH = 46, LZ = 1;
+  function setDims() {
+    LZ = (SP.S && SP.S.ui && SP.S.ui.listZoom) || 1;
+    COLW = Math.round(128 * LZ); LEFTW = Math.round(330 * LZ); HEADH = Math.round(46 * LZ);
+  }
+  function px(n) { return Math.round(n * LZ); }
   var MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
   var dom = null;
   function cls() { return SP.cls(); }
@@ -23,19 +29,24 @@
       msel,
       btn('Zum Eintragsdatum', function () { scrollToEntry(); }),
       sortSel,
-      btn('Schüler hinzufügen / importieren', function () { SP.addStudentsDialog(); }, 'primary'),
+      btn('Schüler hinzufügen', function () { SP.addStudentsDialog(); }, 'primary', { 'aria-label': 'Schüler hinzufügen oder importieren' }),
       btn('Termine & Stundenplan', function () { SP.scheduleDialog(); }),
       btn('Als Abhakliste kopieren', function () { copyAsChecklist(); }),
-      h('label', { class: 'check', style: 'margin:0 8px' }, arch, 'Archivierte zeigen'))));
+      h('label', { class: 'check', style: 'margin:0 8px' }, arch, 'Archivierte zeigen'),
+      h('span', { class: 'zoomgrp', role: 'group', 'aria-label': 'Zoom der Klassenliste' },
+        btn('−', function () { zoomBy(1 / 1.15); }, '', { 'aria-label': 'Klassenliste verkleinern' }),
+        btn(Math.round(((SP.S.ui && SP.S.ui.listZoom) || 1) * 100) + ' %', function () { setZoom(1); }, 'zpct', { 'aria-label': 'Zoom auf 100 % zurücksetzen' }),
+        btn('+', function () { zoomBy(1.15); }, '', { 'aria-label': 'Klassenliste vergrößern' })))));
     root.appendChild(h('div', { class: 'legend' },
-      h('span', { class: 'sw', style: 'background:#fde68a' }), 'Notenfeld gelb = noch nicht mitgeteilt',
-      h('span', { class: 'sw', style: 'background:#86efac' }), 'grün = mitgeteilt (Antippen schaltet um, langes Drücken = Note korrigieren) · ',
-      'Ü = ins Schulsystem übertragen · Ü? = Übertragung prüfen · ✎ = Anmerkung · K = krank · Zelle antippen = Einträge bearbeiten'));
-    var corner = h('div', { class: 'corner' }, h('span', { style: 'width:38px;text-align:right;padding-right:8px' }, 'Nr.'), h('span', { style: 'flex:1 1 auto' }, 'Name'), h('span', { style: 'width:130px;text-align:center' }, 'Schulsystem'));
+      h('span', { class: 'sw', style: 'background:#fde68a' }), 'gelb = noch nicht mitgeteilt',
+      h('span', { class: 'sw', style: 'background:#86efac' }), 'grün = mitgeteilt (Tipp schaltet um, lang drücken = korrigieren) · ',
+      'A Abfrage · Ü übertragen · Ü? prüfen · ✎ Anmerkung · K krank · Zelle antippen = bearbeiten'));
+    setDims();
+    var corner = h('div', { class: 'corner' }, h('span', { style: 'width:' + px(38) + 'px;text-align:right;padding-right:8px' }, 'Nr.'), h('span', { style: 'flex:1 1 auto' }, 'Name'), h('span', { style: 'width:' + px(130) + 'px;text-align:center' }, 'Schulsystem'));
     var ghead = h('div', { class: 'ghead' }), gleft = h('div', { class: 'gleft' }), gbody = h('div', { class: 'gbody' });
-    var g4 = h('div', { class: 'g4', style: 'grid-template-columns:' + LEFTW + 'px 1fr;grid-template-rows:' + HEADH + 'px 1fr' }, corner, ghead, gleft, gbody);
+    var g4 = h('div', { class: 'g4', style: 'grid-template-columns:' + LEFTW + 'px 1fr;grid-template-rows:' + HEADH + 'px 1fr;--lz:' + LZ }, corner, ghead, gleft, gbody);
     root.appendChild(g4);
-    dom = { ghead: ghead, gleft: gleft, gbody: gbody };
+    dom = { ghead: ghead, gleft: gleft, gbody: gbody, g4: g4, corner: corner };
     // Synchrones Scrollen in beide Richtungen
     var lock = false;
     function sync(src) {
@@ -50,9 +61,74 @@
     ghead.addEventListener('scroll', function () { sync(ghead); });
     gleft.addEventListener('scroll', function () { sync(gleft); });
     installGridEvents();
+    installZoom();
     renderGrid(true);
   }
   function update() { renderGrid(false); }
+
+  // ------------------------------------------------------------------ Zoom (Pinch, Strg+Mausrad, −/+)
+  /** Neue Zoomstufe anwenden; der Inhaltspunkt unter (cx, cy) – relativ zum Eintragsbereich – bleibt an seiner Stelle. */
+  function setZoom(z, cx, cy) {
+    if (!dom) { return; }
+    var old = LZ;
+    SP.commit(null, function () { D.setListZoom(SP.S, z); }, { noUndo: true, silent: true, noRender: true });
+    setDims();
+    if (LZ === old) { return; }
+    var r = LZ / old, b = dom.gbody;
+    if (cx === undefined) { cx = b.clientWidth / 2; cy = b.clientHeight / 2; }
+    var nl = (b.scrollLeft + cx) * r - cx, nt = (b.scrollTop + cy) * r - cy;
+    // Spaltenbreiten, Zeilenhöhen und Schrift neu setzen und alles neu aufbauen
+    dom.g4.style.gridTemplateColumns = LEFTW + 'px 1fr';
+    dom.g4.style.gridTemplateRows = HEADH + 'px 1fr';
+    dom.g4.style.setProperty('--lz', String(LZ));
+    var sp = dom.corner.children;
+    sp[0].style.width = px(38) + 'px'; sp[2].style.width = px(130) + 'px';
+    dom.shape = null;
+    renderGrid(false);
+    b.scrollLeft = Math.max(0, nl); b.scrollTop = Math.max(0, nt);
+    dom.ghead.scrollLeft = b.scrollLeft; dom.gleft.scrollTop = b.scrollTop;
+    var pct = document.querySelector('.zoomgrp .zpct');
+    if (pct) { pct.textContent = Math.round(LZ * 100) + ' %'; }
+  }
+  function zoomBy(f) { setZoom(LZ * f); }
+  function installZoom() {
+    var pz = null;
+    function dist(t) { var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; return Math.sqrt(dx * dx + dy * dy) || 1; }
+    function layers() { return [dom.gbody.firstChild, dom.gleft.firstChild, dom.ghead.firstChild].filter(function (x) { return x; }); }
+    function preview(sc) {
+      layers().forEach(function (el) { el.style.transformOrigin = '0 0'; el.style.transform = sc === 1 ? '' : 'scale(' + sc + ')'; });
+    }
+    // Zwei Finger: Vorschau per Skalierung (flüssig), beim Loslassen neue Zoomstufe übernehmen und neu aufbauen
+    dom.g4.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 2) {
+        var rc = dom.gbody.getBoundingClientRect();
+        pz = { d0: dist(e.touches), z0: LZ, z: LZ,
+          cx: (e.touches[0].clientX + e.touches[1].clientX) / 2 - rc.left, cy: (e.touches[0].clientY + e.touches[1].clientY) / 2 - rc.top };
+      }
+    }, { passive: true });
+    dom.g4.addEventListener('touchmove', function (e) {
+      if (!pz || e.touches.length !== 2) { return; }
+      if (e.cancelable) { e.preventDefault(); }
+      pz.z = Math.min(D.LIST_ZOOM_MAX, Math.max(D.LIST_ZOOM_MIN, pz.z0 * dist(e.touches) / pz.d0));
+      preview(pz.z / pz.z0);
+    }, { passive: false });
+    function end(e) {
+      if (!pz || (e.touches && e.touches.length >= 2)) { return; }
+      var q = pz; pz = null;
+      preview(1);
+      SP.swallowClicks();
+      if (Math.abs(q.z - q.z0) > 0.01) { setZoom(q.z, q.cx, q.cy); }
+    }
+    dom.g4.addEventListener('touchend', end);
+    dom.g4.addEventListener('touchcancel', end);
+    // Strg+Mausrad bzw. Touchpad-Pinch am PC
+    dom.g4.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey) { return; }
+      e.preventDefault();
+      var rc = dom.gbody.getBoundingClientRect();
+      setZoom(LZ * (e.deltaY < 0 ? 1.1 : 1 / 1.1), e.clientX - rc.left, e.clientY - rc.top);
+    }, { passive: false });
+  }
 
   function visibleLessons(c) {
     return c.lessons.filter(function (L) { return ses.listMonth === 'all' || L.date.slice(0, 7) === ses.listMonth; });
@@ -62,8 +138,13 @@
     return list.filter(function (s) { return !s.archived; }).concat(list.filter(function (s) { return s.archived; }));
   }
 
+  /**
+   * Leistung: Leere Zellen sind kein eigenes Element (Rasterlinien als Hintergrund, Tipp per x-Position),
+   * und bei Aktualisierungen werden nur geänderte Zeilen ersetzt.
+   */
   function renderGrid(scrollEntry) {
     if (!dom) { return; }
+    setDims();
     var c = cls();
     var sl = dom.gbody.scrollLeft, stp = dom.gbody.scrollTop;
     var lessons = visibleLessons(c);
@@ -72,7 +153,9 @@
     var width = Math.max(lessons.length * COLW, 10);
     // Kopf
     var hh = '<div class="ghin" style="width:' + width + 'px;height:' + HEADH + 'px">';
+    var entryIdx = -1;
     lessons.forEach(function (L, i) {
+      if (L.date === entry) { entryIdx = i; }
       var cl = 'hc' + (L.date === entry ? ' entry' : '') + (L.date === ses.today ? ' today' : '');
       hh += '<div class="' + cl + '" data-l="' + L.id + '" style="left:' + (i * COLW) + 'px;width:' + COLW + 'px">' +
         esc(D.fmtWdShort(L.date)) + '<small>' + (L.date === ses.today ? 'heute' : L.date.slice(0, 4)) + (L.extra ? ' · Zusatz' : '') + (L.date === entry ? ' · Eintrag' : '') + '</small></div>';
@@ -84,54 +167,71 @@
     D.sortedNotes(c, c.notes).forEach(function (n) { slot(n.studentId, n.lessonId).notes.push(n); });
     c.grades.forEach(function (g) { if (!g.deleted) { slot(g.studentId, g.lessonId).grades.push(g); } });
     c.sick.forEach(function (s) { slot(s.studentId, s.lessonId).sick = true; });
-    var lh = '', bh = '';
-    var lessonIds = lessons.map(function (L) { return L.id; });
-    students.forEach(function (s, i) {
+    var colOf = {};
+    lessons.forEach(function (L, j) { colOf[L.id] = j; });
+    var rows = students.map(function (s, i) {
       var cells = idx[s.id] || {};
-      var maxH = 46;
-      lessonIds.forEach(function (lid) {
+      var maxH = px(46), used = [];
+      Object.keys(cells).forEach(function (lid) {
+        if (colOf[lid] === undefined) { return; }
         var x = cells[lid];
-        if (!x) { return; }
-        var hgt = 8 + (x.notes.length ? 20 : 0) + x.grades.length * 40 + (x.sick ? 22 : 0);
+        used.push(lid);
+        var hgt = px(8 + (x.notes.length ? 20 : 0) + x.grades.length * 40 + (x.sick ? 22 : 0));
         if (hgt > maxH) { maxH = hgt; }
       });
+      used.sort(function (a, b) { return colOf[a] - colOf[b]; });
       var open = D.openTransfers(c, s.id).length;
       var sick = D.sickCount(c, s.id);
       var rowCls = s.archived ? ' arch' : '';
-      lh += '<div class="lrow' + rowCls + '" style="height:' + maxH + 'px" data-s="' + s.id + '">' +
+      var lhtml = '<div class="lrow' + rowCls + '" style="height:' + maxH + 'px" data-s="' + s.id + '">' +
         '<span class="no">' + (i + 1) + '</span>' +
         '<span class="nm" data-nm="' + s.id + '"><b>' + esc(D.fullName(s)) + '</b><small>' + (s.nickname ? '(' + esc(s.nickname) + ') ' : '') +
         (sick ? 'krank: ' + sick + ' · ' : '') + D.validGrades(c, s.id).length + ' Noten' + (s.archived ? ' · archiviert' : '') + '</small></span>' +
         '<button type="button" class="tr ' + (open ? 'has' : 'done') + '" data-tr="' + s.id + '"' + (open ? '' : ' disabled') + '>' +
         (open ? open + ' offen – übertragen' : 'alles übertragen ✓') + '</button></div>';
-      var row = '<div class="brow' + rowCls + '" style="height:' + maxH + 'px;width:' + width + 'px">';
-      lessons.forEach(function (L, j) {
-        var x = cells[L.id];
+      var bhtml = '<div class="brow' + rowCls + '" data-row="' + s.id + '" style="height:' + maxH + 'px;width:' + width + 'px">';
+      used.forEach(function (lid) {
+        var x = cells[lid], j = colOf[lid];
         var inner = '';
-        if (x) {
-          if (x.notes.length) {
-            inner += '<div class="sy">' + x.notes.map(function (n) { return '<span class="' + SP.symClass(n.symbol) + '">' + SP.sym(n.symbol) + '</span>' + (n.text ? '<span class="pen" title="Anmerkung">✎</span>' : ''); }).join('') + '</div>';
-          }
-          x.grades.forEach(function (g) {
-            var st = D.gradeStatus(g);
-            inner += '<button type="button" class="chip ' + (st.told ? 'told' : 'untold') + '" data-g="' + g.id + '" aria-label="Note ' + g.value + ', ' + (st.told ? 'mitgeteilt' : 'noch nicht mitgeteilt') + '">' +
-              '<span class="v">' + g.value + '</span><span class="tx">' + (st.told ? 'mitgeteilt' : 'nicht mitgeteilt') + '</span>' +
-              '<span class="tf">' + (st.transferred ? 'Ü' : st.transferReview ? 'Ü?' : '') + '</span></button>';
-          });
-          if (x.sick) { inner += '<span class="kk">K · krank</span>'; }
+        if (x.notes.length) {
+          inner += '<div class="sy">' + x.notes.map(function (n) { return '<span class="' + SP.symClass(n.symbol) + '">' + SP.sym(n.symbol) + '</span>' + (n.text ? '<span class="pen" title="Anmerkung">✎</span>' : ''); }).join('') + '</div>';
         }
-        row += '<div class="gc' + (L.date === entry ? ' entry' : '') + '" data-s="' + s.id + '" data-l="' + L.id + '" style="left:' + (j * COLW) + 'px;width:' + COLW + 'px">' + inner + '</div>';
+        x.grades.forEach(function (g) {
+          var st = D.gradeStatus(g);
+          inner += '<button type="button" class="chip ' + (st.told ? 'told' : 'untold') + '" data-g="' + g.id + '" aria-label="Note ' + g.value + ', ' + (st.told ? 'mitgeteilt' : 'noch nicht mitgeteilt') + '">' +
+            '<span class="v">' + g.value + '</span>' + (g.source === 'abfrage' ? '<span class="ab" title="aus einer Abfrage">A</span>' : '') + '<span class="tx">' + (st.told ? 'mitgeteilt' : 'nicht mitgeteilt') + '</span>' +
+            '<span class="tf">' + (st.transferred ? 'Ü' : st.transferReview ? 'Ü?' : '') + '</span></button>';
+        });
+        if (x.sick) { inner += '<span class="kk">K · krank</span>'; }
+        bhtml += '<div class="gc' + (j === entryIdx ? ' entry' : '') + '" data-s="' + s.id + '" data-l="' + lid + '" style="left:' + (j * COLW) + 'px;width:' + COLW + 'px">' + inner + '</div>';
       });
-      row += '</div>';
-      bh += row;
+      bhtml += '</div>';
+      return { id: s.id, l: lhtml, b: bhtml };
     });
-    if (!students.length) {
-      lh = '<div style="padding:16px" class="muted">Noch keine Schüler. „Schüler hinzufügen / importieren“ wählen.</div>';
+    dom.lessons = lessons;
+    var shape = width + '|' + entryIdx + '|' + rows.map(function (r) { return r.id; }).join(',');
+    if (!dom.rows || dom.shape !== shape || dom.headHtml !== hh) {
+      // Vollständig neu aufbauen (Spalten, Reihenfolge oder Eintragsspalte geändert)
+      var lh = rows.map(function (r) { return r.l; }).join(''), bh = rows.map(function (r) { return r.b; }).join('');
+      if (!students.length) { lh = '<div style="padding:16px" class="muted">Noch keine Schüler. „Schüler hinzufügen“ wählen.</div>'; }
+      if (!lessons.length) { bh = '<div style="padding:16px" class="muted">Keine Termine im gewählten Zeitraum.</div>' + bh; }
+      var ec = entryIdx >= 0 ? '<div class="entrycol" style="left:' + (entryIdx * COLW) + 'px;width:' + COLW + 'px"></div>' : '';
+      dom.ghead.innerHTML = hh;
+      dom.gleft.innerHTML = '<div class="glin">' + lh + '</div><div style="height:24px"></div>';
+      dom.gbody.innerHTML = '<div class="gbin" style="width:' + width + 'px;background-size:' + COLW + 'px 100%">' + ec + '<div class="grows">' + bh + '</div><div style="height:24px"></div></div>';
+      dom.shape = shape; dom.headHtml = hh;
+      dom.rows = rows;
+    } else {
+      // Nur geänderte Zeilen ersetzen
+      var lin = dom.gleft.firstChild, bin = dom.gbody.querySelector('.grows');
+      var tmp = document.createElement('div');
+      rows.forEach(function (r, i) {
+        var old = dom.rows[i];
+        if (old.l !== r.l) { tmp.innerHTML = r.l; lin.replaceChild(tmp.firstChild, lin.children[i]); }
+        if (old.b !== r.b) { tmp.innerHTML = r.b; bin.replaceChild(tmp.firstChild, bin.children[i]); }
+      });
+      dom.rows = rows;
     }
-    if (!lessons.length) { bh = '<div style="padding:16px" class="muted">Keine Termine im gewählten Zeitraum.</div>' + bh; }
-    dom.ghead.innerHTML = hh;
-    dom.gleft.innerHTML = lh + '<div style="height:24px"></div>';
-    dom.gbody.innerHTML = '<div class="gbin" style="width:' + width + 'px">' + bh + '<div style="height:24px"></div></div>';
     if (scrollEntry) { scrollToEntry(); }
     else { dom.gbody.scrollLeft = sl; dom.gbody.scrollTop = stp; dom.ghead.scrollLeft = sl; dom.gleft.scrollTop = stp; }
   }
@@ -172,7 +272,14 @@
         return;
       }
       var cell = closest(e.target, 'data-l', dom.gbody);
-      if (cell) { SP.cellDialog(cell.getAttribute('data-s'), cell.getAttribute('data-l')); }
+      if (cell) { SP.cellDialog(cell.getAttribute('data-s'), cell.getAttribute('data-l')); return; }
+      // Leere Zelle: Termin aus der Tipp-Position bestimmen (leere Zellen haben kein eigenes Element)
+      var row = closest(e.target, 'data-row', dom.gbody);
+      if (row && dom.lessons) {
+        var j = Math.floor((e.clientX - row.getBoundingClientRect().left) / COLW);
+        var L = dom.lessons[j];
+        if (L) { SP.cellDialog(row.getAttribute('data-row'), L.id); }
+      }
     }));
     dom.ghead.addEventListener('click', tap(function (e) {
       var hc = closest(e.target, 'data-l', dom.ghead);
@@ -213,7 +320,7 @@
           grades.length ? grades.map(function (g) {
             var st = D.gradeStatus(g);
             return h('div', { class: 'box row' },
-              h('b', { style: 'font-size:22px;margin:4px 10px' }, 'Note ' + g.value),
+              h('b', { style: 'font-size:22px;margin:4px 10px' }, 'Note ' + g.value), g.source === 'abfrage' ? h('span', { class: 'badge' }, 'aus Abfrage') : null,
               h('button', { type: 'button', class: 'chip ' + (st.told ? 'told' : 'untold'), style: 'width:auto;margin:4px', onclick: tap(function () { SP.commit('Mitteilungsstatus geändert', function () { D.toggleTold(cls(), g.id); }); }) },
                 h('span', { class: 'tx' }, st.told ? 'mitgeteilt (' + D.fmtStamp(g.toldAt) + ') – umschalten' : 'noch nicht mitgeteilt – umschalten')),
               h('label', { class: 'check', style: 'margin:0 10px' }, h('input', { type: 'checkbox', checked: st.transferred, onchange: function (e) { var on = e.target.checked; SP.commit(on ? 'Als übertragen markiert' : 'Übertragung zurückgenommen', function () { D.setTransferred(cls(), g.id, on); }); } }),
@@ -241,7 +348,7 @@
     });
   };
   function numberPicker(sid, date, regular) {
-    var st = { date: date };
+    var st = { date: date, direct: !regular, abfrage: false, told: false, transferred: false };
     SP.modal({
       title: regular ? 'Note vergeben' : 'Note direkt eintragen', cls: 'narrow', state: st,
       build: function (body, m) {
@@ -250,11 +357,14 @@
         var di = h('input', { type: 'date', value: st.date });
         di.addEventListener('change', function () { st.date = di.value; });
         body.appendChild(field('Datum der Note', di));
+        if (st.direct) { body.appendChild(SP.gradeOptions(st)); }
         var err = h('div', { class: 'err hidden' });
         body.appendChild(h('div', { class: 'lettergrid' }, [1, 2, 3, 4, 5, 6].map(function (v) {
           return h('button', { class: 'letter', type: 'button', style: 'font-style:normal', onclick: tap(function () {
             var d = st.date;
-            if (SP.tryCommit(err, 'Note ' + v + ' eingetragen', function () { D.giveGrade(cls(), sid, v, d, { requireReady: regular }); })) { m.close(); }
+            var o = SP.gradeOptsFrom(st);
+            o.requireReady = regular;
+            if (SP.tryCommit(err, 'Note ' + v + ' eingetragen' + SP.gradeOptText(o), function () { D.giveGrade(cls(), sid, v, d, o); })) { m.close(); }
           }) }, String(v));
         })));
         body.appendChild(err);
@@ -282,6 +392,7 @@
           var v = parseInt(vs.value, 10), d = di.value;
           if (SP.tryCommit(err, 'Note korrigiert', function () { D.editGrade(cls(), gid, { value: v, date: d }); })) { m.close(); }
         }, 'primary')));
+        body.appendChild(h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: g.source === 'abfrage', onchange: function (e) { var on = e.target.checked; SP.commit(on ? 'Als Abfrage-Note gekennzeichnet' : 'Kennzeichnung Abfrage entfernt', function () { D.editGrade(cls(), gid, { source: on ? 'abfrage' : '' }); }); } }), 'Note aus einer Abfrage'));
         body.appendChild(h('div', { class: 'section' }, h('h3', null, 'Status (unabhängig voneinander)'),
           h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: st.told, onchange: function (e) { var on = e.target.checked; SP.commit('Mitteilungsstatus geändert', function () { D.setTold(cls(), gid, on); }); } }), 'dem Schüler mitgeteilt' + (st.told ? ' (' + D.fmtStamp(g.toldAt) + ')' : '')),
           h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: st.transferred, onchange: function (e) { var on = e.target.checked; SP.commit('Übertragungsstatus geändert', function () { D.setTransferred(cls(), gid, on); }); } }), 'ins Schulsystem übertragen' + (st.transferred ? ' (' + D.fmtStamp(g.transferredAt) + ')' : st.transferReview ? ' – Übertragung prüfen (Note geändert)' : ''))));

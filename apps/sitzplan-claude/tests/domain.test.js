@@ -95,6 +95,39 @@ test('Direkte Note ohne Symbolnotizen erfindet keine Beobachtungen; zweite direk
   assert.strictEqual(D.gradeCount(cls, s.id), 2);
   throws(function () { D.giveGrade(cls, s.id, 2, '2026-09-14', { requireReady: true }); }, /zwei Notizen/);
 });
+test('Direkte Note aus Abfrage: Herkunft gespeichert, änderbar ohne neue Version; unbekannte Herkunft abgewiesen', function () {
+  var m = mkState(), cls = m.cls;
+  var s = D.addStudent(cls, { lastName: 'A', firstName: 'B' });
+  var g = D.giveGrade(cls, s.id, 2, '2026-09-07', { source: 'abfrage' }).grade;
+  assert.strictEqual(g.source, 'abfrage');
+  assert.strictEqual(cls.notes.length, 0);
+  var g2 = D.giveGrade(cls, s.id, 3, '2026-09-09').grade;
+  assert.strictEqual(g2.source, '');
+  D.setTold(cls, g.id, true);
+  D.editGrade(cls, g.id, { source: '' });
+  assert.strictEqual(g.source, '');
+  assert.strictEqual(g.version, 1);
+  assert.strictEqual(D.gradeStatus(g).told, true);
+  throws(function () { D.giveGrade(cls, s.id, 2, '2026-09-14', { source: 'test' }); }, /Herkunft/);
+  assert.deepStrictEqual(D.validateState(m.st), []);
+  var bad = D.clone(m.st); bad.classes[0].grades[0].source = 'x';
+  assert.ok(D.validateState(bad).some(function (e) { return /Herkunft/.test(e); }));
+});
+test('Direkte Note mit Status: bereits mitgeteilt und/oder übertragen; Notenänderung setzt beide zurück', function () {
+  var m = mkState(), cls = m.cls;
+  var s = D.addStudent(cls, { lastName: 'A', firstName: 'B' });
+  var a = D.giveGrade(cls, s.id, 2, '2026-09-07', { told: true }).grade;
+  assert.deepStrictEqual(D.gradeStatus(a), { told: true, transferred: false, transferReview: false });
+  assert.ok(a.toldAt);
+  var b = D.giveGrade(cls, s.id, 4, '2026-09-09', { transferred: true }).grade;
+  assert.deepStrictEqual(D.gradeStatus(b), { told: false, transferred: true, transferReview: false });
+  assert.strictEqual(D.openTransfers(cls, s.id).length, 1);
+  var c = D.giveGrade(cls, s.id, 1, '2026-09-14', { told: true, transferred: true, source: 'abfrage' }).grade;
+  assert.deepStrictEqual(D.gradeStatus(c), { told: true, transferred: true, transferReview: false });
+  D.editGrade(cls, c.id, { value: 2 });
+  assert.deepStrictEqual(D.gradeStatus(c), { told: false, transferred: false, transferReview: true });
+  assert.strictEqual(c.source, 'abfrage');
+});
 test('Graufärbung zählt nur gültige Noten; ungültige Note öffnet Durchgang wieder', function () {
   var m = mkState(), cls = m.cls;
   var s = D.addStudent(cls, { lastName: 'A', firstName: 'B' });
@@ -444,7 +477,7 @@ test('Notenbuchstaben: sechs eindeutige, kein „o“, Groß/klein einheitlich',
 });
 
 // ---------------------------------------------------------------- Migration & Validierung
-test('Migration: Version 7 → 8 ergänzt leere Abhaklisten; 6 → 8 ergänzt Krankliste; Zukunft abgewiesen', function () {
+test('Migration: 8 → 9 ergänzt Notenherkunft; 7 → 9 ergänzt Abhaklisten; 6 → 9 ergänzt Krankliste; Zukunft abgewiesen', function () {
   var m = mkState();
   var s = D.addStudent(m.cls, { lastName: 'A', firstName: 'B' });
   D.addNote(m.cls, s.id, '+', '2026-09-07');
@@ -456,8 +489,14 @@ test('Migration: Version 7 → 8 ergänzt leere Abhaklisten; 6 → 8 ergänzt Kr
   assert.deepStrictEqual(D.migrate(v6).classes[0].sick, []);
   var v5 = D.clone(m.st); v5.dataVersion = 5; delete v5.checklists; delete v5.classes[0].sick; delete v5.classes[0].notes[0].text;
   assert.strictEqual(D.migrate(v5).classes[0].notes[0].text, '');
-  var v9 = D.clone(m.st); v9.dataVersion = 9;
-  throws(function () { D.migrate(v9); }, /neueren/);
+  D.giveGrade(m.cls, s.id, 2, '2026-09-09');
+  var v8 = D.clone(m.st); v8.dataVersion = 8; delete v8.classes[0].grades[0].source;
+  var r8 = D.migrate(v8);
+  assert.strictEqual(r8.dataVersion, 9);
+  assert.strictEqual(r8.classes[0].grades[0].source, '');
+  assert.deepStrictEqual(D.validateState(r8), []);
+  var v10 = D.clone(m.st); v10.dataVersion = 10;
+  throws(function () { D.migrate(v10); }, /neueren/);
 });
 test('Validierung erkennt doppelte IDs und kaputte Verweise', function () {
   var m = mkState();
@@ -469,6 +508,43 @@ test('Validierung erkennt doppelte IDs und kaputte Verweise', function () {
   bad = D.clone(m.st);
   bad.classes[0].plans[0].id = bad.classes[0].id;
   assert.ok(D.validateState(bad).some(function (e) { return /nicht eindeutig/.test(e); }));
+});
+test('Datumseingabe TT.MM.JJJJ und Vorbelegung Schuljahresbeginn 15.09.', function () {
+  assert.strictEqual(D.parseDE('15.09.2026'), '2026-09-15');
+  assert.strictEqual(D.parseDE(' 1.9.2026 '), '2026-09-01');
+  assert.strictEqual(D.parseDE('2026-09-15'), '2026-09-15');
+  assert.strictEqual(D.parseDE('31.02.2027'), null);
+  assert.strictEqual(D.parseDE('15.09.26'), null);
+  assert.strictEqual(D.parseDE(''), null);
+  assert.strictEqual(D.fmtLong('2026-09-15'), '15.09.2026');
+  assert.strictEqual(D.defaultSchoolStart('2026-12-20'), '2026-09-15');
+  assert.strictEqual(D.defaultSchoolStart('2027-07-31'), '2026-09-15');
+  assert.strictEqual(D.defaultSchoolStart('2027-08-01'), '2027-09-15');
+  var st = D.emptyState();
+  throws(function () { D.createClass(st, { name: '7a', subject: '', schoolYear: '2026/27', start: '31.02.2027', end: '2027-07-31', weekdays: [1] }); }, /TT\.MM\.JJJJ/);
+});
+test('Noch nicht mitgeteilte Noten werden erkannt; Mitteilung in beide Richtungen umschaltbar', function () {
+  var m = mkState();
+  var s = D.addStudent(m.cls, { lastName: 'A', firstName: 'B' });
+  var g1 = D.giveGrade(m.cls, s.id, 2, '2026-09-07').grade;
+  var g2 = D.giveGrade(m.cls, s.id, 3, '2026-09-09', { told: true }).grade;
+  assert.deepStrictEqual(D.untoldGrades(m.cls, s.id).map(function (g) { return g.id; }), [g1.id]);
+  D.setTold(m.cls, g1.id, true);
+  assert.strictEqual(D.untoldGrades(m.cls, s.id).length, 0);
+  D.setTold(m.cls, g2.id, false);
+  assert.deepStrictEqual(D.untoldGrades(m.cls, s.id).map(function (g) { return g.id; }), [g2.id]);
+  assert.strictEqual(D.gradeStatus(D.byId(m.cls.grades, g2.id)).transferred, false);
+});
+test('Zoomstufe der Klassenliste wird begrenzt und ungültige Werte beim Laden verworfen', function () {
+  var st = D.emptyState();
+  assert.strictEqual(D.setListZoom(st, 1.234), 1.23);
+  assert.strictEqual(D.setListZoom(st, 9), D.LIST_ZOOM_MAX);
+  assert.strictEqual(D.setListZoom(st, 0.1), D.LIST_ZOOM_MIN);
+  throws(function () { D.setListZoom(st, 'x'); }, /Zoom/);
+  var bad = D.clone(st); bad.ui.listZoom = 'riesig';
+  assert.strictEqual(D.migrate(bad).ui.listZoom, undefined);
+  var ok = D.clone(st); ok.ui.listZoom = 1.3;
+  assert.strictEqual(D.migrate(ok).ui.listZoom, 1.3);
 });
 
 console.log('\n' + passed + ' bestanden, ' + failed + ' fehlgeschlagen');

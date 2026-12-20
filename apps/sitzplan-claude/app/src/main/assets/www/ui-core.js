@@ -59,10 +59,11 @@
   }
   var fieldSeq = 0;
   /** Eingabefeld mit dauerhaft sichtbarer, verknüpfter Beschriftung. */
-  function field(label, input, extra) {
+  /** Beschriftetes Feld; „shown“ ersetzt optional das angezeigte Element (z. B. Datumsfeld mit Kalender), die Beschriftung bleibt mit „input“ verknüpft. */
+  function field(label, input, extra, shown) {
     var id = input.id || ('f' + (++fieldSeq));
     input.id = id;
-    return h('div', { class: 'field' }, h('label', { for: id }, label), input, extra || null);
+    return h('div', { class: 'field' }, h('label', { for: id }, label), shown || input, extra || null);
   }
   function textarea(value, max) {
     var ta = h('textarea', { maxlength: String(max || D.NOTE_TEXT_MAX) });
@@ -73,7 +74,31 @@
     upd();
     return { el: ta, count: cnt };
   }
-  SP.h = h; SP.esc = esc; SP.tap = tap; SP.btn = btn; SP.field = field; SP.textarea = textarea;
+  /** Nach einer Touch-Geste, die einen Dialog öffnet, liefert Android noch einen „click“ an derselben Stelle.
+   *  Für kurze Zeit werden deshalb alle Klicks verworfen, damit keine Schaltfläche im neuen Dialog auslöst. */
+  var swallowUntil = 0;
+  SP.swallowClicks = function (ms) { swallowUntil = Date.now() + (ms || 450); };
+  document.addEventListener('click', function (e) {
+    if (Date.now() < swallowUntil) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+  /**
+   * Datumsfeld im Format TT.MM.JJJJ mit Kalender-Schaltfläche. Über der Schaltfläche liegt ein unsichtbares
+   * natives Datumsfeld: Antippen öffnet unter Android direkt das System-Datumsmenü (wie bei der Noteneingabe).
+   * get() liefert den internen Datumswert oder – bei ungültiger Eingabe – den eingegebenen Text (die Fachlogik meldet den Fehler).
+   */
+  function dateInput(iso, label) {
+    var txt = h('input', { type: 'text', maxlength: '10', autocomplete: 'off', placeholder: 'TT.MM.JJJJ', value: iso ? D.fmtLong(iso) : '' });
+    var pick = h('input', { type: 'date', class: 'dpick', tabindex: '-1', 'aria-label': (label || 'Datum') + ' im Kalender wählen' });
+    function cur() { return D.parseDE(txt.value); }
+    function sync() { var v = cur(); pick.value = v || iso || D.todayISO(); }
+    pick.addEventListener('pointerdown', sync);
+    pick.addEventListener('focus', sync);
+    pick.addEventListener('click', function () { sync(); try { if (pick.showPicker) { pick.showPicker(); } } catch (e) { /* Android öffnet den Dialog selbst */ } });
+    pick.addEventListener('change', function () { if (pick.value) { txt.value = D.fmtLong(pick.value); txt.dispatchEvent(new Event('input')); } });
+    var el = h('div', { class: 'dateinput' }, txt, h('span', { class: 'dcal' }, h('span', { 'aria-hidden': 'true' }, '📅 Kalender'), pick));
+    return { el: el, input: txt, get: function () { var v = cur(); return v || D.trim(txt.value); } };
+  }
+  SP.h = h; SP.esc = esc; SP.tap = tap; SP.btn = btn; SP.field = field; SP.textarea = textarea; SP.dateInput = dateInput;
   SP.sym = function (s) { return s === '-' ? '−' : s; };
   SP.symClass = function (s) { return s === '+' ? 'sp' : s === 'o' ? 'sn' : 'sm'; };
 
@@ -164,8 +189,10 @@
   };
   SP.updateSave = function () {
     var t = SP.saveText();
-    var el = document.getElementById('savestate');
-    if (el) { el.className = 'savestate ' + t.cls; el.textContent = t.text; }
+    ['savestate', 'savestate2'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) { el.className = 'savestate ' + t.cls; el.textContent = t.text; }
+    });
     var ts = document.querySelector('#toast .st');
     if (ts) { ts.className = 'st ' + t.cls; ts.textContent = t.cls === 'ok' ? 'gespeichert ✓' : t.cls === 'busy' ? 'speichert …' : 'nicht gespeichert!'; }
   };
@@ -221,10 +248,16 @@
     box.appendChild(h('div', { class: 'modal-head' }, title, h('button', { class: 'x', type: 'button', 'aria-label': 'Schließen', onclick: tap(function () { m.close(); }) }, '×')));
     box.appendChild(body);
     back.appendChild(box);
-    back.addEventListener('click', function (e) { if (e.target === back) { m.close(); } });
+    // Hintergrund schließt nur, wenn die Berührung nach dem Öffnen auf dem Hintergrund begonnen hat.
+    // So schließt der nachgelagerte Android-Klick des öffnenden Antippens das Fenster nicht sofort wieder.
+    var downOnBack = false;
+    back.addEventListener('pointerdown', function (e) { downOnBack = e.target === back; });
+    back.addEventListener('click', function (e) { if (e.target === back && downOnBack) { m.close(); } downOnBack = false; });
     document.getElementById('overlays').appendChild(back);
     modals.push(m);
     m.rebuild();
+    // Läuft gerade die Klicksperre nach einem Antippen, gilt sie ab dem fertigen Aufbau (langsame Geräte)
+    if (Date.now() < swallowUntil) { SP.swallowClicks(); }
     return m;
   };
   SP.refreshModals = function () { modals.slice().forEach(function (m) { if (m.o.live && modals.indexOf(m) >= 0) { m.rebuild(); } }); };
@@ -295,10 +328,15 @@
   SP.renderHeader = function () {
     var cls = SP.cls();
     hdr.innerHTML = '';
+    var compact = ses.view === 'list' && !!cls;
+    var focus = ses.view === 'plan' && ses.mode === 'edit' && !!cls;
+    var appEl = document.getElementById('app');
+    appEl.className = compact ? 'compact' : focus ? 'focus' : '';
     var dt = headerDateText(cls);
     var clsLabel = cls ? [cls.name, cls.subject, cls.schoolYear].filter(function (x) { return x; }).join(' · ') : 'Keine Klasse';
     var undoLast = ses.undo.length ? ses.undo[ses.undo.length - 1].label : null;
     var st = SP.saveText();
+    if (compact) { renderCompactHeader(cls, dt, clsLabel, undoLast, st); return; }
     hdr.appendChild(h('div', { class: 'row' },
       h('span', { class: 'brand' }, 'Sitzplan', h('small', null, 'Claude')),
       btn('Klasse: ' + clsLabel + ' ▾', function () { SP.classPicker(); }, 'accent', { 'aria-label': 'Aktive Klasse: ' + clsLabel + '. Klasse wechseln' }),
@@ -311,10 +349,27 @@
       btn('Sperren', function () { SP.lock(); })
     ));
     tabs.innerHTML = '';
-    [['plan', 'Sitzplan'], ['list', 'Klassenliste'], ['check', 'Abhaklisten'], ['settings', 'Einstellungen']].forEach(function (t) {
+    VIEWS.forEach(function (t) {
       tabs.appendChild(h('button', { class: 'tab' + (ses.view === t[0] ? ' active' : ''), type: 'button', onclick: tap(function () { SP.show(t[0]); }) }, t[1]));
     });
   };
+  var VIEWS = [['plan', 'Sitzplan'], ['list', 'Klassenliste'], ['check', 'Abhaklisten'], ['settings', 'Einstellungen']];
+  /** Eine einzige schmale Zeile mit Ansichten, Klasse, Datum und den wichtigsten Schaltflächen –
+   *  damit möglichst viel Klassenliste auf den Bildschirm passt. */
+  function renderCompactHeader(cls, dt, clsLabel, undoLast, st) {
+    tabs.innerHTML = '';
+    hdr.appendChild(h('div', { class: 'row' },
+      h('span', { class: 'ctabs', role: 'group', 'aria-label': 'Ansichten' }, VIEWS.map(function (t) {
+        return h('button', { class: 'ctab' + (ses.view === t[0] ? ' active' : ''), type: 'button', 'aria-pressed': String(ses.view === t[0]), onclick: tap(function () { SP.show(t[0]); }) }, t[1]);
+      })),
+      btn(cls.name + ' ▾', function () { SP.classPicker(); }, 'accent', { 'aria-label': 'Aktive Klasse: ' + clsLabel + '. Klasse wechseln' }),
+      btn(dt.text, function () { SP.entryDateDialog(); }, 'datechip' + (dt.warn ? ' warn' : ''), { 'aria-label': dt.text + '. Eintragsdatum ändern' }),
+      h('span', { class: 'spacer' }),
+      btn('↶', function () { SP.undo(); }, '', { disabled: !undoLast, title: undoLast ? 'Rückgängig: ' + undoLast : 'Rückgängig', 'aria-label': undoLast ? 'Rückgängig: ' + undoLast : 'Rückgängig (nichts vorhanden)' }),
+      h('span', { id: 'savestate', class: 'savestate ' + st.cls }, st.text),
+      btn('Sperren', function () { SP.lock(); })
+    ));
+  }
   SP.show = function (view) {
     ses.view = view;
     SP.render(true);

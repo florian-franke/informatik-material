@@ -19,8 +19,8 @@ android {
         applicationId = "de.unterricht.sitzplanclaude"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "2.7.0-claude"
+        versionCode = 4
+        versionName = "2.7.3-claude"
     }
 
     signingConfigs {

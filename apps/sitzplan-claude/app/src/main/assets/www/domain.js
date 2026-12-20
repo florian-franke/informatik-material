@@ -9,9 +9,11 @@
 })(this, function () {
   'use strict';
 
-  var DATA_VERSION = 8;
+  var DATA_VERSION = 9;
+  /** Herkunft einer Note: '' = Unterrichtsbeobachtung/direkt, 'abfrage' = aus einer Abfrage */
+  var GRADE_SOURCES = ['', 'abfrage'];
   var CRYPTO_FORMAT = 1;
-  var APP_VERSION = '2.7.0-claude';
+  var APP_VERSION = '2.7.3-claude';
   var NOTE_TEXT_MAX = 2000;
   var NAME_MAX = 100;
   var PLAN_NAME_MAX = 80;
@@ -75,6 +77,20 @@
     return d;
   }
   function isISO(s) { return parseISO(s) !== null; }
+  /** Deutsche Datumseingabe TT.MM.JJJJ (auch T.M.JJJJ) in einen internen Datumswert; ISO wird ebenfalls angenommen. Ungültig: null. */
+  function parseDE(s) {
+    var t = trim(s);
+    if (isISO(t)) { return t; }
+    var m = /^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})$/.exec(t);
+    if (!m) { return null; }
+    var iso = m[3] + '-' + pad(parseInt(m[2], 10)) + '-' + pad(parseInt(m[1], 10));
+    return isISO(iso) ? iso : null;
+  }
+  /** Vorbelegung Schuljahresbeginn: 15.09. des laufenden Schuljahres (ab 1. August das aktuelle Jahr, sonst das Vorjahr). */
+  function defaultSchoolStart(todayIso) {
+    var p = (todayIso || todayISO()).split('-').map(Number);
+    return (p[1] >= 8 ? p[0] : p[0] - 1) + '-09-15';
+  }
   function addDays(s, n) {
     var d = parseISO(s);
     d.setUTCDate(d.getUTCDate() + n);
@@ -142,8 +158,8 @@
     if (!name) { fail('Bitte eine Klassenbezeichnung eingeben.'); }
     if (name.length > NAME_MAX || subject.length > NAME_MAX || year.length > NAME_MAX) { fail('Eingaben sind zu lang (höchstens 100 Zeichen).'); }
     if (!year) { fail('Bitte das Schuljahr eingeben, z. B. 2026/27.'); }
-    if (!isISO(f.start)) { fail('Beginn des Schuljahres bitte im Format JJJJ-MM-TT eingeben.'); }
-    if (!isISO(f.end)) { fail('Ende des Schuljahres bitte im Format JJJJ-MM-TT eingeben.'); }
+    if (!isISO(f.start)) { fail('Beginn des Schuljahres bitte als gültiges Datum im Format TT.MM.JJJJ eingeben, z. B. 15.09.2026.'); }
+    if (!isISO(f.end)) { fail('Ende des Schuljahres bitte als gültiges Datum im Format TT.MM.JJJJ eingeben, z. B. 31.07.2027.'); }
     if (f.end < f.start) { fail('Das Ende des Schuljahres liegt vor dem Beginn.'); }
     if (parseISO(f.end) - parseISO(f.start) > 1000 * 86400000) { fail('Der Zeitraum ist zu lang (höchstens 1000 Tage).'); }
     return { name: name, subject: subject, schoolYear: year, start: f.start, end: f.end };
@@ -612,16 +628,30 @@
     if (opts.requireReady && (!r || notesOfRound(cls, r.id).length < 2)) { fail('Für eine reguläre Note werden mindestens zwei Notizen im offenen Durchgang benötigt. „Note direkt eintragen“ ist ohne Notizen möglich.'); }
     var L = ensureLesson(cls, date);
     if (!r) { r = startRound(cls, sid); }
+    var source = opts.source || '';
+    if (GRADE_SOURCES.indexOf(source) < 0) { fail('Unbekannte Herkunft der Note.'); }
     var now = nowISO();
     var g = {
-      id: uid('g'), studentId: sid, roundId: r.id, lessonId: L.lesson.id, value: value, version: 1,
-      order: ++cls.seq, createdAt: now, transferredVersion: 0, transferredAt: null, toldVersion: 0, toldAt: null,
+      id: uid('g'), studentId: sid, roundId: r.id, lessonId: L.lesson.id, value: value, version: 1, source: source,
+      order: ++cls.seq, createdAt: now,
+      // Status lassen sich direkt beim Anlegen setzen (z. B. Note bereits mitgeteilt / bereits übertragen)
+      transferredVersion: opts.transferred ? 1 : 0, transferredAt: opts.transferred ? now : null,
+      toldVersion: opts.told ? 1 : 0, toldAt: opts.told ? now : null,
       deleted: false, deletedAt: null, history: [{ version: 1, value: value, at: now }]
     };
     cls.grades.push(g);
     r.closedAt = now;
     r.gradeId = g.id;
     return { grade: g, lessonCreated: L.created };
+  }
+  /** Gültige Noten eines Schülers, die in ihrer aktuellen Version noch nicht mitgeteilt sind. */
+  function untoldGrades(cls, sid) { return validGrades(cls, sid).filter(function (g) { return g.toldVersion !== g.version; }); }
+  /** Zoomstufe der Klassenliste (gerätebezogene Ansichtseinstellung, kein fachlicher Inhalt). */
+  var LIST_ZOOM_MIN = 0.6, LIST_ZOOM_MAX = 1.6;
+  function setListZoom(state, z) {
+    if (typeof z !== 'number' || isNaN(z)) { fail('Ungültige Zoomstufe.'); }
+    state.ui.listZoom = Math.round(Math.min(LIST_ZOOM_MAX, Math.max(LIST_ZOOM_MIN, z)) * 100) / 100;
+    return state.ui.listZoom;
   }
   function gradeStatus(g) {
     return {
@@ -640,6 +670,10 @@
       g.version += 1;
       g.history.push({ version: g.version, value: f.value, at: nowISO() });
       res.valueChanged = true; // neue Version: Mitteilung und Übertragung gelten erneut als offen
+    }
+    if (f.source !== undefined && f.source !== (g.source || '')) {
+      if (GRADE_SOURCES.indexOf(f.source) < 0) { fail('Unbekannte Herkunft der Note.'); }
+      g.source = f.source; // reine Kennzeichnung: keine neue Version, Status bleiben
     }
     if (f.date !== undefined && f.date !== lessonDate(cls, g.lessonId)) {
       var L = ensureLesson(cls, f.date);
@@ -1146,8 +1180,10 @@
     if (v < 6) { (d.classes || []).forEach(function (c) { (c.notes || []).forEach(function (n) { if (typeof n.text !== 'string') { n.text = ''; } }); }); }
     if (v < 7) { (d.classes || []).forEach(function (c) { if (!Array.isArray(c.sick)) { c.sick = []; } }); }
     if (v < 8) { if (!d.checklists) { d.checklists = { lists: [], selectedId: null }; } }
+    if (v < 9) { (d.classes || []).forEach(function (c) { (c.grades || []).forEach(function (g) { if (typeof g.source !== 'string') { g.source = ''; } }); }); }
     if (!Array.isArray(d.templates)) { d.templates = []; }
     if (!d.ui) { d.ui = { lastClassId: null }; }
+    if (d.ui.listZoom !== undefined && !(typeof d.ui.listZoom === 'number' && d.ui.listZoom >= LIST_ZOOM_MIN && d.ui.listZoom <= LIST_ZOOM_MAX)) { delete d.ui.listZoom; }
     d.dataVersion = DATA_VERSION;
     return d;
   }
@@ -1222,6 +1258,7 @@
         if (!isInt(g.version) || g.version < 1) { err(w + ': ungültige Notenversion.'); }
         if (!sIds[g.studentId] || !rIds[g.roundId] || !lessonIds[g.lessonId]) { err(w + ': Note mit ungültigem Verweis.'); }
         if (!isInt(g.toldVersion) || !isInt(g.transferredVersion)) { err(w + ': Notenstatus fehlt.'); }
+        if (GRADE_SOURCES.indexOf(g.source) < 0) { err(w + ': unbekannte Herkunft einer Note.'); }
       });
       var sickPairs = {};
       c.sick.forEach(function (s) {
@@ -1305,11 +1342,11 @@
   }
 
   return {
-    DATA_VERSION: DATA_VERSION, CRYPTO_FORMAT: CRYPTO_FORMAT, APP_VERSION: APP_VERSION, NOTE_TEXT_MAX: NOTE_TEXT_MAX,
+    DATA_VERSION: DATA_VERSION, GRADE_SOURCES: GRADE_SOURCES, CRYPTO_FORMAT: CRYPTO_FORMAT, APP_VERSION: APP_VERSION, NOTE_TEXT_MAX: NOTE_TEXT_MAX,
     COMBOS: COMBOS, DEFAULT_RULES: DEFAULT_RULES, DEFAULT_LETTERS: DEFAULT_LETTERS, WD_NAMES: WD_NAMES, WD_LONG: WD_LONG,
     GRID_MIN: GRID_MIN, GRID_MAX: GRID_MAX, TEMPLATE_NAME_MAX: TEMPLATE_NAME_MAX, LIST_NAME_MAX: LIST_NAME_MAX,
     uid: uid, clone: clone, trim: trim, byId: byId,
-    todayISO: todayISO, nowISO: nowISO, isISO: isISO, parseISO: parseISO, addDays: addDays, weekday: weekday,
+    todayISO: todayISO, nowISO: nowISO, isISO: isISO, parseISO: parseISO, parseDE: parseDE, defaultSchoolStart: defaultSchoolStart, addDays: addDays, weekday: weekday,
     fmtShort: fmtShort, fmtLong: fmtLong, fmtWdShort: fmtWdShort, fmtStamp: fmtStamp,
     defaultSettings: defaultSettings, emptyState: emptyState, classById: classById,
     createClass: createClass, updateClass: updateClass, deleteClass: deleteClass,
@@ -1324,7 +1361,7 @@
     sortedNotes: sortedNotes, notesOfRound: notesOfRound, currentNotes: currentNotes, validGrades: validGrades,
     gradeCount: gradeCount, isReady: isReady, addNote: addNote, editNote: editNote, deleteNote: deleteNote, lastNote: lastNote,
     comboKey: comboKey, suggestion: suggestion, suggestionForSymbols: suggestionForSymbols,
-    giveGrade: giveGrade, gradeStatus: gradeStatus, editGrade: editGrade, invalidateGrade: invalidateGrade,
+    giveGrade: giveGrade, gradeStatus: gradeStatus, untoldGrades: untoldGrades, LIST_ZOOM_MIN: LIST_ZOOM_MIN, LIST_ZOOM_MAX: LIST_ZOOM_MAX, setListZoom: setListZoom, editGrade: editGrade, invalidateGrade: invalidateGrade,
     setTold: setTold, toggleTold: toggleTold, setTransferred: setTransferred, openTransfers: openTransfers,
     markAllTransferred: markAllTransferred, clearReview: clearReview,
     markSick: markSick, unmarkSick: unmarkSick, sickState: sickState, sickCount: sickCount, sickDates: sickDates, sickRecord: sickRecord,

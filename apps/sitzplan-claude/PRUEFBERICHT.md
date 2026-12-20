@@ -1,4 +1,112 @@
-# Prüfbericht – Sitzplan Claude 2.7.0-claude
+# Prüfbericht – Sitzplan Claude
+
+## Update 2.7.3-claude (versionCode 4, Datenversion 9, 20.12.2026)
+
+Geändert:
+
+- **Neue Klasse:**
+  - Beginn und Ende des Schuljahres stehen im Format TT.MM.JJJJ.
+  - Der Beginn ist mit dem 15.09. des laufenden Schuljahres vorbelegt (ab 1. August das aktuelle Jahr, sonst das Vorjahr).
+  - Neben jedem Datum gibt es **📅 Kalender**: Ein unsichtbares natives Datumsfeld liegt über der Schaltfläche, daher öffnet Antippen das Android-Datumsmenü wie bei der Noteneingabe.
+  - Ungültige Daten wie 31.02.2027 werden mit Hinweis auf TT.MM.JJJJ abgewiesen.
+- **Sitzplan, Mitteilung:**
+  - Hat ein Schüler eine noch nicht mitgeteilte Note, ist sein Platz gelb statt grau: hellgelb bei einer Note, kräftig gelb ab zwei Noten.
+  - Krank (blau) hat weiter Vorrang.
+  - Die Notenbuchstaben auf dem Platz sind gelb mit „!“ (nicht mitgeteilt) oder grün.
+  - Das Schülerfenster hat oben die Zeile **Mitgeteilt?** mit einem Feld je Note (bis zu vier). Ein Tipp schaltet den Status in beide Richtungen, insgesamt also zwei Berührungen. Rückgängig ist möglich.
+  - Die Legende ist ergänzt.
+- **Klassenliste zoombar:**
+  - Zoomen geht mit zwei Fingern, mit **−** / **+**, per Tipp auf die Prozentzahl zurück auf 100 % und am PC mit Strg+Mausrad. Der Bereich reicht von 60 % bis 160 %.
+  - Während der Geste skaliert nur die Ansicht. Beim Loslassen werden Spaltenbreiten, Zeilenhöhen und Schrift neu berechnet, und die Stelle unter den Fingern bleibt stehen.
+  - Die Zoomstufe wird gespeichert (`ui.listZoom`). Das Datenformat bleibt Version 9; ungültige Werte werden beim Laden verworfen.
+- **Fenster schließen nicht mehr sofort** (gemeldeter Fehler bei „Sitzplatz bearbeiten“):
+  - Der abgedunkelte Hintergrund schließt ein Fenster nur noch, wenn die Berührung auf ihm begonnen hat.
+  - Die Klicksperre nach dem Antippen gilt ab dem fertigen Aufbau des Fensters.
+
+Geprüft:
+
+- 37 Fachlogik-Tests bestanden. Neu:
+  - TT.MM.JJJJ-Umwandlung und Vorbelegung 15.09. vor und nach dem 1. August;
+  - Erkennen nicht mitgeteilter Noten in beide Richtungen;
+  - Begrenzen und Bereinigen der Zoomstufe.
+- Im Browser:
+  - **Neue Klasse:** Der Dialog zeigt 15.09.2026 und 31.07.2027. Die Kalenderauswahl übernimmt 14.09.2026 ins Textfeld. 31.02.2027 wird abgewiesen. Die angelegte Klasse speichert 2026-09-15 bis 2027-07-31.
+  - **Sitzplan-Färbung:** Die Plätze erscheinen hellgelb, hellgrau, kräftig gelb und dunkelgrau. Antippen von Cara und dann von „x“ schaltet auf mitgeteilt; ein weiterer Tipp schaltet zurück.
+  - **Fenster:** Das Fenster bleibt offen, wenn ein Klick auf den Hintergrund ohne vorheriges Berühren dort ankommt. Eine echte Berührung des Hintergrunds schließt es.
+  - **Klassenliste:** −/+ funktioniert. Eine simulierte Zwei-Finger-Geste ergab 60 %, Strg+Mausrad 66 %. Spaltenkopf, Namensspalte und Zeilen bleiben bündig. Ein Tipp auf eine leere Zelle bei 115 % öffnet den richtigen Termin. Nach einem Ansichtswechsel bleibt die Zoomstufe erhalten.
+- Auf dem Tablet ist nichts geprüft. Offen sind vor allem das native Datumsmenü über „📅 Kalender“ und die Zwei-Finger-Geste in der Klassenliste.
+
+## Update 2.7.2-claude (versionCode 3, Datenversion 9, 08.12.2026)
+
+Geändert:
+
+- **Direkte Noteneingabe:** Im Sitzplan („Note direkt eingeben“) und in der Klassenliste („Note direkt eintragen“) gibt es drei Häkchen:
+  - Note aus einer Abfrage
+  - dem Schüler bereits mitgeteilt
+  - bereits ins Schulsystem übertragen
+- **Kennzeichnung:**
+  - Abfrage-Noten tragen im Notenfeld der Klassenliste ein „A“.
+  - Im Zellendialog erscheint „aus Abfrage“, im Verlauf „· Abfrage“.
+  - Im Korrekturdialog ist die Herkunft umschaltbar. Das Umschalten erzeugt keine neue Notenversion; Mitteilung und Übertragung bleiben unverändert.
+- **Datenversion 9:**
+  - Noten haben das Feld `source` (leer oder `abfrage`).
+  - Daten und Sicherungen der Datenversion 8 werden beim Öffnen automatisch übernommen; vorhandene Noten erhalten eine leere Herkunft.
+  - Die Validierung lehnt unbekannte Herkunftswerte ab.
+
+Geprüft:
+
+- 34 Fachlogik-Tests bestanden. Neu sind zwei Tests: Herkunft speichern, ändern und ablehnen sowie die Status beim Anlegen. Der Migrationstest umfasst jetzt 8 → 9.
+- 12 Kryptografie-Tests bestanden, Lint ohne Fehler.
+- Die APK ist mit demselben Zertifikat signiert und als Update installierbar.
+- Im Browser:
+  - Vorhandene Testdaten der Datenversion 8 wurden beim Laden auf 9 gehoben, ohne Validierungsfehler.
+  - Im Sitzplan entstand eine direkte Note mit „Abfrage“ und „mitgeteilt“: Herkunft `abfrage`, grünes Notenfeld mit „A“, Rückgängig-Text „Note y für Hannah (Abfrage, mitgeteilt)“.
+  - In der Klassenliste entstand eine direkte Note mit „übertragen“ am Termin der Zelle.
+  - Der Korrekturdialog zeigt das Häkchen „Note aus einer Abfrage“.
+- Auf dem Tablet ist weiterhin nichts geprüft.
+
+## Update 2.7.1-claude (versionCode 2, 08.12.2026)
+
+Geändert:
+
+- **Zoomen und Schieben:**
+  - Die Transformation wird einmal je Bildschirmbild geschrieben. Die Position des Sichtfensters wird nur zu Beginn der Geste gemessen.
+  - Während der Geste liegt der Plan auf einer eigenen Grafikebene, danach wird er wieder scharf gezeichnet.
+  - Ein Sitzplatz wird beim Ziehen per GPU-Transformation verschoben statt über eine neue Layout-Berechnung.
+- **Geisterklick:** Beim Antippen eines Schülers öffnete sich auf dem Tablet sofort „Note direkt eingeben“. Ursache war der Klick, den Android nach dem Loslassen zusätzlich erzeugt: Er landete auf der Schaltfläche des neuen Dialogs. Solche Klicks werden jetzt 450 ms lang verworfen.
+- **Sitzplan bearbeiten:**
+  - Die obere App-Leiste ist ausgeblendet. Klasse, Rückgängig, Speicherstatus und „Fertig“ stehen in der Werkzeugleiste.
+  - Die Namensliste ist im Querformat zweispaltig und im Hochformat dreispaltig auf halber Bildschirmhöhe.
+- **Klassenliste:**
+  - Ansichten, Klasse, Eintragsdatum, Rückgängig, Speicherstatus und Sperren stehen in einer schmalen Zeile.
+  - Die Leisten über der Tabelle sind im Querformat 112 px statt etwa 240 px hoch.
+  - „Sicherung“ ist dort über den Tab Einstellungen erreichbar.
+- **Allgemein flüssiger:** Leere Zellen der Klassenliste sind kein eigenes Element mehr. Bei Änderungen werden nur die betroffenen Zeilen bzw. Sitzplatzkarten ersetzt.
+
+Gemessen im Browser auf dem Entwicklungsrechner, 30 Schüler, 141 Termine:
+
+| Vorgang | vorher | nachher |
+|---|---|---|
+| Klassenliste aufbauen | 237 ms | 29 ms |
+| Klassenliste aktualisieren | 156 ms | 6 ms |
+| Mitteilungsstatus umschalten (gesamt) | – | 9 ms |
+| Sitzplan aktualisieren | 13 ms | 8 ms |
+
+Auf dem Tablet dauert alles um ein Mehrfaches länger. Das Verhältnis zwischen vorher und nachher sollte ähnlich bleiben, gemessen ist das dort nicht.
+
+Geprüft:
+
+- 32 Fachlogik-Tests und 12 Kryptografie-Tests bestanden, Lint ohne Fehler.
+- Die APK ist mit demselben Zertifikat wie 2.7.0 signiert (SHA-256 beginnt mit `c41e6dfa`). Sie lässt sich daher als Update ohne Deinstallation installieren.
+- Im Browser bei 1371 × 857 und 857 × 1371:
+  - Ein simulierter Geisterklick wird verworfen; ein echter Tipp danach öffnet den Dialog.
+  - Eine leere Zelle antippen öffnet den richtigen Termin.
+  - Das Notenfeld schaltet um.
+  - Platz ziehen verschiebt korrekt.
+  - Keine Konsolenfehler.
+- Auf dem Tablet ist weiterhin nichts geprüft.
+
+## Version 2.7.0-claude
 
 Stand: 06.12.2026 · Prüfumgebung: Windows 11, JDK 17, Gradle 8.9 (offline), Node.js, eingebauter Browser des Claude-Desktop-Clients
 

@@ -199,19 +199,20 @@
   // ------------------------------------------------------------------ Klasse anlegen / bearbeiten
   SP.classDialog = function (classId) {
     var c = classId ? D.classById(SP.S, classId) : null;
-    var y = new Date().getFullYear(), mo = new Date().getMonth() + 1;
-    var sy = mo >= 8 ? y : y - 1;
+    var defStart = D.defaultSchoolStart(D.todayISO());
+    var sy = parseInt(defStart.slice(0, 4), 10);
     SP.modal({
       title: c ? 'Klasse bearbeiten' : 'Neue Klasse',
       build: function (body, m) {
         var nm = h('input', { type: 'text', maxlength: '100', value: c ? c.name : '' });
         var su = h('input', { type: 'text', maxlength: '100', value: c ? c.subject : '' });
         var yr = h('input', { type: 'text', maxlength: '100', value: c ? c.schoolYear : sy + '/' + String(sy + 1).slice(2) });
-        var st = h('input', { type: 'text', maxlength: '10', inputmode: 'numeric', value: c ? c.start : sy + '-08-01' });
-        var en = h('input', { type: 'text', maxlength: '10', inputmode: 'numeric', value: c ? c.end : (sy + 1) + '-07-31' });
+        // Datumsfelder im Format TT.MM.JJJJ; Beginn standardmäßig der 15.09. des laufenden Schuljahres
+        var st = SP.dateInput(c ? c.start : defStart, 'Beginn des Schuljahres');
+        var en = SP.dateInput(c ? c.end : (sy + 1) + '-07-31', 'Ende des Schuljahres');
         body.appendChild(h('div', { class: 'grid2' },
           field('Klassenbezeichnung', nm), field('Fach (optional)', su), field('Schuljahr', yr), h('div'),
-          field('Beginn des Schuljahres (JJJJ-MM-TT)', st), field('Ende des Schuljahres (JJJJ-MM-TT)', en)));
+          field('Beginn des Schuljahres (TT.MM.JJJJ)', st.input, null, st.el), field('Ende des Schuljahres (TT.MM.JJJJ)', en.input, null, en.el)));
         var wb = null;
         if (!c) {
           wb = SP.weekdayBoxes([]);
@@ -236,7 +237,7 @@
         row.appendChild(h('span', { class: 'spacer' }));
         row.appendChild(btn('Abbrechen', function () { m.close(); }));
         row.appendChild(btn(c ? 'Speichern' : 'Klasse anlegen', function () {
-          var f = { name: nm.value, subject: su.value, schoolYear: yr.value, start: D.trim(st.value), end: D.trim(en.value), weekdays: wb ? wb.get() : null };
+          var f = { name: nm.value, subject: su.value, schoolYear: yr.value, start: st.get(), end: en.get(), weekdays: wb ? wb.get() : null };
           var newId = null;
           if (SP.tryCommit(err, c ? 'Klasse gespeichert' : 'Klasse angelegt', function () {
             if (c) { D.updateClass(D.classById(SP.S, classId), f); } else { newId = D.createClass(SP.S, f).id; }

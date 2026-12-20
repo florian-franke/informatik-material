@@ -1,6 +1,6 @@
 # Sitzplan Claude – Kurzanleitung
 
-Version 2.7.0-claude · Android 8.0 oder neuer · für Tablets wie das HUAWEI MediaPad M5 lite 10
+Version 2.7.3-claude · Android 8.0 oder neuer · für Tablets wie das HUAWEI MediaPad M5 lite 10
 
 Sitzplan Claude ist eine eigenständige Version der Sitzplan-App. Sie arbeitet vollständig offline und hat keine Internetberechtigung. Alle Daten bleiben verschlüsselt auf dem Tablet.
 
@@ -8,18 +8,18 @@ Sitzplan Claude ist eine eigenständige Version der Sitzplan-App. Sie arbeitet v
 
 ## 1. Installation
 
-1. Kopieren Sie `dist/Sitzplan-Claude-2.7.0.apk` auf das Tablet, zum Beispiel per USB-Kabel in den Ordner „Download“.
+1. Kopieren Sie `dist/Sitzplan-Claude-2.7.3.apk` auf das Tablet, zum Beispiel per USB-Kabel in den Ordner „Download“.
 2. Öffnen Sie die Datei auf dem Tablet über „Dateien“. Android fragt einmalig, ob die Dateien-App Apps installieren darf. Erlauben Sie das für diese Installation.
 3. Tippen Sie auf „Installieren“. Die App heißt danach „Sitzplan Claude“.
 
-Prüfsumme (SHA-256) zum Vergleichen: `dist/Sitzplan-Claude-2.7.0.apk.sha256`.
+Prüfsumme (SHA-256) zum Vergleichen: `dist/Sitzplan-Claude-2.7.3.apk.sha256`.
 
 ## 2. Einrichtung
 
 - **Erster Start:** Legen Sie ein App-Passwort fest. Ein Zeichen genügt, eine Wiederholung ist nicht nötig. Mit dem Auge rechts im Feld können Sie das Passwort sichtbar machen. Sonst bleibt jedes Zeichen sofort verdeckt.
 - **Entsperren:** Nach dem Entsperren bleibt die App offen, auch bei Bildschirm aus, im Ruhemodus oder im Hintergrund. Erst die Schaltfläche **Sperren** oder ein Neustart der App verlangt das Passwort wieder.
-- **Klasse anlegen:** Tippen Sie oben auf die Klassen-Schaltfläche und dann auf **Neue Klasse anlegen**. Tragen Sie Name, Fach, Schuljahr und Zeitraum ein und wählen Sie die Unterrichtstage. Daraus entstehen die Datumsspalten der Klassenliste.
-- **Schüler aufnehmen:** Öffnen Sie **Klassenliste → Schüler hinzufügen / importieren**. Drei Wege stehen zur Wahl:
+- **Klasse anlegen:** Tippen Sie oben auf die Klassen-Schaltfläche und dann auf **Neue Klasse anlegen**. Tragen Sie Name, Fach, Schuljahr und Zeitraum ein und wählen Sie die Unterrichtstage. Daten schreiben Sie als TT.MM.JJJJ; der Beginn ist mit dem 15.09. vorbelegt. Über **📅 Kalender** neben dem Feld wählen Sie ein Datum im Kalender. Daraus entstehen die Datumsspalten der Klassenliste.
+- **Schüler aufnehmen:** Öffnen Sie **Klassenliste → Schüler hinzufügen**. Drei Wege stehen zur Wahl:
   - einzeln eingeben;
   - mehrere Zeilen einfügen, je Zeile „Nachname, Vorname“;
   - eine CSV-Datei laden, Vorlage: `vorlage-klassenliste.csv`. Vor der Übernahme sehen Sie eine Vorschau mit Spaltenzuordnung, Zeichensatz und Trennzeichen. Bei Dubletten entscheiden Sie selbst.
@@ -35,9 +35,14 @@ Prüfsumme (SHA-256) zum Vergleichen: `dist/Sitzplan-Claude-2.7.0.apk.sha256`.
 - **Oben steht immer:** die aktive Klasse und das Eintragsdatum. Weicht das Eintragsdatum von heute ab, sehen Sie beide Daten, zum Beispiel „Heute: 06.12. – Eintrag für: Fr 04.12.“. Ein Tipp darauf wechselt den Termin oder legt einen Sondertermin an.
 - **Beobachtung eintragen:** Tippen Sie den Schüler an und dann **+**, **o** oder **−**. Das sind zwei Berührungen. Über **Notiz mit Anmerkung** fügen Sie Text hinzu, bis 2000 Zeichen.
 - **Notenvorschlag:** Er erscheint nach passenden letzten drei Notizen, zum Beispiel „z oder y?“. Tippen Sie einen Buchstaben, wählen Sie **Andere Note** oder schließen Sie den Vorschlag. Weitere Notizen sind trotzdem jederzeit möglich.
-- **Direkte Note:** Sie geht ohne vorherige Notizen über **Note direkt eingeben**.
+- **Direkte Note:** Sie geht ohne vorherige Notizen über **Note direkt eingeben** (in der Klassenliste: Zelle antippen → **Note direkt eintragen**). Dort können Sie vor dem Antippen der Note ankreuzen:
+  - **Note aus einer Abfrage:** Die Note erhält im Notenfeld der Klassenliste ein „A“; im Korrekturdialog lässt sich das später ändern.
+  - **dem Schüler bereits mitgeteilt:** Das Notenfeld ist sofort grün.
+  - **bereits ins Schulsystem übertragen:** Die Note zählt nicht mehr als offen.
 - **Krank:** **Für diesen Termin krank markieren** färbt den Platz blau. In der nächsten Stunde ist er hellblau („Letzte Stunde krank“). „2k“ zeigt die Zahl der Krankmeldungen.
 - **Graufärbung:** Hellgrau bedeutet eine Note, dunkelgrau zwei oder mehr. Ab der dritten Note steht die Anzahl zusätzlich auf dem Platz. Ein goldener Rahmen zeigt: Ein Vorschlag liegt bereit.
+- **Noch nicht mitgeteilt:** Solange eine Note dem Schüler noch nicht mitgeteilt ist, ist der Platz gelb statt grau: hellgelb bei einer Note, kräftig gelb ab zwei Noten. Der Notenbuchstabe steht dann gelb mit „!“ auf dem Platz, mitgeteilte Noten grün.
+- **Mitteilung umschalten:** Schüler antippen und unter **Mitgeteilt?** den Notenbuchstaben antippen. Das sind zwei Berührungen, in beide Richtungen. Danach wird der Platz wieder grau.
 - **Zoomen:** Mit zwei Fingern zoomen und verschieben. **Gesamter Sitzplan** zeigt alles auf einmal.
 - **Rückgängig:** Die Schaltfläche **↶** oben macht die letzten Änderungen rückgängig. Jede Speicherung wird mit „✓ Gespeichert“ bestätigt.
 
@@ -46,6 +51,7 @@ Prüfsumme (SHA-256) zum Vergleichen: `dist/Sitzplan-Claude-2.7.0.apk.sha256`.
 - Jede mündliche Note steht als farbiges Feld in ihrer Datumsspalte: **gelb** = noch nicht mitgeteilt, **grün** = mitgeteilt. Ein kurzer Tipp schaltet um, langes Drücken öffnet die Note zum Korrigieren.
 - Der Mitteilungsstatus ist unabhängig vom Status **ins Schulsystem übertragen**. Die Schaltfläche in der Spalte „Schulsystem“ markiert offene Noten eines Schülers als übertragen. Wurde eine Note danach geändert, erscheint „Ü?“ als Hinweis zum erneuten Prüfen.
 - Die Datumsüberschriften bleiben beim Scrollen stehen, ebenso die Namensspalte.
+- **Zoomen:** Mit zwei Fingern auf der Tabelle vergrößern oder verkleinern, oder mit **−** und **+** in der Werkzeugleiste. Ein Tipp auf die Prozentzahl stellt 100 % wieder her. Die Zoomstufe bleibt gespeichert.
 
 ## 5. Korrigieren
 

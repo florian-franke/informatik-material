@@ -43,6 +43,7 @@
     var grades = D.validGrades(c, sid);
     return {
       notes: notes, grades: grades, count: grades.length, ready: notes.length >= 2,
+      untold: grades.filter(function (g) { return g.toldVersion !== g.version; }).length,
       sick: D.sickState(c, sid, date), sickCount: D.sickCount(c, sid, date)
     };
   }
@@ -59,6 +60,8 @@
     var label = labels[sid] || '?';
     var k = ['seat'];
     if (inf.sick === 'sick') { k.push('sick'); } else if (inf.sick === 'lastsick' || inf.sick === 'lastSick') { k.push('lastsick'); }
+    // Noch nicht mitgeteilte Note: gelb (hell bei einer, kräftig ab zwei Noten) statt grau, bis sie mitgeteilt ist
+    else if (inf.untold) { k.push(inf.count >= 2 ? 'u2' : 'u1'); }
     else if (inf.count >= 2) { k.push('g2'); } else if (inf.count === 1) { k.push('g1'); }
     if (inf.ready) { k.push('ready'); }
     var el = h('div', { class: k.join(' '), 'data-seat': seat.id, style: style, role: 'button' });
@@ -73,7 +76,7 @@
       used += 22;
     }
     if (inf.grades.length) {
-      bottom.push(h('div', { class: 'gl' }, inf.grades.slice(-3).map(function (g) { return h('b', null, SP.letter(g.value)); })));
+      bottom.push(h('div', { class: 'gl' }, inf.grades.slice(-3).map(function (g) { return h('b', { class: g.toldVersion === g.version ? 'told' : 'untold' }, SP.letter(g.value) + (g.toldVersion === g.version ? '' : '!')); })));
       used += 24;
     }
     if (inf.sick) { bottom.push(h('div', { class: 'sk' }, inf.sick === 'sick' ? 'Krank' : 'Letzte Stunde krank')); used += 16; }
@@ -82,7 +85,7 @@
     bottom.forEach(function (b) { el.appendChild(b); });
     if (p.computerRoom) { el.appendChild(h('span', { class: 'roomhint' }, '⧉')); }
     var desc = label + (inf.count ? ', Noten: ' + inf.grades.map(function (g) { return SP.letter(g.value); }).join(' ') : '') +
-      (inf.ready ? ', Note möglich' : '') + (inf.sick === 'sick' ? ', krank' : inf.sick ? ', letzte Stunde krank' : '');
+      (inf.untold ? ', ' + inf.untold + ' Note(n) noch nicht mitgeteilt' : '') + (inf.ready ? ', Note möglich' : '') + (inf.sick === 'sick' ? ', krank' : inf.sick ? ', letzte Stunde krank' : '');
     el.setAttribute('aria-label', desc);
     return el;
   }
@@ -97,34 +100,57 @@
       SP.render(true);
     } });
     c.plans.forEach(function (x) { planSel.appendChild(h('option', { value: x.id, selected: x.id === p.id }, 'Plan: ' + x.name + (x.computerRoom ? ' (Computerraum)' : ''))); });
-    var tb = h('div', { class: 'toolbar' }, h('div', { class: 'row' },
-      planSel,
-      btn('Pläne …', function () { planMenu(); }),
-      h('span', { class: 'modeswitch', role: 'group', 'aria-label': 'Modus' },
-        h('button', { type: 'button', class: edit ? '' : 'on', 'aria-pressed': String(!edit), onclick: tap(function () { setMode('lesson'); }) }, 'Unterricht'),
-        h('button', { type: 'button', class: edit ? 'on' : '', 'aria-pressed': String(edit), onclick: tap(function () { setMode('edit'); }) }, 'Sitzplan bearbeiten')),
-      btn('Gesamter Sitzplan', function () { fitView(true); }, 'primary'),
-      edit ? btn('Raster / Verteilung', function () { SP.rasterDialog(); }) : null,
-      h('span', { class: 'spacer' }),
-      btn('Legende', function () { legendDialog(); }, 'ghost')
-    ));
-    root.appendChild(tb);
+    var undoB = null;
+    var tb;
     if (edit) {
-      root.appendChild(h('div', { class: 'legend' }, 'Bearbeitungsmodus: Leeres Rasterfeld antippen = Platz anlegen · Platz ziehen = verschieben (rastet ein) · Platz antippen = zuordnen/entfernen · Namen am Griff ⠿ auf einen Platz ziehen.'));
+      // Bearbeitungsmodus: obere App-Leiste ausgeblendet (mehr Platz für Plan und Namensliste),
+      // Klasse, Rückgängig und Speicherstatus stehen dafür hier.
+      undoB = btn('↶ Rückgängig', function () { SP.undo(); });
+      tb = h('div', { class: 'toolbar' }, h('div', { class: 'row' },
+        h('span', { class: 'focuslbl' }, c.name + ' · bearbeiten'),
+        planSel,
+        btn('Pläne …', function () { planMenu(); }),
+        btn('Raster / Verteilung', function () { SP.rasterDialog(); }),
+        btn('Gesamter Sitzplan', function () { fitView(true); }),
+        h('span', { class: 'spacer' }),
+        undoB,
+        h('span', { id: 'savestate2', class: 'savestate' }),
+        btn('Fertig', function () { setMode('lesson'); }, 'primary')
+      ));
+    } else {
+      tb = h('div', { class: 'toolbar' }, h('div', { class: 'row' },
+        planSel,
+        btn('Pläne …', function () { planMenu(); }),
+        h('span', { class: 'modeswitch', role: 'group', 'aria-label': 'Modus' },
+          h('button', { type: 'button', class: 'on', 'aria-pressed': 'true', onclick: tap(function () { setMode('lesson'); }) }, 'Unterricht'),
+          h('button', { type: 'button', 'aria-pressed': 'false', onclick: tap(function () { setMode('edit'); }) }, 'Sitzplan bearbeiten')),
+        btn('Gesamter Sitzplan', function () { fitView(true); }, 'primary'),
+        h('span', { class: 'spacer' }),
+        btn('Legende', function () { legendDialog(); }, 'ghost')
+      ));
     }
+    root.appendChild(tb);
     var portrait = window.innerWidth < window.innerHeight;
     var vp = h('div', { class: 'vp', id: 'vp' });
     var world = h('div', { class: 'world ' + (edit ? 'edit' : 'lesson') });
     vp.appendChild(world);
     var side = h('aside', { class: 'side', 'aria-label': 'Namen' });
-    var pm = h('div', { class: 'planmain' + (portrait ? ' portrait' : '') }, vp, side);
+    var pm = h('div', { class: pmClass(portrait, edit) }, vp, side);
     root.appendChild(pm);
-    dom = { vp: vp, world: world, side: side, pm: pm, planId: p.id, portrait: portrait };
+    dom = { vp: vp, world: world, side: side, pm: pm, planId: p.id, portrait: portrait, edit: edit, undoB: undoB };
     installGestures(vp);
     update();
     requestAnimationFrame(function () { initialView(); });
   }
   function setMode(m) { ses.mode = m; SP.render(true); }
+  function pmClass(portrait, edit) { return 'planmain' + (portrait ? ' portrait' : '') + (edit ? ' editing' : ''); }
+  function updateEditBar() {
+    if (!dom || !dom.undoB) { return; }
+    var last = ses.undo.length ? ses.undo[ses.undo.length - 1].label : null;
+    dom.undoB.disabled = !last;
+    dom.undoB.setAttribute('aria-label', last ? 'Rückgängig: ' + last : 'Rückgängig (nichts vorhanden)');
+    SP.updateSave();
+  }
 
   function update() {
     if (!dom) { return; }
@@ -138,16 +164,36 @@
     world.style.width = p.cols * CW + 'px';
     world.style.height = p.rows * CH + 'px';
     world.style.backgroundSize = CW + 'px ' + CH + 'px';
-    world.innerHTML = '';
-    if (!edit) { world.appendChild(h('div', { class: 'gridframe', style: 'width:' + p.cols * CW + 'px;height:' + p.rows * CH + 'px' })); }
-    var cache = {};
-    p.seats.forEach(function (s) { world.appendChild(seatCard(s, c, p, labels, cache, date)); });
+    // Nur geänderte Sitzplätze neu zeichnen (Schlüssel aus allem, was die Karte anzeigt)
+    var cache = {}, keep = {}, prev = dom.seatEls || {}, next = {};
+    var frameKey = edit ? '' : p.cols + 'x' + p.rows;
+    if (dom.frameKey !== frameKey) {
+      var fr = world.querySelector('.gridframe');
+      if (fr) { world.removeChild(fr); }
+      if (!edit) { world.insertBefore(h('div', { class: 'gridframe', style: 'width:' + p.cols * CW + 'px;height:' + p.rows * CH + 'px' }), world.firstChild); }
+      dom.frameKey = frameKey;
+    }
+    p.seats.forEach(function (s) {
+      var key = s.id + '|' + s.x + '|' + s.y + '|' + p.computerRoom;
+      if (s.studentId) {
+        var inf = cache[s.studentId] || (cache[s.studentId] = studentInfo(c, s.studentId, date));
+        key += '|' + s.studentId + '|' + labels[s.studentId] + '|' + inf.notes.map(function (n) { return n.symbol; }).join('') +
+          '|' + inf.grades.map(function (g) { return g.value; }).join('') + '|' + inf.sick + '|' + inf.sickCount + '|' + inf.ready;
+      }
+      var el = prev[key];
+      if (el && !keep[key]) { keep[key] = true; }
+      else { el = seatCard(s, c, p, labels, cache, date); world.appendChild(el); }
+      next[key] = el;
+    });
+    Object.keys(prev).forEach(function (k) { if (!next[k] && prev[k].parentNode === world) { world.removeChild(prev[k]); } });
+    dom.seatEls = next;
     var old = dom.vp.querySelector('.emptyhint');
     if (old) { old.parentNode.removeChild(old); }
     if (!p.seats.length) {
       dom.vp.appendChild(h('div', { class: 'emptyhint' }, edit ? 'Leere Rasterfelder antippen, um Sitzplätze anzulegen – oder „Raster / Verteilung“ für eine automatische Verteilung.' : 'Dieser Plan hat noch keine Sitzplätze. Wechsle zu „Sitzplan bearbeiten“.'));
     }
     renderSide(c, p, labels, edit, date);
+    updateEditBar();
     applyTransform();
   }
 
@@ -159,7 +205,7 @@
     var withCount = studs.map(function (s) { return { s: s, n: D.seatsOfStudent(p, s.id).length }; });
     withCount.sort(function (a, b) { return (a.n > 0) - (b.n > 0); });
     side.appendChild(h('h3', null, 'Namen (' + studs.length + ')'));
-    side.appendChild(h('div', { class: 'hint' }, edit ? 'Am Griff ⠿ auf einen Platz ziehen.' + (p.computerRoom ? ' Computerraum: bis zu zwei Plätze je Schüler.' : '') : 'Antippen öffnet die Eingabe – auch für Schüler ohne Platz.'));
+    side.appendChild(h('div', { class: 'hint' }, edit ? 'Namen am Griff ⠿ auf einen Platz ziehen · leeres Feld antippen = Platz anlegen · Platz ziehen = verschieben · Platz antippen = zuordnen/entfernen.' + (p.computerRoom ? ' Computerraum: bis zu zwei Plätze je Schüler.' : '') : 'Antippen öffnet die Eingabe – auch für Schüler ohne Platz.'));
     var list = h('div', { class: 'list' });
     withCount.forEach(function (x) {
       var s = x.s, n = x.n;
@@ -185,10 +231,25 @@
 
   // ------------------------------------------------------------------ Zoom & Verschieben (ändert keine Sitzkoordinaten)
   function z() { var p = plan(); return ses.zoom[p.id] || (ses.zoom[p.id] = { s: 1, tx: 0, ty: 0, fit: true }); }
-  function applyTransform() {
+  /** Höchstens einmal je Bildschirmbild schreiben – viele Fingerbewegungen pro Bild werden zusammengefasst. */
+  var rafPending = false;
+  function writeTransform() {
+    rafPending = false;
     if (!dom) { return; }
     var q = z();
-    dom.world.style.transform = 'translate(' + q.tx + 'px,' + q.ty + 'px) scale(' + q.s + ')';
+    dom.world.style.transform = 'translate3d(' + q.tx + 'px,' + q.ty + 'px,0) scale(' + q.s + ')';
+  }
+  function applyTransform(now) {
+    if (!dom) { return; }
+    if (now) { writeTransform(); return; }
+    if (rafPending) { return; }
+    rafPending = true;
+    requestAnimationFrame(writeTransform);
+  }
+  /** Während einer Geste als eigene Grafikebene verschieben (flüssig); danach wieder scharf neu zeichnen. */
+  function setMoving(on) {
+    if (!dom) { return; }
+    if (on) { dom.world.classList.add('moving'); } else { dom.world.classList.remove('moving'); }
   }
   function fitView(manual) {
     if (!dom) { return; }
@@ -234,7 +295,7 @@
   SP.onResize = function () {
     if (ses.view !== 'plan' || !dom) { return; }
     var portrait = window.innerWidth < window.innerHeight;
-    if (portrait !== dom.portrait) { dom.portrait = portrait; dom.pm.className = 'planmain' + (portrait ? ' portrait' : ''); }
+    if (portrait !== dom.portrait) { dom.portrait = portrait; dom.pm.className = pmClass(portrait, dom.edit); }
     setTimeout(function () { if (z().fit) { fitView(false); } }, 60);
   };
 
@@ -247,15 +308,24 @@
     return { x: (cx - r.left - q.tx) / q.s, y: (cy - r.top - q.ty) / q.s };
   }
   function installGestures(vp) {
-    var pts = {}, g = null;
+    var pts = {}, g = null, rect = null;
     function count() { return Object.keys(pts).length; }
     function two() { var k = Object.keys(pts); return [pts[k[0]], pts[k[1]]]; }
+    // Position des Sichtfensters nur bei Gestenbeginn messen (kein erzwungenes Layout bei jeder Bewegung)
+    function vpRect() { if (!rect) { rect = vp.getBoundingClientRect(); } return rect; }
+    var dragRaf = false;
+    function writeDrag() {
+      dragRaf = false;
+      if (!g || g.type !== 'drag') { return; }
+      g.seatEl.style.transform = 'translate3d(' + g.ddx + 'px,' + g.ddy + 'px,0)';
+    }
     vp.addEventListener('pointerdown', function (e) {
       if (e.button) { return; }
       try { vp.setPointerCapture(e.pointerId); } catch (x) { /* ignorieren */ }
       pts[e.pointerId] = { x: e.clientX, y: e.clientY };
       var q = z();
       if (count() === 1) {
+        rect = null;
         g = { type: 'tap', sx: e.clientX, sy: e.clientY, seatEl: seatFromEl(e.target), multi: false, tx: q.tx, ty: q.ty };
       } else if (count() === 2) {
         var p2 = two();
@@ -265,14 +335,15 @@
         g.d0 = Math.max(10, Math.hypot(p2[0].x - p2[1].x, p2[0].y - p2[1].y));
         g.m0 = { x: (p2[0].x + p2[1].x) / 2, y: (p2[0].y + p2[1].y) / 2 };
         g.s0 = q.s; g.tx0 = q.tx; g.ty0 = q.ty;
+        setMoving(true);
       }
     });
     vp.addEventListener('pointermove', function (e) {
       if (!pts[e.pointerId] || !g) { return; }
       pts[e.pointerId] = { x: e.clientX, y: e.clientY };
-      var q = z(), r = vp.getBoundingClientRect();
+      var q = z();
       if (g.type === 'pinch' && count() >= 2) {
-        var p2 = two();
+        var r = vpRect(), p2 = two();
         var d = Math.max(10, Math.hypot(p2[0].x - p2[1].x, p2[0].y - p2[1].y));
         var mid = { x: (p2[0].x + p2[1].x) / 2, y: (p2[0].y + p2[1].y) / 2 };
         var ns = Math.max(0.12, Math.min(4, g.s0 * d / g.d0));
@@ -284,46 +355,62 @@
       var dx = e.clientX - g.sx, dy = e.clientY - g.sy;
       if (g.type === 'tap' && Math.abs(dx) + Math.abs(dy) > 10) {
         g.type = (ses.mode === 'edit' && g.seatEl) ? 'drag' : 'pan';
-        if (g.type === 'drag') { g.seatEl.classList.add('dragging'); g.left0 = parseFloat(g.seatEl.style.left); g.top0 = parseFloat(g.seatEl.style.top); }
+        if (g.type === 'drag') { g.seatEl.classList.add('dragging'); g.ddx = 0; g.ddy = 0; } else { setMoving(true); }
       }
       if (g.type === 'pan') { q.tx = g.tx + dx; q.ty = g.ty + dy; q.fit = false; applyTransform(); }
       if (g.type === 'drag') {
-        g.seatEl.style.left = (g.left0 + dx / q.s) + 'px';
-        g.seatEl.style.top = (g.top0 + dy / q.s) + 'px';
+        // Platz per Transformation verschieben (kein Neuberechnen des Layouts); Koordinaten erst beim Loslassen
+        g.ddx = dx / q.s; g.ddy = dy / q.s;
+        if (!dragRaf) { dragRaf = true; requestAnimationFrame(writeDrag); }
       }
     });
     function end(e) {
       if (!pts[e.pointerId]) { return; }
       delete pts[e.pointerId];
       if (!g) { return; }
-      if (e.type === 'pointercancel') { if (g.type === 'drag') { cancelSeatDrag(g); } if (!count()) { g = null; } return; }
+      if (e.type === 'pointercancel') {
+        if (g.type === 'drag') { cancelSeatDrag(g); }
+        if (!count()) { setMoving(false); g = null; }
+        return;
+      }
       if (g.type === 'tap' && !g.multi && !count()) { handleTap(e, g); }
       else if (g.type === 'drag' && !count()) { finishSeatDrag(g); }
       if (!count()) {
-        if (g.type === 'pan' || g.type === 'pinch') { saveViewSoon(); }
+        if (g.type === 'pan' || g.type === 'pinch') { setMoving(false); saveViewSoon(); }
         g = null;
       }
     }
     vp.addEventListener('pointerup', end);
     vp.addEventListener('pointercancel', end);
+    var wheelEnd = null;
     vp.addEventListener('wheel', function (e) {
       e.preventDefault();
       var q = z(), r = vp.getBoundingClientRect();
       var ns = Math.max(0.12, Math.min(4, q.s * (e.deltaY < 0 ? 1.12 : 1 / 1.12)));
       var wx = (e.clientX - r.left - q.tx) / q.s, wy = (e.clientY - r.top - q.ty) / q.s;
       q.s = ns; q.tx = e.clientX - r.left - wx * ns; q.ty = e.clientY - r.top - wy * ns; q.fit = false;
+      setMoving(true);
       applyTransform();
+      clearTimeout(wheelEnd);
+      wheelEnd = setTimeout(function () { setMoving(false); }, 250);
       saveViewSoon();
     }, { passive: false });
   }
-  function cancelSeatDrag(g) { if (g.seatEl) { g.seatEl.classList.remove('dragging'); g.seatEl.style.left = g.left0 + 'px'; g.seatEl.style.top = g.top0 + 'px'; } }
+  function cancelSeatDrag(g) { if (g.seatEl) { g.seatEl.classList.remove('dragging'); g.seatEl.style.transform = ''; } g.ddx = 0; g.ddy = 0; }
   function finishSeatDrag(g) {
     var seatId = g.seatEl.getAttribute('data-seat');
-    var nx = Math.round((parseFloat(g.seatEl.style.left) - PAD) / CW), ny = Math.round((parseFloat(g.seatEl.style.top) - PAD) / CH);
+    var nx = Math.round((parseFloat(g.seatEl.style.left) + (g.ddx || 0) - PAD) / CW), ny = Math.round((parseFloat(g.seatEl.style.top) + (g.ddy || 0) - PAD) / CH);
     var pid = plan().id;
+    var pp = plan(), seat = D.byId(pp.seats, seatId);
+    // Vorschau zurücksetzen; bei Erfolg ersetzt die neue Karte die alte im selben Schritt
+    cancelSeatDrag(g);
+    if (seat && seat.x === nx && seat.y === ny) { return; }
     SP.commit('Platz verschoben', function () { D.moveSeat(D.planById(cls(), pid), seatId, nx, ny); });
   }
   function handleTap(e, g) {
+    // Android erzeugt nach dem Loslassen noch einen „click“ an derselben Stelle. Er darf nicht
+    // auf einer Schaltfläche des gerade geöffneten Dialogs landen (z. B. „Note direkt eingeben“).
+    SP.swallowClicks();
     var c = cls(), p = plan();
     var seatEl = g.seatEl;
     if (seatEl) {
@@ -470,6 +557,19 @@
           inf.sick === 'sick' ? h('span', { class: 'tag sick' }, 'Krank') : inf.sick ? h('span', { class: 'tag lastsick' }, 'Letzte Stunde krank') : null,
           h('span', { class: 'tag' }, inf.count ? 'Noten: ' + inf.grades.map(function (g) { return SP.letter(g.value); }).join(' ') : 'noch keine Note'),
           h('span', { class: 'tag' }, 'Krank bisher: ' + inf.sickCount)));
+        // Mitteilungsstatus: zweite Berührung nach dem Antippen des Schülers schaltet um (in beide Richtungen)
+        if (inf.grades.length) {
+          var shownG = inf.grades.slice(-4);
+          body.appendChild(h('div', { class: 'toldrow', role: 'group', 'aria-label': 'Mitteilungsstatus der Noten' },
+            h('span', { class: 'q' }, 'Mitgeteilt?'),
+            shownG.map(function (g) {
+              var told = g.toldVersion === g.version, gid = g.id, lt = SP.letter(g.value);
+              return h('button', { type: 'button', class: 'chip ' + (told ? 'told' : 'untold'), 'aria-label': 'Note ' + lt + ': ' + (told ? 'mitgeteilt – antippen für noch nicht mitgeteilt' : 'noch nicht mitgeteilt – antippen für mitgeteilt'),
+                onclick: tap(function () { SP.commit((told ? 'Mitteilung zurückgenommen: ' : 'Mitgeteilt: ') + lt + ' für ' + label, function () { D.setTold(cls(), gid, !told); }); }) },
+                h('span', { class: 'v' }, lt), h('span', { class: 'tx' }, told ? 'mitgeteilt ✓' : 'noch nicht mitgeteilt'));
+            }),
+            inf.grades.length > shownG.length ? h('span', { class: 'muted small' }, 'ältere im Verlauf') : null));
+        }
         var dateInp = h('input', { type: 'date', value: st.date || '', 'aria-label': 'Datum für neue Einträge' });
         dateInp.addEventListener('change', function () { st.date = dateInp.value || null; m.rebuild(); });
         body.appendChild(h('div', { class: 'datefield' }, h('label', null, 'Datum:'), dateInp,
@@ -501,7 +601,7 @@
         var sickHere = st.date && D.lessonByDate(c, st.date) && D.sickRecord(c, sid, D.lessonByDate(c, st.date).id);
         var open = D.openRound(c, sid);
         body.appendChild(h('div', { class: 'row morebtns' },
-          btn('Note direkt eingeben', function () { SP.letterPicker(sid, st.date, 'Note direkt eingeben'); }, '', { disabled: noDate }),
+          btn('Note direkt eingeben', function () { SP.letterPicker(sid, st.date, 'Note direkt eingeben', { direct: true }); }, '', { disabled: noDate }),
           btn('Notiz mit Anmerkung', function () { SP.noteDialog({ sid: sid, date: st.date, ctx: 'plan' }); }, '', { disabled: noDate }),
           btn('Letzte Notiz bearbeiten', function () { SP.noteDialog({ noteId: last.id, ctx: 'plan' }); }, '', { disabled: !last }),
           btn('Verlauf', function () { SP.history(sid, 'plan'); }),
@@ -531,14 +631,35 @@
     else { m.close(); }
     if (created) { SP.toast('Neuer Termin ' + D.fmtShort(d) + ' angelegt · ' + SP.sym(sym) + ' für ' + label, true); }
   }
-  function giveGrade(m, sid, value, date) {
+  function giveGrade(m, sid, value, date, opts) {
     var label = D.seatLabels(cls())[sid];
-    SP.commit('Note ' + SP.letter(value) + ' für ' + label, function () { D.giveGrade(cls(), sid, value, date); });
+    SP.commit('Note ' + SP.letter(value) + ' für ' + label + SP.gradeOptText(opts), function () { D.giveGrade(cls(), sid, value, date, opts); });
     if (m) { m.close(); }
   }
   /** Buchstabenauswahl (nur Buchstaben, keine Ziffern). Abbrechen erzeugt weder Durchgang noch Note. */
-  SP.letterPicker = function (sid, date, title) {
-    var st = { date: date };
+  /** Optionen bei direkter Noteneingabe: Herkunft „Abfrage“ sowie Status gleich beim Anlegen. */
+  SP.gradeOptions = function (st) {
+    function box(key, text) {
+      var cb = h('input', { type: 'checkbox', checked: !!st[key] });
+      cb.addEventListener('change', function () { st[key] = cb.checked; });
+      return h('label', { class: 'check' }, cb, text);
+    }
+    return h('div', { class: 'gradeopts', role: 'group', 'aria-label': 'Angaben zur Note' },
+      box('abfrage', 'Note aus einer Abfrage'),
+      box('told', 'dem Schüler bereits mitgeteilt'),
+      box('transferred', 'bereits ins Schulsystem übertragen'));
+  };
+  SP.gradeOptsFrom = function (st) { return st.direct ? { source: st.abfrage ? 'abfrage' : '', told: !!st.told, transferred: !!st.transferred } : {}; };
+  SP.gradeOptText = function (o) {
+    if (!o) { return ''; }
+    var t = [];
+    if (o.source === 'abfrage') { t.push('Abfrage'); }
+    if (o.told) { t.push('mitgeteilt'); }
+    if (o.transferred) { t.push('übertragen'); }
+    return t.length ? ' (' + t.join(', ') + ')' : '';
+  };
+  SP.letterPicker = function (sid, date, title, opts) {
+    var st = { date: date, direct: !!(opts && opts.direct), abfrage: false, told: false, transferred: false };
     SP.modal({
       title: title, cls: 'narrow', state: st,
       build: function (body, m) {
@@ -547,12 +668,13 @@
         var di = h('input', { type: 'date', value: st.date || '' });
         di.addEventListener('change', function () { st.date = di.value; });
         body.appendChild(h('div', { class: 'datefield' }, h('label', null, 'Datum:'), di));
+        if (st.direct) { body.appendChild(SP.gradeOptions(st)); }
         body.appendChild(h('div', { class: 'lettergrid' }, [1, 2, 3, 4, 5, 6].map(function (v) {
           return h('button', { class: 'letter', type: 'button', 'aria-label': 'Buchstabe ' + SP.letter(v), onclick: tap(function () {
             if (!st.date) { SP.alert('Bitte ein Datum wählen.'); return; }
             m.close();
             SP.modals.slice().forEach(function (x) { if (x.o.cls === 'action') { x.close(); } });
-            giveGrade(null, sid, v, st.date);
+            giveGrade(null, sid, v, st.date, SP.gradeOptsFrom(st));
           }) }, SP.letter(v));
         })));
         body.appendChild(h('div', { class: 'row end' }, btn('Abbrechen', function () { m.close(); })));
@@ -670,7 +792,7 @@
         if (!s) { m.close(); return; }
         var who = ctx === 'plan' ? D.seatLabels(c)[sid] : D.fullName(s);
         m.setTitle('Verlauf: ' + who);
-        var gradeText = function (g) { return ctx === 'plan' ? SP.letter(g.value) : 'Note ' + g.value; };
+        var gradeText = function (g) { return (ctx === 'plan' ? SP.letter(g.value) : 'Note ' + g.value) + (g.source === 'abfrage' ? ' · Abfrage' : ''); };
         var rounds = D.roundsOf(c, sid).slice().reverse();
         if (!rounds.length) { body.appendChild(h('p', { class: 'muted' }, 'Noch keine Notizen oder Noten.')); }
         rounds.forEach(function (r) {
@@ -855,11 +977,12 @@
       build: function (body) {
         var items = [
           ['#ffffff', 'weiß: noch keine Note'], ['#d6dbe0', 'hellgrau: eine Note'], ['#4b5563', 'dunkelgrau: zwei oder mehr Noten'],
+          ['#fde68a', 'hellgelb: eine Note, noch nicht mitgeteilt (danach hellgrau)'], ['#f59e0b', 'kräftig gelb: zwei oder mehr Noten, mindestens eine noch nicht mitgeteilt (danach dunkelgrau)'],
           ['#2563eb', 'blau „Krank“: für das Eintragsdatum krank gemeldet'], ['#dbeafe', 'hellblau „Letzte Stunde krank“: im vorherigen Termin krank'],
           ['#d4a017', 'goldener Rahmen mit ★: Note möglich (ab zwei Notizen im offenen Durchgang)']
         ];
         items.forEach(function (it) { body.appendChild(h('div', { class: 'check' }, h('span', { class: 'sw', style: 'display:inline-block;width:26px;height:20px;border-radius:5px;border:1px solid #888;margin-right:10px;background:' + it[0] }), it[1])); });
-        body.appendChild(h('p', null, '●● = Anzahl vergebener Noten · Kästchen mit Buchstaben = zuletzt vergebene Noten · ' + '+ o − = Notizen des offenen Durchgangs · „2k“ = Anzahl Kranktermine (ab zwei) · ⧉ = Computerraum-Plan.'));
+        body.appendChild(h('p', null, '●● = Anzahl vergebener Noten · Kästchen mit Buchstaben = zuletzt vergebene Noten (gelb mit ! = noch nicht mitgeteilt, grün = mitgeteilt; umschalten: Schüler antippen → Notenfeld unter „Mitgeteilt?“) · ' + '+ o − = Notizen des offenen Durchgangs · „2k“ = Anzahl Kranktermine (ab zwei) · ⧉ = Computerraum-Plan.'));
       }
     });
   }

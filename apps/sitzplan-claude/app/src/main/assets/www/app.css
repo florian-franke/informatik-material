@@ -241,7 +241,7 @@ select:focus, input:focus, textarea:focus { outline: none; border-color: var(--p
 .lrow .tr.has { background: #fff4e5; border-color: #f0b35b; color: #8a4b00; }
 .lrow .tr.done { color: #3c7a4f; }
 .brow { position: relative; border-bottom: 1px solid var(--line); }
-.brow.arch { background: #f7f7f7; }
+.brow.arch { background-color: rgba(0,0,0,.035); }
 .gc { position: absolute; top: 0; height: 100%; border-right: 1px solid #e6eaee; padding: 3px 4px; cursor: pointer; overflow: hidden; }
 .gc.entry { background: #f2fbfb; }
 .gc:active { background: #eaf3f5; }
@@ -294,3 +294,90 @@ table.prev select { min-height: 40px; max-width: 260px; }
 .welcome { max-width: 640px; margin: 40px auto; text-align: center; padding: 20px; }
 .welcome h2 { font-size: 26px; margin-bottom: 10px; }
 .devbanner { background: #7c2d12; color: #fff; font-size: 12px; text-align: center; padding: 2px; }
+
+/* ---------- Mehr Platz: schmale Kopfzeile (Klassenliste) und Fokusmodus (Sitzplan bearbeiten) ---------- */
+#app.focus .hdr, #app.focus .tabs, #app.compact .tabs { display: none; }
+#app.compact .hdr { padding: 2px 6px; }
+#app.compact .hdr .btn { min-height: 38px; padding: 3px 10px; font-size: 14px; }
+#app.compact .savestate { font-size: 12px; padding: 2px 6px; }
+.ctabs { display: inline-flex; margin: 3px 6px 3px 0; border: 1px solid #2b3d4b; border-radius: 10px; overflow: hidden; }
+.ctab { min-height: 38px; padding: 0 12px; border: 0; background: var(--head2); color: #b9c7d2; font-weight: 700; font-size: 14px; cursor: pointer; }
+.ctab + .ctab { border-left: 1px solid #2b3d4b; }
+.ctab.active { background: #39c0c9; color: #0f1b24; }
+.focuslbl { font-weight: 800; margin: 4px 8px 4px 4px; white-space: nowrap; }
+.toolbar .savestate.ok { color: #15803d; }
+.toolbar .savestate.busy { color: #a16207; }
+
+/* Gesten: nur während des Zoomens/Schiebens eigene Grafikebene (flüssig), danach wieder scharf */
+.world.moving { will-change: transform; }
+.world.moving .seat { box-shadow: none; }
+.seat.dragging { will-change: transform; }
+
+/* Namensliste beim Verteilen so groß wie möglich */
+.planmain.editing .side { flex: 0 0 380px; }
+.planmain.editing .side h3 { padding-top: 6px; }
+.planmain.editing .side .hint { font-size: 12px; }
+.planmain.editing .side .list { display: flex; flex-wrap: wrap; align-content: flex-start; padding: 0 4px 8px; }
+.planmain.editing .nameitem { width: calc(50% - 6px); min-height: 46px; padding: 2px 6px 2px 2px; flex-wrap: wrap; }
+.planmain.editing .nameitem .lbl { flex: 1 1 50%; min-width: 0; }
+.planmain.editing .nameitem .st { flex: 0 0 100%; margin: -8px 0 2px 50px; font-size: 11px; }
+.planmain.portrait.editing .side { flex: 0 0 50%; }
+.planmain.portrait.editing .nameitem { width: calc(33.333% - 6px); }
+
+/* Klassenliste: Rasterlinien und Eintragsspalte als Hintergrund statt tausender leerer Zellen */
+.gbin { background-image: linear-gradient(to left, #e6eaee 1px, transparent 1px); background-repeat: repeat; }
+.entrycol { position: absolute; top: 0; bottom: 0; background: #f2fbfb; }
+.grows { position: relative; }
+.brow { cursor: pointer; }
+#app.compact .toolbar, #app.focus .toolbar { padding: 3px 6px; }
+#app.compact .toolbar .btn, #app.focus .toolbar .btn { min-height: 38px; padding: 4px 10px; font-size: 14px; }
+#app.compact .toolbar select, #app.focus .toolbar select { min-height: 38px; padding: 4px 8px; font-size: 14px; }
+#app.compact .legend { padding: 2px 10px 3px; line-height: 1.4; font-size: 12px; }
+@media (max-width: 900px) {
+  .ctab { padding: 0 9px; font-size: 13px; }
+  #app.compact .hdr .btn { padding: 3px 8px; font-size: 13px; }
+  .focuslbl { display: none; }
+}
+
+/* Direkte Noteneingabe: Zusatzangaben; Kennzeichnung „Abfrage“ im Notenfeld */
+.gradeopts { margin: 6px 0 8px; padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface2); }
+.chip .ab { font-size: 10.5px; font-weight: 800; margin-right: 4px; padding: 0 3px; border: 1.5px solid currentColor; border-radius: 4px; line-height: 13px; }
+
+/* Datumsfeld TT.MM.JJJJ mit Kalender (unsichtbares natives Datumsfeld über der Schaltfläche) */
+.dateinput { display: flex; align-items: stretch; gap: 6px; }
+.dateinput input[type=text] { flex: 1 1 auto; min-width: 0; }
+.dcal { position: relative; flex: 0 0 auto; display: flex; align-items: center; padding: 0 12px; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface2); font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; }
+.dcal .dpick { position: absolute; left: 0; top: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+
+/* Sitzplan: Note noch nicht mitgeteilt = gelb (Vorrang vor Grau, Blau „krank“ geht vor) */
+.seat.u1 { background: var(--untold); color: #3b2a00; border-color: #e0b84a; }
+.seat.u2 { background: #f59e0b; color: #2b1800; border-color: #b45309; }
+.seat .gl b.untold { background: var(--untold); color: var(--untold-text); border-color: #a16207; }
+.seat .gl b.told { background: var(--told); color: var(--told-text); border-color: #15803d; }
+.toldrow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; padding: 4px 8px; border-radius: var(--radius); background: var(--surface2); }
+.toldrow .q { font-weight: 700; margin-right: 4px; }
+.toldrow .chip { width: auto; height: 44px; padding: 0 12px; margin: 0; }
+.toldrow .chip .v { font-style: italic; font-size: 21px; }
+.toldrow .chip .tx { font-size: 13px; }
+.seat.u1.ready, .seat.u2.ready { border-color: #92400e; }
+
+/* Klassenliste zoomen: Schrift und Abstände skalieren mit --lz (Spaltenbreiten/Zeilenhöhen setzt das Skript) */
+.g4 { --lz: 1; }
+.g4 .corner { font-size: calc(13px * var(--lz)); }
+.g4 .hc { font-size: calc(13px * var(--lz)); padding: calc(4px * var(--lz)) calc(6px * var(--lz)); }
+.g4 .hc small { font-size: calc(11px * var(--lz)); }
+.g4 .lrow { font-size: calc(16px * var(--lz)); }
+.g4 .lrow .no { width: calc(38px * var(--lz)); }
+.g4 .lrow .nm small { font-size: calc(12px * var(--lz)); }
+.g4 .lrow .tr { width: calc(118px * var(--lz)); min-height: calc(40px * var(--lz)); font-size: calc(12.5px * var(--lz)); margin: 0 calc(6px * var(--lz)); }
+.g4 .gc { padding: calc(3px * var(--lz)) calc(4px * var(--lz)); }
+.g4 .gc .sy { font-size: calc(15px * var(--lz)); line-height: calc(20px * var(--lz)); height: calc(20px * var(--lz)); }
+.g4 .pen { font-size: calc(11px * var(--lz)); }
+.g4 .chip { height: calc(36px * var(--lz)); margin: calc(2px * var(--lz)) 0; padding: 0 calc(6px * var(--lz)); border-radius: calc(8px * var(--lz)); }
+.g4 .chip .v { font-size: calc(19px * var(--lz)); margin-right: calc(6px * var(--lz)); }
+.g4 .chip .tx, .g4 .chip .tf { font-size: calc(10.5px * var(--lz)); }
+.g4 .chip .ab { font-size: calc(10.5px * var(--lz)); line-height: calc(13px * var(--lz)); }
+.g4 .kk { font-size: calc(12px * var(--lz)); }
+.zoomgrp { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; }
+.zoomgrp .btn { min-width: 44px; padding-left: 8px; padding-right: 8px; font-weight: 800; }
+.zoomgrp .zpct { min-width: 64px; font-weight: 700; }

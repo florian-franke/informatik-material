@@ -1,6 +1,6 @@
 # Sitzplan Claude – Technik und Build
 
-Version 2.7.0-claude · versionCode 1 · Paket `de.unterricht.sitzplanclaude` · Datenversion 8 · Kryptografieformat 1
+Version 2.7.3-claude · versionCode 4 · Paket `de.unterricht.sitzplanclaude` · Datenversion 9 · Kryptografieformat 1
 
 Diese App ist eine eigenständige, unabhängig entwickelte zweite Umsetzung des Implementierungsprompts `konzepte/sitzplan-app-implementierungsprompt.txt`. Sie nutzt weder Code noch Daten der vorhandenen App `apps/sitzplan`. Gemeinsam ist nur die lokal installierte Build-Werkzeugkette (JDK, Android-SDK, Gradle-Cache), die mitbenutzt wird.
 
@@ -57,20 +57,22 @@ Die Anforderungen an Gerät, Offline-Betrieb, Bedienung und Sicherheit gelten un
 
 Auf dem Entwicklungsrechner (JVM) dauern 310 000 Iterationen etwa 0,45 s. Auf dem MediaPad M5 lite (Kirin 659) sind etwa 1–3 s zu erwarten. Gemessen ist das nicht: Die tatsächliche Zeit zeigt die App nach dem Entsperren unter **Einstellungen → Info** („Schlüsselberechnung beim letzten Entsperren“). Ist sie deutlich länger als 3 s, kann `CryptoBox.DEFAULT_ITERATIONS` gesenkt werden. Bestehende Tresore behalten ihre gespeicherte Zahl, bis das Passwort gewechselt wird.
 
-## Datenmodell (Datenversion 8)
+## Datenmodell (Datenversion 9)
 
 Klassen (Name, Fach, Schuljahr, Zeitraum, Stundenplanregeln, ausgeschlossene und zusätzliche Termine) enthalten:
 
 - Schüler (getrennter Nach- und Vorname, Spitzname, Archivstatus)
 - Durchgänge
 - Notizen (+/o/−, optionale Anmerkung bis 2000 Zeichen, Termin)
-- Noten (Version, Übertragungs- und Mitteilungsstatus mit Zeitstempeln, Verlauf)
+- Noten (Version, Herkunft `source` – leer oder `abfrage` –, Übertragungs- und Mitteilungsstatus mit Zeitstempeln, Verlauf)
 - Krankmeldungen
 - Sitzpläne (Raster, Plätze, Computerraum-Option, Ausschnitt, aktiver Plan)
 
-Klassenübergreifend gibt es leere Raumvorlagen, Abhaklisten und Einstellungen (Notenbuchstaben z–u, Vorschlagsregeln für die 10 Kombinationen der letzten drei Notizen).
+Klassenübergreifend gibt es leere Raumvorlagen, Abhaklisten und Einstellungen (Notenbuchstaben z–u, Vorschlagsregeln für die 10 Kombinationen der letzten drei Notizen). Unter `ui` stehen die zuletzt geöffnete Klasse und ab 2.7.3 optional die Zoomstufe der Klassenliste (`listZoom`, 0,6–1,6). Ein ungültiger Wert wird beim Laden verworfen; dafür ist keine neue Datenversion nötig.
 
-`migrate()` hebt Daten der Versionen 5–7 auf 8. **Migration aus der bisherigen App** („Sitzplan Lokal“ 1–2.6.0, Datenversionen 1–4 und deren Sicherungen) ist **nicht umgesetzt**, weil diese Version ausdrücklich unabhängig von der bestehenden App entstehen sollte.
+Datumseingaben der Klassenverwaltung erfolgen als TT.MM.JJJJ (`parseDE`, auch T.M.JJJJ). Gespeichert wird intern weiter JJJJ-MM-TT.
+
+`migrate()` hebt Daten der Versionen 5–8 auf 9 (Version 9 ergänzt die Notenherkunft; vorhandene Noten erhalten eine leere Herkunft). **Migration aus der bisherigen App** („Sitzplan Lokal“ 1–2.6.0, Datenversionen 1–4 und deren Sicherungen) ist **nicht umgesetzt**, weil diese Version ausdrücklich unabhängig von der bestehenden App entstehen sollte.
 
 ## Build
 
@@ -91,7 +93,7 @@ Das Skript führt der Reihe nach aus:
 1. `node tests/domain.test.js`
 2. Beim ersten Lauf erzeugt `tools/create-release-key.ps1` einen Release-Schlüssel in `.signing/`. Der Ordner ist in `.gitignore` eingetragen und **nicht eingecheckt**. Er muss für spätere Updates sicher aufbewahrt werden.
 3. `gradle --offline testReleaseUnitTest lintRelease assembleRelease`
-4. Kopie nach `dist/Sitzplan-Claude-2.7.0.apk` und Ablage der SHA-256-Prüfsumme
+4. Kopie nach `dist/Sitzplan-Claude-2.7.3.apk` und Ablage der SHA-256-Prüfsumme
 
 Weitere Optionen:
 
