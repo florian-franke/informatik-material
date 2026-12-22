@@ -82,13 +82,13 @@
     "photovoltaik-aufgabe1": {
       "url": "https://bycs.link/Phy11",
       "displayUrl": "bycs.link/Phy11",
-      "websitePath": "faecher/physik/klasse-11/2-Photovoltaik/aufgabe1.html",
+      "websitePath": "faecher/physik/klasse-11/3-Photovoltaik/aufgabe1.html",
       "qr": "qr/Phy11.svg"
     },
     "photovoltaik-aufgabe2": {
       "url": "https://bycs.link/Phy11",
       "displayUrl": "bycs.link/Phy11",
-      "websitePath": "faecher/physik/klasse-11/2-Photovoltaik/aufgabe2.html",
+      "websitePath": "faecher/physik/klasse-11/3-Photovoltaik/aufgabe2.html",
       "qr": "qr/Phy11.svg",
       "teacherCode": "R4HC-DLPW",
       "codeLabel": "Lehrercode für Sicherungsblatt Photovoltaik 2"
@@ -114,7 +114,7 @@
     "photovoltaik-aufgabe3": {
       "url": "https://bycs.link/Phy11",
       "displayUrl": "bycs.link/Phy11",
-      "websitePath": "faecher/physik/klasse-11/2-Photovoltaik/aufgabe3.html",
+      "websitePath": "faecher/physik/klasse-11/3-Photovoltaik/aufgabe3.html",
       "qr": "qr/Phy11.svg",
       "teacherCode": "R2WB-DTM8",
       "codeLabel": "Lehrercode für Sicherungsblatt Photovoltaik 3"
@@ -122,13 +122,13 @@
     "energie-eva": {
       "url": "https://bycs.link/Phy11",
       "displayUrl": "bycs.link/Phy11",
-      "websitePath": "faecher/physik/klasse-11/3-Energie/eva-energieversorgung.html",
+      "websitePath": "faecher/physik/klasse-11/4-Energie/eva-energieversorgung.html",
       "qr": "qr/Phy11.svg"
     },
     "energie-aufgabe1": {
       "url": "https://bycs.link/Phy11",
       "displayUrl": "bycs.link/Phy11",
-      "websitePath": "faecher/physik/klasse-11/3-Energie/aufgabe1.html",
+      "websitePath": "faecher/physik/klasse-11/4-Energie/aufgabe1.html",
       "qr": "qr/Phy11.svg"
     }
   },

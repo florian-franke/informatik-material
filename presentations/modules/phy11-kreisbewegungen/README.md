@@ -34,7 +34,7 @@ QR-Dateien werden aus der bisherigen Präsentation weiterverwendet.
 Beide Photovoltaik-Folien verwenden den gemeinsamen Klassenlink
 `bycs.link/Phy11` mit `qr/Phy11.svg` und nennen die zu öffnende Aufgabe.
 Die zweite Folie wurde mit `../unterricht/faecher/physik/klasse-11/index.html`
-und `../unterricht/faecher/physik/klasse-11/2-Photovoltaik/aufgabe2.html`
+und `../unterricht/faecher/physik/klasse-11/3-Photovoltaik/aufgabe2.html`
 abgeglichen.
 
 Ausgabe: `phy11/1-Kreisbewegungen/phy11-kreisbewegungen.html`.
