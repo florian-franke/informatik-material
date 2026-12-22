@@ -9,17 +9,20 @@
 * { box-sizing: border-box; }
 :root { font-family: Aptos, Arial, sans-serif; color: #000; background: #e9e9eb; }
 body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 main { flex: 1; min-height: 0; overflow: hidden; position: relative; display: grid; place-items: center; }
 #frame { position: relative; flex: none; }
 #deck { position: absolute; width: 1280px; height: 720px; transform-origin: top left; background: #fff; box-shadow: 0 3px 25px #0001; }
 .slide { position: absolute; inset: 0; background: #fff; }
 .slide[hidden] { display: none; }
-.instructions { position: absolute; left: 56px; top: 25px; margin: 0; font: 60px/1.15 "Aptos Display", Aptos, Arial, sans-serif; font-weight: 400; }
+.instructions { position: absolute; left: 56px; right: 56px; top: 25px; margin: 0; font: 60px/1.15 "Aptos Display", Aptos, Arial, sans-serif; font-weight: 400; }
 .instructions strong { font-weight: 700; }
-.ban-image { position: absolute; display: block; }
-.card { left: 67px; top: 320px; width: 300px; height: 270px; }
-.arm { left: 450px; top: 320px; width: 420px; height: 270px; }
+.ban-image { position: absolute; top: 385px; display: block; }
+.card { left: 67px; width: 300px; height: 270px; }
+.arm { left: 450px; width: 420px; height: 270px; }
+.material-controls { position: absolute; top: 430px; right: 56px; width: 344px; display: grid; gap: 12px; padding: 18px; border: 1px solid #ddd; border-radius: 10px; background: #f6f6f6; }
+.material-control { display: grid; grid-template-columns: 1fr 138px; align-items: center; gap: 12px; font-size: 21px; }
+.material-control select { min-height: 44px; padding: 6px 10px; border: 1px solid #aaa; border-radius: 5px; background: #fff; color: #222; font-size: 18px; cursor: pointer; }
 .rest-image { position: absolute; left: 120px; top: 330px; width: 520px; height: 260px; }
 .time-fields { position: absolute; top: 117px; left: 85px; width: 645px; margin: 0; }
 .time-row { display: flex; align-items: center; height: 100px; margin-bottom: 73px; gap: 16px; }
@@ -37,18 +40,18 @@ main { flex: 1; min-height: 0; overflow: hidden; position: relative; display: gr
 footer { height: 48px; flex: 0 0 48px; display: flex; align-items: center; justify-content: center; gap: 12px; color: #444; background: #f6f6f6; padding: 4px 8px; }
 footer button { border: 1px solid #ccc; border-radius: 5px; background: white; padding: 6px 12px; cursor: pointer; color: #333; font-size: 14px; }
 footer button:disabled { opacity: .35; cursor: default; }
-footer button:focus-visible { outline: 3px solid #2869b8; outline-offset: 2px; }
+footer button:focus-visible, .material-control select:focus-visible { outline: 3px solid #2869b8; outline-offset: 2px; }
 #slide-count { font-size: 14px; min-width: 44px; text-align: center; }
 .keyboard-hint { font-size: 12px; color: #666; margin-left: 6px; }
 @media (max-width: 600px) { .keyboard-hint { display: none; } footer { gap: 8px; } footer button { padding: 6px 8px; } }
-@media print { body { display: block; height: auto; background: white; } main { display: block; overflow: visible; } #frame { width: auto !important; height: auto !important; } #deck { position: static; transform: none !important; box-shadow: none; width: 1280px; height: auto; } .slide, .slide[hidden] { display: block; position: relative; width: 1280px; height: 720px; break-after: page; } footer { display: none; } @page { size: 1280px 720px; margin: 0; } }
+@media print { body { display: block; height: auto; background: white; } main { display: block; overflow: visible; } #frame { width: auto !important; height: auto !important; } #deck { position: static; transform: none !important; box-shadow: none; width: 1280px; height: auto; } .slide, .slide[hidden] { display: block; position: relative; width: 1280px; height: 720px; break-after: page; } footer, .material-controls { display: none; } @page { size: 1280px 720px; margin: 0; } }
 </style>
 </head>
 <body>
 <main aria-label="Präsentation">
 <div id="frame"><div id="deck">
 <section class="slide" id="folie-1" aria-label="Folie 1 von 3: Rucksäcke nach vorne">
-  <h1 class="instructions">Rucksäcke nach vorne<br>Nur <strong>Stift</strong> (Kugelschreiber/Füller,<br>Bleistift), <strong>Lineal</strong>, <strong>Taschenrechner</strong><br>und ein <strong>Getränk</strong> mitnehmen.</h1>
+  <h1 class="instructions">Rucksäcke nach vorne<br>Nur <strong>Stift</strong> (Kugelschreiber/Füller, Bleistift)<span id="lineal">, <strong>Lineal</strong></span><span id="taschenrechner">, <strong>Taschenrechner</strong></span><span id="formelsammlung" hidden>, <strong>Formelsammlung</strong></span> und ein <strong>Getränk</strong> mitnehmen.</h1>
   <svg class="ban-image card" viewBox="0 0 300 270" role="img" aria-label="Karteikarte mit Notizen, mit rotem Verbotszeichen durchgestrichen">
   <defs><filter id="card-shadow" x="-15%" y="-15%" width="140%" height="150%"><feDropShadow dx="3" dy="6" stdDeviation="5" flood-opacity=".25"/></filter></defs>
   <g transform="rotate(-8 150 135)">
@@ -97,6 +100,29 @@ footer button:focus-visible { outline: 3px solid #2869b8; outline-offset: 2px; }
     <rect x="89" y="129" width="232" height="22" fill="#f00" transform="rotate(45 205 140)"/>
   </g>
 </svg>
+  <div class="material-controls" role="group" aria-label="Sichtbare Hilfsmittel">
+    <div class="material-control">
+      <label for="show-taschenrechner">Taschenrechner</label>
+      <select id="show-taschenrechner" aria-controls="taschenrechner">
+        <option value="show">Anzeigen</option>
+        <option value="hide">Ausblenden</option>
+      </select>
+    </div>
+    <div class="material-control">
+      <label for="show-formelsammlung">Formelsammlung</label>
+      <select id="show-formelsammlung" aria-controls="formelsammlung">
+        <option value="show">Anzeigen</option>
+        <option value="hide" selected>Ausblenden</option>
+      </select>
+    </div>
+    <div class="material-control">
+      <label for="show-lineal">Lineal</label>
+      <select id="show-lineal" aria-controls="lineal">
+        <option value="show">Anzeigen</option>
+        <option value="hide">Ausblenden</option>
+      </select>
+    </div>
+  </div>
 </section>
 <section class="slide" id="folie-2" aria-label="Folie 2 von 3: Startzeit, Endzeit und Dauer" hidden inert>
   <form class="time-fields" autocomplete="off" aria-label="Zeiten eintragen">
@@ -144,6 +170,12 @@ const slides = [...document.querySelectorAll('.slide')];
 const previous = document.getElementById('previous');
 const next = document.getElementById('next');
 const fullscreen = document.getElementById('fullscreen');
+for (const select of document.querySelectorAll('.material-controls select')) {
+  const material = document.getElementById(select.getAttribute('aria-controls'));
+  const updateVisibility = () => { material.hidden = select.value === 'hide'; };
+  select.addEventListener('change', updateVisibility);
+  updateVisibility();
+}
 let currentSlide = 0;
 function showSlide(index, updateHash = true) {
   currentSlide = Math.max(0, Math.min(slides.length - 1, index));
