@@ -1,6 +1,6 @@
 # Informatik 10: Programmierung Aufgabe 2 – Bedingte Anweisung (Reiter 1 bis 3)
 
-Drei statische Begriffsfolien und sechs Wiederholungsaufgaben zu den Reitern 1 bis 3 des Java-Lernmoduls (Online-IDE). Die Aufgaben folgen der üblichen Code-Wiederholung: beschreiben, Lücken ergänzen, selbst schreiben, danach Struktogramm → Code und Code → Struktogramm. Der Auftrag steht in `PROMPT.md`.
+Drei statische Begriffsfolien und sieben Wiederholungsaufgaben zu den Reitern 1 bis 3 des Java-Lernmoduls (Online-IDE). Die Aufgaben folgen der üblichen Code-Wiederholung: beschreiben, Lücken ergänzen, selbst schreiben, danach zwischen Struktogramm und Code übersetzen. Der ursprüngliche Auftrag steht in `PROMPT.md`.
 
 Fachliche Quellen sind `aufgabe2.html` (Reiter 1 bis 3, Randnotiz zu `else if` aus Reiter 4) und `sicherungsblatt-aufgabe-2-loesungen.tex` (Abschnitte 1 bis 4) im benachbarten Repository `../unterricht/faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/`, dazu die Second-Brain-Notizen `Inf10 Programmierung` und `Bedingte Anweisung`. Die drei Begriffe der Einführungsfolien stehen nicht im Lernmodul und werden hier eingeführt. Alle Programme verwenden neue Bezeichner und Situationen.
 
@@ -15,8 +15,9 @@ Fachliche Quellen sind `aufgabe2.html` (Reiter 1 bis 3, Randnotiz zu `else if` a
 7. **Aufgabe 4 · Größeren Wert ausgeben** – Code nach Beschreibung schreiben, fünf Zeilen und Hinweis.
 8. **Aufgabe 5 · Vom Struktogramm zum Code** – einseitig bedingte Anweisung, fünf Zeilen und Hinweis.
 9. **Aufgabe 6 · Vom Code zum Struktogramm** – fünf Teile in Zeichenreihenfolge und Hinweis.
+10. **Aufgabe 7 · Vom Struktogramm zum Code** – Struktogramm aus Folie 9, sieben Codezeilen und Hinweis zu den Grenzwerten.
 
-Insgesamt 40 Zustände (1 + 1 + 1 + 5 + 5 + 6 + 7 + 7 + 7).
+Insgesamt 49 Zustände (1 + 1 + 1 + 5 + 5 + 6 + 7 + 7 + 7 + 9).
 
 ## Generator
 

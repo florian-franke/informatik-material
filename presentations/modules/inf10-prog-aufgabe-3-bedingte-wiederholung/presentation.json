@@ -1,0 +1,332 @@
+{
+  "id": "inf10-prog-aufgabe-3-bedingte-wiederholung",
+  "outputHtml": "inf10/2-Programmierung/Wiederholungspräsentationen/Inf10-Lernmodul-3-Bedingte-Wiederholung.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe3.html (Reiter 1 bis 4), aufgabe3-spielstand.html (Reiter 1, 2 und 4) und sicherungsblatt-aufgabe-3-loesungen.tex; Gestaltung nach presentations/modules/inf10-prog-aufgabe-2-bedingte-anweisung/",
+  "solutionReveal": "step-by-step",
+  "inlineCode": true,
+  "slides": [
+    {
+      "kind": "code-struktogram",
+      "title": "Bedingte Wiederholung (while)",
+      "nodes": [
+        "geld = 20",
+        { "while": "geld < 50", "body": ["gib geld aus", "geld = geld + 10"] },
+        "gib \"Ziel erreicht\" aus"
+      ],
+      "code": {
+        "language": "java",
+        "lines": [
+          "int geld = 20;          // Startwert",
+          "while (geld < 50) {     // Bedingung",
+          "    System.out.println(geld);",
+          "    geld = geld + 10;   // verändern",
+          "}",
+          "System.out.println(\"Ziel erreicht\");"
+        ],
+        "branchLines": { "loop": [1], "body": [2, 3] }
+      },
+      "result": "Ausgabe 20, 30, 40, Ziel erreicht · danach `geld` = 50",
+      "rule": "Die Bedingung wird vor jedem Durchlauf geprüft. Ist sie `true`, läuft der Schleifenrumpf einmal, danach wird sie erneut geprüft. Ist sie `false`, geht es hinter der schließenden Klammer weiter."
+    },
+    {
+      "kind": "code-struktogram",
+      "title": "Endlosschleife",
+      "question": "Begründe, warum es sich hierbei um eine Endlosschleife handelt.",
+      "nodes": [
+        "geld = 20",
+        { "while": "geld < 50", "body": ["gib geld aus"] },
+        "gib \"Ziel erreicht\" aus"
+      ],
+      "code": {
+        "language": "java",
+        "lines": [
+          "int geld = 20;",
+          "while (geld < 50) {",
+          "    System.out.println(geld);",
+          "}",
+          "System.out.println(\"Ziel erreicht\");"
+        ],
+        "branchLines": { "loop": [1], "body": [2] }
+      },
+      "result": "Im Rumpf ändert sich `geld` nie. `geld < 50` bleibt `20 < 50`, also `true`: Der Rumpf läuft immer wieder, Ausgabe 20, 20, 20, …",
+      "rule": "Im Schleifenrumpf muss sich eine Variable der Bedingung so ändern, dass die Bedingung irgendwann `false` wird. Sonst entsteht eine Endlosschleife."
+    },
+    {
+      "kind": "code-struktogram",
+      "title": "Zählvariable",
+      "nodes": [
+        "geld = 20",
+        "wochen = 0",
+        { "while": "geld < 50", "body": ["geld = geld + 10", "wochen = wochen + 1"] },
+        "gib wochen + \" Wochen\" aus"
+      ],
+      "code": {
+        "language": "java",
+        "lines": [
+          "int geld = 20;",
+          "int wochen = 0;",
+          "while (geld < 50) {",
+          "    geld = geld + 10;",
+          "    wochen++;",
+          "}",
+          "System.out.println(wochen + \" Wochen\");"
+        ],
+        "branchLines": { "loop": [2], "body": [3, 4] }
+      },
+      "result": "Ausgabe 3 Wochen",
+      "rule": "Eine Zählvariable startet bei 0 und wird in jedem Durchlauf um 1 erhöht. Nach der Schleife steht in ihr die Anzahl der Durchläufe. Ist die Bedingung schon am Anfang `false`, läuft der Rumpf kein einziges Mal."
+    },
+    {
+      "kind": "question",
+      "title": "1 · Programm beschreiben",
+      "question": "Beschreibe, wie das Programm abläuft, was es ausgibt und welchen Wert `stufe` nach der Schleife hat.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          "int stufe = 2;",
+          "while (stufe <= 8) {",
+          "    System.out.println(stufe);",
+          "    stufe = stufe + 2;",
+          "}",
+          "System.out.println(\"Oben!\");"
+        ],
+        "struktogram": [
+          "stufe = 2",
+          { "while": "stufe <= 8", "body": ["gib stufe aus", "stufe = stufe + 2"] },
+          "gib \"Oben!\" aus"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          { "text": "Zeile 1: `stufe` startet mit dem Wert 2.", "highlightLine": 0 },
+          { "text": "Zeile 2: Vor jedem Durchlauf wird `stufe <= 8` geprüft.", "highlightLine": 1 },
+          { "text": "Zeile 4: Der Rumpf gibt `stufe` aus und erhöht sie danach um 2.", "highlightLine": 3 },
+          "Ausgabe: `2`, `4`, `6`, `8`, danach `Oben!`.",
+          {
+            "text": "Zeile 6: Bei `stufe = 10` ergibt `10 <= 8` `false`, es geht hinter der Schleife weiter. Nach der Schleife ist `stufe` 10, nicht 8.",
+            "highlightLine": 5
+          }
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "2 · Ausgabe beschreiben",
+      "question": "Beschreibe, was beim Start des Programms passiert, und begründe es.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          "int karten = 0;",
+          "while (karten < 5); {",
+          "    karten = karten + 1;",
+          "}",
+          "System.out.println(karten);"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Das Programm gibt nichts aus und hört nicht von selbst auf.",
+          { "text": "Zeile 2: Der Strichpunkt ist ein leerer Rumpf. Wiederholt wird nur diese leere Anweisung.", "highlightLine": 1 },
+          {
+            "text": "Zeile 3: Der Block gehört nicht mehr zur Schleife. `karten` bleibt 0, `0 < 5` bleibt `true`: Endlosschleife.",
+            "highlightLine": 2
+          },
+          "Richtig ist `while (karten < 5) {`. Dann erscheint `5`."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "3 · Werte verfolgen",
+      "lead": "In jeder Runde eines Turniers kommt nur ein Drittel der Teams weiter.",
+      "question": "Ergänze die Tabelle mit den Werten in dem Moment, in dem die Bedingung geprüft wird.",
+      "context": {
+        "kind": "fill-table",
+        "code": {
+          "lineNumbers": true,
+          "lines": [
+            "int teams = 80;",
+            "int spieltage = 0;",
+            "while (teams > 5) {",
+            "    teams = teams / 3;",
+            "    spieltage++;",
+            "}",
+            "System.out.println(spieltage + \" Spieltage\");"
+          ]
+        },
+        "headers": ["Prüfung", "teams", "spieltage", "teams > 5"],
+        "revealByRow": true,
+        "rows": [
+          ["1", "80", "0", "true"],
+          ["2", { "answer": "26" }, { "answer": "1" }, { "answer": "true" }],
+          ["3", { "answer": "8" }, { "answer": "2" }, { "answer": "true" }],
+          ["4", { "answer": "2" }, { "answer": "3" }, { "answer": "false" }]
+        ]
+      },
+      "solution": {
+        "kind": "table-fill",
+        "note": "Ausgabe: `3 Spieltage`. `80 / 3` ergibt 26, weil bei ganzen Zahlen die Nachkommastellen wegfallen. Mit `teams = 4` ist `4 > 5` sofort `false`: Der Rumpf läuft keinmal, Ausgabe `0 Spieltage`."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "4 · Lücken ergänzen",
+      "lead": "In einer Flasche sind 1000 ml Wasser. Ein Glas fasst 200 ml.",
+      "question": "Ergänze die Lücken so, dass der Code zum Struktogramm passt.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          [{ "answer": "int" }, " wasser = 1000;"],
+          [{ "answer": "while" }, " (wasser ", { "answer": ">=" }, " 200) {"],
+          "    System.out.println(\"Glas füllen\");",
+          ["    wasser = ", { "answer": "wasser - 200" }, ";"],
+          "}",
+          "System.out.println(\"Rest: \" + wasser);"
+        ],
+        "struktogram": [
+          "wasser = 1000",
+          { "while": "wasser mindestens 200", "body": ["gib \"Glas füllen\" aus", "wasser um 200 verringern"] },
+          "gib \"Rest: \" + wasser aus"
+        ]
+      },
+      "solution": {
+        "kind": "code-fill",
+        "note": "Ausgabe: fünfmal `Glas füllen`, danach `Rest: 0`. Mit `>` statt `>=` bliebe das letzte Glas leer: viermal `Glas füllen`, `Rest: 200`."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "5 · Zahl halbieren",
+      "question": "Schreibe ein Programm, das mit einer while-Schleife die Zahl 64 immer wieder halbiert und dabei 64, 32, 16, 8, 4, 2 ausgibt, je eine Zahl pro Zeile.",
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "int zahl = 64;",
+          "while (zahl >= 2) {",
+          "    System.out.println(zahl);",
+          "    zahl = zahl / 2;",
+          "}"
+        ],
+        "note": "Gleichwertig: `zahl > 1`. Die Bedingung prüft die Zahl selbst. Steht die Halbierung vor der Ausgabe, beginnt die Ausgabe bei 32 und endet bei 1."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "6 · Spielstand: Ablauf beschreiben",
+      "lead": "Ali startet mit 140 Punkten und bekommt pro Runde 30 Punkte.",
+      "question": "Beschreibe, was das Programm bei Ausführung macht.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          "int punkte3 = 140;",
+          "int runden = 0;",
+          "while (punkte3 != 600) {",
+          "    punkte3 = punkte3 + 30;",
+          "    runden++;",
+          "}",
+          "System.out.println(runden + \" Runden\");"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Das Programm gibt nichts aus und hört nicht von selbst auf.",
+          { "text": "Zeile 4: `punkte3` wächst in 30er-Schritten: 140, 170, …, 590, 620. Genau 600 kommt nie vor.", "highlightLine": 3 },
+          { "text": "Zeile 3: `punkte3 != 600` bleibt deshalb bei jeder Prüfung `true`: Endlosschleife.", "highlightLine": 2 },
+          "Richtig ist `while (punkte3 < 600) {`. Dann erscheint `16 Runden`. Vergleiche lieber mit `<` oder `>` als mit `!=`."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "7 · Spielstand: Lücken ergänzen",
+      "lead": "Ben startet mit 95 Punkten und bekommt pro Runde 40 Punkte. Die Schleife soll laufen, bis er mindestens 500 Punkte hat, und dabei die Runden zählen.",
+      "question": "Ergänze die Lücken so, dass das Programm die Runden zählt und danach das Ergebnis mit den Variablen ausgibt.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "String spieler2 = \"Ben\";",
+          "int punkte2 = 95;",
+          "int runden = 0;",
+          [{ "answer": "while" }, " (punkte2 ", { "answer": "<" }, " 500) {"],
+          ["    punkte2 = ", { "answer": "punkte2 + 40" }, ";"],
+          ["    ", { "answer": "runden++" }, ";"],
+          "}",
+          ["System.out.println(spieler2 + \" braucht \" + ", { "answer": "runden" }, " + \" Runden und hat \" + punkte2 + \" Punkte.\");"]
+        ]
+      },
+      "solution": {
+        "kind": "code-fill",
+        "note": "Ausgabe: `Ben braucht 11 Runden und hat 535 Punkte.` Der Auftrag sagt, wann Schluss ist (mindestens 500), die Bedingung, wann es weitergeht (weniger als 500). Gleichwertig: `runden = runden + 1;`, die beiden Rumpfzeilen in umgekehrter Reihenfolge."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "8 · Vom Struktogramm zum Code",
+      "lead": "Mia hat schon 1020 Punkte. Im Bonuslevel bekommt sie 100 Punkte pro Runde, bis sie mindestens 1300 Punkte hat.",
+      "question": "Schreibe den Java-Code zum Struktogramm.",
+      "context": {
+        "kind": "struktogram",
+        "nodes": [
+          "punkte1 = 1020",
+          { "while": "punkte1 < 1300", "body": ["punkte1 = punkte1 + 100", "gib punkte1 aus"] },
+          "gib \"Ziel erreicht\" aus"
+        ]
+      },
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "int punkte1 = 1020;",
+          "while (punkte1 < 1300) {",
+          "    punkte1 = punkte1 + 100;",
+          "    System.out.println(punkte1);",
+          "}",
+          "System.out.println(\"Ziel erreicht\");"
+        ],
+        "note": "Ausgabe: `1120`, `1220`, `1320`, `Ziel erreicht`. Was im Rumpf steht, läuft in jedem Durchlauf; was nach der Schleife steht, genau einmal."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "9 · Vom Code zum Struktogramm",
+      "lead": "Die Zahl der Bakterien in einer Probe verdoppelt sich alle 20 Minuten.",
+      "question": "Zeichne das Struktogramm zum Java-Code.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "int bakterien = 10;",
+          "int minuten = 0;",
+          "while (bakterien < 300) {",
+          "    bakterien = bakterien * 2;",
+          "    minuten = minuten + 20;",
+          "}",
+          "System.out.println(minuten + \" Minuten\");"
+        ]
+      },
+      "solution": {
+        "kind": "struktogram",
+        "notation": "java",
+        "nodes": [
+          "bakterien = 10",
+          "minuten = 0",
+          { "while": "bakterien < 300", "body": ["bakterien = bakterien * 2", "minuten = minuten + 20"] },
+          "gib minuten + \" Minuten\" aus"
+        ],
+        "note": "Ausgabe: `100 Minuten`. Die Ausgabe steht unter der Schleife, nicht im Rumpf."
+      }
+    }
+  ]
+}

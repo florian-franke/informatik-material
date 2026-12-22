@@ -11,6 +11,7 @@
 .slide.question-slide[data-folie="7"] .question-lead { margin-bottom: 10px; font-size: 27px; }
 .slide.question-slide[data-folie="7"] .question-solution { top: 275px; right: 452px; }
 .slide.question-slide[data-folie="7"] .task-sketch { top: 275px; right: 88px; width: 340px; }
-/* Aufgaben 5 und 6: Ausgangsdarstellung und Lösung rücken an den Auftrag. */
-.slide.question-slide[data-folie="8"] .struktogram-context, .slide.question-slide[data-folie="8"] .question-solution,
+/* Aufgaben 5 bis 7: Ausgangsdarstellung und Lösung rücken an den Auftrag. */
+.slide.question-slide:is([data-folie="8"], [data-folie="10"]) .struktogram-context,
+.slide.question-slide:is([data-folie="8"], [data-folie="10"]) .question-solution,
 .slide.question-slide[data-folie="9"] .code-context, .slide.question-slide[data-folie="9"] .question-solution { top: 220px; }

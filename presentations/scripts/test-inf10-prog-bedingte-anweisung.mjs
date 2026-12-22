@@ -11,10 +11,10 @@ const modulePath = path.join(workspace, 'presentations/modules/inf10-prog-aufgab
 const manifest = JSON.parse(await fs.readFile(modulePath, 'utf8'));
 const material = path.resolve(workspace, '../unterricht/faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE');
 const slides = manifest.slides;
-const SLIDES = 9;
+const SLIDES = 10;
 // 3 statische Folien; 4 Stichpunkte; 4 Stichpunkte; 4 Lücken + Hinweis; zweimal 5 Codezeilen
-// + Hinweis; 5 Struktogrammteile + Hinweis.
-const STEPS = [0, 0, 0, 4, 4, 5, 6, 6, 6];
+// + Hinweis; 5 Struktogrammteile + Hinweis; 7 Codezeilen + Hinweis.
+const STEPS = [0, 0, 0, 4, 4, 5, 6, 6, 6, 8];
 const plain = text => text.replace(/`/g, '');
 
 // --- Quelldaten -----------------------------------------------------------
@@ -27,12 +27,15 @@ assert.deepEqual(slides.slice(0, 3).map(slide => [slide.kind, slide.title]), [
   ['code-struktogram', 'Weitere Bedingungen (if, else if, else)'],
 ]);
 const tasks = slides.slice(3);
-assert.deepEqual(tasks.map(slide => slide.question.split(/[ ,]/)[0]), ['Beschreibe', 'Beschreibe', 'Ergänze', 'Schreibe', 'Schreibe', 'Zeichne']);
-assert.deepEqual(tasks.map(slide => slide.solution.kind), ['bullets', 'bullets', 'code-fill', 'code', 'code', 'struktogram']);
+assert.deepEqual(tasks.map(slide => slide.question.split(/[ ,]/)[0]), ['Beschreibe', 'Beschreibe', 'Ergänze', 'Schreibe', 'Schreibe', 'Zeichne', 'Schreibe']);
+assert.deepEqual(tasks.map(slide => slide.solution.kind), ['bullets', 'bullets', 'code-fill', 'code', 'code', 'struktogram', 'code']);
 tasks.forEach((slide, index) => assert.ok(slide.kind === 'question' && slide.title.startsWith(`${index + 1} · `)));
 // Struktogramm eingeblendet: erste Beschreibe-Aufgabe und Lückenaufgabe, nicht bei der zweiten.
-assert.deepEqual(tasks.map(slide => Boolean(slide.context?.struktogram)), [true, false, true, false, false, false]);
+assert.deepEqual(tasks.map(slide => Boolean(slide.context?.struktogram)), [true, false, true, false, false, false, false]);
 assert.equal(tasks[4].context.kind, 'struktogram');
+assert.equal(tasks[6].context.kind, 'struktogram');
+assert.deepEqual(tasks[6].context.nodes, tasks[5].solution.nodes);
+assert.deepEqual(tasks[6].solution.lines, tasks[5].context.lines);
 
 const filled = lines => lines.map(line => typeof line === 'string' ? line : line.map(part => typeof part === 'string' ? part : part.answer).join(''));
 const code = {
@@ -59,7 +62,7 @@ assert.deepEqual(run(code.task[1].map(line => line.replace('; {', ' {'))), ['Spi
 for (const [heim, gast, result] of [[2, 2, 'Unentschieden'], [3, 1, 'Heimsieg'], [1, 3, 'Gastsieg']]) assert.deepEqual(run(code.task[2], { heim, gast }), [result]);
 for (const [wurf1, wurf2, result] of [[31, 28, '31'], [28, 31, '31'], [30, 30, '30']]) assert.deepEqual(run(code.task[3], { wurf1, wurf2 }), [result]);
 assert.deepEqual(run(code.task[4]), ['Preis: 35']);
-for (const [grad, result] of [[-5, 'fest'], [20, 'flüssig'], [120, 'gasförmig']]) assert.deepEqual(run(code.task[5], { grad }), [result]);
+for (const [grad, result] of [[-5, 'fest'], [0, 'flüssig'], [20, 'flüssig'], [99, 'flüssig'], [100, 'gasförmig'], [120, 'gasförmig']]) assert.deepEqual(run(code.task[5], { grad }), [result]);
 
 // Struktogramm aus dem Code ableiten und mit den Moduldaten vergleichen.
 function parse(lines) {
@@ -198,6 +201,10 @@ try {
         if (geometry) assert.deepEqual(rects, geometry);
         geometry = rects;
       }
+      if (index === 9 && step === 0) {
+        assert.equal(await deck.locator('#folie-10 .code-struktogram .cs-cell:visible').count(), 5);
+        assert.equal(await deck.locator('#folie-10 .code-solution .code-line:visible').count(), 0);
+      }
       const issues = await layoutCheck();
       if (issues.length) layoutIssues.push({ slide: index + 1, step, issues });
       await deck.screenshot({ path: path.join(screenshots, `${String(index + 1).padStart(2, '0')}-schritt-${step}.png`) });
@@ -205,7 +212,7 @@ try {
     }
     if (index < SLIDES - 1) await deck.click('#next');
   }
-  assert.equal(states, 40);
+  assert.equal(states, 49);
   assert.equal(await deck.locator('#next').isDisabled(), true);
   for (let index = SLIDES - 1; index >= 0; index--) {
     for (let step = STEPS[index]; step >= 0; step--) {

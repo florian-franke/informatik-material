@@ -1,0 +1,36 @@
+/* Scoped to this deck by the module builder. Coordinates use the 1280 × 720 canvas. */
+/* Folien über data-folie (vom Bauskript gesetzt), nicht über #folie-N: Die Referentenansicht
+   kopiert die Folien ohne id, das Layout soll dort genauso wirken. */
+/* Begriffsfolien 2 und 3: Merksatz mit Abstand unter Code und Struktogramm. */
+.slide[data-folie="2"] .code-struktogram-rule, .slide[data-folie="3"] .code-struktogram-rule { top: 500px; }
+/* Folie 2: zwei Fassungen untereinander, Ergebniszeile bleibt über dem Merksatz. */
+.slide[data-folie="2"] .code-struktogram-row .struktogram-code { padding-top: 10px; padding-bottom: 10px; line-height: 1.3; }
+.slide[data-folie="2"] .code-struktogram-result { margin-top: 10px; }
+/* Aufgabe 1: zweizeiliger Auftrag, Code mit Struktogramm und vier Stichpunkte. */
+.slide.question-slide[data-folie="4"] .question-text { top: 86px; font-size: 30px; }
+.slide.question-slide[data-folie="4"] > .code-struktogram-row { top: 178px; }
+.slide.question-slide[data-folie="4"] .cs-command { min-height: 46px; padding: 6px 10px; }
+.slide.question-slide[data-folie="4"] .cs-while-head { min-height: 48px; padding: 6px 12px; }
+.slide.question-slide[data-folie="4"] .question-solution { bottom: 14px; font-size: 23px; }
+.slide.question-slide[data-folie="4"] .question-solution h2 { margin-bottom: 4px; }
+/* Aufgabe 2: Tabelle mit natürlicher Breite zentriert, Hinweis darunter. */
+.slide.question-slide[data-folie="5"] .question-text { top: 92px; }
+.slide.question-slide[data-folie="5"] .fill-table-wrap { left: 140px; right: 140px; top: 158px; }
+.slide.question-slide[data-folie="5"] .fill-table { width: auto; margin: 0 auto; }
+.slide.question-slide[data-folie="5"] .fill-table th, .slide.question-slide[data-folie="5"] .fill-table td { width: auto; height: 46px; padding: 3px 26px; }
+.slide.question-slide[data-folie="5"] .fill-table td:last-child { min-width: 150px; }
+.slide.question-slide[data-folie="5"] .fill-table .code-cell code { font-size: 24px; }
+.slide.question-slide[data-folie="5"] .table-note { margin-top: 16px; font-size: 25px; line-height: 1.3; }
+/* Aufgabe 3: drei Lücken in der for-Zeile, daher breitere Code-Spalte und schmalere Lücken. */
+.slide.question-slide[data-folie="6"] .code-struktogram-row { --code-width: 600px; }
+.slide.question-slide[data-folie="6"] .code-gap { min-width: 6ch; }
+/* Aufgabe 4: dreizeiliger Auftrag, acht Codezeilen und Hinweis. */
+.slide.question-slide[data-folie="7"] .question-text { top: 84px; font-size: 31px; }
+.slide.question-slide[data-folie="7"] .question-solution { top: 210px; padding-top: 12px; padding-bottom: 14px; }
+.slide.question-slide[data-folie="7"] .code-solution { font-size: 25px; line-height: 1.38; }
+.slide.question-slide[data-folie="7"] .code-note { margin-top: 10px; }
+/* Aufgabe 5: Struktogramm und Lösung rücken an den Auftrag. */
+.slide.question-slide[data-folie="8"] .struktogram-context, .slide.question-slide[data-folie="8"] .question-solution { top: 180px; }
+/* Aufgabe 6: lange for-Zeile; Code und Lösung rücken an den Auftrag. */
+.slide.question-slide[data-folie="9"] .code-context { top: 220px; width: 580px; }
+.slide.question-slide[data-folie="9"] .question-solution { top: 220px; left: 670px; }

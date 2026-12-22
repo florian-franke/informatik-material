@@ -1,0 +1,23 @@
+/* Scoped to this deck by the module builder. Coordinates use the 1280 × 720 canvas. */
+/* Folien über data-folie (vom Bauskript gesetzt), nicht über #folie-N: Die Referentenansicht
+   kopiert die Folien ohne id, das Layout soll dort genauso wirken. */
+/* Aufgabe 1: zweizeiliger Auftrag, Code mit Struktogramm und fünf Stichpunkte. */
+.slide.question-slide[data-folie="4"] .question-text { top: 86px; font-size: 30px; }
+.slide.question-slide[data-folie="4"] > .code-struktogram-row { top: 178px; }
+.slide.question-slide[data-folie="4"] .code-context { padding-top: 10px; padding-bottom: 10px; line-height: 1.45; }
+.slide.question-slide[data-folie="4"] .cs-command { min-height: 44px; padding: 6px 10px; }
+.slide.question-slide[data-folie="4"] .cs-while-head { min-height: 48px; padding: 6px 12px; }
+.slide.question-slide[data-folie="4"] .question-solution { bottom: 14px; font-size: 22px; }
+.slide.question-slide[data-folie="4"] .question-solution h2 { margin-bottom: 4px; }
+/* Aufgabe 2: Code und Lösung rücken an den Auftrag. */
+.slide.question-slide[data-folie="5"] .code-context, .slide.question-slide[data-folie="5"] .question-solution { top: 180px; }
+/* Aufgabe 7: lange Ausgabezeile ohne Umbruch. */
+.slide.question-slide[data-folie="10"] .question-text { top: 82px; font-size: 30px; }
+.slide.question-slide[data-folie="10"] .question-lead { margin-bottom: 8px; font-size: 24px; }
+.slide.question-slide[data-folie="10"] .code-fill-context { left: 40px; right: 40px; top: 236px; }
+.slide.question-slide[data-folie="10"] .code-fill-context .code-context { padding: 10px 24px; font-size: 20px; line-height: 1.45; }
+.slide.question-slide[data-folie="10"] .code-gap { min-width: 8ch; }
+.slide.question-slide[data-folie="10"] .code-fill-note { font-size: 25px; }
+/* Aufgaben 8 und 9: Ausgangsdarstellung und Lösung rücken an den Auftrag. */
+.slide.question-slide[data-folie="11"] .struktogram-context, .slide.question-slide[data-folie="11"] .question-solution,
+.slide.question-slide[data-folie="12"] .code-context, .slide.question-slide[data-folie="12"] .question-solution { top: 220px; }

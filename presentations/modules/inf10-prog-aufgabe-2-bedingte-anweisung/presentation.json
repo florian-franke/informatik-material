@@ -236,6 +236,39 @@
         ],
         "note": "`else if` wird im Struktogramm zu einer weiteren bedingten Anweisung im `false`-Zweig."
       }
+    },
+    {
+      "kind": "question",
+      "title": "7 · Vom Struktogramm zum Code",
+      "lead": "In `grad` steht die Temperatur von Wasser in °C.",
+      "question": "Schreibe den Java-Code zum Struktogramm.",
+      "context": {
+        "kind": "struktogram",
+        "nodes": [
+          {
+            "condition": "grad < 0",
+            "split": 0.3,
+            "then": ["gib \"fest\" aus"],
+            "else": [
+              { "condition": "grad < 100", "then": ["gib \"flüssig\" aus"], "else": ["gib \"gasförmig\" aus"] }
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "if (grad < 0) {",
+          "    System.out.println(\"fest\");",
+          "} else if (grad < 100) {",
+          "    System.out.println(\"flüssig\");",
+          "} else {",
+          "    System.out.println(\"gasförmig\");",
+          "}"
+        ],
+        "note": "Für `grad = 0` erscheint `flüssig`, für `grad = 100` erscheint `gasförmig`."
+      }
     }
   ]
 }

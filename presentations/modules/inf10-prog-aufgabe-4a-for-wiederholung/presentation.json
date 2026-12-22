@@ -1,0 +1,233 @@
+{
+  "id": "inf10-prog-aufgabe-4a-for-wiederholung",
+  "outputHtml": "inf10/2-Programmierung/Wiederholungspräsentationen/Inf10-Lernmodul-4a-For-Wiederholung.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe4.html (Reiter 1 bis 4) und sicherungsblatt-aufgabe-4-loesungen.tex (Abschnitte 1, 2 und 4); Gestaltung nach presentations/modules/inf10-prog-aufgabe-3-bedingte-wiederholung/",
+  "solutionReveal": "step-by-step",
+  "inlineCode": true,
+  "slides": [
+    {
+      "kind": "code-struktogram",
+      "title": "Die for-Wiederholung",
+      "nodes": [
+        "i = 1",
+        { "while": "i <= 4", "body": ["gib i aus"], "change": "i = i + 1" }
+      ],
+      "code": {
+        "language": "java",
+        "lines": [
+          "for (int i = 1; i <= 4; i++) {",
+          "    System.out.println(i);",
+          "}"
+        ],
+        "branchLines": { "forHead": [0], "body": [1] }
+      },
+      "result": "4 Durchläufe · Ausgabe 1, 2, 3, 4",
+      "rule": "Im Kopf stehen Initialisierung, Bedingung und Veränderung, getrennt durch genau zwei Strichpunkte. Die Initialisierung läuft einmal. Dann wird die Bedingung geprüft, der Rumpf ausgeführt, die Zählvariable verändert und die Bedingung erneut geprüft."
+    },
+    {
+      "kind": "code-struktogram",
+      "title": "for und while",
+      "nodes": [
+        "i = 1",
+        { "while": "i <= 4", "body": ["gib i aus"], "change": "i = i + 1" }
+      ],
+      "code": {
+        "language": "java",
+        "lines": [
+          "for (int i = 1; i <= 4; i++) {",
+          "    System.out.println(i);",
+          "}",
+          "",
+          "int i = 1;",
+          "while (i <= 4) {",
+          "    System.out.println(i);",
+          "    i++;",
+          "}"
+        ],
+        "branchLines": { "forHead": [0], "body": [1, 6], "loop": [5], "change": [7] }
+      },
+      "result": "Beide geben 1, 2, 3, 4 aus · gleiches Struktogramm",
+      "rule": "Jede for-Schleife lässt sich als while-Schleife schreiben. for passt, wenn die Anzahl der Durchläufe vorher feststeht. Eine im for-Kopf mit `int` angelegte Zählvariable gilt nur in der Schleife."
+    },
+    {
+      "kind": "code-struktogram",
+      "title": "Summieren",
+      "nodes": [
+        "summe = 0",
+        "i = 1",
+        { "while": "i <= 4", "body": ["summe = summe + i"], "change": "i = i + 1" },
+        "gib \"Summe: \" + summe aus"
+      ],
+      "code": {
+        "language": "java",
+        "lines": [
+          "int summe = 0;",
+          "for (int i = 1; i <= 4; i++) {",
+          "    summe = summe + i;",
+          "}",
+          "System.out.println(\"Summe: \" + summe);"
+        ],
+        "branchLines": { "forHead": [1], "body": [2] }
+      },
+      "result": "Ausgabe Summe: 10",
+      "rule": "Zum Summieren steht `summe = 0` vor der Schleife; im Rumpf entsteht der neue Wert mit `summe = summe + …`. Das Ergebnis wird nach der Schleife ausgegeben."
+    },
+    {
+      "kind": "question",
+      "title": "1 · Programm beschreiben",
+      "question": "Beschreibe, wie das Programm abläuft, was es ausgibt und wie oft der Rumpf läuft.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          "for (int i = 10; i > 0; i = i - 3) {",
+          "    System.out.println(i);",
+          "}",
+          "System.out.println(\"Los!\");"
+        ],
+        "struktogram": [
+          "i = 10",
+          { "while": "i > 0", "body": ["gib i aus"], "change": "i = i - 3" },
+          "gib \"Los!\" aus"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          { "text": "Zeile 1: `int i = 10` läuft einmal. Vor jedem Durchlauf wird `i > 0` geprüft, nach dem Rumpf wird `i` um 3 kleiner.", "highlightLine": 0 },
+          { "text": "Zeile 2: Der Rumpf gibt `i` aus.", "highlightLine": 1 },
+          "Ausgabe: `10`, `7`, `4`, `1`, danach `Los!`.",
+          {
+            "text": "Zeile 4: Bei `i = -2` ergibt `-2 > 0` `false`, es geht hinter der Schleife weiter. Der Rumpf läuft viermal, nicht zehnmal.",
+            "highlightLine": 3
+          }
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "2 · Durchläufe bestimmen",
+      "question": "Bestimme zu jedem for-Kopf, wie oft der Rumpf läuft.",
+      "context": {
+        "kind": "fill-table",
+        "headers": ["for-Kopf", "Durchläufe"],
+        "codeColumns": [0],
+
+        "revealByRow": true,
+        "rows": [
+          ["for (int i = 0; i < 8; i++)", { "answer": "8" }],
+          ["for (int i = 1; i <= 8; i++)", { "answer": "8" }],
+          ["for (int i = 0; i <= 8; i++)", { "answer": "9" }],
+          ["for (int i = 8; i > 0; i--)", { "answer": "8" }],
+          ["for (int i = 0; i < 8; i = i + 2)", { "answer": "4" }],
+          ["for (int i = 8; i < 8; i++)", { "answer": "0" }],
+          ["for (int i = 1; i < 50; i = i * 2)", { "answer": "6" }]
+        ]
+      },
+      "solution": {
+        "kind": "table-fill",
+        "note": "`for (int i = 0; i < n; i++)` läuft genau n-mal. Bei `<=` zählt der Endwert mit. Ist die Bedingung schon am Anfang `false`, läuft der Rumpf keinmal."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "3 · Lücken ergänzen",
+      "lead": "Ein Schwimmer schwimmt 8 Bahnen zu je 25 m.",
+      "question": "Ergänze die Lücken so, dass der Code zum Struktogramm passt.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "int meter = 0;",
+          [{ "answer": "for" }, " (int bahn = 1; bahn ", { "answer": "<=" }, " 8; ", { "answer": "bahn++" }, ") {"],
+          ["    meter = ", { "answer": "meter + 25" }, ";"],
+          "}",
+          ["System.out.println(", { "answer": "meter" }, " + \" m\");"]
+        ],
+        "struktogram": [
+          "meter = 0",
+          "bahn = 1",
+          { "while": "bahn höchstens 8", "body": ["meter um 25 erhöhen"], "change": "bahn um 1 erhöhen" },
+          "gib meter + \" m\" aus"
+        ]
+      },
+      "solution": {
+        "kind": "code-fill",
+        "note": "Ausgabe: `200 m`. Mit `meter = 25;` würde der Wert in jedem Durchlauf überschrieben: Ausgabe `25 m`. Gleichwertig: `bahn < 9`, `bahn = bahn + 1`."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "4 · Summieren und Zählen",
+      "question": "Schreibe ein Programm, das mit einer for-Schleife die Zahlen von 1 bis 30 aufsummiert und zählt, wie viele davon kleiner als 12 sind. Gib danach beide Ergebnisse aus.",
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "int summe = 0;",
+          "int anzahl = 0;",
+          "for (int i = 1; i <= 30; i++) {",
+          "    summe = summe + i;",
+          "    if (i < 12) { anzahl++; }",
+          "}",
+          "System.out.println(\"Summe: \" + summe);",
+          "System.out.println(\"Kleiner als 12: \" + anzahl);"
+        ],
+        "note": "Ausgabe: `Summe: 465` und `Kleiner als 12: 11`. `summe` und `anzahl` starten vor der Schleife bei 0; die Ergebnisse werden nach der Schleife ausgegeben."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "5 · Vom Struktogramm zum Code",
+      "question": "Schreibe zum Struktogramm den Java-Code mit einer for-Schleife.",
+      "context": {
+        "kind": "struktogram",
+        "nodes": [
+          "n = 20",
+          { "while": "n >= 0", "body": ["gib n aus"], "change": "n = n - 5" },
+          "gib \"Ende\" aus"
+        ]
+      },
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "for (int n = 20; n >= 0; n = n - 5) {",
+          "    System.out.println(n);",
+          "}",
+          "System.out.println(\"Ende\");"
+        ],
+        "note": "Ausgabe: `20`, `15`, `10`, `5`, `0`, `Ende`. Der Block vor der Schleife und der letzte Block im Rumpf wandern in den for-Kopf."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "6 · Vom Code zum Struktogramm",
+      "lead": "In einem Kino hat jede der 12 Reihen 20 Plätze.",
+      "question": "Zeichne das Struktogramm zum Java-Code.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "int plaetze = 0;",
+          "for (int reihe = 1; reihe <= 12; reihe++) {",
+          "    plaetze = plaetze + 20;",
+          "}",
+          "System.out.println(plaetze + \" Plätze\");"
+        ]
+      },
+      "solution": {
+        "kind": "struktogram",
+        "notation": "java",
+        "nodes": [
+          "plaetze = 0",
+          "reihe = 1",
+          { "while": "reihe <= 12", "body": ["plaetze = plaetze + 20"], "change": "reihe = reihe + 1" },
+          "gib plaetze + \" Plätze\" aus"
+        ],
+        "note": "Ausgabe: `240 Plätze`. Die Initialisierung steht als Block vor der Schleife, die Veränderung als letzter Block im Rumpf."
+      }
+    }
+  ]
+}
