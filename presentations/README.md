@@ -14,8 +14,8 @@ Jede Aufgabenfolie zeigt `bycs.link/Inf-10`, den QR-Code aus
 `inf10/1-Datenbanken/Inf10-Instahub-mit-Website.pptx` sind die gestalterische
 Vorlage.
 
-Anschließend folgen „Thema Programmierung“ und acht Aufgabenfolien mit
-einblendbaren Lehrercodes. Die Aufgaben 1b, 2b, 3b und 4b führen das Projekt
+Anschließend folgen „Thema Programmierung“ und zehn Aufgabenfolien mit
+einblendbaren Lehrercodes. Die Aufgaben 1b, 2b, 3b, 4b und 5b führen das Projekt
 Spielstand fort und nutzen jeweils das Sicherungsblatt der zugehörigen
 a-Aufgabe. Die Programmierfolien und die zwei Python-Zusatzaufgaben verwenden
 den Kurzlink zur Klassenübersicht `bycs.link/Inf-10`.

@@ -162,7 +162,17 @@
       "url": "https://bycs.link/Inf-10",
       "displayUrl": "bycs.link/Inf-10",
       "qr": "qr/Inf-10.svg",
-      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe5.html"
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe5.html",
+      "teacherCode": "M4KT-X8XP",
+      "codeLabel": "Lehrercode für Sicherungsblatt 5a und 5b"
+    },
+    "programmierung-aufgabe5-spielstand": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe5-spielstand.html",
+      "teacherCode": "M4KT-X8XP",
+      "codeLabel": "Lehrercode für Sicherungsblatt 5a und 5b"
     },
     "aufgabe10": {
       "url": "https://bycs.link/Inf-10",
@@ -400,6 +410,14 @@
         "programmierung-aufgabe5"
       ],
       "instruction": "Klicke auf Aufgabe 5a."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 5b: Projekt Spielstand – Namen im Array",
+      "resources": [
+        "programmierung-aufgabe5-spielstand"
+      ],
+      "instruction": "Klicke auf Aufgabe 5b."
     },
     {
       "kind": "module",

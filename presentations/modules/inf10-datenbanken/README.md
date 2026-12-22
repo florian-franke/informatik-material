@@ -1,8 +1,8 @@
 # Aufgabenübersicht Informatik 10
 
-Die Ausgabe `inf10/inf10.html` enthält 28 Folien. Auf elf Datenbankaufgaben
+Die Ausgabe `inf10/inf10.html` enthält 29 Folien. Auf elf Datenbankaufgaben
 mit einem Quiz zu Aufgabe 3 folgen die Themenfolie Programmierung und die
-Aufgaben 1a bis 5a. Die Aufgaben 1b, 2b, 3b und 4b führen das Projekt Spielstand
+Aufgaben 1a bis 5b. Die Aufgaben 1b, 2b, 3b, 4b und 5b führen das Projekt Spielstand
 fort. Aufgabe 4c führt zum Escape Room Wichtelwerkstatt. Den Abschluss bilden
 die Themenfolie zur Python-Vertiefung und vier Python-Zusatzaufgaben. Die Aufgaben
 folgen der Reihenfolge in `../unterricht/faecher/informatik/klasse-10/index.html`.
@@ -10,7 +10,7 @@ folgen der Reihenfolge in `../unterricht/faecher/informatik/klasse-10/index.html
 Aufgabe 8 behandelt n:m-Beziehungen und Beziehungstabellen, Aufgabe 9 übt den
 Verbund und zeigt den Lehrercode für Sicherungsblatt 9 beim ersten Weiter-Klick.
 Die Aufgaben 10 und 11 behandeln
-1:1-Beziehungen sowie Transaktionen und Integrität. Auf 19 Aufgabenfolien lässt
+1:1-Beziehungen sowie Transaktionen und Integrität. Auf 21 Aufgabenfolien lässt
 sich ein Lehrercode einblenden. Die a- und b-Aufgaben der Programmierung zeigen
 jeweils den Code für ihr gemeinsames Sicherungsblatt. Die Codes stammen aus den
 Freischaltungen der aktuellen Lernmodule. Die Schlüsselkarte liegt unter
