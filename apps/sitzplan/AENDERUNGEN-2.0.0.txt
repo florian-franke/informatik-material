@@ -1,0 +1,11 @@
+Sitzplan Lokal 2.0.0 – Änderungen gegenüber 1.0.0
+
+- CSV-Import erwartet eine Spalte für Nachnamen und eine getrennte Spalte für Vornamen. Beide Angaben sind je Schüler erforderlich. Einspaltige Anzeigenamen und unvollständige Dateien werden ohne Teilimport zurückgewiesen. Die Spaltenzuordnung bleibt frei wählbar.
+- Manuelle Einzeleingabe verwendet getrennte Pflichtfelder; Mehrzeileneingabe erwartet Nachname;Vorname beziehungsweise zwei tabulatorgetrennte Tabellenspalten.
+- Im gesamten Sitzplanbereich erscheint nur der Vorname oder ein optionaler Spitzname. Nachnamen bleiben in der Klassenliste und Verwaltung erhalten.
+- Spitznamen sind später in der Schülerverwaltung oder direkt am Sitzplatz änderbar und löschbar. Ein erneuter CSV-Import entfernt sie nicht.
+- Je mündlicher Note kann unabhängig von der Schulsystemübertragung markiert werden, ob sie dem Schüler bereits mitgeteilt wurde. Gelbes Notenfeld: noch nicht mitgeteilt. Grünes Notenfeld: mitgeteilt. Der Text nennt den Status zusätzlich.
+- Ein Klick auf ein Notenfeld schaltet genau dessen Mitteilungsstatus. Mehrere Noten am selben Tag haben unabhängig gefärbte Felder. Notenkorrekturen bleiben per langem Drücken beziehungsweise im Verlauf erreichbar.
+- Bei einer Änderung des Notenwerts sind Mitteilung und Schulsystemübertragung erneut offen. Datumskorrekturen und Änderungen zugrunde liegender Beobachtungen verändern den Status der unveränderten Note nicht.
+- Version 1 wird ohne Deinstallation aktualisiert. Die Datenmigration erhält sämtliche Beziehungen und Übertragungsmarkierungen. Gemeinsame alte Namensfelder werden in der Verwaltung erhalten und einmal ausdrücklich in Vor-/Nachnamen aufgeteilt; ohne ergänzten Vornamen zeigt der Sitzplan einen neutralen Hinweis. Bisher nicht gespeicherte Mitteilungen starten als offen.
+- Sicherungen enthalten Spitznamen, Mitteilungsstatus und Zeitstempel. Alte Sicherungen bleiben importierbar. Der aktualisierte Implementierungsprompt enthält sämtliche neuen Anforderungen und Abnahmekriterien.

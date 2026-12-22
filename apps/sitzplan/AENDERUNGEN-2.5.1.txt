@@ -1,0 +1,10 @@
+Sitzplan Lokal 2.5.1 – Änderungen
+
+- Vornamen/Spitznamen auf Sitzplatzkarten werden möglichst groß angezeigt und automatisch an Breite und freie Höhe angepasst.
+- Bis zu zwei zentrierte Namenszeilen; außergewöhnlich lange Namen werden nötigenfalls am Ende gekürzt.
+- Antipp-Hinweise innerhalb der Karten entfernt, damit der Platz für Namen genutzt wird.
+- Notizen, Notenbuchstaben, Zustandsfarben, Platzpositionen und Bedienung bleiben erhalten.
+- Dauerhaft sichtbare Beschriftungen aller Eingabefelder beim Anlegen und Bearbeiten von Klassen, mit Zuordnung für Bedienhilfen.
+- Doppelte Vornamen verwenden im Sitzplan und in Auswahllisten einen Nachnamens-Anfangsbuchstaben statt einer Nummer, zum Beispiel „Max N“. Eindeutige Spitznamen haben Vorrang.
+- Datenversion 6 und Sicherungsformat 1 unverändert. Signierte Update-APK mit Versionscode 9 und bisherigem Schlüssel.
+- Prompt, Anleitung, Technik und automatisierte Textlayout-/Canvasprüfungen ergänzt. Praktische Huawei-Prüfung weiterhin erforderlich.

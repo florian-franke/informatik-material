@@ -1,0 +1,103 @@
+Sitzplan Lokal – Bedienung und Installation
+
+Die Android-App arbeitet ohne Konto, Server oder Internetverbindung. Klassen, Sitzplan, Beobachtungen und Noten werden ausschließlich im privaten App-Speicher verschlüsselt gespeichert. Die Oberfläche ist auf Tablets im Querformat ausgelegt. Mindestversion: Android 8.0.
+
+1. Installation
+
+Kopiere die Datei „Sitzplan-Lokal-1.0.0.apk“ aus dem Ordner „dist“ auf das Huawei-Tablet, beispielsweise per USB. Öffne sie mit der Dateiverwaltung. Erlaube bei Bedarf für diese Dateiverwaltung die Installation aus dieser Quelle und bestätige die Installation. Starte anschließend „Sitzplan Lokal“.
+
+Verwende für den normalen Einsatz die signierte Datei ohne „Test“ im Namen. Eine Datei mit „Test“ ist ein getrennt signierter Entwicklungsbuild und enthält den automatisierten Prüfmodus. Ein Wechsel zwischen diesen Signaturen ist kein direktes Update. Sichere vorhandene Daten zuerst, falls eine Deinstallation notwendig wird.
+
+2. Passwort
+
+Lege beim ersten Start ein Passwort mit mindestens acht Zeichen an. Nach dem Entsperren sind alle Funktionen verfügbar. „Sperren“ schließt den geöffneten Datenbestand. Die App sperrt außerdem beim Ausschalten des Displays, beim Verlassen der App und nach der eingestellten Inaktivitätszeit. Während der bewusst geöffneten Dateiauswahl bleibt die laufende Aktion möglich; die Bildschirmsperre gilt trotzdem.
+
+Ohne Passwort ist der verschlüsselte interne Datenbestand nicht wiederherstellbar. „Passwort vergessen / Datenbestand zurücksetzen“ entfernt nach Bestätigung die internen Daten. Eine separat exportierte Sicherung kannst du danach mit ihrem Sicherungspasswort importieren. Eine Änderung des App-Passworts erfolgt unter Einstellungen und verändert keine Noten.
+
+3. Erste Klasse und Namen
+
+Wähle „Erste Klasse anlegen“ beziehungsweise „Klassen → Neue Klasse anlegen“. Gib Klassenbezeichnung, optional das Fach, Schuljahr und Beginn/Ende des Schuljahres ein. Die Datumsfelder verwenden JJJJ-MM-TT.
+
+Unter „Namen & Import“ kannst du einzelne Schüler anlegen, Namen ändern, Schüler archivieren, mehrere Namen zeilenweise eingeben oder eine CSV-Datei importieren. Archivierung erhält den Bewertungsverlauf und gibt den Sitzplatz frei.
+
+Beim CSV-Import wählst du zunächst UTF-8 oder bei älteren Dateien Windows-1252. Danach ordnest du die Spalten zu. Die erste Zeile kann eine Überschrift sein; das entsprechende Häkchen ist abwählbar. Unterstützt sind Vorname, Nachname oder ein vollständiger Anzeigename, außerdem optional eine externe Schüler-ID. Prüfe die Vorschau und mögliche Dubletten. Pro Importzeile entscheidest du ausdrücklich: neu anlegen, auslassen oder bestehender Person zuordnen. Eine Zuordnung aktualisiert den Namen und erhält Bewertungen. Komma und Semikolon werden als Trennzeichen erkannt, Anführungszeichen werden berücksichtigt.
+
+Eine Beispieldatei liegt unter „beispiel-klasse.csv“. Sie enthält ausschließlich erfundene Namen.
+
+4. Unterrichtstage und Eintragsdatum
+
+Öffne „Unterrichtstage“, wähle die Wochentage und erstelle die Termine für das Schuljahr. Für jeden Unterrichtstag entsteht eine Datumsspalte. Über „Eintrag: …“ wählst du ein anderes Datum oder legst einen Sondertermin an.
+
+Normalerweise wird heute verwendet. Gibt es heute keinen Termin, wählt die App den letzten vergangenen Unterrichtstermin. Falls es noch keinen solchen Termin gibt, ist eine manuelle Datumsauswahl erforderlich. Das verwendete Eintragsdatum steht immer in der Kopfzeile; bei Abweichung wird auch das heutige Datum angezeigt. Eine manuelle Auswahl gilt für die laufende Sitzung bis zum Klassen- oder Tageswechsel oder zur Aktion „Heute / letzter Unterrichtstag“.
+
+Für einen neuen Stundenplan wählst du unter „Unterrichtstage“ die Aktion „Neuer Stundenplan – ab heute“. Vergangene und bereits befüllte Termine bleiben erhalten. Bei einem Eingabefehler verwendest du „bisherige Datumszuordnung korrigieren“. Prüfe die angezeigten alten und neuen Daten. Jedes Zieldatum ist einzeln änderbar; erst nach Bestätigung wird gespeichert. Zusammenfallende Spalten werden ohne Verlust der Einträge zusammengeführt.
+
+Ein einzelnes Datum lässt sich über seine Spaltenüberschrift in der Klassenliste korrigieren. Dort kannst du einen leeren Termin auch als unterrichtsfrei entfernen. Befüllte Spalten werden nicht gelöscht.
+
+5. Sitzplan einrichten
+
+Wähle „Sitzplan bearbeiten“. Unter „Raster / Verteilung“ kannst du Rastergröße und eine automatische Reihenverteilung einstellen. Die automatische Verteilung ersetzt nach Bestätigung die bisherigen Sitzpositionen und erhält sämtliche Bewertungen.
+
+Ein leeres Rasterfeld legt einen Sitzplatz an. Tippe einen Platz an und wähle einen Schüler aus. Alternativ hältst du einen Namen in der Seitenleiste kurz gedrückt und ziehst ihn auf einen Platz. Bereits platzierte Schüler werden bei einer erneuten Zuordnung getauscht. Ziehe einen Sitzplatz, um ihn auf dem Raster zu verschieben. Bei einem belegten Ziel werden die Positionen getauscht. Einzelne Sitzplätze lassen sich über ihren Dialog entfernen.
+
+Beende den Bearbeitungsmodus für den Unterricht. Damit sind die Positionen gegen versehentliches Verschieben gesperrt. Schüler ohne Sitzplatz bleiben in der Seitenleiste erreichbar.
+
+6. Gesamtansicht und Zoom
+
+Beim Öffnen eines Sitzplans werden standardmäßig sämtliche Sitzplätze eingepasst. Mit zwei Fingern kannst du zoomen; ein vergrößerter Ausschnitt lässt sich verschieben. „Gesamter Sitzplan“ stellt die Übersicht wieder her. Die Einstellung „Letzte Zoomposition merken“ ist optional und zunächst ausgeschaltet. Das Aktionsmenü besitzt eine vom Zoom unabhängige Größe.
+
+Während des Bearbeitens wird das gesamte Raster gezeigt, damit leere Felder erreichbar sind. Bei sehr großen Sitzplänen sind kleine Namen in der Gesamtansicht unvermeidbar; nutze dann den Zoom.
+
+7. Beobachtungen und Noten
+
+Tippe einen Schüler und danach „+“, „o“ oder „−“ an. Damit ist die Beobachtung gespeichert. Pro Schüler und Tag sind mehrere Beobachtungen möglich. „o“ bedeutet neutral. Der aktuelle Durchgang sammelt seine Notizen auch über mehrere Tage hinweg. Die zeitliche Reihenfolge richtet sich nach dem Unterrichtsdatum und innerhalb eines Tages nach der Eingabereihenfolge.
+
+Ab zwei Notizen kennzeichnet ein goldener Rahmen die Möglichkeit zur Noteneingabe. Du darfst weiter beobachten oder „Andere Note eingeben“ wählen. Im Sitzplan stehen dafür standardmäßig z=1, y=2, x=3, w=4, v=5 und u=6. In der Klassenliste erscheinen echte Notenzahlen.
+
+Ab drei Notizen kann ein Vorschlag erscheinen. Es zählen ausschließlich die letzten drei Notizen des offenen Durchgangs; ihre Reihenfolge ist für den Vorschlag unerheblich. Die vorgegebenen Vorschläge sind:
+
++++ → 1
+++o → 1 oder 2
++oo → 2
+ooo → 2 oder 3
+oo− → 3
+o−− → 4
+−−− → 5 oder 6
+
+Für ++−, +o− und +−− ist zunächst kein Vorschlag hinterlegt. Unter Einstellungen lassen sich alle zehn Kombinationen ändern, mit keiner, einer oder zwei Notenzahlen. Dort sind auch Buchstaben und die drei Anzeigeoptionen einstellbar: Vorschläge verwenden, nach neuer Notiz anzeigen und beim erneuten Antippen anzeigen.
+
+Tippe einen vorgeschlagenen Buchstaben direkt an, wähle eine andere Note oder schließe den Dialog. Schließen vergibt keine Note. Noten werden nie automatisch übernommen.
+
+Mit einer Note endet der aktuelle Durchgang. „Weiterer Durchgang“ beginnt einen neuen. Die erste Note färbt den Schüler hellgrau; diese Farbe bleibt im zweiten Durchgang erhalten. Ab der zweiten Note bleibt der Schüler dunkelgrau. Die Zahl der Noten erscheint zusätzlich. Der goldene Rahmen kann unabhängig von der Graufärbung erscheinen.
+
+8. Klassenliste und Korrekturen
+
+Die Klassenliste zeigt eine nummerierte Zeile je Schüler und eine Spalte je Unterrichtsdatum. Namen bleiben beim horizontalen Scrollen sichtbar. Wähle bei Bedarf einen Monat oder „Zum Eintragsmonat“.
+
+Tippe eine Zelle für manuelle Einträge an. Neue Notizen gehören zum offenen Durchgang. Über die ausdrücklich benannte Auswahl kann eine historische Notiz auch einem bestimmten älteren Durchgang zugeordnet werden. Eine neue Note benötigt mindestens zwei Notizen. Bestehende Noten lassen sich korrigieren.
+
+Der vollständige Verlauf ist über den Schülernamen oder das Sitzplanmenü erreichbar. Dort kannst du einzelne Notizen ändern oder löschen, Noten korrigieren und Übertragungen markieren. Änderungen an abgeschlossenen Durchgängen werden zur Prüfung gekennzeichnet und verändern ihre Note nicht automatisch.
+
+Die Rückgängig-Aktion ist nach einer geeigneten Eingabe für zehn Sekunden verfügbar, sofern keine weitere Änderung erfolgt ist. Das Entfernen einer Note öffnet ihren Durchgang wieder. Falls bereits ein weiterer offener Durchgang mit Notizen existiert, ist dies gesperrt; nutze dann eine Korrektur der vorhandenen Note.
+
+9. Übertragung ins Schulsystem
+
+Eine Schülerzeile zeigt die Anzahl offener Noten. Mit einem Klick auf „… offen – übertragen“ markierst du sämtliche derzeit offenen Noten dieser Person in der aktiven Klasse und im Schuljahr. Diese Aktion gilt unabhängig vom sichtbaren Monatsfilter. Einzelne Markierungen sind im Verlauf änderbar. Die App stellt keine Verbindung zum Schulsystem her; die Markierung dokumentiert deine manuelle Übertragung.
+
+Eine später veränderte Note wird wieder als offen angezeigt. Eine reine Datumskorrektur erhält die Markierung.
+
+10. Sichern und wiederherstellen
+
+Wähle „Sicherung → Vollständige Sicherung exportieren“, lege ein Sicherungspasswort fest und wähle einen lokalen Speicherort. Die Datei enthält alle Klassen, Namen, Sitzpläne, Termine, Beobachtungen, Noten, Übertragungen und Einstellungen. Das App-Passwort darf als Sicherungspasswort verwendet werden, wird aber nicht automatisch übernommen. Die Datei bleibt mit ihrem damaligen Sicherungspasswort geschützt, selbst wenn du später das App-Passwort änderst.
+
+Beim Import wird zuerst entschlüsselt und vollständig geprüft. Danach siehst du den Umfang. Vor dem Ersetzen kannst du den aktuellen Bestand ebenfalls sichern. Erst die abschließende Bestätigung ersetzt die aktuellen Daten. Das derzeitige App-Passwort bleibt bestehen. Eine Zusammenführung mehrerer unabhängiger Sicherungen ist nicht vorgesehen.
+
+Falsches Passwort, beschädigte Datei oder ungültige Daten führen zu keiner Ersetzung. Die ursprüngliche CSV-Datei wird durch die App weder gelöscht noch nachträglich verschlüsselt. Deinstallation oder „App-Daten löschen“ entfernt den internen Bestand. Bewahre deshalb eine aktuelle exportierte Sicherung an einem geeigneten separaten Ort auf.
+
+11. Updates
+
+Installiere eine neue, mit demselben Schlüssel signierte APK über die vorhandene App. Deinstalliere vorher nicht. Für dauerhaft passende Updates muss der Entwickler den lokalen Ordner „.signing“ einschließlich Schlüssel und Konfiguration sicher aufbewahren. Dieser Ordner gehört nicht ins Quellcode-Repository und nicht ins öffentliche Quellcodepaket.
+
+12. Prüfung auf dem Huawei
+
+Die tatsächlich ausgeführten Build- und Testprüfungen sind in „PRUEFBERICHT.txt“ aufgeführt. Ein Android-Emulator ersetzt nicht die praktische Prüfung auf deinem konkreten Huawei. Prüfe dort zunächst mit erfundenen Namen: Installation, Entsperrzeit, 30er-Sitzplan, Pinch-Zoom, Namenszuordnung, mehrere Durchgänge, CSV und Sicherung/Wiederherstellung. Danach kannst du eine echte Klasse einrichten.

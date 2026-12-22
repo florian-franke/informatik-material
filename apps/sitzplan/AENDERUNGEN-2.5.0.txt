@@ -1,0 +1,10 @@
+Sitzplan Lokal 2.5.0 – Änderungen
+
+- Hoch- und Querformat mit umbrechenden Bedienelementen und angepasster Namensliste.
+- Eine entsperrte Sitzung bleibt nach Ruhemodus, Hintergrund und Inaktivität offen. Manuelles Sperren und ein tatsächlicher Neustart erfordern weiter das Passwort. Keine gespeicherten Passwörter.
+- Feste Datumsüberschriften in der Klassenliste; seitliches Scrollen synchron zu den Einträgen, ohne Versatz auch bei mehreren Noten je Zeile.
+- „Note direkt eingeben“ im Sitzplan und „Note direkt eintragen“ in der Klasse, auch ohne vorherige Symbolnotizen. Weiterhin Buchstaben im Sitzplan.
+- Datumswahl im Schüler-, Noten- und Anmerkungsdialog. Individuelle Datumskorrektur bestehender Notizen und Noten ohne Verschieben anderer Einträge und ohne Rücksetzen unveränderter Notenstatus.
+- Raster / Verteilung erklärt Raumgröße, Reihenbreite und die Wirkung beider Aktionen mit konkreten Beispielen.
+- Anleitung, Technik und gespeicherter Prompt aktualisiert. Datenversion 6 und Sicherungsformat 1 bleiben unverändert.
+- Signierte Update-APK mit Versionscode 8 und bisherigem Signaturschlüssel. Vorherige App nicht deinstallieren.

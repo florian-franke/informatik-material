@@ -1,0 +1,385 @@
+Implementierungsprompt: Sitzplan Lokal – Version 2.5.1 für ein Huawei-Tablet
+
+Du entwickelst eine vollständig lokal arbeitende Android-App für eine Lehrkraft. Liefere eine funktionsfähige Implementierung einschließlich einer auf dem Zielgerät installierbaren APK, Quellcode, Buildanleitung und kurzer deutscher Bedienungsanleitung. Die folgenden Anforderungen sind die fachliche Spezifikation. Erstelle keine bloße Bildschirmdemo. Implementiere Speicherung, Verschlüsselung, Import/Export und die beschriebenen Bedienabläufe tatsächlich.
+
+Wenn das Projekt apps/sitzplan vorhanden ist, entwickle dieses zu Version 2.5.1 weiter. Erhalte App-Paket, vorhandenen Signaturschlüssel und Nutzerdaten, erhöhe den Versionscode und liefere eine darüber installierbare Update-APK. Jede Klasse muss mehrere benannte, umschaltbare Sitzpläne mit genau einer gemeinsamen Klassenliste und gemeinsamen Notizen, Bewertungsdurchgängen und Noten besitzen können. Verpflichtend bleiben getrennte Nachnamen-/Vornamensspalten, Vornamen beziehungsweise Spitznamen im Sitzplan sowie Nachnamensinitialen bei doppelten Vornamen, ein unabhängig von der Schulsystemübertragung gespeicherter Mitteilungsstatus je mündlicher Note mit farbigem Notenfeld in der Klassenliste und eine pro Sitzplan einstellbare Computerraum-Option für bis zu zwei Sitzplätze je Schüler. App-Passwörter dürfen kurz sein und werden bei jeder Passwortabfrage nur einmal eingegeben. Zusätzlich lassen sich Raumanordnungen als leere, klassenübergreifende Vorlagen speichern und für neue Klassenpläne verwenden.
+
+1. Zielgerät, Format und technische Grundlage
+
+Zielgerät ist ein HUAWEI MediaPad M5 lite 10 mit Play Store. Plane die Kompatibilität ab Android 8.0/API 26 ein. Die tatsächlich installierte Android-Version und die Installation auf dem konkreten Tablet sind im ersten Geräteversuch zu prüfen. Das Display hat laut Hersteller 1920 × 1200 Pixel. Unterstütze Touchbedienung im Hoch- und Querformat und richte dich nach der Android-Einstellung für automatische Drehung.
+
+Empfohlene Umsetzung: native Android-App in Kotlin mit Android Views/XML. Trenne Oberfläche, fachliche Regeln und Datenzugriff. Nutze Room mit einer nachweislich kompatiblen SQLCipher-Anbindung für die verschlüsselte lokale Datenbank. Prüfe die zusammenpassenden Bibliotheksversionen und fixiere sie im Projekt. Verwende gepflegte Bibliotheken und vorhandene Kryptografieverfahren. Eine abweichende technische Umsetzung muss dieselben Geräte-, Offline-, Bedienungs- und Sicherheitsanforderungen erfüllen.
+
+Die App muss vom ersten regulären Start an ohne Internet funktionieren. Sämtliche benötigten Ressourcen werden mitgeliefert. Kein Backend, kein Benutzerkonto bei einem Anbieter, keine Werbung, keine Analyse-, Synchronisations- oder Telemetriedienste. Die APK erhält keine Internetberechtigung. Eine Veröffentlichung im Play Store ist für die Nutzung nicht erforderlich.
+
+2. Passwort und Zugriffsschutz
+
+Beim ersten Start wird ein Passwort vergeben. Für das App-Passwort gibt es keine Mindestlängenvorgabe; auch ein einzelnes Zeichen wird bei Einrichtung und Änderung akzeptiert. Eine leere Eingabe bleibt ausgeschlossen, da der Passwortschutz bestehen bleibt. Bei jeder Passwortabfrage ist genau ein Eingabefeld vorhanden: Einrichtung, Anmeldung, App-Passwortänderung, Festlegen eines Sicherungspassworts und Öffnen einer Sicherung. Verlange keine Wiederholungseingabe oder ein zweites Bestätigungsfeld. Danach ist eine erfolgreiche Passworteingabe Voraussetzung für das Öffnen der App-Inhalte. Vor dem Entsperren dürfen weder Namen noch Sitzplan, Notizen oder Noten sichtbar sein.
+
+Der Passwortschutz muss mit der Verschlüsselung verbunden sein. Ein zufälliger Datenbankschlüssel wird durch einen aus dem Passwort abgeleiteten Schlüssel geschützt. Nutze ein geeignetes Verfahren zur Passwortableitung mit individuellem zufälligem Salt, beispielsweise PBKDF2-HMAC-SHA-256, sowie authentifizierte Verschlüsselung wie AES-GCM zum Schutz des Datenbankschlüssels. Bestimme und dokumentiere angemessene Parameter; prüfe die Entsperrzeit auf dem Zielgerät. Speichere weder Passwort noch entschlüsselbaren Klartextschlüssel ungeschützt. Ein Passwortwechsel schützt den vorhandenen Datenbankschlüssel mit dem neuen Passwort und erhält die Daten.
+
+Der App-Zugang verlangt das Passwort nur beim Start einer neuen Sitzung und nach ausdrücklichem manuellem Sperren. Eine laufende entsperrte Sitzung bleibt bei Bildschirm-Aus, Ruhemodus, Aufwachen, Hintergrund und Inaktivität entsperrt. Entferne die bisherige automatische Zeitsperre und ihr Einstellfeld. Beim echten Prozess-/App-Neustart wird wieder ein Passwort verlangt; speichere zum Umgehen dieses Starts kein Passwort oder entschlüsseltes Schlüsselmaterial auf Festplatte. Eine manuelle Schaltfläche „Sperren“ bleibt erhalten. Verberge vertrauliche Inhalte in der Android-Appvorschau. Verwende die dafür geeigneten Android-Schutzmechanismen gegen Bildschirmaufnahmen. Schreibe keine personenbezogenen Daten in Logs oder unverschlüsselte temporäre Dateien. Schließe automatische Cloud-Backups und ungewollte Datenübernahmen durch passende Android-Backupregeln aus.
+
+Ein vergessenes Passwort darf keinen einfachen Zugriff auf vorhandene Daten ermöglichen. Ohne eingerichteten Wiederherstellungsmechanismus ist nur ein Neustart mit leerem Datenbestand möglich. Die Bedienungsanleitung erklärt dies und die Bedeutung verschlüsselter Sicherungen.
+
+3. Klassen und Navigation
+
+Verwalte mehrere voneinander getrennte Klassen. Eine Klasse gehört zu einem Schuljahr und kann eine Fachbezeichnung erhalten. Nach dem Entsperren öffnet sich die zuletzt verwendete Klasse. Die Hauptansichten sind Sitzplan und Klassenliste. Einrichtung, Einstellungen, Sicherung und Sperren sind über klar benannte Schaltflächen erreichbar.
+
+Innerhalb jeder Klasse lassen sich mehrere benannte Sitzpläne anlegen und umschalten, beispielsweise Klassenraum, Computerraum oder Gruppenarbeit. Die sichtbare Plan-Auswahl zeigt den aktiven Plannamen. Biete leeres Anlegen, Kopieren des aktuellen Plans, Umbenennen und bestätigtes Löschen eines Plans an. Mindestens ein Plan bleibt erhalten. Merke den zuletzt ausgewählten Plan pro Klasse auch nach Neustart. Neue Klassen starten mit einem leeren „Sitzplan 1“.
+
+Klassenliste, Schüler-IDs, Namen/Spitznamen, Unterrichtstermine, Notizen, Bewertungsdurchgänge, Noten und beide Status gehören gemeinsam zur Klasse. Nur Sitzpositionen, Platzzuordnungen, Raster, Computerraum-Option und gespeicherter Ausschnitt gehören zum einzelnen Sitzplan. Eine Notiz von Plan A und eine weitere von Plan B tragen zum selben offenen Durchgang des Schülers und derselben Klassenliste bei. Neue Schülerdatensätze oder eigene Notenlisten je Plan sind ausdrücklich nicht vorgesehen.
+
+Zeige die aktive Klasse und das aktive Eintragsdatum jederzeit deutlich an. Wenn das Eintragsdatum vom heutigen Tag abweicht, zeige beide Daten an, zum Beispiel „Heute: 16.09. – Eintrag für: 14.09.“. In der Oberfläche werden deutsche Datumsformate verwendet, intern eindeutige Datumswerte.
+
+4. Klassenliste anlegen und bearbeiten
+
+Die Klassenliste kann sowohl aus einer CSV-Datei importiert als auch vollständig manuell eingegeben werden. Biete ein Formular für einzelne Schüler und eine komfortable Mehrzeileneingabe mehrerer Namen. Importiere keine Daten ohne Vorschau und Bestätigung.
+
+Erwarte zwingend eine eigene Spalte für Nachnamen und eine eigene Spalte für Vornamen. Empfohlenes Format: Überschrift „Nachname;Vorname“, danach beispielsweise „Mustermann;Anna“. Die Reihenfolge der Spalten darf über die Importzuordnung geändert werden. Eine einzige gemeinsame Namens-/Anzeigenamensspalte wird für neue Importe nicht akzeptiert. Beide Felder müssen in jeder Schülerzeile ausgefüllt sein und aus verschiedenen Spalten stammen. Fehlerhafte Dateien dürfen nicht teilweise importiert werden; zeige die betroffenen Zeilennummern an. Bei manueller Einzeleingabe sind Vorname und Nachname ebenfalls getrennte Pflichtfelder. Die Mehrzeileneingabe erwartet zwei durch Semikolon, Komma oder Tabulator getrennte Spalten, standardmäßig Nachname vor Vorname.
+
+Beim CSV-Import sind Semikolon und Komma als Trennzeichen, Anführungszeichen sowie UTF-8 einschließlich BOM zu berücksichtigen. Weitere Zeichenkodierungen können nach eindeutiger Auswahl unterstützt werden. Ordne unbekannte Spaltenüberschriften im Vorschaudialog zu; unterstütze auch Dateien ohne Überschriften nach ausdrücklicher Auswahl. Zeige mögliche Dubletten und fehlerhafte Zeilen vor der Übernahme an. Eine vorhandene externe Schüler-ID darf optional aus einer zusätzlichen Spalte importiert werden.
+
+Jeder Schüler erhält eine stabile interne ID, unabhängig von Name und sichtbarer Nummerierung. Gleiche Namen sind zulässig. Ein erneuter Import darf Schüler mit vorhandenen Bewertungen nicht stillschweigend duplizieren oder ersetzen. Biete dafür eine explizite Zuordnung beziehungsweise Ergänzung an. Namen lassen sich später ändern. Das Entfernen eines Schülers mit vorhandenen Einträgen erfolgt zunächst als Archivierung, sodass die Historie erhalten bleibt.
+
+Speichere zusätzlich einen optionalen, später änderbaren Spitznamen. Im Sitzplan erscheint ausschließlich dieser Spitzname oder, wenn er leer ist, der Vorname. Der eigentliche Vorname und Nachname bleiben unverändert und werden in der Klassenliste als vollständiger Name angezeigt. Spitznamen lassen sich sowohl in der Schülerverwaltung als auch direkt über das Sitzplanmenü bearbeiten und löschen. Beim Löschen fällt die Anzeige wieder auf den Vornamen zurück. Ein erneuter CSV-Import darf einen bereits vergebenen Spitznamen nicht stillschweigend entfernen.
+
+Übernehme bestehende Daten aus Version 1 ohne Verlust von IDs, Sitzplätzen, Notizen, Noten und Übertragungsstatus. Wurde ein Altname nur als gemeinsame Zeichenfolge gespeichert, bewahre ihn in der Verwaltung auf und fordere eine einmalige ausdrückliche Ergänzung der getrennten Felder an. Errate die Aufteilung mehrteiliger Namen nicht. Solange kein Vorname oder Spitzname vorliegt, zeige im Sitzplan einen neutralen Hinweis wie „Vorname ergänzen“ und keinen vollständigen Altnamen. Neue Zusatzfelder erhalten bei Migration sichere Standardwerte; unbekannte alte Mitteilungen gelten zunächst als noch nicht mitgeteilt.
+
+Nummeriere die sichtbaren Schülerzeilen fortlaufend. Unterstütze eine nachvollziehbare Sortierung, standardmäßig nach Nachname und Vorname. Eine neue Sortierung verändert keine Zuordnungen oder Bewertungen.
+
+5. Sitzplan mit Raster und Namenszuordnung
+
+Die Lehrkraft erstellt Sitzplätze auf einem Karoraster. Die Rastergröße ist veränderbar. Sitzplätze werden frei platziert und beim Verschieben auf Rasterpositionen eingerastet. Unterstütze Reihen, Gruppentische, U-Form und freie Bereiche. Sitzplätze dürfen sich nicht überlappen.
+
+Alle geometrischen Bearbeitungen betreffen nur den aktuell ausgewählten Plan. Beim Kopieren werden unabhängige Sitzplatzobjekte mit neuen Platz-IDs angelegt, deren Schülerverweise dieselben Klassenmitglieder verwenden. Das Verschieben oder Entfernen eines kopierten Platzes darf den ursprünglichen Plan nicht ändern. Beim Löschen eines Plans bleiben gemeinsame Notizen, Noten, Durchgänge, Schüler und Termine vollständig erhalten. Beim Archivieren eines Schülers werden seine Sitzplatzzuordnungen in sämtlichen Plänen freigegeben; seine Bewertungen bleiben bestehen.
+
+Die Namenszuordnung erfolgt wahlweise durch Drag-and-drop aus der Klassenliste oder durch Antippen eines Platzes und Auswahl in einem Dropdown beziehungsweise Auswahlmenü. Bereits zugeordnete Schüler sind erkennbar. Standardmäßig ist höchstens ein Platz je Schüler erlaubt; eine neue Zuordnung tauscht oder versetzt die vorhandene Zuordnung wie bisher. Ein Tausch zweier Schüler ist möglich. Nicht zugeordnete Schüler bleiben separat erreichbar und können ebenfalls bewertet werden.
+
+Biete unter den Sitzplan-Einstellungen die standardmäßig ausgeschaltete Option „Computerraum: zwei Sitzplätze pro Schüler“. Sie gilt ausschließlich für den ausgewählten Sitzplan, unabhängig von anderen Plänen derselben oder anderer Klassen. Die Einstellung ist über „Einstellungen → Sitzplan-Einstellungen (aktuelle Klasse)“ und über „Sitzplan bearbeiten → Raster / Verteilung“ erreichbar und wird lokal sowie in Sicherungen gespeichert. Ein Schüler darf im normalen Klassenraumplan einen und gleichzeitig im Computerraumplan zwei Plätze haben; die Grenze wird je Plan geprüft.
+
+Bei aktiver Option darf derselbe Schüler bis zu zwei verschiedenen Sitzplätzen zugeordnet werden. Nach der ersten Zuordnung bleibt er im Dropdown und für Drag-and-drop auswählbar; die zweite Zuordnung erhält den ersten Platz unverändert. Nach zwei Zuordnungen wird er für einen dritten Platz nicht mehr angeboten und ist in der Namens-Seitenleiste nicht mehr ziehbar. Zeige den Belegungsstand, etwa „1/2 Plätze“ oder „2/2 Plätze“. Beim Bearbeiten eines bereits diesem Schüler zugeordneten Platzes bleibt seine aktuelle Auswahl erhalten. Eine veraltete oder anderweitig ausgelöste dritte Zuordnung wird auch durch die fachliche Validierung zurückgewiesen, ohne eine bestehende Zuordnung zu verändern.
+
+Wird einer der beiden Plätze freigegeben oder entfernt, ist wieder eine weitere Zuordnung möglich. Zum Ausschalten der Computerraum-Option müssen zweite Zuordnungen zuerst ausdrücklich freigegeben werden; entferne keine vorhandenen Plätze oder Zuordnungen stillschweigend. Eine bewusst bestätigte automatische Neuverteilung darf dagegen den Sitzplan durch je einen oder je zwei Plätze pro Schüler ersetzen. Bei zwei Plätzen werden zwei aufeinanderfolgende Gruppen der gesamten Klasse angelegt, die danach frei verschoben werden können.
+
+Beide Plätze verweisen auf dieselbe Schüler-ID. Es wird kein zweiter Schülerdatensatz erzeugt. Notizen, Durchgänge, Noten, Graufärbung und sämtliche Status sind identisch; eine Eingabe an einem der beiden Plätze aktualisiert beide Anzeigen sofort. Die Klassenliste behält genau eine Zeile je Schüler, und ein einzelner Bewertungseintrag darf nicht durch die doppelte Sitzdarstellung zweimal gespeichert werden.
+
+Die Beschriftungen im gesamten Sitzplanbereich einschließlich Namen-Seitenleiste, Auswahlmenüs, Bewertungsdialogen und dort geöffnetem Verlauf verwenden Vorname oder Spitzname; bei doppelten Vornamen wird die nachfolgend beschriebene Nachnamensinitiale ergänzt. Vollständige Nachnamen dürfen dort nicht erscheinen. Doppelte Vornamen werden in Sitzplatzkarten, Namensleisten, Dropdowns und Schülerdialogen durch genau den ersten Buchstaben des Nachnamens ergänzt, beispielsweise „Max N“. Verwende keine automatische Ergänzung „Nr. 1“. Bei gleicher Initiale werden keine weiteren Nachnamensbuchstaben oder Nummern ergänzt; die Lehrkraft kann eindeutige Spitznamen vergeben. Ein ausdrücklich vergebener Spitzname hat Vorrang und ersetzt die Anzeige samt Initiale. Vollständige Nachnamen erscheinen weiterhin nur in Klassenliste und Verwaltung. Die eigentliche Klassenliste und Schülerverwaltung zeigen weiterhin den vollständigen Namen.
+
+Trenne einen ausdrücklich aktivierbaren Bearbeitungsmodus vom Unterrichtsmodus. Im Unterrichtsmodus sind Sitzplatzpositionen gegen versehentliches Verschieben gesperrt. Veränderungen am Sitzplan ändern keine historischen Bewertungen.
+
+5a. Leere Raumvorlagen wiederverwenden
+
+Ergänze in der Planverwaltung „Raum als leere Vorlage speichern“ und „Neuen Sitzplan aus Raumvorlage“. Eine benannte Vorlage ist klassenübergreifend verfügbar und enthält ausschließlich Rastergröße, Sitzplatzpositionen und Computerraum-Option. Entferne beim Speichern sämtliche Schülerzuordnungen aus der Vorlage; kopiere weder Schüler noch Termine, Notizen, Durchgänge, Noten oder Status. Der ausgewählte ursprüngliche Plan bleibt einschließlich seiner Zuordnungen unverändert. Speichern ist erst mit mindestens einem Sitzplatz möglich. Raumvorlagennamen sind nichtleer, höchstens 80 Zeichen lang und ohne Beachtung der Groß-/Kleinschreibung eindeutig; maximal 100 Vorlagen.
+
+Beim Verwenden wird ein zusätzlicher, neu benannter und ausgewählter Sitzplan der aktuellen Klasse mit leeren Plätzen angelegt. Keine vorhandene Klasse und kein bestehender Plan werden überschrieben. Danach stehen ausschließlich Schüler der Zielklasse zur Zuordnung per Dropdown oder Drag-and-drop bereit. Die neuen Plätze erhalten eigene IDs und unabhängige Koordinaten; die Gesamtansicht ist der Ausgangspunkt. Änderungen am erzeugten Plan verändern weder Vorlage noch ursprüngliche Pläne. Auch dieselbe Klasse darf eine Vorlage erneut unter einem anderen Plannamen verwenden.
+
+Vorlagen lassen sich umbenennen und nach Bestätigung löschen. Das verändert oder löscht keine bereits daraus erzeugten Klassenpläne. Eine Vorlage ist eine eigenständige Kopie der leeren Anordnung, keine dauerhaft verknüpfte Rauminstanz. Die Funktionen zum Kopieren eines belegten Klassenplans und zum Zuordnen von Schülern per Drag-and-drop bleiben zusätzlich bestehen; sie ersetzen die leere, klassenübergreifende Raumvorlage nicht. Vorlagen werden lokal verschlüsselt gespeichert und in vollständige Sicherungen aufgenommen.
+
+6. Gesamten Sitzplan anzeigen und zoomen
+
+Beim Öffnen einer Klasse wird standardmäßig der gesamte belegte Sitzplan einschließlich aller Sitzplätze in die verfügbare Fläche eingepasst. Verwende dafür die Begrenzung des tatsächlich genutzten Bereichs mit einem Randabstand. Leere, sehr große Rasterbereiche dürfen die Darstellung nicht unnötig verkleinern. Eine frühere Zoomposition darf diese Grundeinstellung nicht unbemerkt ersetzen.
+
+Pinch-to-zoom und Verschieben des vergrößerten Ausschnitts sind möglich. Ein gut erreichbarer Button „Gesamter Sitzplan“ stellt die vollständige Ansicht wieder her. Optional darf die Lehrkraft in den Einstellungen festlegen, dass stattdessen die letzte Zoomposition wiederhergestellt wird; Standard bleibt die Gesamtansicht. Zoom und Verschieben verändern keine Sitzplatzkoordinaten.
+
+Auch bei verkleinerter Darstellung müssen Schüler gezielt auswählbar bleiben. Das Aktionsmenü wird außerhalb der Zoomtransformation in gut bedienbarer Größe dargestellt. Gestalte große Touchflächen und verhindere, dass eine Zoom- oder Verschiebegeste versehentlich einen Bewertungseintrag auslöst. Bei extrem vielen Plätzen ist die vollständige Übersicht geometrisch möglich, aber die Lesbarkeit begrenzt; dann hilft Zoom. Mache keine unrealistische Zusage einer gleichbleibenden Mindestschriftgröße bei beliebig vielen Plätzen.
+
+7. Schnelle Eingabe von Beobachtungen
+
+Im Unterrichtsmodus benötigt jede neue Symbolnotiz ab einem sichtbaren Schüler höchstens zwei Berührungen: Schüler antippen, anschließend „+“, „o“ oder „−“ im unmittelbar erreichbaren Aktionsmenü antippen. Im Normalfall ist keine weitere Speicherbestätigung erforderlich. Die Symbole bedeuten positiv, neutral und negativ. „o“ ist ein eigenständiges neutrales Symbol und keine numerische Null.
+
+Speichere den Eintrag sofort lokal und aktualisiere Sitzplan und Klassenliste gemeinsam. Biete eine kurze Rückgängig-Möglichkeit. Verhindere unbeabsichtigte doppelte Speicherung desselben Bedienereignisses; bewusst mehrfach eingegebene gleiche Symbole bleiben erlaubt.
+
+Pro Schüler und Tag sind beliebig viele Notizen möglich. Jede Notiz ist ein eigener Datensatz. Überschreibe keinen vorherigen Eintrag. Die chronologische Anzeige richtet sich nach dem zugeordneten Unterrichtsdatum und innerhalb eines Tages nach einer stabilen Eingabereihenfolge. Der tatsächliche Erfassungszeitpunkt wird zusätzlich gespeichert.
+
+7a. Freitext-Anmerkung pro Symbolnotiz
+
+Jede einzelne Beobachtung (+, o oder −) erhält eine optionale Anmerkung mit leerem Standardwert. Unterstütze bis zu 2000 Zeichen und mehrere Zeilen. Ein Text gehört über die Beobachtungs-ID genau zu einem Symbol, Schüler, Unterrichtstermin und Bewertungsdurchgang. Mehrere Symbole desselben Tages dürfen unterschiedliche Texte haben. Anmerkungen sind mit allen Sitzplänen der Klasse gemeinsam erreichbar, lokal verschlüsselt gespeichert und vollständig in Sicherungen enthalten.
+
+Biete im Schülerdialog des Sitzplans und in der Datumzelle der Klassenliste „Notiz mit Anmerkung“ an: Symbol auswählen, optional Text schreiben und zusammen speichern. Die normalen Symbolschaltflächen speichern weiterhin ohne zusätzlichen Dialog mit höchstens zwei Berührungen. Zum nachträglichen Ergänzen ist die letzte Notiz direkt erreichbar; jede beliebige ältere Notiz ist im Verlauf und über die Datumzelle bearbeitbar. Texte lassen sich unabhängig vom Symbol ändern und durch Leeren entfernen, auch nach Abschluss des Durchgangs und nach Notenvergabe. Das Entfernen nur des Textes entfernt keine Beobachtung. Beim Löschen der Beobachtung wird deren Text mit entfernt.
+
+Reine Textänderungen verändern weder Symbol, Reihenfolge, ursprünglichen Erfassungszeitpunkt, Datum, Durchgang, Notenvorschläge oder Bereitschaft noch die vergebene Note, deren Version, Mitteilungs-/Übertragungsstatus oder Prüfmarkierung. Die Anmerkung zählt nicht als zusätzliche Beobachtung. Eine wirkliche Symboländerung behält dagegen die bisherigen Regeln zur Prüfmarkierung abgeschlossener Durchgänge bei. Text und Symbol lassen sich im Korrekturdialog ausdrücklich gemeinsam übernehmen. Alle Änderungen werden atomar gespeichert und unterstützen Rückgängig.
+
+Kennzeichne Symbole mit Text in der Klassenliste durch einen Stiftmarker; zeige den Inhalt in Datumzelle und Verlauf lesbar und mehrzeilig. Kurze Vorschauen im Schülerdialog sind erlaubt, vollständige Texte bleiben im Verlauf erreichbar. Namen im Sitzplanbereich verwenden weiterhin nur Vor- oder Spitznamen. Validiere die Länge sowohl in Oberfläche und Fachmodell als auch beim Import; fehlerhafte Importe ersetzen keine vorhandenen Daten.
+
+Prüfe unterschiedliche Anmerkungen an mehreren Symbolen desselben Datums, mehrzeilige Texte, Bearbeiten nach schlechter Note ohne Änderung beider Status, Textentfernung ohne Beobachtungsverlust, unveränderte Vorschläge und Zwei-Berührungen-Eingabe, die 2000-Zeichen-Grenze, Neustart, Rückgängig und tatsächlich verschlüsselten Export/Import ohne Klartext. Die Migration aus Datenversion 5 erhält alle bestehenden Klassen, Pläne, Vorlagen, Bewertungsbeziehungen und Status; alte Notizen starten mit leerer Anmerkung. Neue Sicherungen benötigen Unterstützung für Datenversion 6.
+
+8. Bewertungsdurchgänge und Zeitpunkt einer Note
+
+Führe für jeden Schüler innerhalb der aktiven Klasse und des Schuljahres aufeinanderfolgende Bewertungsdurchgänge. Ein Durchgang sammelt Notizen bis zur ausdrücklichen Vergabe einer Note. Als festgelegter Standard zählen Notizen über Unterrichtstage hinweg; ein Tageswechsel startet keinen neuen Durchgang. Es gibt höchstens einen offenen Durchgang je Schüler in dieser Klasse.
+
+Die ausdrücklich angebotene Aktion „Note direkt eingeben“ ist jederzeit möglich, auch ohne vorhandene Symbolnotizen. Ab zwei vorhandenen Notizen im offenen Durchgang wird zusätzlich die übliche Beobachtungsbereitschaft markiert. Kennzeichne dies unabhängig von der Hintergrundfarbe durch einen Rahmen oder ein Symbol. Eine Note wird niemals automatisch vergeben. Die Lehrkraft kann beliebig weitere Notizen sammeln, bevor sie eine Note vergibt.
+
+Die Vergabe einer Note schließt den aktuellen Durchgang. Die Note erscheint in der Datumsspalte des im Eingabefenster gewählten Datums; dessen Standard ist das aktive Eintragsdatum. Die zugehörigen Notizen behalten ihre eigenen Datumsspalten. Der Zusammenhang zwischen Note und ihren Notizen bleibt abrufbar.
+
+Ein Button „Weiterer Durchgang“ beginnt den nächsten Durchgang. Notizen des abgeschlossenen Durchgangs zählen darin nicht erneut. Ein weiterer Durchgang darf auch am selben Tag starten. Die Anzahl der Durchgänge ist nicht auf zwei begrenzt. Das Beginnen des nächsten Durchgangs ist von der anschließenden Zwei-Berührungen-Eingabe der einzelnen Notizen getrennt.
+
+9. Graufärbung und Anzeige auf dem Sitzplan
+
+Die Hintergrundfarbe richtet sich nach der Anzahl bereits vergebener, gültiger Noten des Schülers in der aktiven Klasse im aktiven Schuljahr. Sie richtet sich ausdrücklich nicht danach, ob gerade ein neuer Durchgang läuft:
+
+- Noch keine Note: normale Hintergrundfarbe.
+- Genau eine Note: hellgrau; auch während des zweiten Durchgangs bleibt der Schüler hellgrau.
+- Zwei oder mehr Noten: dunkelgrau; auch während weiterer Durchgänge bleibt der Schüler dunkelgrau.
+
+Zeige die Anzahl der Noten zusätzlich als kleine Kennzeichnung. Nutze auf dunkelgrauen Flächen gut lesbare Schrift. Die Markierung „Note möglich“ ab zwei aktuellen Notizen wird zusätzlich als Rahmen/Symbol dargestellt und ersetzt die Graufärbung nicht.
+
+Zeige die Notizen des aktuellen Durchgangs klein in chronologischer Reihenfolge; spätestens ab der zweiten Notiz muss diese Folge direkt auf dem Sitzplatz sichtbar sein. Zeige außerdem die zuletzt vergebenen Noten ausschließlich als Buchstaben. Abgeschlossene Durchgänge bleiben im Verlauf erreichbar. Eine lange Notizfolge darf kompakt zusammengefasst werden, muss aber vollständig aufrufbar sein. Gelöschte beziehungsweise für ungültig erklärte Noten zählen nicht zur Graufärbung.
+
+10. Notenbuchstaben und manuelle Noteneingabe
+
+Standardzuordnung: Note 1 = z, Note 2 = y, Note 3 = x, Note 4 = w, Note 5 = v, Note 6 = u.
+
+Im Sitzplan werden Noten ausschließlich durch diese Buchstaben angezeigt und über entsprechend beschriftete Schaltflächen eingegeben. Zeige dort keine ergänzenden Ziffern, auch nicht in Vorschlägen oder zugänglichen Alternativbeschriftungen. In der Klassenliste und in den Einstellungen werden normale Notenzahlen verwendet.
+
+Die Buchstabenzuordnung ist in den Einstellungen veränderbar. Erfordere sechs eindeutige Buchstaben und prüfe Konflikte. Behandle Groß-/Kleinschreibung einheitlich. Vermeide eine Verwechslung mit dem neutralen Symbol „o“, etwa indem dieser Buchstabe für Notencodes ausgeschlossen wird. Intern wird immer die Note als Zahl 1 bis 6 gespeichert. Eine Änderung der Buchstaben verändert keine vorhandene Note und keine Vorschlagsregel; sie ändert nur die Darstellung im Sitzplan. Verwende dort anschließend konsistent die aktuelle Zuordnung.
+
+11. Regeln für Notenvorschläge
+
+Für einen Vorschlag zählen die letzten drei Notizen des aktuellen offenen Durchgangs. Diese Festlegung ist vom Auftraggeber bestätigt. Frühere Notizen bleiben gespeichert und sichtbar, beeinflussen den Vorschlag aber nicht. Bei weniger als drei Notizen erscheint kein regelbasierter Vorschlag. Unabhängig davon ist die ausdrücklich manuelle direkte Noteneingabe auch ohne Notizen möglich.
+
+Die Reihenfolge innerhalb der drei betrachteten Symbole ist unerheblich. „++o“, „+o+“ und „o++“ sind dieselbe Kombination. Bilde den Regelschlüssel aus der Anzahl positiver, neutraler und negativer Symbole; implementiere keine bloße Prüfung einer bestimmten Zeichenreihenfolge.
+
+Die vollständige Standardtabelle der zehn möglichen Kombinationen lautet:
+
+Kombination   Zahlenwerte des Vorschlags   Anzeige bei Standardbuchstaben
++++           1                            z?
+++o           1 oder 2                     z oder y?
+++−           kein Vorschlag               keine Anzeige
++oo           2                            y?
++o−           kein Vorschlag               keine Anzeige
++−−           kein Vorschlag               keine Anzeige
+ooo           2 oder 3                     y oder x?
+oo−           3                            x?
+o−−           4                            w?
+−−−           5 oder 6                     v oder u?
+
+Für Implementierung und Prüfung werden dieselben Regeln eindeutig als Zählwerte angegeben:
+
+(Plus, neutral, Minus) -> Vorschlag
+(3,0,0) -> [1]
+(2,1,0) -> [1,2]
+(2,0,1) -> []
+(1,2,0) -> [2]
+(1,1,1) -> []
+(1,0,2) -> []
+(0,3,0) -> [2,3]
+(0,2,1) -> [3]
+(0,1,2) -> [4]
+(0,0,3) -> [5,6]
+
+Die fehlenden Zuordnungen „++−“, „+o−“ und „+−−“ bleiben standardmäßig leer. Auch diese Festlegung ist vom Auftraggeber bestätigt. Erfinde dafür keine pädagogische Bewertungsregel.
+
+Die Textdarstellung „z oder y?“ entspricht der gewünschten Bedeutung „zoy?“. Verwende aber zwei getrennt anklickbare Buchstabenoptionen, damit das neutrale „o“ und das Wort „oder“ nicht verwechselt werden.
+
+12. Vorschläge annehmen, anders bewerten und schließen
+
+Wenn die dritte oder eine weitere Notiz gespeichert wird und eine Regel zutrifft, erscheint standardmäßig unmittelbar ein Vorschlag. Ein einzelner Vorschlag ist direkt antippbar. Bei zwei vorgeschlagenen Noten ist jede Option einzeln mit einer Berührung auswählbar. Die Auswahl speichert die entsprechende numerische Note und schließt den Durchgang; eine zusätzliche Bestätigung ist nicht nötig. Eine Rückgängig-Funktion bleibt erreichbar.
+
+Die Lehrkraft kann stattdessen „Andere Note“ wählen und einen beliebigen der sechs Notenbuchstaben eingeben. Die Vorschläge sind unverbindlich und beschränken die manuelle Auswahl nicht.
+
+Ein Schließen-Button oder eine Berührung außerhalb schließt den Vorschlag ohne Note und ohne Änderung der Notizen. Die Eingabe weiterer Symbole bleibt möglich. Beim erneuten Antippen desselben Schülers erscheint der passende Vorschlag standardmäßig erneut. Er darf die Schaltflächen für „+“, „o“ und „−“ nicht blockieren, damit weitere Notizen weiterhin mit höchstens zwei Berührungen möglich sind. Stelle deshalb Vorschlag und Symbolaktionen bei Bedarf im selben Aktionsmenü dar.
+
+Nach einer weiteren Notiz wird die Auswertung anhand der dann letzten drei Notizen aktualisiert. Nach abgeschlossener Notenvergabe erscheint für diesen abgeschlossenen Durchgang kein neuer Vorschlag. Korrekturen an abgeschlossenen Durchgängen ändern niemals automatisch die vergebene Note.
+
+13. Einstellbare Vorschläge
+
+Die Einstellungen zeigen die Regeln mit Notenzahlen, nicht mit Buchstaben. Biete für jede der zehn Kombinationen die Auswahl „kein Vorschlag“, einer Note oder zweier unterschiedlicher Noten an. Speichere die Werte als Zahlen. Die Oberfläche des Sitzplans übersetzt sie über die aktuelle Buchstabenzuordnung.
+
+Folgende Schalter sind unabhängig voneinander vorhanden und standardmäßig eingeschaltet: „Notenvorschläge verwenden“, „Nach neuer Notiz automatisch anzeigen“ und „Beim erneuten Antippen wieder anzeigen“. Bei eingeschalteter Vorschlagsfunktion bleibt eine manuelle Aktion „Vorschlag anzeigen“ erreichbar, auch wenn beide automatischen Anzeigen ausgeschaltet sind. Bei ausgeschalteter Vorschlagsfunktion bleibt die manuelle Noteneingabe möglich.
+
+Stelle die Standardregeln mit einer ausdrücklich bestätigten Aktion wieder her. Änderungen an Regeln beeinflussen neue Vorschläge und noch offene Durchgänge, schreiben aber keine bestehenden Noten um. Die Fenstergröße von drei Notizen ist Teil der festgelegten Fachlogik und muss nicht zusätzlich konfigurierbar sein.
+
+14. Unterrichtstage und automatische Datumsspalten
+
+Die Lehrkraft gibt Schuljahresbeginn und -ende sowie die Unterrichtswochentage ein. Erzeuge daraus pro Klasse die Datumsspalten. Mehrere Stunden am selben Tag teilen sich eine Spalte. Einzelne freie Tage können ausgeschlossen und Sondertermine zusätzlich angelegt werden. Ein externer Kalenderdienst ist nicht erforderlich.
+
+Beim Öffnen einer Klasse und beim Wechsel des tatsächlichen Tages wird das Standard-Eintragsdatum neu bestimmt: Verwende heute, wenn ein Unterrichtstermin existiert. Andernfalls verwende den letzten vorhandenen Unterrichtstermin vor heute. Wähle niemals automatisch einen zukünftigen Termin. Gibt es noch keinen vergangenen Termin, fordere eine manuelle Auswahl oder das Anlegen eines Termins an.
+
+Das Eintragsdatum ist manuell änderbar. Eine manuelle Auswahl bleibt während der laufenden Eingabesitzung bestehen, bis „Heute/letzter Unterrichtstag“ gewählt, die Klasse gewechselt oder ein neuer Tag begonnen wird. Auf Wunsch kann auch für heute ein Sondertermin angelegt werden. Lege bei Eingaben außerhalb eines Unterrichtstags nicht stillschweigend eine neue heutige Spalte an.
+
+15. Stundenplanänderung und Datumskorrektur
+
+Bei Änderung der Unterrichtstage muss die Lehrkraft zwischen zwei Vorgängen wählen:
+
+- „Neuer Stundenplan – ab heute“: Alte Regeln enden gestern, neue Regeln gelten ab heute. Vergangene Termine bleiben unverändert. Unbenutzte künftige Termine dürfen angepasst werden. Schon befüllte Termine werden erhalten, gegebenenfalls als zusätzliche Termine außerhalb der neuen Regel.
+- „Eingabefehler – bisherige Datumszuordnung korrigieren“: Zeige eine Vorschau mit alter und neuer Zuordnung. Verlange bei mehrdeutiger Zuordnung eine ausdrückliche Zuordnung der betroffenen Termine. Korrigiere Datumswerte, ohne Notizen, Noten, Durchgänge oder Übertragungsinformationen zu löschen.
+
+Ein Unterrichtstermin besitzt eine stabile ID. Eine reine Datumskorrektur ändert dessen Datum, nicht den Inhalt der verknüpften Einträge oder deren ursprüngliche Erfassungszeitpunkte. Treffen Termine nach einer Korrektur auf dasselbe Datum, führe die Einträge ohne Verlust zusammen und bewahre eine stabile Reihenfolge. Zeige die betroffenen Änderungen vor dem Speichern an und führe sie atomar durch. Aktualisiere die chronologische Ansicht und Vorschläge offener Durchgänge entsprechend. Bereits vergebene Noten bleiben unverändert.
+
+16. Klassenliste als Tabelle und manuelle Eingaben
+
+Zeige eine Zeile je Schüler, eine laufende Nummer, den Namen und eine Spalte je Unterrichtsdatum. Eine Zelle kann mehrere einzelne Notizen und mehrere Noten enthalten. Zeige Noten dort als Zahlen und unterscheide sie klar von den Symbolnotizen. Bei Platzmangel öffnet die Zelle einen strukturierten Detailverlauf. Nummer und Name bleiben beim horizontalen Scrollen sichtbar. Die Datumszeile bleibt beim vertikalen Scrollen fest sichtbar und bewegt sich beim horizontalen Scrollen synchron mit dem Eintragsgitter. Verwende exakt gleiche Spaltenbreiten sowie gleiche Zeilenhöhen für Namen und Einträge, auch bei mehreren Noten derselben Person. Biete einen Monats-/Zeitraumfilter und eine Aktion zum aktiven Eintragsdatum.
+
+Durch Antippen einer Tabellenzelle können Notizen und Noten manuell hinzugefügt oder korrigiert werden. Wähle bei mehreren Durchgängen ausdrücklich den zugehörigen Durchgang; erfinde keine Zuordnung. Die Zwei-Notizen-Voraussetzung gilt auch hier für eine reguläre neue Note. Die Korrektur einer vorhandenen Note bleibt möglich. Alle Änderungen wirken sofort in beiden Ansichten. Historische manuelle Notizen werden nach zugeordnetem Datum und stabiler Reihenfolge eingeordnet; sie werden nicht wegen ihres späteren Erfassungszeitpunkts automatisch zu den neuesten fachlichen Beobachtungen.
+
+17. Übertragung ins Schulsystem
+
+Speichere den Status „ins Schulsystem übertragen“ je einzelner Note, einschließlich Zeitstempel und zugehöriger Notenversion. Eine neue Note ist zunächst offen. Eine direkte Verbindung zum Schulsystem ist nicht Bestandteil der App.
+
+Jede Schülerzeile besitzt einen unmittelbar erreichbaren Button, beispielsweise „2 offen – übertragen“. Eine Berührung markiert alle zu diesem Zeitpunkt offenen Noten dieses Schülers als übertragen. Die Beschriftung nennt die Zahl und gilt für die gesamte aktive Klasse/das Schuljahr, unabhängig von einem Tabellen-Zeitraumfilter. Im Detailverlauf lassen sich einzelne Markierungen korrigieren. Eine Rückgängig-Aktion nimmt nur die gerade ausgeführte Sammelmarkierung zurück und verändert keine früheren Markierungen.
+
+Wenn eine übertragene Note verändert wird, markiere die neue Notenversion als „Übertragung prüfen“ beziehungsweise offen. Änderungen an den zugrunde liegenden Notizen ändern eine bestehende Note nicht automatisch; kennzeichne den betroffenen abgeschlossenen Durchgang zur Prüfung. Eine reine Korrektur der Datumsspalte darf den bestehenden Übertragungsstatus nicht stillschweigend löschen.
+
+Speichere zusätzlich und unabhängig davon je einzelner mündlicher Note, ob diese dem Schüler bereits mitgeteilt wurde. Eine neue Note und eine aus einem alten Datenbestand ohne diese Information übernommene Note starten als „noch nicht mitgeteilt“. Die Markierung gilt für die aktuelle Notenversion und erhält einen Zeitstempel. Die Übertragung ins Schulsystem darf diese Markierung nicht setzen oder aufheben, und eine Mitteilung darf den Übertragungsstatus nicht ändern.
+
+Zeige jede einzelne Note in der Klassenliste als gut antippbares farbiges Feld. Standardfarben: gelb = noch nicht mitgeteilt, grün = mitgeteilt. Zeige den Status zusätzlich als Text, sodass er nicht nur über die Farbe erkennbar ist. Ein Klick auf das Notenfeld wechselt den Mitteilungsstatus und speichert ihn sofort lokal; eine Rückgängig-Aktion ist möglich. Der Status ist zusätzlich im Detailverlauf änderbar. Notenkorrekturen bleiben über den Detailverlauf beziehungsweise langes Drücken erreichbar, ohne den schnellen Statuswechsel zu blockieren.
+
+Stehen mehrere Noten im selben Datumsfeld, erhält jede Note ein eigenes gefärbtes und separat schaltbares Feld. Ein gemeinsamer Zellhintergrund darf keine unterschiedlichen Mitteilungsstände verdecken. Passe die Tabellenzeilenhöhe bei Bedarf an. Eine nachträglich geänderte Notenzahl gilt erneut als noch nicht mitgeteilt und noch nicht übertragen; eine reine Datumskorrektur oder Änderung zugrunde liegender Notizen erhält beide Status der unveränderten Note. Die hell-/dunkelgraue Sitzplanfarbe richtet sich weiterhin allein nach der Anzahl vergebener Noten und ist vom Mitteilungsstatus unabhängig.
+
+18. Datenmodell und Konsistenz
+
+Modelliere mindestens Klasse/Schuljahr, mehrere Sitzpläne mit eigener ID, eindeutigem Namen, Raster, Computerraum-Option, Sitzplatzliste und Ausschnitt, Schüler/Klassenzugehörigkeit mit getrenntem Vor-/Nachnamen und optionalem Spitznamen, Sitzplatz mit Rasterposition und Schüler-ID, Stundenplanregel mit Gültigkeitszeitraum, Unterrichtstermin mit stabiler ID und Datum, Bewertungsdurchgang, einzelne Symbolnotiz, einzelne Note mit Version, Übertragungsstatus und unabhängigem Mitteilungsstatus samt Zeitstempeln sowie Einstellungen mit Buchstabenzuordnung und Vorschlagsregeln. Die Klasse merkt ihren aktiven Sitzplan. Sitzplatz-IDs bleiben eindeutig; Positionen und Zuordnungsgrenzen werden je Plan geprüft, auch wenn dieser gerade nicht ausgewählt ist. Bewertungen referenzieren Schüler und Klasse, nicht einen einzelnen Sitzplan.
+
+Ergänze eine globale Liste der Raumvorlagen mit eigener Vorlagen-ID, Namen, Raster, Computerraum-Option und eigenen Sitzplatz-IDs. Validiere, dass Vorlagen keinerlei Schülerverweise enthalten. Alle IDs bleiben über Klassen, Sitzpläne und Raumvorlagen hinweg eindeutig. Beim Speichern und Verwenden einer Vorlage entstehen jeweils neue IDs.
+
+Migriere die bisherigen Datenversionen 1 bis 5 verlustfrei auf Datenversion 6. Bei Version 1 bis 3 übernehme den bisherigen einzelnen Plan pro Klasse als „Sitzplan 1“, ohne die IDs seiner Sitzplätze oder Schüler beziehungsweise die Verweise der Bewertungen neu anzulegen. Raster, Positionen, Zuordnungen und gespeicherter Ausschnitt bleiben erhalten. Eine vorhandene Computerraum-Option aus Datenversion 3 bleibt erhalten; in älteren Versionen startet sie ausgeschaltet. Datenversion 4 enthält bereits mehrere Pläne; diese einschließlich aktiver Auswahl und sämtlicher Bewertungen unverändert übernehmen. In Datenversion 1 bis 4 startet die globale Raumvorlagenliste leer; Datenversion 5 behält ihre vorhandenen Vorlagen. Ergänze an allen alten Beobachtungen eine leere Anmerkung, ohne ihre IDs, Symbole, Zeitstempel oder Beziehungen zu ändern. Unbekannte zukünftige Datenversionen werden abgewiesen.
+
+Verknüpfe Notizen und Noten über den Durchgang mit dem Schüler; jede Notiz und jede Note verweist zusätzlich auf ihren Unterrichtstermin. Halte tatsächliche Erfassungszeitpunkte von veränderbaren fachlichen Datumszuordnungen getrennt. Verwende eindeutige IDs und Datenbankbedingungen gegen unbeabsichtigte Mehrfachzuordnungen. Speichere den Notenvorschlag nicht als Note. Leite Bereitschaft, Graufärbung und Vorschläge aus den zugrunde liegenden Daten ab.
+
+Sitzplan und Klassenliste sind zwei Ansichten desselben Datenbestands. Zusammengehörige Änderungen werden in einer Transaktion gespeichert. Ein Speichervorgang darf erst nach erfolgreicher Speicherung als abgeschlossen angezeigt werden. Bei Fehlern bleibt erkennbar, dass nicht gespeichert wurde. Implementiere Datenbankmigrationen ohne Datenverlust.
+
+19. Lokale Speicherung und Sicherungsdatei
+
+Alle Änderungen werden automatisch und verschlüsselt im privaten App-Speicher gesichert. Ein regulärer Neustart oder ein Abbruch der App darf bereits bestätigte Eingaben nicht verlieren. Nutze zusätzlich eine exportierbare und importierbare vollständige Sicherungsdatei mit eigener Endung, zum Beispiel „.sitzplan“.
+
+Die Sicherung enthält Klassen, Schüler einschließlich Vor-/Nachnamen und Spitznamen, sämtliche Sitzpläne einschließlich aktiver Auswahl, Computerraum-Einstellungen und Platzzuordnungen, alle leeren klassenübergreifenden Raumvorlagen, gemeinsame Termine, Notizen einschließlich sämtlicher Anmerkungen, Durchgänge, Noten, Übertragungsstatus, Mitteilungsstatus mit Zeitstempeln und fachliche Einstellungen. Sie ist authentifiziert verschlüsselt und erhält eine Formatversion. Das Sicherungspasswort wird in einem einzelnen Feld eingegeben und per Button übernommen, ohne zweite Eingabe. Für neue Sicherungspasswörter bleibt die bisherige Mindestlänge von acht Zeichen bestehen. Dasselbe Passwort wie für die App darf verwendet werden, wenn es diese Länge erfüllt. Die App-Passwortregel ohne Mindestlängenvorgabe darf die gesonderte Sicherungsregel nicht verändern. Ein Export erhält frische Zufallswerte für Schlüsselableitung und Verschlüsselung. Das beim Export verwendete Passwort bleibt für diese Datei gültig, auch wenn das App-Passwort später geändert wird. Sicherungen aus den bisherigen Versionen 1 bis 2.5.0 müssen lesbar bleiben und über die ausdrücklich implementierte Datenmigration übernommen werden.
+
+Erzeuge einen konsistenten Datenstand und kopiere keine geöffnete Datenbankdatei ohne Berücksichtigung noch ausstehender Schreibvorgänge. Importiere erst nach erfolgreicher Prüfung von Passwort, Integrität, Formatversion und Datenbeziehungen. Die erste Version stellt eine Sicherung vollständig wieder her; eine Zusammenführung unabhängiger Sicherungen ist nicht erforderlich. Vor Ersetzen eines Datenbestands werden Umfang und Konsequenz angezeigt und eine Sicherung des bisherigen Bestands angeboten. Ein fehlgeschlagener Import lässt vorhandene Daten unverändert.
+
+Import/Export erfolgt über die Android-Dateiauswahl mit lokalen Speicherorten. Fordere nach Möglichkeit ausschließlich lokale Anbieter an. Die App lädt nichts hoch. Dokumentiere den Unterschied zwischen internem App-Speicher und exportierten Sicherungen: Deinstallation beziehungsweise „App-Daten löschen“ entfernt den internen Bestand; eine separat gespeicherte Sicherung ermöglicht die Wiederherstellung. Die eingelesene ursprüngliche CSV-Datei wird außerhalb der App nicht automatisch verschlüsselt oder gelöscht.
+
+20. Bedienqualität und Korrekturen
+
+Verwende deutsche, klare Beschriftungen und ausreichend große Touchflächen. Vermittle Zustände zusätzlich zu Farben durch Symbole oder Text. Achte besonders auf Lesbarkeit des dunkelgrauen Sitzplatzes, Touchbedienung beim Zoomen und die Unterscheidung neutraler Notizen von Notencodes.
+
+Rückgängig-Funktionen für Symbol- und Noteneingaben müssen die verknüpften Zustände konsistent zurücksetzen. Wird eine gerade vergebene Note zurückgenommen, öffnet sich ihr ursprünglicher Durchgang wieder, sofern kein nachfolgender Durchgang begonnen wurde. Existieren bereits nachfolgende Einträge, nutze stattdessen eine ausdrückliche Korrekturfunktion und verhindere mehrere gleichzeitig offene Durchgänge. Der Verlauf darf durch Korrekturen keine Notizen verlieren. Korrigierte oder ungültige Datensätze werden nachvollziehbar behandelt und zählen nicht versehentlich doppelt.
+
+20a. Modernes Design und verdeckte Passwortfelder
+
+Überarbeite die native Oberfläche einheitlich: helle, ruhige Flächen, dunkle Kopfzeile, Petrol als Akzent, klare Schriftabstufungen und konsistente Abstände. Verwende abgerundete Schaltflächen mit sichtbarer Berührungsrückmeldung, Eingabefelder mit erkennbarem Fokus, übersichtliche Dialoge und Sitzplatzkarten mit dezenter räumlicher Trennung. Gestalte die Anmeldung auf breiten Tablets zweispaltig und bei kleinerem Platz scrollbar. Erhalte den Platz für die Gesamtansicht und alle vorhandenen Bedienabläufe. Freie Plätze dürfen zusätzlich durch gestrichelte Umrandung erkennbar sein. Hellgrau nach einer Note, Dunkelgrau ab zwei Noten, goldener Bereitschaftsrahmen und gelbe/grüne Mitteilungsfelder behalten ihre Bedeutung; Status bleiben zusätzlich beschriftet. Verwende ausschließlich lokale Schriften und Ressourcen.
+
+Jedes Passwortfeld besitzt genau ein Eingabefeld und rechts ein Auge mit eigener Touchfläche von mindestens 48 dp. Das Passwort ist beim Öffnen immer verdeckt, auch bei der allerersten Einrichtung. Verhindere ebenfalls die kurze Klartextvorschau des zuletzt getippten Zeichens unabhängig von der entsprechenden Android-Systemeinstellung. Erst ein ausdrücklicher Tipp auf das Auge zeigt den Inhalt; erneutes Antippen verdeckt ihn. Inhalt und Cursorposition dürfen dabei nicht verändert werden. Benenne die Augen-Schaltfläche für Bedienhilfen mit „Passwort anzeigen“ beziehungsweise „Passwort verbergen“. Bei Verlust des Fensterfokus sowie nach Absenden wieder verdecken. Speichere weder Passwort noch Sichtbarkeitszustand im View-Zustand. Verwende dieselbe Komponente für Einrichtung, Anmeldung, App-Passwortänderung, Sicherungsexport und Sicherungsimport. Die bestehenden Regeln für kurze App-Passwörter, nichtleere Eingaben und Sicherungspasswörter bleiben unverändert.
+
+Prüfe automatisiert: erstes Zeichen und weitere Zeichen sofort maskiert bei aktivierter Android-Zeichenvorschau; Auge zeigt und verdeckt ohne Text-/Auswahländerung; Fensterfokusverlust setzt die Maskierung zurück; alle Passwortdialoge besitzen ein Feld und übernehmen den unveränderten Inhalt; die reale Einrichtung/Anmeldung verwendet die neue Komponente. Prüfe die Lage des Auges rechts neben dem Feld und die Touchfläche. Prüfe bei Tablet-Abmessungen, dass die Hauptnavigation erreichbar und der Sitzplan ausreichend groß bleibt. Die reine Designänderung verändert das Datenformat nicht. Die zusätzlichen Anmerkungen verwenden Datenversion 6; das verschlüsselte Format bleibt 1.
+
+20b. Anforderungen ab Version 2.5
+
+Hochformat: Entferne die ausschließliche Querformatbindung. Brich Schaltflächen auf schmalen Displays in zusätzliche Zeilen um, ordne globale Aktionen bei Bedarf unter der Kopfzeile und die Namensliste unter dem Sitzplan an. Beim Drehen bleibt eine entsperrte Sitzung geöffnet. Erhalte Schüler, Bewertungen, ausgewählte Klasse und Sitzplan sowie bereits eingegebene Texte geöffneter Dialoge. Passe Dialogbreiten und die Gesamtansicht an die neue Fläche an, ohne gespeicherte Sitzkoordinaten zu verändern. Auch Anmeldung, Bearbeiten, Notendialog und Klassenliste müssen im Hochformat erreichbar sein.
+
+Feste Datumszeile: Trenne die Datumsüberschriften vom vertikalen Schüler-Scrollbereich. Synchronisiere horizontales Scrollen von Überschriften und Einträgen in beide Richtungen. Die Namen bleiben links fest; die Schüler-/Eintragszeilen scrollen gemeinsam vertikal. Prüfe die Ausrichtung auch bei variabler Zeilenhöhe und nach längerem horizontalem Scrollen.
+
+Direkte Note: Biete im Sitzplan-Schülerfenster immer „Note direkt eingeben“ und in der Klassenliste „Note direkt eintragen“. Eine bewusst manuelle Note benötigt keine vorangehenden Plus-/Kreis-/Minus-Notizen. Ein offener Durchgang wird wiederverwendet und abgeschlossen. Ohne offenen Durchgang wird beim tatsächlichen Speichern ein neuer angelegt, auch für eine weitere Note. Ein abgebrochener Dialog erzeugt keinen Durchgang und keine Note. Erfinde keine Symbolnotizen. Die bisherigen Vorschlagsregeln verwenden weiterhin nur echte Symbole und die letzten drei Beobachtungen; der goldene Rahmen ab zwei Beobachtungen bleibt als zusätzlicher Hinweis. Graufärbung, gemeinsame Klassenliste, Mitteilungs-/Übertragungsstatus und die Buchstabenanzeige im Sitzplan gelten ebenso für direkt erfasste Noten.
+
+Datumswahl: Das Fenster nach Antippen eines Schülers bietet „Datum: …“ für neue Notizen und direkte Noten. Standard ist das bisherige Eintragsdatum; eine Auswahl gilt für dieses Eingabefenster und verändert den allgemeinen Datumsschalter nicht. Auch Noten- und Anmerkungsdialoge bieten eine Datumswahl. Existiert das Zieldatum noch nicht, wird seine Datumsspalte erst innerhalb des erfolgreichen Speichervorgangs angelegt. Bestehende einzelne Notizen und Noten lassen sich im Korrekturdialog auf ein anderes Datum verschieben. Andere Einträge derselben Spalte, Notiz-ID, Anmerkung, ursprünglicher Erfassungszeitpunkt und Beziehungen bleiben erhalten. Reine Datumskorrekturen ändern keine Notenzahl, Notenversion und keinen Mitteilungs-/Übertragungsstatus. Bereits vorhandene Zieldatumsspalten werden wiederverwendet. Das Ändern einer gesamten Datumsspalte bleibt eine getrennte Aktion.
+
+Raster / Verteilung: Erkläre im Dialog zwei getrennte Abschnitte. „Rasterspalten“ bezeichnet die Breite, „Rasterzeilen“ die Höhe des Karorasters; es sind keine Schülerzahlen und ein größeres Raster erzeugt keine Plätze. „Sitzplan-Einstellungen speichern“ übernimmt nur Maße und Computerraum-Option und erhält vorhandene Positionen. Beim Verkleinern müssen alle Plätze im neuen Raster liegen. „Sitze pro Reihe“ steuert ausschließlich die bestätigte automatische Neuverteilung. Beispiel: 30 Schüler mit 6 Sitzen ergeben 5 belegte Reihen; im Computerraum entstehen 60 Plätze und 10 belegte Reihen in zwei Gruppen. Die automatische Verteilung berechnet das Raster selbst und verwendet dafür nicht die separat eingegebenen Raummaße. In der vorhandenen Implementierung sind mindestens 8 Rasterspalten und 6 Rasterzeilen vorgesehen; erkläre die dadurch möglichen leeren Randfelder. Erst die Bestätigung ersetzt Plätze und Zuordnungen; alle Bewertungen bleiben erhalten. Danach ist individuelles Verschieben möglich.
+
+Prüfe automatisiert Hochformat, Wechsel zurück ins Querformat ohne neue Passworteingabe und ohne Daten-/Dialogtextverlust, Schlafen und Wiederaufwachen nach mehr als der früheren Sperrzeit, erneute Passwortabfrage bei echtem Neustart, fixe und synchron scrollende Datumsüberschriften mit unterschiedlich hohen Notenzeilen, direkte erste und zweite Note ohne künstliche Symbolnotizen, datierte schnelle Symbole, einzelne Datumskorrekturen mit erhaltenen Status sowie den erklärenden Rasterdialog ohne unbeabsichtigte Datenänderung. Datenversion 6 und Kryptografieformat 1 bleiben unverändert. Die praktische Huawei-Prüfung bleibt gesondert auszuweisen.
+
+20c. Große Sitzplatznamen und beschriftete Klassenfelder ab Version 2.5.1
+
+Entferne die wiederholten Hinweise „Antippen: + o −“ und „Antippen: zuordnen“ innerhalb der Sitzplatzkarten. Nutze den freien Platz für deutlich größere Vor- beziehungsweise Spitznamen. Berechne pro Karte die größte passende Schriftgröße anhand der tatsächlichen Textmaße, Kartenbreite und noch freien Höhe. Unterstütze bis zu zwei Namenszeilen. Kurze Namen und Karten ohne Bewertungszeilen dürfen mehr Fläche nutzen; vorhandene Notizen, Notenbuchstaben und Status dürfen nicht verdeckt oder überlappt werden. Verwende zentrierte kräftige Schrift. Nur bei außergewöhnlich langen Namen ist nach sinnvoller Verkleinerung eine abschließende Auslassung erlaubt. Zeige Vor- oder Spitznamen; bei doppelten Vornamen ist die ausdrücklich gewünschte Ergänzung um den ersten Nachnamensbuchstaben zulässig. Vollständige Nachnamen bleiben im Sitzplanbereich ausgeschlossen.
+
+Berechne die Anordnung bei Daten-/Ansichtsänderungen vor und vermeide wiederholte Textlayout-Suchen während Zoombewegungen. Die Gesamtansicht, Sitzplatzkoordinaten und Trefferflächen bleiben unverändert. Prüfe kurze und zusammengesetzte Vornamen, vorhandene Bewertungszeilen und außergewöhnlich lange Namen. Prüfe auch die tatsächlich gezeichneten Texte auf entfernte Antipp-Hinweise bei erhaltenen Symbolen und Notenbuchstaben. Die Lesbarkeit bei extrem vielen gleichzeitig dargestellten Plätzen kann weiterhin Zoom erfordern. Daten- und Sicherungsformate bleiben unverändert.
+
+Im Dialog „Neue Klasse“ und beim Bearbeiten einer Klasse benötigt jedes Eingabefeld eine dauerhaft sichtbare Beschriftung: Klassenbezeichnung, Fach (optional), Schuljahr, Beginn des Schuljahres und Ende des Schuljahres. Zeige bei beiden Datumsfeldern das erwartete Format JJJJ-MM-TT. Verwende echte Beschriftungen außerhalb des Eingabefelds, nicht nur verschwindende Platzhalter. Verknüpfe Beschriftung und Eingabe für Bedienhilfen. Prüfe, dass die Zuordnung auch nach dem Ausfüllen und in beiden Dialogvarianten erhalten bleibt.
+
+Prüfe zusätzlich „Max Neumann“ und „Max Müller“ als „Max N“ und „Max M“, gleiche Initialen ohne automatischen Nummernzusatz sowie Vorrang und nachträgliches Ändern/Löschen von Spitznamen. Die Initialenregel gilt für Karten und sämtliche Auswahl-/Schülerdialoge des Sitzplans. Vollständige Namen in der Klassenliste und die Schüler-IDs ändern sich dadurch nicht.
+
+21. Umsetzungsschritte
+
+Beginne mit einem kleinen technischen Geräteprototyp: installierbare APK, Passwort, verschlüsselte Speicherung, erneutes Öffnen nach Neustart, CSV-Dateiauswahl und lokaler Export im Flugmodus. Prüfe die Kompatibilität der tatsächlichen Android-Version, CPU-Architektur und verwendeten Bibliotheken. Ohne Zugriff auf das Tablet unterscheide ausdrücklich zwischen Emulatorprüfung und noch ausstehender Geräteprüfung.
+
+Implementiere danach Klassen und Sitzplan einschließlich Gesamtansicht/Zoom, anschließend Notizen/Durchgänge/Graufärbung und danach Vorschläge, Klassenliste, Terminverwaltung und Übertragungsstatus. Vervollständige Sicherung, Wiederherstellung und Korrekturabläufe. Liefere regelmäßig ausführbare Zwischenstände. Bearbeite technische Entscheidungen selbstständig innerhalb dieser Spezifikation. Frage nur bei fachlichen Widersprüchen oder tatsächlich blockierenden Unklarheiten nach.
+
+22. Verbindliche Abnahmekriterien
+
+Prüfe mit aussagekräftigen automatisierten Tests die fachlichen Regeln und Datenänderungen. Prüfe Touchbedienung, Dateiauswahl und Gerätezustände zusätzlich praktisch. Mindestens folgende Fälle müssen nachvollziehbar funktionieren:
+
+- Start und vollständige Bedienung ohne Netzwerk; vor Passwortfreigabe keinerlei Schülerdaten sichtbar.
+- Ein App-Passwort mit einem Zeichen funktioniert bei Einrichtung, Entsperren und Passwortänderung. Eine leere Eingabe wird zurückgewiesen. Jede Passwortabfrage besitzt genau ein Eingabefeld; es gibt kein Wiederholungsfeld. Neue Sicherungspasswörter behalten ihre gesonderte Mindestlänge von acht Zeichen und werden ebenfalls nur einmal eingegeben. Bestehende Passwörter und Daten bleiben gültig.
+- Klassenliste aus CSV und ausschließlich durch manuelle Eingabe; Umlaute, gleiche Namen und Namenskorrekturen ohne Zuordnungsverlust.
+- Neue CSV- und manuelle Eingaben erwarten getrennte, ausgefüllte Vor- und Nachnamen. Einspaltige Namen, doppelte Spaltenzuordnung und unvollständige Zeilen werden ohne Teilimport zurückgewiesen.
+- Sitzplätze, Seitenleisten und sämtliche im Sitzplan geöffneten Schülerdialoge zeigen Vornamen beziehungsweise Spitznamen und bei doppelten Vornamen die Nachnamensinitiale. Die Klassenliste behält den vollständigen Namen. Spitznamen sind nachträglich änderbar, löschbar und bleiben nach CSV-Neuzuordnung, Neustart und Sicherungswiederherstellung erhalten.
+- Altdaten aus Version 1 behalten ihre Beziehungen und Bewertungen. Gemeinsame Altnamen werden nicht geraten aufgeteilt und erscheinen nicht als vollständiger Name im Sitzplan.
+- Ein Sitzplan mit mindestens 30 Schülern erscheint beim Öffnen vollständig. Zoom, Verschieben und „Gesamter Sitzplan“ funktionieren ohne Änderung der gespeicherten Sitzpositionen.
+- Mehrere benannte Pläne derselben Klasse lassen sich leer anlegen, kopieren, umbenennen, auswählen und bestätigt löschen. Die aktive Auswahl bleibt nach Neustart erhalten. Änderungen der kopierten Geometrie verändern den ursprünglichen Plan nicht.
+- Eine Raumvorlage aus einem belegten Computerraum enthält nach dem Speichern ausschließlich leere Plätze, dasselbe Raster und die Computerraum-Option. Der ursprüngliche Plan mit seinen Schülern und Bewertungen bleibt unverändert.
+- Dieselbe Raumvorlage lässt sich in einer anderen Klasse und mehrfach in derselben Klasse unter verschiedenen Plannamen verwenden. Neue Pläne sind leer, unabhängig und bieten nur die Namen ihrer Zielklasse an. Speichern, Neustart und verschlüsselter Export/Import erhalten Vorlagen und erzeugte Pläne.
+- Verschieben im erzeugten Plan und Umbenennen oder Löschen einer Vorlage verändern keine anderen Pläne oder Bewertungen. Die Datenvalidierung lehnt Schülerreferenzen in Vorlagen ab. Die Migration von Datenversion 4 erhält Mehrpläne, Auswahl und Noten; die Vorlagenliste startet leer.
+- Eine Beobachtung in Plan A und eine weitere in Plan B bilden denselben Durchgang und ermöglichen zusammen die Noteneingabe. Alle Pläne zeigen die gemeinsamen Bewertungen; die Klassenliste enthält unverändert genau eine Zeile je Schüler.
+- Computerraum-Modus, Raster und Ausschnitt bleiben je Plan unabhängig. Ein Platz im ersten und zwei Plätze im zweiten Plan sind für dieselbe Person gleichzeitig zulässig. Die Validierung prüft auch inaktive Pläne.
+- Löschen eines Plans entfernt keine gemeinsamen Bewertungen. Archivierung eines Schülers gibt seine Plätze in allen Plänen frei. Alte Einzelplan-Sicherungen sowie neue Mehrplan-Sicherungen werden mit korrekten Beziehungen wiederhergestellt.
+- Im Standardmodus bleibt es bei einem Sitzplatz je Schüler einschließlich des bisherigen Tauschs. Im Computerraum-Modus sind zwei Plätze auswählbar; eine dritte Auswahl ist in Dropdown, Drag-and-drop-Zuordnung und Datenvalidierung gesperrt. Der zweite Platz verändert den ersten nicht.
+- Die Computerraum-Einstellung ist pro Klasse unabhängig und bleibt nach Neustart und Sicherungswiederherstellung erhalten. Beim Freigeben eines Platzes wird ein weiterer wieder auswählbar. Ausschalten mit bestehenden Doppelzuordnungen entfernt nichts stillschweigend.
+- Die automatische Computerraum-Verteilung erzeugt für 30 Schüler 60 eindeutige Plätze, aber nur 30 Schülerdatensätze und 30 Tabellenzeilen. Eingaben an beiden Plätzen sammeln sich in demselben Durchgang, und eine vergebene Note wird an beiden Plätzen identisch angezeigt.
+- Eine Symbolnotiz ab einem sichtbaren Schüler benötigt höchstens zwei Berührungen, auch wenn ein Vorschlag vorhanden ist.
+- Mehrere Notizen pro Tag erscheinen in richtiger Reihenfolge und bleiben nach Neustart erhalten.
+- Eine direkte manuelle Note ist ohne Symbolnotizen möglich; es werden dafür keine Beobachtungen erfunden. Ab zwei Notizen bleibt der Bereitschaftsrahmen bestehen. Vorschläge erscheinen erst ab drei Symbolnotizen und nur bei vorhandener Regel.
+- Die Vorschlagsregeln werden für alle zehn Kombinationen sowie deren unterschiedliche Reihenfolgen geprüft.
+- „+ + +“ ergibt Note 1 beziehungsweise „z?“. „o + +“ ergibt 1 oder 2 beziehungsweise „z oder y?“. „+ o o“ ergibt 2 beziehungsweise „y?“. Die anderen Regeln entsprechen exakt der Tabelle.
+- Bei „+ + −“, „+ o −“ und „+ − −“ erscheint standardmäßig kein Vorschlag. Ergänzte Zuordnungen funktionieren anschließend.
+- Bei der Folge „+ + + −“ zählen die letzten drei Symbole „+ + −“: Es erscheint daher standardmäßig kein Vorschlag.
+- Bei der Folge „− + o o“ zählen die letzten drei Symbole „+ o o“: Der Vorschlag ist Note 2 beziehungsweise „y?“.
+- Vorschlag annehmen, alternative Note eingeben, schließen, erneut anzeigen sowie sämtliche drei Anzeigeeinstellungen funktionieren.
+- Eine Änderung der Buchstaben verändert nur die Sitzplananzeige, eine Änderung der Vorschlagsregeln keine vorhandene Note.
+- Nach erster Note bleibt der Schüler im zweiten Durchgang hellgrau; nach zweiter Note und bei weiteren Durchgängen bleibt er dunkelgrau. Die Bereitschaft ab zwei Notizen ist trotzdem klar erkennbar.
+- Ein neuer Durchgang nutzt keine Notizen aus abgeschlossenen Durchgängen. Tageswechsel beendet einen offenen Durchgang nicht.
+- Klassenliste zeigt Zahlen; Sitzplan einschließlich Vorschlägen zeigt ausschließlich Notenbuchstaben.
+- An einem unterrichtsfreien Tag wird der letzte vergangene Unterrichtstermin verwendet. Ohne vergangenen Termin wird kein zukünftiger Termin automatisch gewählt.
+- Beide Varianten der Stundenplanänderung erhalten sämtliche vorhandenen Einträge, auch bei befüllten Zukunftsterminen, mehrdeutiger Zuordnung und zusammenfallenden Daten.
+- Manuelle Tabellenänderungen aktualisieren den Sitzplan. Rückdatierte Notizen erhalten eine fachlich richtige Reihenfolge.
+- Ein Klick je Schüler markiert alle offenen Noten als übertragen. Eine nachträgliche Notenkorrektur ist erneut als offen erkennbar.
+- Jede Note besitzt einen eigenen Mitteilungsstatus: gelb für noch nicht mitgeteilt, grün für mitgeteilt, jeweils zusätzlich beschriftet. Ein Klick auf ihr Feld schaltet nur diesen Status; die Schulsystemübertragung bleibt unabhängig.
+- Zwei Noten desselben Schülers am selben Tag können unterschiedliche Mitteilungsfarben besitzen und einzeln umgeschaltet werden. Beide Status bleiben nach Neustart, Datumskorrektur und verschlüsseltem Export/Import erhalten. Eine Änderung der Notenzahl setzt für die neue Version Mitteilung und Übertragung auf offen zurück.
+- Falsches Passwort, beschädigte Sicherung und abgebrochener Import lassen den vorhandenen Datenbestand unverändert.
+- Ein Export lässt sich in einer leeren Installation vollständig wiederherstellen. Passwortwechsel und Wiederherstellung einer älteren Sicherung mit deren damaligem Sicherungspasswort funktionieren.
+- Ein Update mit gleichem App-Paket und Signaturschlüssel erhält alle Daten. Datenbankmigrationen sind getestet. Ein abgebrochener Speichervorgang erzeugt keinen unvollständigen fachlichen Zustand.
+
+23. Auszuliefernde Ergebnisse
+
+Liefere das vollständige Android-Projekt, eine auf dem Zielgerät installierbare Test-APK, reproduzierbare Buildschritte, Angaben zur verwendeten Entwicklungsumgebung und eine kurze deutsche Anleitung für Installation, Einrichtung, Unterricht, Korrektur, Sicherung und Wiederherstellung. Bereite den Release-Build vor; der für dauerhafte Updates benötigte Signaturschlüssel wird sicher aufbewahrt und nicht ins Repository eingecheckt.
+
+Für das vorhandene Projekt liefere insbesondere die signierte APK „Sitzplan-Lokal-2.5.1.apk“ mit erhöhtem Versionscode und demselben Zertifikat wie die bisherigen Versionen sowie einen aktualisierten Prüfbericht, eine CSV-Vorlage mit Nachname/Vorname und diese aktualisierte Promptvorlage. Eine Deinstallation ist für das Update nicht vorgesehen.
+
+Fasse die tatsächlich ausgeführten Prüfungen zusammen. Benenne verbleibende technische Einschränkungen konkret. Behaupte weder eine erfolgreiche Installation auf dem Huawei noch eine bestandene Geräteprüfung, wenn nur Build oder Emulator geprüft wurden.
+
+24. Festgelegte Standards und verbleibende praktische Grenze
+
+Bestätigte Festlegungen: Vorschläge verwenden die letzten drei Notizen des offenen Durchgangs; die drei bisher unbelegten Kombinationen erzeugen zunächst keinen Vorschlag und bleiben einstellbar.
+
+Weitere für diese Spezifikation festgelegte Standards: Notizen eines Durchgangs sammeln sich über Tage; die Graufärbung zählt Noten innerhalb der aktiven Klasse und des Schuljahres; ab der dritten Note bleibt die Farbe dunkelgrau und die Anzahl wird zusätzlich angezeigt; Vorschläge sind bei Auslieferung aktiv und erscheinen sowohl nach passenden neuen Notizen als auch beim erneuten Antippen. Diese Standards sind konfigurierbar, soweit die obigen Anforderungen entsprechende Einstellungen vorsehen.
+
+Zusätzliche Festlegungen für Version 2: zwei getrennte Namensspalten statt einer gemeinsamen Namensspalte, Vorname beziehungsweise nachträglicher Spitzname im gesamten Sitzplanbereich, vollständiger Name in der Klassenliste und individuell farbig markierter Mitteilungsstatus jeder mündlichen Note. Der Mitteilungsstatus ist ausdrücklich unabhängig vom Status der Übertragung ins Schulsystem.
+
+Version 2.1 ergänzt eine pro Sitzplan standardmäßig ausgeschaltete Computerraum-Option für bis zu zwei Sitzplätze je Schüler. Beide Plätze teilen sämtliche Bewertungen; andere Klassen bleiben unabhängig und die Klassenliste wird nicht dupliziert.
+
+Version 2.1.1 entfernt die Mindestlängenvorgabe für App-Passwörter und alle Passwort-Wiederholungsfelder. Die Eingabe bleibt nichtleer; Sicherungspasswörter behalten ihre gesonderte Mindestlänge von acht Zeichen. Jede Passwortabfrage erfolgt mit genau einem Feld.
+
+Version 2.2 ergänzt mehrere Sitzpläne je Klasse mit einer einzigen gemeinsamen Klassenliste und gemeinsamen Bewertungen. Geometrie, Platzzuordnung und Computerraum-Option bleiben planbezogen. Der bisherige Plan wird beim Update verlustfrei als erster Plan übernommen; Sicherungen enthalten alle Pläne.
+
+Version 2.3 ergänzt klassenübergreifende leere Raumvorlagen einschließlich Raster, Positionen und Computerraum-Option. Das Verwenden erzeugt zusätzliche unabhängige Klassenpläne ohne Schülerzuordnung. Vorlagen lassen sich umbenennen und löschen, werden verschlüsselt gespeichert und sind Teil vollständiger Sicherungen. Bestehende Klassenpläne und Bewertungen bleiben erhalten.
+
+Version 2.4 modernisiert die native Oberfläche und ergänzt vollständig verdeckte Passwortfelder mit Augen-Schaltfläche. Die Maskierung gilt ab dem ersten Zeichen und verhindert auch die kurze Android-Zeichenvorschau. Das verschlüsselte Format bleibt 1. Die ebenfalls ergänzten Beobachtungsanmerkungen verwenden Datenversion 6.
+
+Version 2.5 ergänzt Hochformat, Passwortfreigabe je laufender Sitzung ohne Sperre nach Ruhemodus, feste Datumsüberschriften, direkte manuelle Noten ohne Symbolvoraussetzung, individuelle Datumswahl und eine verständliche Erklärung zu Raster / Verteilung. Diese Anforderungen gehen früheren Vorgaben zur automatischen Sperre und zur Mindestzahl vor manuellen direkten Noten vor.
+
+Es besteht kein erkennbarer fachlicher Widerspruch, der den Entwicklungsbeginn verhindert. Die konkrete Lauffähigkeit auf dem vorhandenen Tablet bleibt eine praktische Abnahmebedingung. Gesamtansicht und beliebig große, immer vollständig lesbare Sitzpläne sind geometrisch nicht gleichzeitig garantierbar; deshalb sind Zoom und eine unvergrößerte, gut bedienbare Aktionsanzeige erforderlich.
+
+25. Technische Referenzen zur Überprüfung bei Entwicklungsbeginn
+
+Huawei-Gerätespezifikationen:
+https://consumer.huawei.com/sg/tablets/mediapad-m5-lite/specs/
+
+SQLCipher für Android:
+https://github.com/sqlcipher/sqlcipher-android
+
+Android-Kryptografie:
+https://developer.android.com/privacy-and-security/cryptography
+
+Android-Backupregeln:
+https://developer.android.com/privacy-and-security/risks/backup-best-practices
+
+Android-Dateiauswahl und Storage Access Framework:
+https://developer.android.com/training/data-storage/shared/documents-files

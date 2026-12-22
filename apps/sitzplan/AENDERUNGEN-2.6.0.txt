@@ -1,0 +1,9 @@
+Sitzplan Lokal 2.6.0 – Änderungen
+
+- Krankstatus pro Schüler und Unterrichtstermin im Sitzplan sowie in der Klassenliste setzbar und entfernbar.
+- Blau: im angezeigten Termin krank. Hellblau: im unmittelbar vorherigen Unterrichtstermin krank. Eine erneute Meldung setzt wieder Blau; ohne Erneuerung endet Hellblau nach einem Folgetermin.
+- Kumulativer Zähler pro Klasse/Schuljahr; ab zwei Terminen „2k“, „3k“ usw. neben den Symbolnotizen. Mehrere Pläne oder zwei Computerraumplätze zählen nicht doppelt.
+- Historischer Verlauf, Entfernen falscher Meldungen und Rückgängig. Keine Auswirkungen auf Notizen, Notenvorschläge oder Notenstatus.
+- Krankenbelegte Datumsspalten sind geschützt; Datumskorrekturen und Zusammenführung erhalten die Krankdaten ohne Doppelzählung desselben Datums.
+- Lokale verschlüsselte Speicherung und vollständige Sicherung. Datenversion 7 migriert Versionen 1 bis 6; Kryptografieformat 1 bleibt erhalten.
+- Aktualisierte Anleitung, Technik und gespeicherter Prompt. Signierte Update-APK, versionCode 10, bisheriges Zertifikat. Vorherige App nicht deinstallieren.

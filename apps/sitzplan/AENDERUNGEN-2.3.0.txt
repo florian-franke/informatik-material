@@ -1,0 +1,10 @@
+Sitzplan Lokal 2.3.0 – Änderungen
+
+- Leere Raumvorlagen sind klassenübergreifend speicherbar und wiederverwendbar.
+- „Pläne: … → Raum als leere Vorlage speichern“ übernimmt Raster, Sitzplatzpositionen und Computerraum-Option ohne Schülerzuordnungen. Der ursprüngliche Plan bleibt erhalten.
+- „Pläne: … → Neuen Sitzplan aus Raumvorlage“ erzeugt einen zusätzlichen leeren Plan der aktuellen Klasse. Zur Zuordnung stehen deren eigene Schüler bereit.
+- Vorlagen lassen sich umbenennen und bestätigt löschen. Erzeugte Pläne sind unabhängig und bleiben bestehen.
+- Vollständige verschlüsselte Sicherungen enthalten auch alle Raumvorlagen.
+- Datenversion 5 migriert die bisherigen Versionen 1 bis 4 ohne Verlust von Klassen, Sitzplänen oder Bewertungen.
+- Signierte Update-APK mit erhöhtem Versionscode 6 und bisherigem App-Paket/Schlüssel. Vorherige App für das Update nicht deinstallieren.
+- Implementierungsprompt, Anleitung, technische Dokumentation und automatisierte Prüfungen wurden ergänzt. Praktische Huawei-Geräteprüfung weiterhin erforderlich.

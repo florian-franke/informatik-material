@@ -1,0 +1,61 @@
+Sitzplan Lokal 2.1.1 – technische Dokumentation
+
+Projekt: native Android-App in Kotlin, Android Views und eigener Canvas-Sitzplan. Mindest-API 26, compile/target API 35. AGP 8.7.3, Gradle 8.9, Kotlin 2.0.21, Gson 2.11.0, JUnit 4.13.2; Robolectric 4.14.1 ausschließlich für Frameworktests. Die konkreten Laufzeit- und Buildprüfungen stehen im Prüfbericht.
+
+Quellcode:
+app/src/main/java/de/franke/sitzplan/Model.kt – Fachmodell, Validierung, Vorschläge, CSV und Termine.
+app/src/main/java/de/franke/sitzplan/Crypto.kt – Schlüsselschutz und verschlüsselte Datei-/Sicherungsformate.
+app/src/main/java/de/franke/sitzplan/Repository.kt – transaktionale Zustandsänderung, AtomicFile, Rückgängig.
+app/src/main/java/de/franke/sitzplan/MainActivity.kt – deutsche Oberfläche und Android-Dateiauswahl.
+app/src/main/java/de/franke/sitzplan/SeatPlanView.kt – Raster, Gesamtansicht, Zoom, Platzbewegung und Namenszuordnung.
+app/src/test – Fach- und Kryptografietests auf der JVM.
+app/src/debug – instrumentierter Android-Prüfmodus, ausschließlich im Entwicklungsbuild.
+
+Die Spezifikation erlaubt eine von der vorgeschlagenen Room-/SQLCipher-Variante abweichende lokale Implementierung bei gleichen funktionalen Anforderungen. Diese App speichert einen validierten, vollständigen Zustandsstand als authentifiziert verschlüsselte Datei. Es wird keine unverschlüsselte SQLite-Datenbank angelegt. Dieses Verfahren eignet sich für den begrenzten Datenumfang einer lokalen Lehrkraftverwaltung und vereinfacht vollständige Sicherung und konsistente Änderungen.
+
+Jede Änderung arbeitet auf einer unabhängigen Kopie des aktuellen Zustands. Nach Anwendung der fachlichen Änderung wird die gesamte Kopie validiert und neu verschlüsselt. Android AtomicFile schreibt den neuen Stand mit Wiederherstellung des vorherigen Stands bei Schreibfehlern. Erst nach erfolgreichem Abschluss ersetzt die Kopie den geöffneten Zustand. Ein fehlgeschlagener Vorgang verändert den bisherigen Zustand nicht. Ein aktueller, kurz verfügbarer Rückgängig-Stand wird nur im entsperrten Arbeitsspeicher gehalten.
+
+Der Dateikopf enthält nur Versions- und Kryptografieparameter, keine Klassenbezeichnungen. Ein zufälliger 256-Bit-Datenschlüssel verschlüsselt den fachlichen JSON-Datenbestand mit AES-256-GCM und einem neuen zufälligen 96-Bit-IV je Speicherung. GCM authentifiziert den Inhalt; zusätzlich wird eine feste Formatkennung als AAD verwendet. Der Datenschlüssel wird separat über AES-GCM mit einem Passwortschlüssel geschützt. Dieser wird mit PBKDF2-HMAC-SHA-256, zufälligem 256-Bit-Salt und 600000 Iterationen abgeleitet. Importbegrenzung: 32 MB verschlüsselte Datei; unerwartete Formatversionen und übermäßige KDF-Parameter werden vor Übernahme abgewiesen. Ein Export verwendet frischen Datenschlüssel, Salt und IVs sowie ein ausdrücklich festgelegtes Sicherungspasswort.
+
+Nach dem Entsperren bleibt der Datenschlüssel für schnelle Beobachtungseingaben im Arbeitsspeicher. Beim Sperren werden das Schlüsselarray überschrieben und Referenzen auf geöffneten Zustand, Dialoge, Rückgängig-Stand und vorbereitete Importe entfernt. Die JVM/Android-Runtime garantiert keine vollständige Überschreibung sämtlicher zuvor erzeugter Strings; es werden keine personenbezogenen Logs oder Klartextdateien erzeugt. FLAG_SECURE schützt Appfenster und Vorschau. Die Anwendung besitzt keine INTERNET-Berechtigung. Externe Dateiauswahlen fordern lokale Anbieter an. Automatische Backups und Gerätemigrationen sind zusätzlich zu noBackupFilesDir ausgeschlossen.
+
+Interne Datenversion: 3; kryptografisches Sicherungsformat weiterhin 1. Codec.decode migriert Datenversion 1 oder 2 vor der Validierung auf Version 3; die Computerraum-Option startet bei alten Daten ausgeschaltet. Fehlende Spitznamen sind zunächst leer, fehlende Mitteilungsmarkierungen zunächst offen. IDs, ursprüngliche volle Altnamen, Sitzplätze, Notizen, Noten, Zeitstempel sowie vorhandene Übertragungs- und Mitteilungsmarkierungen bleiben erhalten. Die Migration errät keine Trennung alter gemeinsamer Namensfelder: Ohne separat gespeicherten Vornamen zeigt der Sitzplan einen neutralen Hinweis, bis der Vorname in der Schülerverwaltung ergänzt oder ein Spitzname vergeben wurde. Ein regulärer neuer Import und die manuelle Eingabe erfordern beide Namensfelder. Die Datenvalidierung akzeptiert die erhaltenen Altdatensätze ausdrücklich, damit ein Update nicht durch frühere Eingabeformate blockiert wird. Unbekannte zukünftige Versionen werden abgewiesen.
+
+Die neue APK verwendet dieselbe applicationId und denselben lokalen Release-Schlüssel wie die bisherigen Versionen, versionCode 4 und versionName 2.1.1. Ein Update erhält den internen verschlüsselten Bestand. Ein Datenexport aus Version 2.1 erfordert zum Öffnen eine Appversion mit Unterstützung der Datenversion 3.
+
+App-Passwörter müssen nur nichtleer sein; Einrichtung und Passwortänderung akzeptieren auch ein einzelnes Zeichen. Crypto.wrap hat deshalb keine Acht-Zeichen-Grenze mehr. Crypto.export prüft die bereits zuvor geltende Mindestlänge von acht Zeichen für Sicherungen ausdrücklich, unabhängig vom App-Passwort. Jede Passwortabfrage hat genau ein Feld und keine Wiederholung. Passwortänderung und Import verwenden den Dialog mit Mindestlänge eins, Sicherungsexport mit Mindestlänge acht. Der Zugriffsschutz, PBKDF2-Parameter und das verschlüsselte Format sind unverändert; vorhandene Passwörter und Daten bleiben gültig. Die Änderung benötigt keine weitere Datenmigration.
+
+Course.dualSeats ist eine standardmäßig ausgeschaltete Einstellung je Klasse/Sitzplan. Die Datenvalidierung erlaubt je Student-ID höchstens einen beziehungsweise zwei Sitzplatzverweise. Im normalen Modus bleibt die bisherige Tauschlogik erhalten. Im Computerraum-Modus ergänzt assignSeat eine zweite Zuordnung und lehnt die dritte vor Veränderung eines vorhandenen Platzes ab. selectableStudents filtert volle Zuordnungen für neue Plätze, lässt aber den aktuellen Schüler am eigenen Platz bestehen. Die Seitenleiste zeigt Belegungszahlen und deaktiviert weitere Drag-Starts nach der zweiten Zuordnung. Beide Wege verwenden dieselbe fachliche Zuordnungsmethode. Zum Ausschalten müssen zweite Zuordnungen ausdrücklich entfernt werden; eine bestätigte automatische Neuverteilung darf stattdessen einen neuen Plan mit einem oder zwei Plätzen pro Schüler erzeugen. Bewertungen hängen ausschließlich an der Schüler-ID beziehungsweise dem Durchgang und werden nicht durch die Sitzplatzzahl vervielfacht.
+
+Student.seatName() liefert den optionalen Spitznamen, sonst den Vornamen. Vollständige Namen werden nur in Verwaltung und Klassenliste verwendet. Ein erneuter CSV-Import mit ausdrücklicher Zuordnung aktualisiert Vor-/Nachnamen, nicht den Spitznamen oder die Schüler-ID.
+
+Jede Note speichert unabhängig voneinander transferredVersion/transferredAt und communicatedVersion/communicatedAt. Ein Status gilt für die aktuelle Notenversion. Eine Änderung des Zahlenwerts erhöht version und lässt dadurch beide bisherigen Markierungen für diese neue Version offen. Reine Datums-/Beobachtungskorrekturen ändern den Zahlenwert und diese Status nicht. Jede Note hat in der Klassenliste ein eigenes gelbes/grünes, beschriftetes Feld mit Statusumschaltung; die Tabellenzeilenhöhe berücksichtigt mehrere Noten am selben Datum. Das Rückgängigmachen nutzt denselben atomaren Zustandsmechanismus wie Beobachtungseingaben.
+
+Die Verschlüsselung verhindert keinen absichtlichen Datenverlust durch Deinstallation und ersetzt keine externe Sicherung. Frühere gültige Dateistände sind ohne zusätzliche geschützte Versionsinstanz nicht gegen bewusstes Zurückspielen abgesichert. Die Buchstaben verschleiern die Notenanzeige; die Zugriffssicherung erfolgt durch Passwort, Verschlüsselung und Androids App-Isolation.
+
+Windows-Build:
+1. Öffne PowerShell im Projektordner.
+2. Einmalig: .\build.ps1 -Bootstrap
+   Java 17, Gradle und Android-SDK werden nur unter .toolchain eingerichtet. Downloads erfordern Internet. Die Android-SDK-Lizenzen werden für die lokale Entwicklungsumgebung angenommen. Für reguläre spätere Builds ist kein Download nötig, soweit alle Abhängigkeiten im Cache liegen.
+3. Entwicklungsbuild: .\build.ps1
+4. Signierter normaler Build: .\build.ps1 -Release
+   Beim ersten Release wird ein lokaler RSA-3072-Signaturschlüssel erzeugt. Sichere .signing getrennt. Dessen Passwort ist eine lokal generierte Zufallsfolge und wird nicht in Buildausgaben oder in den Quellcode geschrieben.
+5. Ergebnisse: dist\Sitzplan-Lokal-Test-2.1.1.apk bzw. dist\Sitzplan-Lokal-2.1.1.apk.
+
+Android Studio kann das Projekt über settings.gradle.kts öffnen. Verwende JDK 17, Android-SDK 35 und die festgelegten Gradle-/Plugin-Versionen. Mit einer vorhandenen Entwicklungsumgebung sind alternativ die normalen Gradle-Aufgaben testDebugUnitTest, lintDebug und assembleDebug/assembleRelease ausführbar. Für einen signierten Release ist die lokale Signierkonfiguration erforderlich. Änderungen an Geräten werden weder für Build noch für Unit-Tests benötigt.
+
+Android-Prüfmodus auf einer frischen Testinstallation:
+Installiere den Entwicklungsbuild auf einem Emulator bzw. einem ausschließlich dafür vorgesehenen Gerät. Führe per ADB aus:
+adb shell am instrument -w de.franke.sitzplan/.SmokeInstrumentation
+Der Prüfmodus verwendet erfundene Daten und verlangt vor dem UI-Test eine leere Installation. Er prüft zuerst eine getrennte temporäre Persistenzdatei. Vorhandene reguläre Daten werden bei der Prüfung der Leervoraussetzung nicht ersetzt. Testbilder mit erfundenen Namen werden im externen App-Unterordner files/test-previews erzeugt. Im Releasebuild existiert dieser Prüfmodus nicht.
+
+Die Dateiein-/ausgabe verwendet ACTION_OPEN_DOCUMENT und ACTION_CREATE_DOCUMENT. Größere Verschlüsselungsvorgänge laufen im Hintergrund; normale Beobachtungsänderungen werden synchron atomar gespeichert. Die Sitzplan-Zeichnung berechnet Namen und Bewertungsanzeigen bei Zustandsänderungen vor, damit Zoombewegungen keine wiederholten fachlichen Suchläufe auslösen.
+
+Bewusste Grenzen der ersten Version: maximal 200 Klassen, 1000 Schüler je Klasse, Raster bis 60 × 60 Felder, Schuljahres-/Terminplanung bis zwei Jahre. Die verschlüsselte Gesamtdatei ist auf 32 MB begrenzt. Eine Änderung über diese Grenze wird vor dem Ersetzen der bisherigen Datei zurückgewiesen, damit kein intern gespeicherter oder exportierter Stand entsteht, der anschließend nicht mehr geöffnet werden kann. Die App bearbeitet vollständige lokale Bestände; sie bietet keinen Mehrbenutzerbetrieb, kein Cloudkonto und keine Zusammenführung unabhängiger Sicherungen. Die Oberfläche ist deutsch. Einige Android-Lint-Warnungen zu Internationalisierung weisen auf diese bewusst einsprachigen Texte hin.
+
+Technische Referenzen:
+https://consumer.huawei.com/sg/tablets/mediapad-m5-lite/specs/
+https://developer.android.com/build/releases/agp-8-7-0-release-notes
+https://developer.android.com/privacy-and-security/cryptography
+https://developer.android.com/privacy-and-security/risks/backup-best-practices
+https://developer.android.com/training/data-storage/shared/documents-files

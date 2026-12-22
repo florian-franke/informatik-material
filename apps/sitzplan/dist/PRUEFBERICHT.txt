@@ -1,0 +1,49 @@
+Sitzplan Lokal 1.0.0 – Prüfbericht
+
+Stand: 2026-11-27 10:52:08
+
+Ergebnis: Signierte Release-APK erfolgreich gebaut. Alle nachfolgend genannten automatisierten Tests bestanden.
+Automatisierte Tests: 29; Fehler: 0.
+Android Lint: 0 Fehler; 11 Warnungen.
+
+Testgruppen:
+- de.franke.sitzplan.AndroidIntegrationTest: 5 Tests; 0 fehlgeschlagen; 0 Fehler.
+- de.franke.sitzplan.CryptoTest: 4 Tests; 0 fehlgeschlagen; 0 Fehler.
+- de.franke.sitzplan.DomainTest: 20 Tests; 0 fehlgeschlagen; 0 Fehler.
+
+Die 20 Fachtests prüfen unter anderem alle 27 Reihenfolgen aus drei Symbolen und damit alle zehn Kombinationen, die letzten drei Beobachtungen, historische Einträge, neue Durchgänge, Mindestzahl von Beobachtungen, Notenkorrektur/Übertragungsstatus, Stundenplanwechsel, Datumskollisionen und CSV-Sonderfälle.
+Die vier Kryptografietests prüfen verschlüsselte Wiederherstellung, unterschiedliche Zufallswerte, falsches Passwort, manipulierten Inhalt, Passwortwechsel und das Abweisen übermäßiger KDF-Parameter.
+Die fünf Android-Frameworktests laufen mit Robolectric und Android-API 26 bei Tablet-Abmessungen. Sie prüfen AtomicFile-Persistenz, Rückgängig, verworfene ungültige Änderungen, Wiederherstellung mit anschließendem Passwortwechsel, gesperrte Oberfläche, 30er-Sitzplan und Klassenliste, tatsächliche Symbolschaltflächen, Vorschlag z?, weiteren Durchgang, Sitzplatzauswahl, Verschieben ohne versehentlichen Eintrag sowie Manifest-Eigenschaften.
+
+Robolectric simuliert Android-Frameworkverhalten auf der JVM. Dies ist keine Prüfung auf einem echten Huawei-Gerät und keine bestandene Ausführung im Android-Emulator.
+Ein zusätzlich eingerichteter Android-8-Emulator erreichte in dieser Ausführungsumgebung keinen nutzbaren Android-Start. Der instrumentierte Geräteprüfmodus unter app/src/debug wurde deshalb nicht als bestanden gewertet. Die nur für den Versuch gestarteten Emulatorprozesse wurden beendet.
+
+Noch praktisch auf dem HUAWEI MediaPad M5 lite 10 zu prüfen:
+- Tatsächliche Android-Version, Installation und Start der gelieferten APK.
+- Entsperrzeit und Bediengeschwindigkeit auf der konkreten Hardware.
+- Vollständiger 30er-Sitzplan, Lesbarkeit, Zwei-Finger-Zoom und Drag-and-drop.
+- Android-Dateiauswahl: CSV importieren, Sicherung speichern und wieder öffnen.
+- Bedienung im Flugmodus, Bildschirm ausschalten, Entsperren und App-Neustart.
+- Vollständiger Sicherungs-/Wiederherstellungsablauf mit erfundenen Testdaten.
+
+Buildumgebung: Windows, lokales Eclipse-Temurin-JDK 17, Gradle 8.9, AGP 8.7.3, Kotlin 2.0.21. API 26 als Mindestversion; compile/target API 35. Keine systemweite Java-/SDK-Konfiguration und keine Windows-Hypervisor-Treiberinstallation durch das Projekt.
+Die Android-Lint-Warnungen betreffen vor allem die bewusst deutsch gehaltenen Oberflächentexte. Es wurde keine Lint-Baseline zum Verbergen von Fehlern verwendet.
+
+APK-Metadaten:
+package: name='de.franke.sitzplan' versionCode='1' versionName='1.0.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'26'
+targetSdkVersion:'35'
+application-label:'Sitzplan Lokal'
+
+APK-Signatur:
+Verifies
+Verified using v2 scheme (APK Signature Scheme v2): true
+Number of signers: 1
+Signer #1 certificate SHA-256 digest: 6d8eb46c52e72b89bd61d4ba115286b86c0792d2cb2b580f1ef306eac3919309
+Signer #1 key size (bits): 3072
+
+Keine INTERNET-Berechtigung in der APK. Release ist nicht debuggable und enthält keinen Debug-Prüfmodus.
+
+SHA-256 der gelieferten APK: 6EC459CA3F09476D614CAECDA590259741A79B888DE283295C6A66C2D0C60FA9
+
+Hinweise zur Installation und Bedienung: ANLEITUNG.txt. Architektur, Build und Grenzen: TECHNIK.txt.

@@ -1,0 +1,78 @@
+Sitzplan Lokal 2.5.1 – Prüfbericht
+
+Stand: 2026-11-30 19:40:20
+
+Ergebnis: Signierte Release-APK erfolgreich gebaut. Alle nachfolgend genannten automatisierten Tests bestanden.
+Automatisierte Tests: 115; Fehler: 0.
+Android Lint: 0 Fehler; 16 Warnungen.
+
+Testgruppen:
+- de.franke.sitzplan.AndroidIntegrationTest: 33 Tests; 0 fehlgeschlagen; 0 Fehler.
+- de.franke.sitzplan.CryptoTest: 10 Tests; 0 fehlgeschlagen; 0 Fehler.
+- de.franke.sitzplan.DirectGradeDateTest: 5 Tests; 0 fehlgeschlagen; 0 Fehler.
+- de.franke.sitzplan.DomainTest: 23 Tests; 0 fehlgeschlagen; 0 Fehler.
+- de.franke.sitzplan.MultiPlanTest: 8 Tests; 0 fehlgeschlagen; 0 Fehler.
+- de.franke.sitzplan.NameTest: 9 Tests; 0 fehlgeschlagen; 0 Fehler.
+- de.franke.sitzplan.ObservationCommentTest: 5 Tests; 0 fehlgeschlagen; 0 Fehler.
+- de.franke.sitzplan.PasswordFieldTest: 4 Tests; 0 fehlgeschlagen; 0 Fehler.
+- de.franke.sitzplan.RoomTemplateTest: 6 Tests; 0 fehlgeschlagen; 0 Fehler.
+- de.franke.sitzplan.SeatAssignmentTest: 8 Tests; 0 fehlgeschlagen; 0 Fehler.
+- de.franke.sitzplan.SeatNameSizingTest: 4 Tests; 0 fehlgeschlagen; 0 Fehler.
+
+Die Fachtests prüfen unter anderem alle 27 Reihenfolgen aus drei Symbolen und damit alle zehn Kombinationen, die letzten drei Beobachtungen, historische Einträge, neue Durchgänge, Mindestzahl von Beobachtungen, Notenkorrektur/Übertragungsstatus, Stundenplanwechsel, Datumskollisionen und CSV-Sonderfälle. Neue Tests prüfen die Unabhängigkeit des Mitteilungsstatus je Note, Rücksetzen beider Status bei Notenänderung und Erhalten bei Datums-/Beobachtungskorrektur.
+Die Namens-/Migrationstests prüfen getrennte Pflichtspalten, leere/mangelhafte Zeilen ohne Teilimport, umgeordnete Spalten, zweispaltige Mehrzeileneingabe, Spitznamen und unveränderte vollständige Namen sowie Version-1-Migration ohne Verlust von Beziehungen und ohne geratenes Zerlegen alter Namen.
+Die Kryptografietests prüfen verschlüsselte Wiederherstellung, unterschiedliche Zufallswerte, falsches Passwort, manipulierten Inhalt, Passwortwechsel und das Abweisen übermäßiger KDF-Parameter. Zusätzlich wird eine tatsächlich verschlüsselte Version-1-Sicherung mit altem Namensformat über den normalen Entschlüsselungs-/Migrationspfad geöffnet.
+Die Android-Frameworktests laufen mit Robolectric und Android-API 26 bei Tablet-Abmessungen. Sie prüfen AtomicFile-Persistenz, Rückgängig, verworfene ungültige Änderungen, Wiederherstellung mit anschließendem Passwortwechsel, gesperrte Oberfläche, 30er-Sitzplan und Klassenliste, tatsächliche Symbolschaltflächen, Vorschlag z?, weiteren Durchgang, Sitzplatzauswahl, Verschieben ohne versehentlichen Eintrag sowie Manifest-Eigenschaften. Neu werden tatsächlich gezeichnete Sitzplantexte auf Vor-/Spitznamen ohne Nachnamen geprüft, Spitznamen über die Oberfläche vergeben, CSV-Neuzuordnungen mit erhaltenen Spitznamen/Bewertungen ausgeführt, unvollständige Importe verworfen und getrennte gelbe/grüne Notenfelder für zwei Noten desselben Datums einschließlich Speicherung geprüft.
+Die neuen Sitzplatztests prüfen den bisherigen Ein-Platz-Tausch, zweite Zuordnung ohne Verschieben des ersten Platzes, Sperre einer dritten Zuordnung, Freigabe eines Platzes, Ausschalten ohne Datenverlust, Validierung des Limits, automatische 60-Platz-Verteilung für 30 Schüler, unabhängige Einstellungen je Klasse und Migration aus Datenversion 2. Zusätzliche Android-Frameworktests bedienen die tatsächliche Einstellung und das Dropdown, prüfen die deaktivierte Namensleiste, den verdrahteten Drag-and-drop-Zuordnungs-Callback einschließlich Speicherung und führen Symbol-/Noteneingaben an beiden Plätzen derselben Person aus. Beide Sitzplatzanzeigen erhalten dieselbe Note; es werden keine zusätzlichen Schüler- oder Bewertungsdatensätze erzeugt.
+Die zusätzlichen Passworttests prüfen App-Passwörter mit einem einzigen Zeichen bei Erstellung, Entschlüsselung und Passwortwechsel. Die Android-Frameworktests bedienen dafür tatsächliche Einrichtung, Änderung und Anmeldung mit jeweils genau einem Passwortfeld. Leere Eingaben werden ohne Datenanlage abgewiesen. Export- und Import-Passwortdialoge besitzen ebenfalls nur ein Feld; die gesonderte Acht-Zeichen-Regel für neue Sicherungspasswörter bleibt erhalten.
+Die Mehrplan-Tests prüfen unabhängige Geometrie, Computerraum-Einstellungen und Ausschnitte, gemeinsame Beobachtungen und Noten, Kopien mit neuen Sitzplatz-IDs, geschützte Löschung des letzten Plans, Archivierung in allen Plänen und Validierung inaktiver Pläne. Die echten alten Einzelplan-Datenformen der Versionen 1 bis 3 werden als Migrationseingaben verwendet. Ein zusätzlicher Kryptografietest exportiert/importiert mehrere Pläne einschließlich Auswahl und gemeinsamer Klasse. Android-Frameworktests bedienen Anlegen, Kopieren, Umbenennen und Umschalten über die tatsächliche Oberfläche, erfassen Beobachtungen in verschiedenen Plänen, vergeben eine gemeinsame Note und prüfen die unverändert einfache Klassenliste sowie die Archivierung über alle Pläne.
+
+Die Raumvorlagentests prüfen das Entfernen aller Schülerzuordnungen aus einem belegten Computerraum, neue IDs, unveränderte Ursprungsdaten, klassenübergreifende Wiederverwendung ohne Kopieren von Schülern oder Bewertungen, unabhängige Geometrie, Namensprüfung und Löschen ohne Folgeverlust. Die Validierung lehnt Schülerverweise und doppelte Positionen in Vorlagen ab. Eine Migration aus Datenversion 4 erhält Mehrpläne, Auswahl, Noten und Mitteilungsstatus. Ein verschlüsselter Sicherungsdurchlauf stellt Vorlagen und verschiedene Klassen wieder her. Zwei Android-Frameworktests bedienen Speichern, Verwenden in einer anderen Klasse, deren eigenes Namens-Dropdown, Persistenz sowie Umbenennen und bestätigtes Löschen über die tatsächlichen Schaltflächen.
+
+Die neuen Passwortfeldtests prüfen sofortige Vollmaskierung des ersten und aller weiteren Zeichen bei aktivierter Android-Systemvorschau, umkehrbare Augenschaltung ohne Veränderung von Text oder Cursorposition, Maskierung bei Fensterfokusverlust sowie nach dem Leeren. Die Textdarstellung wird einschließlich GetChars geprüft; die Augen-Schaltfläche besitzt rechts ein eigenes Touchziel von 48 dp. Die vorhandenen realen Einrichtungs-/Anmeldetests prüfen die neue Komponente nun zusätzlich. Ein weiterer Android-Frameworktest prüft alle Passwortdialoge mit unverändertem übernommenem Inhalt und genau einem Feld; ein Layouttest prüft nutzbare Sitzplanfläche und erreichbare Hauptschaltflächen bei 1280 × 800 und 960 × 600. Dies ist eine Prüfung der View-Struktur und Anordnung, keine visuelle Geräteabnahme.
+
+Die Anmerkungstests prüfen individuelle mehrzeilige Texte je Symbol am selben Tag, Bearbeitung und Textentfernung nach schlechter Note ohne Veränderung von Notenzahl, Version, Zeitstempel, Mitteilungs-/Übertragungsstatus oder Prüfmarkierung, unveränderte Vorschlagsregeln und die 2000-Zeichen-Grenze vor Datenanlage sowie bei Importvalidierung. Die Migration aus Datenversion 5 erhält Mehrpläne, Raumvorlagen und Bewertungen und ergänzt leere Anmerkungen. Ein tatsächlicher verschlüsselter Sicherungsdurchlauf erhält Texte ohne Klartext im Export. Zwei Android-Frameworktests bedienen neue Anmerkungen vom Sitzplan und der Datumzelle, Bearbeitung nach Notenvergabe, Textentfernung, Rückgängig, Neustartpersistenz, Stiftmarker und die unveränderte schnelle Symbolschaltfläche.
+
+Die Version-2.5-Prüfungen testen fullUser-Ausrichtung und die unverändert offene Sitzung nach Bildschirm-Aus, 90 Minuten Hintergrund und Rückkehr. Nach Zerstören und neuem Start erscheint wieder genau ein verdecktes Passwortfeld. Ein Hochformat-Test prüft erreichbare Bedienelemente, ausreichende Sitzplanfläche, untergeordnete Namensliste sowie Drehung mit erhaltenem Datenstand und ungespeichertem Dialogtext. Die feste Datumszeile wird bei vertikalem Scrollen und in beide Richtungen synchronisiertem horizontalem Scrollen geprüft; unterschiedliche Zeilenhöhen und Spaltenpositionen bleiben ausgerichtet. Weitere Oberflächentests vergeben direkte Noten und schnelle Symbolnotizen auf selbst gewählte Daten und korrigieren einzelne Notiz-/Notendaten bei erhaltenen Mitteilungs-/Übertragungsständen. Der Rasterdialog erklärt Maße und Neuverteilung und verändert beim Öffnen keine Daten. Fachtests prüfen direkte erste/zweite Noten ohne erfundene Symbole, Wiederverwendung offener Durchgänge, ungültige Eingaben, getrennte Datumskorrekturen und Datenrundlauf.
+
+Ein zusätzlicher Frameworktest prüft dauerhaft sichtbare und zugeordnete Beschriftungen aller fünf ausgefüllten Felder sowohl beim Anlegen als auch beim Bearbeiten einer Klasse. Zusätzliche Fachtests prüfen Nachnamensinitialen bei doppelten Vornamen, gleiche Initialen ohne Nummernzusatz, Spitznamen-Vorrang und Archivierung. Ein Frameworktest prüft die tatsächlichen Karten- und Dropdowntexte ohne vollständige Nachnamen oder Nummern. Die neuen Namenslayout-Tests prüfen größere Schrift bei kurzen Namen, vollständige zusammengesetzte Vornamen in höchstens zwei Zeilen, Einpassen in begrenzte Flächen mit vorhandenen Bewertungsinformationen und Auslassung außergewöhnlich langer Namen. Breiten und Grundlinien werden gegen die verfügbaren Bereiche geprüft. Ein weiterer Android-Canvas-Test prüft, dass weder im Unterrichts- noch im Bearbeitungsmodus Antipp-Hinweise gezeichnet werden, während Notenbuchstaben und offene Symbolnotizen erhalten bleiben.
+
+Robolectric simuliert Android-Frameworkverhalten auf der JVM. Dies ist keine Prüfung auf einem echten Huawei-Gerät und keine bestandene Ausführung im Android-Emulator.
+Ein früher eingerichteter Android-8-Emulator erreichte in dieser Ausführungsumgebung keinen nutzbaren Android-Start. Für diese Version wurde deshalb kein bestandener Emulator- oder Geräteprüflauf behauptet. Der instrumentierte Geräteprüfmodus unter app/src/debug wurde nicht als bestanden gewertet.
+
+Noch praktisch auf dem HUAWEI MediaPad M5 lite 10 zu prüfen:
+- Tatsächliche Android-Version, Installation und Start der gelieferten APK.
+- Entsperrzeit und Bediengeschwindigkeit auf der konkreten Hardware.
+- Hoch-/Querformat, Drehung, längerer Ruhemodus, feste Datumszeile und individuelle Datums-/Noteneingabe auf dem Huawei.
+- Neues Design, Lesbarkeit, Tastatur sowie verdeckte Passwortfelder und Augen-Schaltfläche auf dem Huawei.
+- Anmerkungen zu Symbolnotizen eingeben, nach Notenvergabe ändern und gesichert wiederherstellen.
+- Vollständiger 30er-Sitzplan, Lesbarkeit, Zwei-Finger-Zoom und Drag-and-drop.
+- Computerraum-Option, zwei reale Sitzplatzzuordnungen je Schüler und Touch-/Drag-Bedienung auf dem Huawei.
+- Umschalten mehrerer Pläne im Unterricht, gemeinsames Bewerten und Mehrplan-Wiederherstellung auf dem Huawei.
+- Leere Raumvorlage speichern, in einer anderen Klasse verwenden sowie Vorlagen umbenennen/löschen auf dem Huawei.
+- Android-Dateiauswahl: CSV importieren, Sicherung speichern und wieder öffnen.
+- Bedienung im Flugmodus, Bildschirm ausschalten, Entsperren und App-Neustart.
+- Vollständiger Sicherungs-/Wiederherstellungsablauf mit erfundenen Testdaten.
+
+Buildumgebung: Windows, lokales Eclipse-Temurin-JDK 17, Gradle 8.9, AGP 8.7.3, Kotlin 2.0.21. API 26 als Mindestversion; compile/target API 35. Keine systemweite Java-/SDK-Konfiguration und keine Windows-Hypervisor-Treiberinstallation durch das Projekt.
+Die Android-Lint-Warnungen betreffen vor allem die bewusst deutsch gehaltenen Oberflächentexte. Es wurde keine Lint-Baseline zum Verbergen von Fehlern verwendet.
+
+APK-Metadaten:
+package: name='de.franke.sitzplan' versionCode='9' versionName='2.5.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'26'
+targetSdkVersion:'35'
+application-label:'Sitzplan Lokal'
+
+APK-Signatur:
+Verifies
+Verified using v2 scheme (APK Signature Scheme v2): true
+Number of signers: 1
+Signer #1 certificate SHA-256 digest: 6d8eb46c52e72b89bd61d4ba115286b86c0792d2cb2b580f1ef306eac3919309
+Signer #1 key size (bits): 3072
+
+Keine INTERNET-Berechtigung in der APK. Release ist nicht debuggable und enthält keinen Debug-Prüfmodus.
+
+SHA-256 der gelieferten APK: 9DD380E36F52051DDF89DAC01971AA87917A06DA3C815E06A8554CE2DDD334FA
+
+Hinweise zur Installation und Bedienung: ANLEITUNG.txt. Architektur, Build und Grenzen: TECHNIK.txt.
+Signaturzertifikat mit Version 2.5.0 verglichen: identisch. Höherer Versionscode bestätigt; als Update installierbar.

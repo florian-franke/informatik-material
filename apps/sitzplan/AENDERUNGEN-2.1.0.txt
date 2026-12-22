@@ -1,0 +1,11 @@
+Sitzplan Lokal 2.1.0 – Computerraum-Modus
+
+- Neue Einstellung je Klasse/Sitzplan: „Computerraum: zwei Sitzplätze pro Schüler“, standardmäßig ausgeschaltet.
+- Erreichbar über Einstellungen → Sitzplan-Einstellungen (aktuelle Klasse) oder Sitzplan bearbeiten → Raster / Verteilung.
+- Nach der ersten Zuordnung bleibt ein Schüler im Dropdown und für Drag-and-drop verfügbar. Die zweite Zuordnung erhält den ersten Platz. Nach zwei Plätzen ist eine weitere Zuordnung gesperrt.
+- Belegungszahlen zeigen 0/2, 1/2 oder 2/2 Plätze. Das Freigeben eines Platzes erlaubt wieder eine weitere Zuordnung.
+- Beide Plätze teilen dieselbe Schüler-ID, denselben Bewertungsdurchgang sowie sämtliche Notizen, Noten und Status. In der Klassenliste bleibt eine Zeile pro Schüler.
+- Die automatische Verteilung kann zwei Gruppen aller Schüler erzeugen: etwa 60 Plätze für 30 Schüler. Raster und Positionen bleiben frei veränderbar.
+- Ausschalten mit bestehenden Doppelzuordnungen entfernt nichts stillschweigend. Zweite Zuordnungen müssen zuvor freigegeben oder der gesamte Plan nach ausdrücklicher Bestätigung neu verteilt werden.
+- Neue Datenversion 3, Migration von Datenversion 1 und 2 mit ausgeschaltetem Computerraum-Modus und erhaltenen Bewertungen, Spitznamen und Status.
+- Update mit unverändertem Paket und Signaturschlüssel; Daten, Einstellungen und Sicherungen bleiben lokal verschlüsselt. Sicherungen aus älteren Versionen bleiben lesbar; neue Sicherungen benötigen Version 2.1 oder eine spätere kompatible Version.

@@ -1,0 +1,14 @@
+Sitzplan Lokal 2.4.0 – Änderungen
+
+- Modernisierte native Oberfläche mit dunkler Kopfzeile, Petrol-Akzent, hellen Flächen und klarerer Typografie.
+- Abgerundete Schaltflächen mit Ripple-Rückmeldung, Fokusrahmen an Eingabefeldern und übersichtlichere Dialoge.
+- Neue Tablet-Anmeldung mit zweispaltigem Aufbau bei ausreichend breitem Display und Scrollmöglichkeit für die Tastatur.
+- Sitzplatzkarten mit dezenter Schattenkante, gestrichelten freien Plätzen und klarer abgestuften Texten; bisherige Zustandsfarben behalten ihre Bedeutung.
+- Alle Passwörter sind ab dem ersten Zeichen vollständig verdeckt, auch bei Einrichtung und aktivierter Android-Zeichenvorschau.
+- Rechts im Passwortfeld zeigt oder verdeckt ein Auge den Inhalt; Cursorposition und Inhalt bleiben erhalten. Beim Verlust des Fensterfokus wird wieder verdeckt.
+- Genau ein Passwortfeld für Einrichtung, Anmeldung, Änderung und Sicherungen; die bisherigen Längenregeln gelten weiterhin.
+- Freitext-Anmerkungen pro +/o/−, auch nachträglich nach Notenvergabe bearbeitbar. Neueingabe, letzte Notiz ergänzen, Verlauf und Klassenlisten-Datumzelle unterstützen die Texte.
+- Anmerkungen zählen nicht als zusätzliche Beobachtung; reine Textänderungen verändern keine Note und keinen Mitteilungs-/Übertragungsstatus.
+- Anmerkungen werden lokal verschlüsselt gespeichert und vollständig mitgesichert. Datenversion 6 migriert alle bisherigen Datenversionen 1 bis 5. Sicherungsformat 1 unverändert.
+- Signierte Update-APK, versionCode 7, bisheriges App-Paket und bisheriger Signaturschlüssel. Vorherige App nicht deinstallieren.
+- Automatisierte Passwort-/Layoutprüfungen, Anleitung und Implementierungsprompt ergänzt. Praktische Prüfung auf dem Huawei bleibt erforderlich.

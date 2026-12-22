@@ -1,0 +1,8 @@
+Sitzplan Lokal 2.7.0 – Änderungen
+
+- Klassenliste als eigenständige Abhakliste kopierbar: nur aktive vollständige Namen, keine Noten, Bewertungsnotizen oder Krankmeldungen.
+- Ein Klick pro Person zum Abhaken; eigenes mehrzeiliges Notizfeld pro Eintrag, unabhängig vom Häkchen. Sofortige lokale Speicherung und Rückgängig.
+- Eigener Bereich Abhaklisten mit Fortschritt, Auswahl mehrerer Listen, Umbenennen, neuer leerer Kopie und bestätigter Löschung einzelner Listen.
+- Kopien bleiben unabhängig von der Quelle; spätere Klassenänderungen beeinflussen sie nicht. Die Scrollposition bleibt beim Abhaken erhalten.
+- Vollständige verschlüsselte Speicherung und Sicherung. Datenversion 8 migriert Versionen 1 bis 7; Kryptografieformat 1 unverändert.
+- Prompt, Anleitung und technische Dokumentation aktualisiert. Signierte Update-APK mit Versionscode 11 und bisherigem Zertifikat. Vorherige App nicht deinstallieren.

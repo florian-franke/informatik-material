@@ -1,0 +1,9 @@
+Sitzplan Lokal 2.2.0 – mehrere Sitzpläne je Klasse
+
+- Über „Pläne: …“ lassen sich mehrere benannte Sitzpläne derselben Klasse anlegen, kopieren, auswählen, umbenennen und bestätigt löschen. Mindestens ein Plan bleibt bestehen.
+- Alle Pläne verwenden dieselbe Klassenliste, dieselben Schüler-IDs und gemeinsame Notizen, Bewertungsdurchgänge, Noten und Status. Beobachtungen aus verschiedenen Plänen tragen gemeinsam zur Bewertung bei. Die Klassenliste bleibt eine Zeile je Schüler.
+- Raster, Sitzpositionen, Platzzuordnungen, Computerraum-Option und gespeicherter Ausschnitt sind unabhängig pro Plan. Ein Computerraumplan kann zwei Plätze je Schüler haben, während ein anderer Plan derselben Klasse einen Platz verwendet.
+- Kopien erhalten eigene Plan-/Platz-IDs und unabhängige Positionen; die Schüler werden nicht dupliziert. Planlöschung entfernt keine gemeinsamen Bewertungen. Beim Archivieren eines Schülers werden seine Platzzuordnungen in allen Plänen freigegeben.
+- Die aktive Auswahl bleibt nach Neustart erhalten. Vollständige Sicherungen enthalten alle Pläne und ihre gemeinsamen Klassendaten.
+- Datenversionen 1 bis 3 werden verlustfrei auf Version 4 migriert. Der bisherige Plan wird als „Sitzplan 1“ übernommen; Sitzplatz-/Schüler-IDs, Geometrie, Computerraum-Einstellung und Bewertungen bleiben erhalten. Neue Sicherungen benötigen Version 2.2 oder eine spätere kompatible Version.
+- APK-Update mit unverändertem Paket und Signaturschlüssel. Kurze App-Passwörter und die einmalige Passworteingabe bleiben bestehen.

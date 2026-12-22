@@ -1,0 +1,6 @@
+Sitzplan Lokal 2.1.1 – Passworteingabe
+
+- Für das App-Passwort entfällt die Mindestlänge von acht Zeichen. Ein einzelnes Zeichen ist bei Einrichtung und Passwortänderung erlaubt; die Eingabe darf nicht leer sein.
+- Bei jeder Passwortabfrage wird das Passwort nur einmal eingegeben. Das zweite Feld zur Wiederholung entfällt auch bei der Einrichtung, Passwortänderung und beim Festlegen eines Sicherungspassworts.
+- Für Sicherungsdateien bleibt die bisherige Mindestlänge von acht Zeichen erhalten. Diese Regel ist unabhängig vom kurzen App-Passwort.
+- Bestehende Daten, Passwörter, Verschlüsselungsparameter, Sitzpläne und Bewertungen bleiben unverändert nutzbar. Die Update-APK trägt denselben Signaturschlüssel wie Version 2.1.0.
