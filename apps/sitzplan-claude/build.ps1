@@ -1,7 +1,7 @@
 <#
   Baut „Sitzplan Claude“ reproduzierbar und offline mit der lokalen Werkzeugkette.
   Aufruf:  powershell -ExecutionPolicy Bypass -File build.ps1
-  Ergebnis: dist/Sitzplan-Claude-2.7.3.apk (signiert) und SHA-256-Prüfsumme
+  Ergebnis: dist/Sitzplan-Claude-2.8.0.apk (signiert) und SHA-256-Prüfsumme
   Voraussetzung: Werkzeugkette in ..\sitzplan\.toolchain (JDK 17, Android SDK 35, Gradle 8.9 mit Abhängigkeits-Cache)
   oder eigene Pfade über die Umgebungsvariablen SP_TOOLCHAIN bzw. JAVA_HOME/ANDROID_HOME.
 #>
@@ -36,9 +36,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Gradle-Build fehlgeschlagen' }
 
 New-Item -ItemType Directory -Force -Path (Join-Path $root 'dist') | Out-Null
 $src = Join-Path $root 'app\build\outputs\apk\release\app-release.apk'
-$dst = Join-Path $root 'dist\Sitzplan-Claude-2.7.3.apk'
+$dst = Join-Path $root 'dist\Sitzplan-Claude-2.8.0.apk'
 Copy-Item -LiteralPath $src -Destination $dst -Force
 $hash = Get-FileHash -LiteralPath $dst -Algorithm SHA256
-"$($hash.Hash)  Sitzplan-Claude-2.7.3.apk" | Set-Content -Encoding ascii -Path ($dst + '.sha256')
+"$($hash.Hash)  Sitzplan-Claude-2.8.0.apk" | Set-Content -Encoding ascii -Path ($dst + '.sha256')
 Write-Host "Fertig: $dst"
 Write-Host "SHA-256: $($hash.Hash)"

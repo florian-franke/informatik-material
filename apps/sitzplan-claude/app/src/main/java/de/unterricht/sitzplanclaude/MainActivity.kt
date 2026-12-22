@@ -58,6 +58,8 @@ class MainActivity : Activity() {
     private var pendingExport: PendingExport? = null
     private var pendingImportId = 0
     private var pendingCsvId = 0
+    private class PendingText(val text: String, val fileName: String, val id: Int)
+    private var pendingText: PendingText? = null
 
     // Sperrbildschirm
     private var lockField: PasswordField? = null
@@ -313,6 +315,7 @@ class MainActivity : Activity() {
         payloads.clear()
         pendingExport?.password?.fill('\u0000')
         pendingExport = null
+        pendingText = null
         // Erst nach allen ausstehenden Speichervorgängen den Schlüssel vergessen
         Session.io.execute { Session.clear() }
         lockField = null
@@ -374,6 +377,10 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun pickCsv(id: Int) { ui.post { startCsv(id) } }
+
+        /** Unverschlüsselte Textdatei (CSV-Tabelle, Punkteverteilung) an einem selbst gewählten Ort speichern. */
+        @JavascriptInterface
+        fun saveTextFile(text: String, fileName: String, mime: String, id: Int) { ui.post { startTextExport(text, fileName, mime, id) } }
 
         @JavascriptInterface
         fun takePayload(id: Int): String = payloads.remove(id) ?: ""
@@ -617,6 +624,37 @@ class MainActivity : Activity() {
         }
     }
 
+    // ================================================================== Textdatei speichern (CSV, HTML)
+
+    private fun startTextExport(text: String, fileName: String, mime: String, id: Int) {
+        val i = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = mime
+            putExtra(Intent.EXTRA_TITLE, fileName)
+            putExtra(Intent.EXTRA_LOCAL_ONLY, true)
+        }
+        pendingText = PendingText(text, fileName, id)
+        try {
+            @Suppress("DEPRECATION")
+            startActivityForResult(i, REQ_TEXT)
+        } catch (e: Exception) {
+            pendingText = null
+            done(id, "error", "Die Android-Dateiauswahl ist nicht verfügbar.")
+        }
+    }
+
+    private fun finishTextExport(uri: Uri, p: PendingText) {
+        Session.io.execute {
+            try {
+                val out = try { contentResolver.openOutputStream(uri, "wt") } catch (e: Exception) { contentResolver.openOutputStream(uri, "w") }
+                (out ?: throw IOException("Die Datei kann nicht geschrieben werden.")).use { it.write(p.text.toByteArray(Charsets.UTF_8)); it.flush() }
+                done(p.id, "ok", displayName(uri) ?: p.fileName)
+            } catch (e: Exception) {
+                done(p.id, "error", "Speichern fehlgeschlagen: " + (e.message ?: e.javaClass.simpleName))
+            }
+        }
+    }
+
     // ================================================================== Dateiauswahl-Ergebnisse
 
     private fun openDocument(req: Int): Boolean {
@@ -652,6 +690,12 @@ class MainActivity : Activity() {
                 pendingImportId = 0
                 if (id == 0) return
                 if (uri == null) done(id, "cancel", "") else continueImport(uri, id)
+            }
+            REQ_TEXT -> {
+                val p = pendingText
+                pendingText = null
+                if (p == null) return
+                if (uri == null) done(p.id, "cancel", "") else finishTextExport(uri, p)
             }
             REQ_CSV -> {
                 val id = pendingCsvId
@@ -747,5 +791,6 @@ class MainActivity : Activity() {
         private const val REQ_EXPORT = 41
         private const val REQ_IMPORT = 42
         private const val REQ_CSV = 43
+        private const val REQ_TEXT = 44
     }
 }

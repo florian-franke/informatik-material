@@ -226,7 +226,7 @@
         var row = h('div', { class: 'row' });
         if (c) {
           row.appendChild(btn('Klasse löschen …', function () {
-            SP.confirm('Klasse löschen', 'Die Klasse „' + c.name + '“ mit ALLEN Schülern, Plänen, Notizen, Noten und Krankdaten endgültig löschen? Das lässt sich nur direkt danach über „Rückgängig“ oder aus einer Sicherung wiederherstellen.', 'Endgültig löschen', function () {
+            SP.confirm('Klasse löschen', 'Die Klasse „' + c.name + '“ mit ALLEN Schülern, Plänen, Notizen, Noten, Krankdaten und Leistungsnachweisen endgültig löschen? Das lässt sich nur direkt danach über „Rückgängig“ oder aus einer Sicherung wiederherstellen.', 'Endgültig löschen', function () {
               m.close();
               SP.commit('Klasse gelöscht', function () { D.deleteClass(SP.S, classId); });
               ses.classId = SP.S.ui.lastClassId;
@@ -293,8 +293,8 @@
       SP.modal({
         title: 'Sicherung wiederherstellen?', cls: 'narrow',
         build: function (body, m) {
-          body.appendChild(h('p', null, 'Sicherung vom ' + D.fmtStamp(exportedAt) + ': ' + a.classes + ' Klasse(n), ' + a.students + ' Schüler, ' + a.plans + ' Pläne, ' + a.notes + ' Notizen, ' + a.grades + ' Noten, ' + a.templates + ' Raumvorlage(n), ' + a.lists + ' Abhakliste(n).'));
-          body.appendChild(h('div', { class: 'err' }, 'Der aktuelle Bestand (' + b.classes + ' Klasse(n), ' + b.students + ' Schüler, ' + b.notes + ' Notizen, ' + b.grades + ' Noten) wird vollständig ersetzt.'));
+          body.appendChild(h('p', null, 'Sicherung vom ' + D.fmtStamp(exportedAt) + ': ' + a.classes + ' Klasse(n), ' + a.students + ' Schüler, ' + a.plans + ' Pläne, ' + a.notes + ' Notizen, ' + a.grades + ' Noten, ' + a.exams + ' Leistungsnachweis(e), ' + a.templates + ' Raumvorlage(n), ' + a.lists + ' Abhakliste(n).'));
+          body.appendChild(h('div', { class: 'err' }, 'Der aktuelle Bestand (' + b.classes + ' Klasse(n), ' + b.students + ' Schüler, ' + b.notes + ' Notizen, ' + b.grades + ' Noten, ' + b.exams + ' Leistungsnachweis(e)) wird vollständig ersetzt.'));
           body.appendChild(h('div', { class: 'row' },
             btn('Vorher aktuellen Stand sichern …', function () { SP.exportBackup(); }),
             h('span', { class: 'spacer' }),

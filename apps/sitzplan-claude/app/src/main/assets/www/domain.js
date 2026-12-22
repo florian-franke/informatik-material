@@ -9,11 +9,11 @@
 })(this, function () {
   'use strict';
 
-  var DATA_VERSION = 9;
+  var DATA_VERSION = 10;
   /** Herkunft einer Note: '' = Unterrichtsbeobachtung/direkt, 'abfrage' = aus einer Abfrage */
   var GRADE_SOURCES = ['', 'abfrage'];
   var CRYPTO_FORMAT = 1;
-  var APP_VERSION = '2.7.3-claude';
+  var APP_VERSION = '2.8.0-claude';
   var NOTE_TEXT_MAX = 2000;
   var NAME_MAX = 100;
   var PLAN_NAME_MAX = 80;
@@ -222,7 +222,7 @@
       id: uid('k'), name: c.name, subject: c.subject, schoolYear: c.schoolYear, start: c.start, end: c.end,
       seq: 0, createdAt: nowISO(),
       rules: [{ id: uid('r'), weekdays: wds, from: c.start, to: null }],
-      excluded: [], lessons: [], students: [], rounds: [], notes: [], grades: [], sick: [],
+      excluded: [], lessons: [], students: [], rounds: [], notes: [], grades: [], sick: [], exams: [],
       plans: [], activePlanId: null, sort: 'last'
     };
     var p = newPlanObj('Sitzplan 1');
@@ -450,7 +450,8 @@
   }
   function studentHasEntries(cls, sid) {
     function has(list) { for (var i = 0; i < list.length; i++) { if (list[i].studentId === sid) { return true; } } return false; }
-    return has(cls.notes) || has(cls.grades) || has(cls.sick) || has(cls.rounds);
+    return has(cls.notes) || has(cls.grades) || has(cls.sick) || has(cls.rounds) ||
+      cls.exams.some(function (x) { return x.results.some(function (r) { return r.studentId === sid && (r.sick || Object.keys(r.points).length); }); });
   }
   function freeSeatsOfStudent(cls, sid) {
     cls.plans.forEach(function (p) { p.seats.forEach(function (st) { if (st.studentId === sid) { st.studentId = null; } }); });
@@ -469,6 +470,7 @@
   function deleteStudent(cls, sid) {
     if (studentHasEntries(cls, sid)) { fail('Der Schüler hat bereits Einträge und wird deshalb nur archiviert.'); }
     freeSeatsOfStudent(cls, sid);
+    cls.exams.forEach(function (x) { removeWhere(x.results, function (r) { return r.studentId === sid; }); });
     removeWhere(cls.students, function (s) { return s.id === sid; });
   }
   function activeStudents(cls) { return cls.students.filter(function (s) { return !s.archived; }); }
@@ -1169,6 +1171,461 @@
     return { created: created, linked: linked, skipped: skipped };
   }
 
+  // ------------------------------------------------------------------ Leistungsnachweise (Punktetabellen)
+  /** Untergrenzen in Prozent für die Noten 5, 4, 3, 2, 1 (bis Jahrgangsstufe 11). */
+  var EXAM_PERCENTS = [20, 40, 55, 70, 85];
+  var EXAM_MAX = 60, EXAM_TASK_MAX = 40, EXAM_LABEL_MAX = 20, EXAM_TITLE_MAX = 80, EXAM_POINTS_MAX = 100;
+
+  function isHalf(n) { return typeof n === 'number' && isFinite(n) && Math.floor(n * 2) === n * 2; }
+  function fmtPoints(n) { return n === null || n === undefined ? '' : String(n).replace('.', ','); }
+  /** Punkteeingabe „2,5“ oder „2.5“: leer = null, keine gültige Zahl in halben Schritten = NaN. */
+  function parsePoints(s) {
+    var t = trim(s);
+    if (!t) { return null; }
+    if (!/^\d{1,4}([.,]\d{1,3})?$/.test(t)) { return NaN; }
+    var n = parseFloat(t.replace(',', '.'));
+    return isHalf(n) ? n : NaN;
+  }
+  function examById(cls, id) { return byId(cls.exams, id); }
+  function needExam(cls, id) { var x = examById(cls, id); if (!x) { fail('Leistungsnachweis nicht gefunden.'); } return x; }
+  function tasksTotal(tasks) { var t = 0; tasks.forEach(function (a) { t += a.max; }); return t; }
+  /** Automatische Untergrenzen [5, 4, 3, 2, 1], jeweils auf die nächste halbe BE aufgerundet („ab x %“). */
+  function autoBounds(total) {
+    var halves = Math.round(total * 2);
+    return EXAM_PERCENTS.map(function (p) { return Math.ceil(halves * p / 100 - 1e-9) / 2; });
+  }
+  function sameBounds(a, b) { return a.every(function (x, i) { return x === b[i]; }); }
+  function boundsError(b, total) {
+    if (!Array.isArray(b) || b.length !== 5) { return 'Es werden fünf Punktegrenzen benötigt.'; }
+    for (var i = 0; i < 5; i++) {
+      var g = 5 - i;
+      if (!isHalf(b[i])) { return 'Note ' + g + ': Bitte eine Punktzahl in halben Schritten angeben.'; }
+      if (b[i] < 0.5) { return 'Note ' + g + ': Die Grenze muss mindestens 0,5 BE sein.'; }
+      if (b[i] > total) { return 'Note ' + g + ': Die Grenze liegt über dem Maximum von ' + fmtPoints(total) + ' BE.'; }
+      if (i && b[i] < b[i - 1]) { return 'Note ' + g + ': Die Grenze liegt unter der Grenze für Note ' + (g + 1) + '.'; }
+    }
+    return null;
+  }
+  function gradeForPoints(sum, bounds) {
+    for (var i = 4; i >= 0; i--) { if (sum >= bounds[i]) { return 5 - i; } }
+    return 6;
+  }
+  /** Punktebereiche von Note 6 bis 1; empty = bei sehr kleinem Maximum nicht erreichbar. */
+  function gradeRanges(bounds, total) {
+    var out = [];
+    for (var g = 6; g >= 1; g--) {
+      var from = g === 6 ? 0 : bounds[5 - g], to = g === 1 ? total : bounds[6 - g] - 0.5;
+      out.push({ grade: g, from: from, to: to, empty: to < from });
+    }
+    return out;
+  }
+  function rangeText(r) { return r.empty ? '–' : r.from === r.to ? fmtPoints(r.from) : fmtPoints(r.from) + ' – ' + fmtPoints(r.to); }
+  /** Tendenz wie in der Excel-Vorlage: „+“ an der oberen, „-“ an der unteren Grenze eines Notenbereichs. */
+  function tendency(sum, bounds, total) {
+    var g = gradeForPoints(sum, bounds), r = gradeRanges(bounds, total)[6 - g];
+    var up = g > 1 && sum === r.to, down = g < 6 && sum === r.from;
+    return up === down ? '' : up ? '+' : '-';
+  }
+
+  /** Aufgaben und Schlüssel der Hauptliste (sick = false) bzw. der Nachschrift (sick = true). */
+  function examPart(exam, sick) {
+    var own = !!sick && exam.makeup.own, src = own ? exam.makeup : exam, total = tasksTotal(src.tasks);
+    return { own: own, tasks: src.tasks, total: total, manual: !!src.bounds, bounds: src.bounds || autoBounds(total) };
+  }
+  function examResult(exam, sid) {
+    for (var i = 0; i < exam.results.length; i++) { if (exam.results[i].studentId === sid) { return exam.results[i]; } }
+    return null;
+  }
+  function needResult(cls, exam, sid) {
+    var r = examResult(exam, sid);
+    if (r) { return r; }
+    if (!byId(cls.students, sid)) { fail('Schüler nicht gefunden.'); }
+    r = { studentId: sid, sick: false, points: {} };
+    exam.results.push(r);
+    return r;
+  }
+  /** Zeile einer Tabelle. Eine Note gibt es erst, wenn alle Aufgaben eingetragen sind. */
+  function examRow(exam, sid) {
+    var r = examResult(exam, sid), sick = !!r && r.sick, part = examPart(exam, sick), sum = 0, filled = 0;
+    var pts = part.tasks.map(function (t) {
+      var v = r && r.points[t.id] !== undefined ? r.points[t.id] : null;
+      if (v !== null) { sum += v; filled++; }
+      return v;
+    });
+    var done = filled === part.tasks.length;
+    return {
+      sick: sick, points: pts, filled: filled, missing: part.tasks.length - filled, sum: filled ? sum : null,
+      grade: done ? gradeForPoints(sum, part.bounds) : null, tend: done ? tendency(sum, part.bounds, part.total) : ''
+    };
+  }
+  /** Alle aktiven Schüler der Klasse; archivierte nur, wenn sie hier bereits Punkte haben. */
+  function examStudents(cls, exam, sick) {
+    return sortStudents(cls.students.filter(function (s) {
+      var r = examResult(exam, s.id);
+      if (s.archived && !(r && Object.keys(r.points).length)) { return false; }
+      return (!!r && r.sick) === !!sick;
+    }), cls.sort || 'last');
+  }
+  function floor2(sum, n) { return n ? Math.floor(sum * 100 / n + 1e-9) / 100 : null; }
+  /** Anzahl je Note, Durchschnitte (Notendurchschnitt wie in der Vorlage auf zwei Stellen abgerundet). */
+  function examStats(cls, exam, sick) {
+    var part = examPart(exam, sick), counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 }, n = 0, gs = 0, ps = 0, open = 0;
+    var ts = part.tasks.map(function () { return { s: 0, n: 0 }; });
+    examStudents(cls, exam, sick).forEach(function (s) {
+      var r = examRow(exam, s.id);
+      r.points.forEach(function (v, i) { if (v !== null) { ts[i].s += v; ts[i].n++; } });
+      if (r.grade) { counts[r.grade]++; n++; gs += r.grade; ps += r.sum; } else if (r.filled) { open++; }
+    });
+    return {
+      n: n, open: open, counts: counts, avgGrade: floor2(gs, n), avgSum: n ? Math.round(ps * 100 / n) / 100 : null,
+      taskAvg: ts.map(function (t) { return t.n ? Math.round(t.s * 100 / t.n) / 100 : null; }),
+      low: n ? Math.round((counts[5] + counts[6]) * 1000 / n) / 10 : null
+    };
+  }
+
+  function checkExamHead(f) {
+    var title = trim(f.title);
+    if (!title) { fail('Bitte eine Bezeichnung eingeben, z. B. „1. Schulaufgabe“.'); }
+    if (title.length > EXAM_TITLE_MAX) { fail('Die Bezeichnung ist zu lang (höchstens ' + EXAM_TITLE_MAX + ' Zeichen).'); }
+    if (!isISO(f.date)) { fail('Bitte ein gültiges Datum im Format TT.MM.JJJJ eingeben.'); }
+    return { title: title, date: f.date };
+  }
+  /** list: [{id?, label, max}]; Kennungen vorhandener Aufgaben bleiben erhalten. */
+  function checkTasks(list) {
+    if (!Array.isArray(list) || !list.length) { fail('Bitte mindestens eine Aufgabe anlegen.'); }
+    if (list.length > EXAM_TASK_MAX) { fail('Höchstens ' + EXAM_TASK_MAX + ' Aufgaben sind möglich.'); }
+    return list.map(function (t, i) {
+      var label = trim(t.label);
+      if (!label) { fail('Aufgabe ' + (i + 1) + ': Bitte eine Bezeichnung eingeben, z. B. „1a“.'); }
+      if (label.length > EXAM_LABEL_MAX) { fail('Aufgabe „' + label + '“: Die Bezeichnung ist zu lang (höchstens ' + EXAM_LABEL_MAX + ' Zeichen).'); }
+      if (!isHalf(t.max) || t.max <= 0 || t.max > EXAM_POINTS_MAX) { fail('Aufgabe „' + label + '“: Bitte die maximale Punktzahl in halben Schritten angeben (0,5 bis ' + EXAM_POINTS_MAX + ').'); }
+      return { id: t.id || uid('a'), label: label, max: t.max };
+    });
+  }
+  function createExam(cls, f) {
+    if (cls.exams.length >= EXAM_MAX) { fail('Höchstens ' + EXAM_MAX + ' Leistungsnachweise je Klasse sind möglich.'); }
+    var hd = checkExamHead(f);
+    var x = {
+      id: uid('l'), title: hd.title, date: hd.date, scale: '1-6', createdAt: nowISO(),
+      tasks: checkTasks(f.tasks.map(function (t) { return { label: t.label, max: t.max }; })), bounds: null,
+      makeup: { own: false, tasks: [], bounds: null }, results: []
+    };
+    cls.exams.push(x);
+    return x;
+  }
+  function renameExam(cls, id, f) { var x = needExam(cls, id), hd = checkExamHead(f); x.title = hd.title; x.date = hd.date; }
+  function deleteExam(cls, id) { needExam(cls, id); removeWhere(cls.exams, function (x) { return x.id === id; }); }
+  /** Punkte, die beim Entfernen von Aufgaben verloren gingen (für die Rückfrage). */
+  function pointsOnTasks(exam, taskIds) {
+    var n = 0;
+    exam.results.forEach(function (r) { taskIds.forEach(function (id) { if (r.points[id] !== undefined) { n++; } }); });
+    return n;
+  }
+  /** Rückgabe true: Ein manueller Schlüssel passte nicht mehr zum neuen Maximum und wurde auf automatisch gesetzt. */
+  function setExamTasks(cls, id, sick, list) {
+    var x = needExam(cls, id), own = !!sick && x.makeup.own, tgt = own ? x.makeup : x, next = checkTasks(list);
+    next.forEach(function (t) {
+      var over = x.results.filter(function (r) { return r.points[t.id] > t.max; }).length;
+      if (over) { fail('Aufgabe „' + t.label + '“: ' + over + ' Schüler haben bereits mehr als ' + fmtPoints(t.max) + ' BE. Bitte zuerst deren Punkte ändern.'); }
+    });
+    tgt.tasks.forEach(function (o) { if (!byId(next, o.id)) { x.results.forEach(function (r) { delete r.points[o.id]; }); } });
+    tgt.tasks = next;
+    if (tgt.bounds && boundsError(tgt.bounds, tasksTotal(next))) { tgt.bounds = null; return true; }
+    return false;
+  }
+  /** bounds = null: automatisch; sonst manuelle Untergrenzen [5, 4, 3, 2, 1]. */
+  function setExamBounds(cls, id, sick, bounds) {
+    var x = needExam(cls, id), tgt = sick && x.makeup.own ? x.makeup : x, total = tasksTotal(tgt.tasks);
+    if (bounds) { var e = boundsError(bounds, total); if (e) { fail(e); } }
+    tgt.bounds = bounds && !sameBounds(bounds, autoBounds(total)) ? bounds.slice() : null;
+  }
+  /** Eigene Aufgaben für die Nachschrift: Start als Kopie der Hauptaufgaben samt bereits eingetragener Punkte. */
+  function setMakeupOwn(cls, id, on) {
+    var x = needExam(cls, id);
+    if (x.makeup.own === !!on) { return; }
+    if (on) {
+      var tasks = x.tasks.map(function (t) { return { id: uid('a'), label: t.label, max: t.max }; });
+      x.results.forEach(function (r) {
+        if (!r.sick) { return; }
+        x.tasks.forEach(function (t, i) { if (r.points[t.id] !== undefined) { r.points[tasks[i].id] = r.points[t.id]; delete r.points[t.id]; } });
+      });
+      x.makeup = { own: true, tasks: tasks, bounds: x.bounds ? x.bounds.slice() : null };
+    } else {
+      x.makeup.tasks.forEach(function (t) { x.results.forEach(function (r) { delete r.points[t.id]; }); });
+      x.makeup = { own: false, tasks: [], bounds: null };
+    }
+  }
+  function setExamPoint(cls, id, sid, taskId, value) {
+    var x = needExam(cls, id), r = needResult(cls, x, sid), t = byId(examPart(x, r.sick).tasks, taskId);
+    if (!t) { fail('Aufgabe nicht gefunden.'); }
+    if (value === null) { delete r.points[taskId]; return; }
+    if (!isHalf(value) || value < 0) { fail('Punkte bitte in halben Schritten eingeben.'); }
+    if (value > t.max) { fail('Aufgabe „' + t.label + '“ hat höchstens ' + fmtPoints(t.max) + ' BE.'); }
+    r.points[taskId] = value;
+  }
+  /** Fehlende Aufgaben eines Schülers mit 0 BE auffüllen. */
+  function fillExamZeros(cls, id, sid) {
+    var x = needExam(cls, id), r = needResult(cls, x, sid);
+    examPart(x, r.sick).tasks.forEach(function (t) { if (r.points[t.id] === undefined) { r.points[t.id] = 0; } });
+  }
+  function setExamSick(cls, id, sid, on) { needResult(cls, needExam(cls, id), sid).sick = !!on; }
+
+  // CSV: Aufbau wie die Excel-Vorlage, Semikolon und Dezimalkomma. „Aufg.“ vor der Bezeichnung verhindert,
+  // dass Excel Angaben wie „1.2“ beim Öffnen in ein Datum umwandelt.
+  var EXAM_CSV_HEAD = 'Sitzplan Claude Leistungsnachweis';
+  function csvCell(v) {
+    var s = v === null || v === undefined ? '' : typeof v === 'number' ? fmtPoints(v) : String(v);
+    if (typeof v === 'string' && /^[=+\-@']/.test(s) && s.length > 1) { s = "'" + s; }   // nie als Formel auswerten
+    return /[";\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function csvText(s) { return trim(s).replace(/^'(?=[=+\-@'])/, ''); }
+  function examToCSV(cls, exam) {
+    var rows = [[EXAM_CSV_HEAD, 'Format 1'], ['Titel', exam.title], ['Klasse', cls.name], ['Fach', cls.subject], ['Schuljahr', cls.schoolYear], ['Datum', fmtLong(exam.date)]];
+    [false, true].forEach(function (sick) {
+      var part = examPart(exam, sick), st = examStats(cls, exam, sick);
+      rows.push([], [sick ? 'Nachschrift' : 'Hauptliste']);
+      rows.push(['Nr.', 'Nachname', 'Vorname'].concat(part.tasks.map(function (t) { return 'Aufg. ' + t.label; }), ['Summe', 'Note', 'Tendenz', 'Kennung']));
+      rows.push(['', 'Maximum', ''].concat(part.tasks.map(function (t) { return t.max; }), [part.total, '', '', '']));
+      examStudents(cls, exam, sick).forEach(function (s, i) {
+        var r = examRow(exam, s.id);
+        rows.push([i + 1, s.lastName || s.legacyName || '', s.firstName].concat(r.points, [r.sum, r.grade, r.tend, s.id]));
+      });
+      rows.push(['', 'Durchschnitt', ''].concat(st.taskAvg, [st.avgSum, st.avgGrade, '', '']));
+    });
+    [false, true].forEach(function (sick) {
+      var part = examPart(exam, sick), st = examStats(cls, exam, sick);
+      if (sick && !part.own) { return; }
+      rows.push([], ['Notenschlüssel', sick ? 'Nachschrift' : 'Hauptliste', part.manual ? 'manuell' : 'automatisch'], ['Note', 'von', 'bis', 'Anzahl']);
+      gradeRanges(part.bounds, part.total).forEach(function (r) { rows.push([r.grade, r.from, r.to, st.counts[r.grade]]); });
+    });
+    return rows.map(function (r) { return r.map(csvCell).join(';'); }).join('\r\n') + '\r\n';
+  }
+
+  /**
+   * Prüft eine CSV-Datei vollständig, ohne etwas zu verändern. errors: verhindern den Import (mit Zeilennummern),
+   * warnings: Hinweise. Summen, Noten und Durchschnitte der Datei werden nie übernommen, sondern neu berechnet.
+   */
+  function parseExamCSV(text, cls) {
+    var res = { errors: [], warnings: [], title: '', date: '', main: null, makeup: null };
+    function err(line, m) { if (res.errors.length < 100) { res.errors.push((line ? 'Zeile ' + line + ': ' : '') + m); } }
+    var rows;
+    try { rows = parseCSV(text, detectDelimiter(stripBOM(text))); } catch (e) { err(0, e.message); return res; }
+    if (!rows.length || lc(rows[0].cells[0]).indexOf('sitzplan claude') !== 0 || lc(rows[0].cells[0]).indexOf('leistungsnachweis') < 0) {
+      err(0, 'Das ist keine Leistungsnachweis-Datei dieser App. Bitte eine zuvor exportierte CSV-Datei verwenden (erste Zeile: „' + EXAM_CSV_HEAD + '“).');
+      return res;
+    }
+    if (trim(rows[0].cells[1]) !== 'Format 1') { err(rows[0].line, 'Das Dateiformat „' + trim(rows[0].cells[1]) + '“ wird nicht unterstützt (erwartet: „Format 1“).'); return res; }
+    // Abschnitte bilden
+    var head = {}, sec = { main: null, makeup: null, keyMain: null, keyMakeup: null }, cur = null;
+    rows.slice(1).forEach(function (r) {
+      var a = lc(r.cells[0]), name = null;
+      if (a === 'hauptliste') { name = 'main'; } else if (a === 'nachschrift') { name = 'makeup'; }
+      else if (a === 'notenschlüssel') { name = lc(r.cells[1]) === 'nachschrift' ? 'keyMakeup' : 'keyMain'; }
+      if (name) {
+        if (sec[name]) { err(r.line, 'Der Abschnitt „' + trim(r.cells[0]) + '“ kommt doppelt vor.'); }
+        cur = sec[name] = { line: r.line, rows: [] };
+      } else if (cur) { cur.rows.push(r); }
+      else { head[a] = { v: csvText(r.cells[1]), line: r.line }; }
+    });
+    res.title = head.titel ? head.titel.v : '';
+    if (!res.title) { err(0, 'Die Angabe „Titel“ fehlt.'); }
+    else if (res.title.length > EXAM_TITLE_MAX) { err(head.titel.line, 'Der Titel ist zu lang (höchstens ' + EXAM_TITLE_MAX + ' Zeichen).'); }
+    res.date = head.datum ? parseDE(head.datum.v) : null;
+    if (!res.date) { err(head.datum ? head.datum.line : 0, 'Das Datum fehlt oder ist ungültig (erwartet: TT.MM.JJJJ).'); }
+    if (head.klasse && lc(head.klasse.v) !== lc(cls.name)) { res.warnings.push('Die Datei gehört laut Angabe zur Klasse „' + head.klasse.v + '“, geöffnet ist „' + cls.name + '“.'); }
+
+    var seen = {}, stale = 0;
+    function cell(r, i) { return i < 0 || r.cells[i] === undefined ? '' : r.cells[i]; }
+    function findStudent(r, ci) {
+      var last = csvText(cell(r, ci.last)), first = csvText(cell(r, ci.first)), id = trim(cell(r, ci.id)), label = last + ', ' + first;
+      var same = cls.students.filter(function (s) { return nameKey(s.lastName || s.legacyName, s.firstName) === nameKey(last, first); }), s = id ? byId(cls.students, id) : null;
+      if (s) {
+        if (same.indexOf(s) < 0) {
+          if (same.length) { err(r.line, 'Name „' + label + '“ und Kennung gehören zu verschiedenen Schülern.'); return null; }
+          res.warnings.push('Zeile ' + r.line + ': „' + label + '“ wird über die Kennung ' + fullName(s) + ' zugeordnet. Der Name in der App bleibt unverändert.');
+        }
+        return s;
+      }
+      if (same.length > 1) { same = same.filter(function (x) { return !x.archived; }); }
+      if (same.length === 1) { return same[0]; }
+      err(r.line, same.length ? 'Der Name „' + label + '“ kommt in der Klasse mehrfach vor; ohne gültige Kennung ist er nicht eindeutig.' : '„' + label + '“ ist in der Klasse ' + cls.name + ' nicht vorhanden.');
+      return null;
+    }
+    function readList(s, title) {
+      if (!s) { err(0, 'Der Abschnitt „' + title + '“ fehlt.'); return null; }
+      var hr = s.rows[0];
+      if (!hr) { err(s.line, 'Im Abschnitt „' + title + '“ fehlt die Kopfzeile.'); return null; }
+      var names = hr.cells.map(lc), ci = { last: names.indexOf('nachname'), first: names.indexOf('vorname'), sum: names.indexOf('summe'), grade: names.indexOf('note'), id: names.indexOf('kennung') };
+      if (ci.last < 0 || ci.first !== ci.last + 1 || ci.sum <= ci.first + 1) { err(hr.line, 'Die Spalten „Nachname; Vorname; Aufgaben …; Summe“ wurden nicht in dieser Reihenfolge gefunden.'); return null; }
+      var tasks = [], c0 = ci.first + 1, i, n0 = res.errors.length;
+      for (i = c0; i < ci.sum; i++) {
+        var lab = csvText(cell(hr, i)).replace(/^Aufg(abe|\.)?\s*/i, '');
+        if (!lab) { err(hr.line, 'Spalte ' + (i + 1) + ': Die Aufgabenbezeichnung fehlt.'); }
+        else if (lab.length > EXAM_LABEL_MAX) { err(hr.line, 'Aufgabe „' + lab + '“: Die Bezeichnung ist zu lang (höchstens ' + EXAM_LABEL_MAX + ' Zeichen).'); }
+        tasks.push({ label: lab, max: null });
+      }
+      if (tasks.length > EXAM_TASK_MAX) { err(hr.line, 'Höchstens ' + EXAM_TASK_MAX + ' Aufgaben sind möglich.'); return null; }
+      var mr = s.rows[1];
+      if (!mr || lc(cell(mr, ci.last)) !== 'maximum') { err(hr.line, 'Unter der Kopfzeile von „' + title + '“ fehlt die Zeile „Maximum“.'); return null; }
+      tasks.forEach(function (t, k) {
+        var raw = trim(cell(mr, c0 + k)), v = parsePoints(raw);
+        if (v === null || isNaN(v) || v <= 0 || v > EXAM_POINTS_MAX) { err(mr.line, 'Aufgabe „' + t.label + '“: „' + raw + '“ ist kein gültiges Maximum (0,5 bis ' + EXAM_POINTS_MAX + ' in halben Schritten).'); } else { t.max = v; }
+      });
+      if (res.errors.length > n0) { return null; }
+      var out = [];
+      s.rows.slice(2).forEach(function (r) {
+        var last = lc(cell(r, ci.last));
+        if (last === 'durchschnitt' && !trim(cell(r, ci.first))) { return; }
+        var pts = tasks.map(function (t, k) {
+          var raw = trim(cell(r, c0 + k)), v = parsePoints(raw), col = 'Aufgabe „' + t.label + '“: ';
+          if (v !== null && isNaN(v)) { err(r.line, col + '„' + raw + '“ ist keine gültige Punktzahl (nur 0, 0,5, 1, …).'); return null; }
+          if (v !== null && v > t.max) { err(r.line, col + fmtPoints(v) + ' BE sind mehr als das Maximum ' + fmtPoints(t.max) + '.'); return null; }
+          return v;
+        });
+        if (!last && !trim(cell(r, ci.first)) && !trim(cell(r, ci.id))) { err(r.line, 'Die Zeile enthält Werte, aber keinen Namen.'); return; }
+        var st = findStudent(r, ci);
+        if (!st) { return; }
+        if (seen[st.id]) { err(r.line, fullName(st) + ' kommt in der Datei doppelt vor (auch in Zeile ' + seen[st.id] + ').'); return; }
+        seen[st.id] = r.line;
+        var any = pts.some(function (v) { return v !== null; }), sum = 0;
+        pts.forEach(function (v) { sum += v || 0; });
+        if (trim(cell(r, ci.sum)).replace('.', ',') !== (any ? fmtPoints(sum) : '')) { stale++; }
+        out.push({ studentId: st.id, points: pts });
+      });
+      return { tasks: tasks, total: tasksTotal(tasks), rows: out, bounds: null };
+    }
+    function readKey(s, part, title) {
+      if (!part) { return; }
+      if (!s) { res.warnings.push('Kein Notenschlüssel für „' + title + '“ in der Datei – er wird automatisch berechnet.'); return; }
+      var from = {}, top = null, bad = false;
+      s.rows.forEach(function (r) {
+        var g = parseInt(trim(cell(r, 0)), 10);
+        if (!(g >= 1 && g <= 6)) { return; }
+        var v = parsePoints(cell(r, 1));
+        if (v === null || isNaN(v)) { err(r.line, 'Notenschlüssel, Note ' + g + ': „' + trim(cell(r, 1)) + '“ ist keine gültige Punktgrenze.'); bad = true; return; }
+        from[g] = v;
+        if (g === 1) { top = parsePoints(cell(r, 2)); }
+      });
+      if (bad) { return; }
+      var b = [5, 4, 3, 2, 1].map(function (g) { return from[g]; });
+      if (b.some(function (v) { return v === undefined; })) { err(s.line, 'Der Notenschlüssel für „' + title + '“ ist unvollständig (Noten 5 bis 1 mit Spalte „von“).'); return; }
+      // Unveränderter automatischer Schlüssel: bei geändertem Maximum neu berechnen
+      if (sameBounds(b, autoBounds(part.total)) || (top && sameBounds(b, autoBounds(top)))) { return; }
+      var e = boundsError(b, part.total);
+      if (e) { err(s.line, 'Notenschlüssel „' + title + '“ – ' + e); return; }
+      part.bounds = b;
+    }
+    res.main = readList(sec.main, 'Hauptliste');
+    res.makeup = sec.makeup ? readList(sec.makeup, 'Nachschrift') : { tasks: [], rows: [], bounds: null, total: 0 };
+    if (res.main && res.makeup) {
+      res.own = sec.makeup !== null && (JSON.stringify(res.makeup.tasks) !== JSON.stringify(res.main.tasks) || !!sec.keyMakeup);
+      readKey(sec.keyMain, res.main, 'Hauptliste');
+      if (res.own) { readKey(sec.keyMakeup, res.makeup, 'Nachschrift'); }
+    }
+    if (!res.errors.length) {
+      var miss = activeStudents(cls).filter(function (s) { return !seen[s.id]; });
+      if (miss.length) { res.warnings.push('Nicht in der Datei: ' + miss.map(fullName).join('; ') + '. Für diese Schüler bleiben die Punkte leer.'); }
+      if (stale) { res.warnings.push(stale + ' Summe(n) in der Datei passen nicht zu den Punkten. Summen und Noten werden neu berechnet.'); }
+    }
+    return res;
+  }
+  /** Übernimmt eine fehlerfrei geprüfte Datei: examId = ersetzen, null = neu anlegen. */
+  function applyExamImport(cls, examId, p) {
+    if (p.errors.length || !p.main) { fail('Die Datei enthält Fehler und kann nicht übernommen werden.'); }
+    var x = examId ? needExam(cls, examId) : createExam(cls, { title: p.title, date: p.date, tasks: p.main.tasks });
+    var hd = checkExamHead(p);
+    function withIds(list, old) { return checkTasks(list.map(function (t, i) { return { id: old[i] && old[i].id, label: t.label, max: t.max }; })); }
+    x.title = hd.title; x.date = hd.date;
+    x.tasks = withIds(p.main.tasks, x.tasks);
+    x.bounds = p.main.bounds;
+    x.makeup = p.own ? { own: true, tasks: withIds(p.makeup.tasks, x.makeup.tasks), bounds: p.makeup.bounds } : { own: false, tasks: [], bounds: null };
+    x.results = [];
+    [p.main, p.makeup].forEach(function (part, k) {
+      var tasks = examPart(x, k === 1).tasks;
+      part.rows.forEach(function (r) {
+        var o = { studentId: r.studentId, sick: k === 1, points: {} };
+        r.points.forEach(function (v, i) { if (v !== null) { o.points[tasks[i].id] = v; } });
+        if (o.sick || Object.keys(o.points).length) { x.results.push(o); }
+      });
+    });
+    return x;
+  }
+
+  /** Eigenständige Anzeige-Datei im Aufbau der vorhandenen Punkteverteilung-*.html (ohne Schülernamen). */
+  function examKeyHTML(cls, exam) {
+    var part = examPart(exam, false), avg = examStats(cls, exam, false).avgGrade, max = fmtPoints(part.total);
+    function e(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    return ['<!doctype html>', '<html lang="de">', '<head>', '  <meta charset="utf-8">',
+      '  <meta name="viewport" content="width=device-width, initial-scale=1">', '  <meta name="color-scheme" content="light">',
+      '  <title>Punkteverteilung · ' + e(exam.title) + ' · ' + max + ' Punkte</title>', '  <style>',
+      '    * { box-sizing: border-box; }',
+      '    body { margin: 0; background: #fff; color: #172b46; font-family: Arial, Helvetica, sans-serif; font-variant-numeric: tabular-nums; }',
+      '    main { width: min(1100px, 92vw); min-height: 100vh; min-height: 100svh; margin: auto; padding: clamp(18px, 3vh, 40px) 0 14px; display: grid; grid-template-rows: auto 1fr auto auto; gap: clamp(12px, 2vh, 24px); }',
+      '    header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }',
+      '    h1 { margin: 0; font-size: clamp(30px, 5.4vh, 64px); letter-spacing: -.035em; }',
+      '    header p { margin: 0; color: #526174; font-size: clamp(18px, 2.7vh, 30px); white-space: nowrap; }',
+      '    table { width: 100%; border-collapse: collapse; table-layout: fixed; }',
+      '    col:first-child { width: 28%; }',
+      '    thead th { padding: 0 24px 12px; text-align: center; color: #526174; font-size: clamp(20px, 3vh, 34px); font-weight: 600; border-bottom: 3px solid #172b46; }',
+      '    tbody tr:nth-child(odd) { background: #eef2f6; }',
+      '    tbody th, tbody td { padding: clamp(7px, 1.2vh, 16px) 24px; text-align: center; font-size: clamp(36px, 7.4vh, 88px); line-height: 1.08; border-bottom: 1px solid #d0d8e2; }',
+      '    tbody th { font-weight: 800; border-right: 2px solid #d0d8e2; }',
+      '    tbody td { font-weight: 600; white-space: nowrap; }',
+      '    .average { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 20px; font-size: clamp(24px, 4vh, 46px); font-weight: 600; }',
+      '    .average input { width: 5ch; min-width: 0; padding: 6px 10px; border: 2px solid #aebbc9; border-radius: 5px; background: #fff; color: inherit; font: inherit; text-align: center; }',
+      '    footer { display: flex; justify-content: flex-end; }',
+      '    button { padding: 7px 14px; border: 1px solid #aebbc9; border-radius: 5px; background: #fff; color: #172b46; font: 16px Arial, Helvetica, sans-serif; cursor: pointer; }',
+      '    button:hover { background: #eef2f6; }',
+      '    input:focus-visible, button:focus-visible { outline: 3px solid #1968b3; outline-offset: 3px; }',
+      '    @media (max-width: 600px) { header { flex-wrap: wrap; gap: 6px; } h1 { font-size: clamp(28px, 7.5vw, 44px); } header p { font-size: 20px; } thead th { padding: 0 6px 10px; } tbody th, tbody td { padding: 14px 6px; font-size: clamp(30px, 8vw, 48px); } }',
+      '    @media print { @page { size: A4 portrait; margin: 15mm; } main { width: 100%; min-height: 260mm; padding: 0; } footer { display: none; } body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }',
+      '  </style>', '</head>', '<body>', '  <main aria-labelledby="title">',
+      '    <header><h1 id="title">Punkteverteilung</h1><p>Maximal ' + max + ' Punkte</p></header>',
+      '    <table aria-label="Zuordnung der Punktebereiche zu den Noten">', '      <colgroup><col><col></colgroup>',
+      '      <thead><tr><th scope="col">Note</th><th scope="col">Punkte</th></tr></thead>', '      <tbody>'
+    ].concat(gradeRanges(part.bounds, part.total).map(function (r) { return '        <tr><th scope="row">' + r.grade + '</th><td>' + rangeText(r) + '</td></tr>'; }), [
+      '      </tbody>', '    </table>',
+      '    <div class="average"><label for="average-grade">Notendurchschnitt:</label><input id="average-grade" type="text" inputmode="decimal" autocomplete="off" placeholder="–" spellcheck="false" value="' + fmtAvg(avg) + '"></div>',
+      '    <footer><button id="fullscreen" type="button" title="Vollbild ein- oder ausschalten (F)">Vollbild (F)</button></footer>', '  </main>', '  <script>',
+      "    var b = document.getElementById('fullscreen');",
+      '    function toggle() {',
+      '      if (document.fullscreenElement) { document.exitFullscreen(); return; }',
+      "      var p = document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : null;",
+      "      if (p && p.catch) { p.catch(function () { b.textContent = 'Browser-Vollbild: F11'; }); } else if (!p) { b.textContent = 'Browser-Vollbild: F11'; }",
+      '    }',
+      "    b.addEventListener('click', toggle);",
+      "    document.addEventListener('keydown', function (e) { if (e.target.closest('input') || e.ctrlKey || e.altKey || e.metaKey || e.repeat) { return; } if (e.key.toLowerCase() === 'f') { e.preventDefault(); toggle(); } });",
+      "    document.addEventListener('fullscreenchange', function () { b.textContent = document.fullscreenElement ? 'Vollbild beenden (F)' : 'Vollbild (F)'; });",
+      '  </script>', '</body>', '</html>', '']).join('\n');
+  }
+  function fmtAvg(n) { return n === null ? '' : n.toFixed(2).replace('.', ','); }
+
+  function validateExams(c, w, sIds, gid, err) {
+    if (c.exams.length > EXAM_MAX) { err(w + ': zu viele Leistungsnachweise.'); }
+    c.exams.forEach(function (x) {
+      var wx = w + ' / Leistungsnachweis ' + (x && x.title ? '„' + x.title + '“' : '');
+      gid(x.id, wx);
+      try { checkExamHead({ title: x.title, date: x.date }); } catch (e) { err(wx + ': ' + e.message); }
+      if (x.scale !== '1-6') { err(wx + ': unbekannte Notenskala.'); }
+      if (!x.makeup || typeof x.makeup.own !== 'boolean' || !Array.isArray(x.tasks) || !Array.isArray(x.makeup.tasks) || !Array.isArray(x.results)) { err(wx + ': Tabelle unvollständig.'); return; }
+      var max = {};
+      [x, x.makeup].forEach(function (p, i) {
+        if (i === 1 && !p.own) { if (p.tasks.length || p.bounds) { err(wx + ': Nachschrift widersprüchlich.'); } return; }
+        try { checkTasks(p.tasks); } catch (e) { err(wx + ': ' + e.message); return; }
+        p.tasks.forEach(function (t) { gid(t.id, wx + ' Aufgabe'); max[t.id] = t.max; });
+        if (p.bounds) { var be = boundsError(p.bounds, tasksTotal(p.tasks)); if (be) { err(wx + ': ' + be); } }
+      });
+      var seen = {};
+      x.results.forEach(function (r) {
+        if (!sIds[r.studentId]) { err(wx + ': Ergebnis verweist auf unbekannten Schüler.'); }
+        if (seen[r.studentId]) { err(wx + ': doppeltes Ergebnis für einen Schüler.'); }
+        seen[r.studentId] = true;
+        if (typeof r.sick !== 'boolean' || !r.points || typeof r.points !== 'object') { err(wx + ': Ergebnis unvollständig.'); return; }
+        Object.keys(r.points).forEach(function (id) { var v = r.points[id]; if (max[id] === undefined || !isHalf(v) || v < 0 || v > max[id]) { err(wx + ': ungültige Punkte.'); } });
+      });
+    });
+  }
+
   // ------------------------------------------------------------------ Migration & Validierung
   function migrate(data) {
     if (!data || typeof data !== 'object') { fail('Keine gültigen Daten.'); }
@@ -1181,6 +1638,7 @@
     if (v < 7) { (d.classes || []).forEach(function (c) { if (!Array.isArray(c.sick)) { c.sick = []; } }); }
     if (v < 8) { if (!d.checklists) { d.checklists = { lists: [], selectedId: null }; } }
     if (v < 9) { (d.classes || []).forEach(function (c) { (c.grades || []).forEach(function (g) { if (typeof g.source !== 'string') { g.source = ''; } }); }); }
+    if (v < 10) { (d.classes || []).forEach(function (c) { if (!Array.isArray(c.exams)) { c.exams = []; } }); }
     if (!Array.isArray(d.templates)) { d.templates = []; }
     if (!d.ui) { d.ui = { lastClassId: null }; }
     if (d.ui.listZoom !== undefined && !(typeof d.ui.listZoom === 'number' && d.ui.listZoom >= LIST_ZOOM_MIN && d.ui.listZoom <= LIST_ZOOM_MAX)) { delete d.ui.listZoom; }
@@ -1217,7 +1675,7 @@
       gid(c.id, w);
       str(c.name, NAME_MAX, w + ' Bezeichnung', true);
       if (!isISO(c.start) || !isISO(c.end) || c.end < c.start) { err(w + ': Schuljahreszeitraum ungültig.'); }
-      ['rules', 'excluded', 'lessons', 'students', 'rounds', 'notes', 'grades', 'sick', 'plans'].forEach(function (k) { if (!Array.isArray(c[k])) { err(w + ': ' + k + ' fehlt.'); c[k] = []; } });
+      ['rules', 'excluded', 'lessons', 'students', 'rounds', 'notes', 'grades', 'sick', 'exams', 'plans'].forEach(function (k) { if (!Array.isArray(c[k])) { err(w + ': ' + k + ' fehlt.'); c[k] = []; } });
       if (!isInt(c.seq)) { err(w + ': Zähler fehlt.'); }
       c.rules.forEach(function (r) { gid(r.id, w + ' Regel'); if (!Array.isArray(r.weekdays) || !r.weekdays.length) { err(w + ': Regel ohne Wochentage.'); } if (!isISO(r.from) || (r.to && !isISO(r.to))) { err(w + ': Regelzeitraum ungültig.'); } });
       var lessonIds = {}, lessonDates = {};
@@ -1268,6 +1726,7 @@
         if (sickPairs[k]) { err(w + ': doppelte Krankmeldung für denselben Termin.'); }
         sickPairs[k] = true;
       });
+      validateExams(c, w, sIds, gid, err);
       if (!c.plans.length) { err(w + ': kein Sitzplan.'); }
       var pNames = {};
       c.plans.forEach(function (p) {
@@ -1333,10 +1792,10 @@
   }
 
   function summarize(d) {
-    var s = { classes: d.classes.length, students: 0, plans: 0, notes: 0, grades: 0, sick: 0, templates: d.templates.length, lists: d.checklists.lists.length };
+    var s = { classes: d.classes.length, students: 0, plans: 0, notes: 0, grades: 0, sick: 0, exams: 0, templates: d.templates.length, lists: d.checklists.lists.length };
     d.classes.forEach(function (c) {
       s.students += c.students.length; s.plans += c.plans.length; s.notes += c.notes.length;
-      s.grades += c.grades.filter(function (g) { return !g.deleted; }).length; s.sick += c.sick.length;
+      s.grades += c.grades.filter(function (g) { return !g.deleted; }).length; s.sick += c.sick.length; s.exams += c.exams.length;
     });
     return s;
   }
@@ -1377,6 +1836,13 @@
     checkLetters: checkLetters, checkRules: checkRules, letterOf: letterOf,
     stripBOM: stripBOM, detectDelimiter: detectDelimiter, parseCSV: parseCSV, guessColumns: guessColumns,
     analyzeRows: analyzeRows, parseMultiline: parseMultiline, applyImport: applyImport,
+    EXAM_PERCENTS: EXAM_PERCENTS, EXAM_TITLE_MAX: EXAM_TITLE_MAX, EXAM_LABEL_MAX: EXAM_LABEL_MAX,
+    fmtPoints: fmtPoints, fmtAvg: fmtAvg, parsePoints: parsePoints, autoBounds: autoBounds, boundsError: boundsError, gradeForPoints: gradeForPoints,
+    gradeRanges: gradeRanges, rangeText: rangeText, tendency: tendency, examById: examById, examPart: examPart, examRow: examRow, examResult: examResult,
+    examStudents: examStudents, examStats: examStats, createExam: createExam, renameExam: renameExam, deleteExam: deleteExam,
+    pointsOnTasks: pointsOnTasks, setExamTasks: setExamTasks, setExamBounds: setExamBounds, setMakeupOwn: setMakeupOwn,
+    setExamPoint: setExamPoint, fillExamZeros: fillExamZeros, setExamSick: setExamSick, examToCSV: examToCSV,
+    parseExamCSV: parseExamCSV, applyExamImport: applyExamImport, examKeyHTML: examKeyHTML,
     migrate: migrate, validateState: validateState, summarize: summarize
   };
 });

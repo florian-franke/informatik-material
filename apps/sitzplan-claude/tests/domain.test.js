@@ -477,7 +477,7 @@ test('Notenbuchstaben: sechs eindeutige, kein „o“, Groß/klein einheitlich',
 });
 
 // ---------------------------------------------------------------- Migration & Validierung
-test('Migration: 8 → 9 ergänzt Notenherkunft; 7 → 9 ergänzt Abhaklisten; 6 → 9 ergänzt Krankliste; Zukunft abgewiesen', function () {
+test('Migration: 9 → 10 ergänzt Leistungsnachweise; 8 → 9 ergänzt Notenherkunft; 7 → 9 ergänzt Abhaklisten; 6 → 9 ergänzt Krankliste; Zukunft abgewiesen', function () {
   var m = mkState();
   var s = D.addStudent(m.cls, { lastName: 'A', firstName: 'B' });
   D.addNote(m.cls, s.id, '+', '2026-09-07');
@@ -492,11 +492,14 @@ test('Migration: 8 → 9 ergänzt Notenherkunft; 7 → 9 ergänzt Abhaklisten; 6
   D.giveGrade(m.cls, s.id, 2, '2026-09-09');
   var v8 = D.clone(m.st); v8.dataVersion = 8; delete v8.classes[0].grades[0].source;
   var r8 = D.migrate(v8);
-  assert.strictEqual(r8.dataVersion, 9);
+  assert.strictEqual(r8.dataVersion, 10);
   assert.strictEqual(r8.classes[0].grades[0].source, '');
   assert.deepStrictEqual(D.validateState(r8), []);
-  var v10 = D.clone(m.st); v10.dataVersion = 10;
-  throws(function () { D.migrate(v10); }, /neueren/);
+  var v9 = D.clone(m.st); v9.dataVersion = 9; delete v9.classes[0].exams;
+  assert.deepStrictEqual(D.migrate(v9).classes[0].exams, []);
+  assert.deepStrictEqual(D.validateState(D.migrate(v9)), []);
+  var v11 = D.clone(m.st); v11.dataVersion = 11;
+  throws(function () { D.migrate(v11); }, /neueren/);
 });
 test('Validierung erkennt doppelte IDs und kaputte Verweise', function () {
   var m = mkState();
@@ -545,6 +548,187 @@ test('Zoomstufe der Klassenliste wird begrenzt und ungültige Werte beim Laden v
   assert.strictEqual(D.migrate(bad).ui.listZoom, undefined);
   var ok = D.clone(st); ok.ui.listZoom = 1.3;
   assert.strictEqual(D.migrate(ok).ui.listZoom, 1.3);
+});
+
+// ---------------------------------------------------------------- Leistungsnachweise
+function mkExam(tasks, n) {
+  var m = mkState();
+  m.s = addStudents(m.cls, n || 4);
+  m.x = D.createExam(m.cls, { title: '1. Schulaufgabe', date: '2026-10-12', tasks: tasks || [{ label: '1a', max: 10 }, { label: '1.2', max: 9.5 }, { label: '3', max: 9.5 }] });
+  m.fill = function (i, pts) { m.x.tasks.forEach(function (t, k) { if (pts[k] !== null && pts[k] !== undefined) { D.setExamPoint(m.cls, m.x.id, m.s[i].id, t.id, pts[k]); } }); };
+  return m;
+}
+test('Notenschlüssel: Grenzen entsprechen den vorhandenen Punkteverteilungen mit 18, 29 und 38 BE', function () {
+  assert.deepStrictEqual(D.autoBounds(29), [6, 12, 16, 20.5, 25]);
+  assert.deepStrictEqual(D.autoBounds(18), [4, 7.5, 10, 13, 15.5]);
+  assert.deepStrictEqual(D.autoBounds(38), [8, 15.5, 21, 27, 32.5]);
+  assert.deepStrictEqual(D.autoBounds(20), [4, 8, 11, 14, 17]);
+  assert.deepStrictEqual(D.gradeRanges(D.autoBounds(29), 29).map(D.rangeText), ['0 – 5,5', '6 – 11,5', '12 – 15,5', '16 – 20', '20,5 – 24,5', '25 – 29']);
+});
+test('Notenschlüssel: jede halbe BE bis 100 bekommt die Note nach Prozentwert, Bereiche sind lückenlos', function () {
+  for (var h = 1; h <= 200; h++) {
+    var b = D.autoBounds(h / 2);
+    assert.strictEqual(D.boundsError(b, h / 2), null);
+    for (var p = 0; p <= h; p++) {
+      var g = 6; D.EXAM_PERCENTS.forEach(function (pc, i) { if (p * 100 >= pc * h) { g = 5 - i; } });
+      assert.strictEqual(D.gradeForPoints(p / 2, b), g, p / 2 + ' von ' + h / 2);
+    }
+    var next = 0;
+    D.gradeRanges(b, h / 2).forEach(function (r) { if (!r.empty) { assert.strictEqual(r.from, next); next = r.to + 0.5; } });
+    assert.strictEqual(next, h / 2 + 0.5);
+  }
+});
+test('Tendenz an den Rändern eines Notenbereichs', function () {
+  var b = D.autoBounds(29);
+  assert.deepStrictEqual([5.5, 6, 11.5, 13, 20, 20.5, 25, 29, 0].map(function (p) { return D.tendency(p, b, 29); }), ['+', '-', '+', '', '+', '-', '-', '', '']);
+});
+test('Punkteeingabe: Komma und Punkt, nur halbe Schritte, leer ist nicht 0', function () {
+  assert.strictEqual(D.parsePoints('2,5'), 2.5); assert.strictEqual(D.parsePoints('2.5'), 2.5);
+  assert.strictEqual(D.parsePoints(''), null); assert.strictEqual(D.parsePoints('0'), 0);
+  ['2,3', '-1', 'x', '1e2', '1.5.', '12.03.'].forEach(function (s) { assert.ok(isNaN(D.parsePoints(s)), s); });
+});
+test('Leistungsnachweis: Schüler automatisch, Note erst bei vollständigen Punkten, Durchschnitt abgerundet', function () {
+  var m = mkExam();
+  assert.strictEqual(D.examStudents(m.cls, m.x, false).length, 4);
+  m.fill(0, [10, 9.5, 9.5]); m.fill(1, [5, 5, null]); m.fill(2, [5, 5, 3]);
+  assert.strictEqual(D.examRow(m.x, m.s[0].id).grade, 1);
+  var r = D.examRow(m.x, m.s[1].id);
+  assert.strictEqual(r.sum, 10); assert.strictEqual(r.grade, null); assert.strictEqual(r.missing, 1);
+  D.fillExamZeros(m.cls, m.x.id, m.s[1].id);
+  assert.strictEqual(D.examRow(m.x, m.s[1].id).grade, 5);
+  var st = D.examStats(m.cls, m.x, false);
+  assert.strictEqual(st.n, 3); assert.strictEqual(st.avgGrade, 3.33); assert.strictEqual(st.low, 33.3);   // 1, 5, 4
+  D.addStudent(m.cls, { lastName: 'Neu', firstName: 'Nina' });
+  assert.strictEqual(D.examStudents(m.cls, m.x, false).length, 5);
+  throws(function () { D.setExamPoint(m.cls, m.x.id, m.s[0].id, m.x.tasks[0].id, 10.5); }, /höchstens 10 BE/);
+  throws(function () { D.setExamPoint(m.cls, m.x.id, m.s[0].id, m.x.tasks[0].id, 1.25); }, /halben/);
+  assert.strictEqual(m.cls.grades.length, 0, 'mündliche Noten bleiben unberührt');
+  assert.deepStrictEqual(D.validateState(m.st), []);
+});
+test('Leistungsnachweis: krank → Nachschrift, eigene Aufgaben und zurück', function () {
+  var m = mkExam();
+  m.fill(0, [10, 9.5, 9.5]); m.fill(1, [2, 2, 2]);
+  D.setExamSick(m.cls, m.x.id, m.s[1].id, true);
+  assert.strictEqual(D.examStudents(m.cls, m.x, false).length, 3);
+  assert.deepStrictEqual(D.examStudents(m.cls, m.x, true).map(function (s) { return s.id; }), [m.s[1].id]);
+  assert.strictEqual(D.examStats(m.cls, m.x, false).avgGrade, 1);
+  D.setMakeupOwn(m.cls, m.x.id, true);
+  assert.strictEqual(D.examRow(m.x, m.s[1].id).sum, 6);
+  D.setExamTasks(m.cls, m.x.id, true, [{ id: m.x.makeup.tasks[0].id, label: 'N1', max: 4 }]);
+  assert.strictEqual(m.x.tasks.length, 3);
+  assert.strictEqual(D.examRow(m.x, m.s[1].id).grade, 4);   // 2 von 4 = 50 %
+  assert.deepStrictEqual(D.validateState(m.st), []);
+  D.setMakeupOwn(m.cls, m.x.id, false);
+  D.setExamSick(m.cls, m.x.id, m.s[1].id, false);
+  assert.strictEqual(D.examStudents(m.cls, m.x, false).length, 4);
+  assert.deepStrictEqual(D.validateState(m.st), []);
+});
+test('Leistungsnachweis: Aufgaben ändern schützt Punkte, manueller Schlüssel wird geprüft', function () {
+  var m = mkExam(), t = m.x.tasks;
+  m.fill(0, [10, 5, 5]);
+  throws(function () { D.setExamTasks(m.cls, m.x.id, false, [{ id: t[0].id, label: '1a', max: 8 }, t[1], t[2]]); }, /bereits mehr als 8 BE/);
+  D.setExamBounds(m.cls, m.x.id, false, [5, 11, 16, 20, 25]);
+  assert.ok(D.examPart(m.x, false).manual);
+  assert.strictEqual(D.examRow(m.x, m.s[0].id).grade, 2);
+  throws(function () { D.setExamBounds(m.cls, m.x.id, false, [5, 4, 16, 20, 25]); }, /unter der Grenze/);
+  throws(function () { D.setExamBounds(m.cls, m.x.id, false, [5, 11, 16, 20, 30]); }, /über dem Maximum/);
+  D.setExamBounds(m.cls, m.x.id, false, D.autoBounds(29));
+  assert.strictEqual(m.x.bounds, null, 'gleiche Werte gelten weiter als automatisch');
+  D.setExamBounds(m.cls, m.x.id, false, [5, 11, 16, 20, 25]);
+  assert.strictEqual(D.pointsOnTasks(m.x, [t[2].id]), 1);
+  assert.strictEqual(D.setExamTasks(m.cls, m.x.id, false, [t[0], t[1]]), true, 'unpassender Schlüssel wird automatisch');
+  assert.strictEqual(D.examRow(m.x, m.s[0].id).sum, 15);
+  assert.deepStrictEqual(D.validateState(m.st), []);
+  throws(function () { D.createExam(m.cls, { title: '', date: '2026-10-12', tasks: [{ label: '1', max: 1 }] }); }, /Bezeichnung/);
+  throws(function () { D.createExam(m.cls, { title: 'x', date: '2026-10-12', tasks: [] }); }, /mindestens eine/);
+});
+test('Leistungsnachweis: Schüler mit Punkten wird archiviert statt gelöscht und bleibt in der Tabelle', function () {
+  var m = mkExam();
+  m.fill(0, [1, 1, 1]);
+  throws(function () { D.deleteStudent(m.cls, m.s[0].id); }, /archiviert/);
+  D.archiveStudent(m.cls, m.s[0].id); D.archiveStudent(m.cls, m.s[1].id);
+  assert.strictEqual(D.examStudents(m.cls, m.x, false).length, 3);
+  D.setExamPoint(m.cls, m.x.id, m.s[2].id, m.x.tasks[0].id, 1); D.setExamPoint(m.cls, m.x.id, m.s[2].id, m.x.tasks[0].id, null);
+  D.deleteStudent(m.cls, m.s[2].id);
+  assert.deepStrictEqual(D.validateState(m.st), []);
+});
+function results(x) {
+  var o = {};
+  x.results.forEach(function (r) {
+    var p = (r.sick && x.makeup.own ? x.makeup : x).tasks.map(function (t) { return r.points[t.id] === undefined ? null : r.points[t.id]; });
+    if (r.sick || p.some(function (v) { return v !== null; })) { o[r.studentId] = [r.sick, p]; }
+  });
+  return o;
+}
+test('CSV: Export und Import ergeben dieselbe Tabelle (auch nach Umweg über Excel)', function () {
+  var m = mkExam();
+  D.updateStudent(m.cls, m.s[3].id, { lastName: '=SUM(A1)', firstName: 'O;"x"' });
+  m.fill(0, [10, 9.5, 9.5]); m.fill(1, [0, 2.5, null]); m.fill(3, [1, 1, 1]);
+  D.setExamSick(m.cls, m.x.id, m.s[2].id, true);
+  D.setMakeupOwn(m.cls, m.x.id, true);
+  D.setExamPoint(m.cls, m.x.id, m.s[2].id, m.x.makeup.tasks[1].id, 4.5);
+  D.setExamBounds(m.cls, m.x.id, false, [5, 11, 16, 20, 25]);
+  var csv = D.examToCSV(m.cls, m.x);
+  assert.ok(csv.indexOf('Aufg. 1.2') > 0 && csv.indexOf('9,5') > 0 && csv.indexOf("'=SUM(A1)") > 0);
+  var excel = csv.split('\r\n').map(function (l) { return l === '' ? ';;;;;;;;;' : l + ';;'; }).join('\r\n');
+  [csv, '\uFEFF' + csv, excel].forEach(function (text) {
+    var p = D.parseExamCSV(text, m.cls);
+    assert.deepStrictEqual(p.errors, []); assert.deepStrictEqual(p.warnings, []);
+    var before = m.x.id, y = D.applyExamImport(m.cls, null, p);
+    assert.notStrictEqual(y.id, before);
+    assert.deepStrictEqual(results(y), results(m.x));
+    assert.deepStrictEqual(y.bounds, m.x.bounds); assert.strictEqual(y.makeup.own, true); assert.strictEqual(y.date, m.x.date);
+    assert.strictEqual(D.examToCSV(m.cls, y), csv);
+  });
+  assert.deepStrictEqual(D.validateState(m.st), []);
+  var n = m.cls.exams.length;
+  D.applyExamImport(m.cls, m.x.id, D.parseExamCSV(csv, m.cls));
+  assert.strictEqual(m.cls.exams.length, n);
+  assert.deepStrictEqual(D.validateState(m.st), []);
+});
+test('CSV: geänderte Punkte werden übernommen, Summe/Note neu berechnet, automatischer Schlüssel folgt dem Maximum', function () {
+  var m = mkExam();
+  m.fill(0, [10, 9.5, 9.5]);
+  var csv = D.examToCSV(m.cls, m.x).replace('10;9,5;9,5;29;1;', '0;0;1;29;1;').replace('Maximum;;10;9,5;9,5;29', 'Maximum;;20;9,5;9,5;39');
+  var p = D.parseExamCSV(csv, m.cls);
+  assert.deepStrictEqual(p.errors, []);
+  assert.ok(/neu berechnet/.test(p.warnings.join()));
+  D.applyExamImport(m.cls, m.x.id, p);
+  assert.strictEqual(m.x.bounds, null);
+  assert.strictEqual(D.examRow(m.x, m.s[0].id).sum, 1); assert.strictEqual(D.examRow(m.x, m.s[0].id).grade, 6);
+  var noId = D.examToCSV(m.cls, m.x).split(m.s[0].id).join('');
+  assert.deepStrictEqual(D.parseExamCSV(noId, m.cls).errors, [], 'Zuordnung über den Namen');
+});
+test('CSV: fehlerhafte Dateien werden mit Zeilenangabe abgewiesen, ohne etwas zu ändern', function () {
+  var m = mkExam();
+  m.fill(0, [10, 9.5, 9.5]);
+  var csv = D.examToCSV(m.cls, m.x), json = JSON.stringify(m.st);
+  function errs(a, b) { assert.ok(csv.indexOf(a) >= 0, a); return D.parseExamCSV(csv.replace(a, b), m.cls).errors.join(' | '); }
+  assert.ok(/keine Leistungsnachweis-Datei/.test(D.parseExamCSV('Nachname;Vorname\r\nA;B', m.cls).errors[0]));
+  assert.ok(/keine Leistungsnachweis-Datei/.test(D.parseExamCSV('', m.cls).errors[0]));
+  assert.ok(/nicht unterstützt/.test(errs('Format 1', 'Format 9')));
+  assert.ok(/Zeile 11: .*mehr als das Maximum 10/.test(errs('10;9,5;9,5;29;1;', '11;9,5;9,5;29;1;')));
+  assert.ok(/„2,3“ ist keine gültige/.test(errs('10;9,5;9,5;29;1;', '2,3;9,5;9,5;29;1;')));
+  assert.ok(/„abc“ ist keine gültige/.test(errs('10;9,5;9,5;29;1;', 'abc;9,5;9,5;29;1;')));
+  assert.ok(/nicht vorhanden/.test(errs('Nach1;Vor1;;;;;;;' + m.s[1].id, 'Fremd;Person;;;;;;;')));
+  assert.ok(/doppelt/.test(errs('Nach1;Vor1;;;;;;;' + m.s[1].id, 'Nach0;Vor0;;;;;;;')));
+  assert.ok(/verschiedenen Schülern/.test(errs('Nach1;Vor1', 'Nach2;Vor2')));
+  assert.ok(/Datum/.test(errs('12.10.2026', '31.02.2026')));
+  assert.ok(/kein gültiges Maximum/.test(errs('Maximum;;10;', 'Maximum;;zehn;')));
+  assert.ok(/fehlt die Zeile „Maximum“/.test(errs('Maximum', 'Max')));
+  assert.ok(/Notenschlüssel/.test(errs('5;6;11,5', '5;60;11,5')));
+  assert.ok(/fehlt/.test(errs('Hauptliste', 'Liste')));
+  var bad = D.parseExamCSV(csv.replace('Nach1;Vor1', 'Nach2;Vor2'), m.cls);
+  throws(function () { D.applyExamImport(m.cls, null, bad); }, /Fehler/);
+  assert.strictEqual(JSON.stringify(m.st), json);
+});
+test('Punkteverteilung als HTML: Bereiche und Durchschnitt, keine Schülernamen', function () {
+  var m = mkExam();
+  D.renameExam(m.cls, m.x.id, { title: 'Ex <1>', date: '2026-10-12' });
+  m.fill(0, [10, 9.5, 9.5]); m.fill(1, [5, 5, 3]);
+  var html = D.examKeyHTML(m.cls, m.x);
+  assert.ok(html.indexOf('Maximal 29 Punkte') > 0 && html.indexOf('<td>20,5 – 24,5</td>') > 0 && html.indexOf('value="2,50"') > 0);
+  assert.ok(html.indexOf('Ex &lt;1&gt;') > 0 && html.indexOf('Nach0') < 0 && html.indexOf('Vor1') < 0);
 });
 
 console.log('\n' + passed + ' bestanden, ' + failed + ' fehlgeschlagen');

@@ -1,5 +1,20 @@
 # Prüfbericht – Sitzplan Claude
 
+## Update 2.8.0-claude (versionCode 5, Datenversion 10, 22.12.2026)
+
+**Neu:** Leistungsnachweise je Klasse mit Punktetabelle, Nachschrift, automatischem oder angepasstem Notenschlüssel, CSV-Export und -Import, Punkteverteilung als Anzeige und HTML-Datei.
+
+**Geprüft:**
+
+- 49 Fachlogik-Tests bestanden, 12 davon neu:
+  - Grenzen gegen die vorhandenen Punkteverteilungen mit 18, 29 und 38 BE; für jedes Maximum bis 100 BE jede halbe BE gegen den Prozentwert
+  - Tendenz, unvollständige Punkte, Durchschnitt, Nachschrift, Änderungen an Aufgaben und Schlüssel, Archivierung
+  - CSV-Rundlauf, 14 fehlerhafte CSV-Varianten, Migration 9 → 10
+- CSV mit Microsoft Excel 16 am Laptop geöffnet und als ANSI- und als UTF-8-CSV gespeichert: beide Dateien ergaben nach dem Import dieselbe Tabelle. Im ANSI-Format gehen Zeichen wie „ş“ verloren; die Zuordnung gelang dann über die Kennung. Deshalb wird UTF-8 empfohlen.
+- Browser-Testmodus, 1280 × 800 und 800 × 1280, 24 Schüler und bis zu 11 Aufgaben: Eingabe mit Weiterspringen, krank und zurück, eigene Nachschrift, Dialoge, Import mit und ohne Fehler, Rückgängig, Punkteverteilung und exportierte HTML-Datei. Keine Konsolenfehler.
+
+**Nicht geprüft:** Verhalten auf dem Tablet, insbesondere das Speichern von CSV und HTML über die Android-Dateiauswahl, sowie das Update über eine installierte 2.7.3.
+
 ## Update 2.7.3-claude (versionCode 4, Datenversion 9, 20.12.2026)
 
 Geändert:

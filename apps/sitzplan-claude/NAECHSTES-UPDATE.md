@@ -1,6 +1,11 @@
 # Notizen für das nächste Update
 
-Gesammelte Wünsche, noch nicht umgesetzt. Beim Umsetzen `versionCode` erhöhen (aktuell 4, Version 2.7.3-claude).
+Gesammelte Wünsche, noch nicht umgesetzt. Beim Umsetzen `versionCode` erhöhen (aktuell 5, Version 2.8.0-claude).
+
+## Leistungsnachweise: Notenschlüssel für die Oberstufe
+
+- Die Punktetabellen (ab 2.8.0) rechnen bis Jahrgangsstufe 11 mit den Noten 1 bis 6.
+- Einstellungen für die Oberstufe folgen über einen späteren Prompt. Das Feld `scale` je Leistungsnachweis ist dafür vorbereitet (bisher nur `1-6`).
 
 ## Hauptmenü mit Klassenübersicht
 

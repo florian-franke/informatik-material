@@ -522,16 +522,21 @@
           h('div', { class: 'row' }, btn('CSV-Datei auswählen …', function () {
             SP.B.pickCsv(function (e, data) {
               if (e) { if (e !== 'cancel') { SP.alert('Die Datei konnte nicht gelesen werden: ' + e); } return; }
-              var info = JSON.parse(data);
-              var bin = atob(info.base64), bytes = new Uint8Array(bin.length);
-              for (var i = 0; i < bin.length; i++) { bytes[i] = bin.charCodeAt(i); }
-              csvPreview(bytes, info.name, function () { m.close(); });
+              var file = SP.pickedFile(data);
+              csvPreview(file.bytes, file.name, function () { m.close(); });
             });
           }, 'primary'))));
       }
     });
   };
 
+  /** Ergebnis der Dateiauswahl → { name, bytes } */
+  SP.pickedFile = function (data) {
+    var info = JSON.parse(data), bin = atob(info.base64), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) { bytes[i] = bin.charCodeAt(i); }
+    return { name: info.name, bytes: bytes };
+  };
+  SP.decodeText = decode;
   function decode(bytes, enc) {
     try { return D.stripBOM(new TextDecoder(enc, { fatal: enc === 'utf-8' }).decode(bytes)); }
     catch (e) { return null; }

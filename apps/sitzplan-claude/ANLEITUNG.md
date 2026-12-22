@@ -1,6 +1,6 @@
 # Sitzplan Claude – Kurzanleitung
 
-Version 2.7.3-claude · Android 8.0 oder neuer · für Tablets wie das HUAWEI MediaPad M5 lite 10
+Version 2.8.0-claude · Android 8.0 oder neuer · für Tablets wie das HUAWEI MediaPad M5 lite 10
 
 Sitzplan Claude ist eine eigenständige Version der Sitzplan-App. Sie arbeitet vollständig offline und hat keine Internetberechtigung. Alle Daten bleiben verschlüsselt auf dem Tablet.
 
@@ -8,11 +8,11 @@ Sitzplan Claude ist eine eigenständige Version der Sitzplan-App. Sie arbeitet v
 
 ## 1. Installation
 
-1. Kopieren Sie `dist/Sitzplan-Claude-2.7.3.apk` auf das Tablet, zum Beispiel per USB-Kabel in den Ordner „Download“.
+1. Kopieren Sie `dist/Sitzplan-Claude-2.8.0.apk` auf das Tablet, zum Beispiel per USB-Kabel in den Ordner „Download“.
 2. Öffnen Sie die Datei auf dem Tablet über „Dateien“. Android fragt einmalig, ob die Dateien-App Apps installieren darf. Erlauben Sie das für diese Installation.
 3. Tippen Sie auf „Installieren“. Die App heißt danach „Sitzplan Claude“.
 
-Prüfsumme (SHA-256) zum Vergleichen: `dist/Sitzplan-Claude-2.7.3.apk.sha256`.
+Prüfsumme (SHA-256) zum Vergleichen: `dist/Sitzplan-Claude-2.8.0.apk.sha256`.
 
 ## 2. Einrichtung
 
@@ -68,7 +68,7 @@ Prüfsumme (SHA-256) zum Vergleichen: `dist/Sitzplan-Claude-2.7.3.apk.sha256`.
 - **Sicherung exportieren:** Gehen Sie zu **Sicherung → Sicherung exportieren …**.
   - Vergeben Sie ein Sicherungspasswort mit mindestens 8 Zeichen, einmalige Eingabe. Es darf dasselbe wie das App-Passwort sein, wenn es lang genug ist.
   - Wählen Sie dann einen Speicherort, zum Beispiel „Download“ oder eine SD-Karte.
-  - Es entsteht eine Datei `Sitzplan-Sicherung-JJJJ-MM-TT.sitzplan`. Sie enthält alle Klassen, Pläne, Vorlagen, Abhaklisten, Notizen, Noten, Status und Einstellungen.
+  - Es entsteht eine Datei `Sitzplan-Sicherung-JJJJ-MM-TT.sitzplan`. Sie enthält alle Klassen, Pläne, Vorlagen, Abhaklisten, Leistungsnachweise, Notizen, Noten, Status und Einstellungen.
   - Bewahren Sie die Datei zusätzlich außerhalb des Tablets auf. Das Sicherungspasswort gilt für diese Datei dauerhaft, auch wenn Sie das App-Passwort später ändern.
 - **Wiederherstellen:** Gehen Sie zu **Sicherung → Sicherung importieren …**, wählen Sie die Datei und geben Sie deren Passwort ein.
   - Die App zeigt den Umfang an und bietet an, den bisherigen Stand vorher zu sichern. Erst danach wird ersetzt.
@@ -82,3 +82,16 @@ Ohne das App-Passwort lassen sich die Daten **nicht** entschlüsseln. Das gilt a
 ## 8. Abhaklisten
 
 Im Tab **Abhaklisten** kopieren Sie die Namen der aktiven Klasse in eine eigene Liste. Das eignet sich für Rückläufer, Unterschriften oder Anwesenheit. Die Liste enthält keine Noten, Notizen, Krankdaten oder Sitzplätze. Häkchen werden sofort gespeichert, Notizen sind je Zeile möglich.
+
+## 9. Leistungsnachweise
+
+Im Tab **Leistungsnachweise** (in der schmalen Kopfzeile „LNW“) gibt es je Klasse beliebige Punktetabellen, bis zu 60 Stück.
+
+- **Anlegen:** **Neu …** antippen, Bezeichnung und Datum prüfen, Aufgaben mit maximalen BE eintragen. Die Schüler der Klasse stehen automatisch in der Tabelle.
+- **Punkte eintragen:** Feld antippen und unten die Punktzahl wählen. Danach springt die Auswahl weiter, entweder zur nächsten Aufgabe oder zum nächsten Schüler (Schaltfläche **Weiter: …**). **Rest = 0** füllt leere Felder eines Schülers mit 0. Bei Aufgaben mit mehr als 15 BE zuerst **+ ½** antippen, wenn es eine halbe BE mehr sein soll.
+- **Note:** Sie erscheint, sobald alle Aufgaben eines Schülers eingetragen sind. „+“ und „−“ zeigen wie in der Excel-Vorlage, dass die Punktzahl am Rand eines Notenbereichs liegt.
+- **Krank:** **krank** verschiebt den Schüler in die Tabelle **Nachschrift** darunter, **zur Hauptliste** holt ihn zurück. Die Nachschrift nutzt dieselben Aufgaben oder über **Aufgaben der Nachschrift** eigene. Sie hat einen eigenen Durchschnitt.
+- **Notenschlüssel:** Automatisch 5 ab 20 %, 4 ab 40 %, 3 ab 55 %, 2 ab 70 %, 1 ab 85 %, jeweils auf die nächste halbe BE aufgerundet. Die Grenzen lassen sich ändern und mit **Automatisch berechnen** zurücksetzen. Die Oberstufe folgt später.
+- **Punkteverteilung:** Große Anzeige mit Notenbereichen und Durchschnitt, ohne Namen. Weil die App Bildschirmaufnahmen sperrt, kann ein Beamer über Bildschirmübertragung schwarz bleiben. Dafür gibt es **Als HTML-Datei speichern**; die Datei öffnen Sie am Laptop im Browser.
+- **CSV-Export:** Die Datei enthält Namen und Punkte **unverschlüsselt**. Am Laptop mit Excel öffnen, bearbeiten und als „CSV UTF-8 (durch Trennzeichen getrennt)“ speichern. Die Spalte „Kennung“ bitte nicht ändern.
+- **CSV-Import:** Die App prüft Format, Namen und Punktwerte und nennt Fehler mit Zeilennummer. Erst danach ersetzen Sie den geöffneten Leistungsnachweis oder legen einen neuen an. Summen und Noten berechnet die App neu.

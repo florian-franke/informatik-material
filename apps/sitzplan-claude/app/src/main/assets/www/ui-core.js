@@ -219,6 +219,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(hideToast, undoable ? 6500 : 3500);
   };
+  SP.hideToast = hideToast;
   function hideToast() { var t = document.getElementById('toast'); if (t) { t.classList.add('hidden'); } }
 
   // ------------------------------------------------------------------ Dialoge
@@ -328,7 +329,7 @@
   SP.renderHeader = function () {
     var cls = SP.cls();
     hdr.innerHTML = '';
-    var compact = ses.view === 'list' && !!cls;
+    var compact = (ses.view === 'list' || ses.view === 'exam') && !!cls;
     var focus = ses.view === 'plan' && ses.mode === 'edit' && !!cls;
     var appEl = document.getElementById('app');
     appEl.className = compact ? 'compact' : focus ? 'focus' : '';
@@ -353,14 +354,14 @@
       tabs.appendChild(h('button', { class: 'tab' + (ses.view === t[0] ? ' active' : ''), type: 'button', onclick: tap(function () { SP.show(t[0]); }) }, t[1]));
     });
   };
-  var VIEWS = [['plan', 'Sitzplan'], ['list', 'Klassenliste'], ['check', 'Abhaklisten'], ['settings', 'Einstellungen']];
+  var VIEWS = [['plan', 'Sitzplan'], ['list', 'Klassenliste'], ['exam', 'Leistungsnachweise', 'LNW'], ['check', 'Abhaklisten'], ['settings', 'Einstellungen']];
   /** Eine einzige schmale Zeile mit Ansichten, Klasse, Datum und den wichtigsten Schaltflächen –
    *  damit möglichst viel Klassenliste auf den Bildschirm passt. */
   function renderCompactHeader(cls, dt, clsLabel, undoLast, st) {
     tabs.innerHTML = '';
     hdr.appendChild(h('div', { class: 'row' },
       h('span', { class: 'ctabs', role: 'group', 'aria-label': 'Ansichten' }, VIEWS.map(function (t) {
-        return h('button', { class: 'ctab' + (ses.view === t[0] ? ' active' : ''), type: 'button', 'aria-pressed': String(ses.view === t[0]), onclick: tap(function () { SP.show(t[0]); }) }, t[1]);
+        return h('button', { class: 'ctab' + (ses.view === t[0] ? ' active' : ''), type: 'button', 'aria-pressed': String(ses.view === t[0]), 'aria-label': t[1], onclick: tap(function () { SP.show(t[0]); }) }, t[2] || t[1]);
       })),
       btn(cls.name + ' ▾', function () { SP.classPicker(); }, 'accent', { 'aria-label': 'Aktive Klasse: ' + clsLabel + '. Klasse wechseln' }),
       btn(dt.text, function () { SP.entryDateDialog(); }, 'datechip' + (dt.warn ? ' warn' : ''), { 'aria-label': dt.text + '. Eintragsdatum ändern' }),

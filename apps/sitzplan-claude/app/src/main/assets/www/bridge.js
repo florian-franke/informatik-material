@@ -33,6 +33,7 @@
     exportBackup: function (json, fileName, cb) { N.exportBackup(json, fileName, reg(cb)); },
     importBackup: function (cb) { N.importBackup(reg(cb, true)); },
     pickCsv: function (cb) { N.pickCsv(reg(cb, true)); },
+    saveText: function (text, fileName, mime, cb) { N.saveTextFile(text, fileName, mime, reg(cb)); },
     lock: function () { N.lock(); },
     info: function () { try { return JSON.parse(N.appInfo()); } catch (e) { return {}; } }
   };
@@ -67,6 +68,14 @@
         r.readAsArrayBuffer(f);
       };
       inp.click();
+    };
+    Bridge.saveText = function (text, fileName, mime, cb) {
+      Bridge.lastText = { text: text, fileName: fileName, mime: mime };
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([text], { type: mime }));
+      a.download = fileName;
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); cb(null, fileName); }, 50);
     };
     Bridge.lock = function () { document.body.innerHTML = '<p style="padding:40px;font:20px sans-serif">Gesperrt (Browser-Testmodus). Seite neu laden.</p>'; };
     Bridge.info = function () { return { version: 'Browser-Test', iterations: 0, crypto: 'keine (Testmodus)' }; };

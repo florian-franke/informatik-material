@@ -1,6 +1,6 @@
 # Sitzplan Claude – Technik und Build
 
-Version 2.7.3-claude · versionCode 4 · Paket `de.unterricht.sitzplanclaude` · Datenversion 9 · Kryptografieformat 1
+Version 2.8.0-claude · versionCode 5 · Paket `de.unterricht.sitzplanclaude` · Datenversion 10 · Kryptografieformat 1
 
 Diese App ist eine eigenständige, unabhängig entwickelte zweite Umsetzung des Implementierungsprompts `konzepte/sitzplan-app-implementierungsprompt.txt`. Sie nutzt weder Code noch Daten der vorhandenen App `apps/sitzplan`. Gemeinsam ist nur die lokal installierte Build-Werkzeugkette (JDK, Android-SDK, Gradle-Cache), die mitbenutzt wird.
 
@@ -9,7 +9,7 @@ Diese App ist eine eigenständige, unabhängig entwickelte zweite Umsetzung des 
 | Schicht | Dateien | Aufgabe |
 |---|---|---|
 | Fachlogik | `app/src/main/assets/www/domain.js` | Reine Funktionen ohne Oberfläche: Datenmodell, Durchgänge, Vorschlagsregeln, Graufärbung, Krank, Termine, Stundenplanwechsel, Pläne, Vorlagen, Import, Migration, Validierung |
-| Oberfläche | `ui-core.js`, `ui-plan.js`, `ui-list.js`, `ui-more.js`, `app.css`, `index.html` | Touch-Oberfläche im WebView: Sitzplan mit Zoom und Gesten, Klassenliste mit fixierten Kopfzeilen, Abhaklisten, Einstellungen, Dialoge |
+| Oberfläche | `ui-core.js`, `ui-plan.js`, `ui-list.js`, `ui-more.js`, `ui-exam.js`, `app.css`, `index.html` | Touch-Oberfläche im WebView: Sitzplan mit Zoom und Gesten, Klassenliste mit fixierten Kopfzeilen, Leistungsnachweise, Abhaklisten, Einstellungen, Dialoge |
 | Brücke | `bridge.js` ↔ `MainActivity.NativeBridge` | Asynchrone Aufrufe mit Rückmeldung (`SPBridge._done(id, status, text)`) |
 | Native Hülle | `MainActivity.kt`, `PasswordField.kt`, `Session.kt` | Sperrbildschirm, Passwortdialoge, WebView-Absicherung, Android-Dateiauswahl, Zurück-Taste |
 | Kryptografie / Speicher | `CryptoBox.kt`, `VaultStore.kt` | Schlüsselableitung, Schlüssel-Einpacken, Datenverschlüsselung, Sicherungsformat, atomares Schreiben |
@@ -57,7 +57,7 @@ Die Anforderungen an Gerät, Offline-Betrieb, Bedienung und Sicherheit gelten un
 
 Auf dem Entwicklungsrechner (JVM) dauern 310 000 Iterationen etwa 0,45 s. Auf dem MediaPad M5 lite (Kirin 659) sind etwa 1–3 s zu erwarten. Gemessen ist das nicht: Die tatsächliche Zeit zeigt die App nach dem Entsperren unter **Einstellungen → Info** („Schlüsselberechnung beim letzten Entsperren“). Ist sie deutlich länger als 3 s, kann `CryptoBox.DEFAULT_ITERATIONS` gesenkt werden. Bestehende Tresore behalten ihre gespeicherte Zahl, bis das Passwort gewechselt wird.
 
-## Datenmodell (Datenversion 9)
+## Datenmodell (Datenversion 10)
 
 Klassen (Name, Fach, Schuljahr, Zeitraum, Stundenplanregeln, ausgeschlossene und zusätzliche Termine) enthalten:
 
@@ -68,11 +68,20 @@ Klassen (Name, Fach, Schuljahr, Zeitraum, Stundenplanregeln, ausgeschlossene und
 - Krankmeldungen
 - Sitzpläne (Raster, Plätze, Computerraum-Option, Ausschnitt, aktiver Plan)
 
+Leistungsnachweise stehen je Klasse unter `exams`:
+
+- `tasks` (Bezeichnung, Maximum), `bounds` (`null` = automatischer Schlüssel, sonst fünf Untergrenzen für die Noten 5 bis 1), `results` je Schüler (`sick`, `points` je Aufgabe) und `makeup` (optional eigene Aufgaben und eigener Schlüssel der Nachschrift).
+- Summe, Note, Tendenz und Durchschnitt werden nie gespeichert, sondern immer berechnet.
+- Automatische Grenze: Maximum × 20/40/55/70/85 %, aufgerundet auf die nächste halbe BE. Das entspricht den vorhandenen `Punkteverteilung-*.html`.
+- Diese Noten sind unabhängig von den mündlichen Noten (`grades`).
+
+CSV-Format „Sitzplan Claude Leistungsnachweis; Format 1“: UTF-8 mit BOM, Semikolon, Dezimalkomma; Kopfangaben, Hauptliste, Nachschrift und Notenschlüssel als Abschnitte. `parseExamCSV` prüft die ganze Datei und meldet Fehler mit Zeilennummer; übernommen wird nur eine fehlerfreie Datei. CSV und HTML schreibt die native Methode `saveTextFile` unverschlüsselt an den gewählten Ort.
+
 Klassenübergreifend gibt es leere Raumvorlagen, Abhaklisten und Einstellungen (Notenbuchstaben z–u, Vorschlagsregeln für die 10 Kombinationen der letzten drei Notizen). Unter `ui` stehen die zuletzt geöffnete Klasse und ab 2.7.3 optional die Zoomstufe der Klassenliste (`listZoom`, 0,6–1,6). Ein ungültiger Wert wird beim Laden verworfen; dafür ist keine neue Datenversion nötig.
 
 Datumseingaben der Klassenverwaltung erfolgen als TT.MM.JJJJ (`parseDE`, auch T.M.JJJJ). Gespeichert wird intern weiter JJJJ-MM-TT.
 
-`migrate()` hebt Daten der Versionen 5–8 auf 9 (Version 9 ergänzt die Notenherkunft; vorhandene Noten erhalten eine leere Herkunft). **Migration aus der bisherigen App** („Sitzplan Lokal“ 1–2.6.0, Datenversionen 1–4 und deren Sicherungen) ist **nicht umgesetzt**, weil diese Version ausdrücklich unabhängig von der bestehenden App entstehen sollte.
+`migrate()` hebt Daten der Versionen 5–9 auf 10 (Version 10 ergänzt je Klasse eine leere Liste `exams`; Version 9 ergänzt die Notenherkunft; vorhandene Noten erhalten eine leere Herkunft). **Migration aus der bisherigen App** („Sitzplan Lokal“ 1–2.6.0, Datenversionen 1–4 und deren Sicherungen) ist **nicht umgesetzt**, weil diese Version ausdrücklich unabhängig von der bestehenden App entstehen sollte.
 
 ## Build
 
@@ -93,7 +102,7 @@ Das Skript führt der Reihe nach aus:
 1. `node tests/domain.test.js`
 2. Beim ersten Lauf erzeugt `tools/create-release-key.ps1` einen Release-Schlüssel in `.signing/`. Der Ordner ist in `.gitignore` eingetragen und **nicht eingecheckt**. Er muss für spätere Updates sicher aufbewahrt werden.
 3. `gradle --offline testReleaseUnitTest lintRelease assembleRelease`
-4. Kopie nach `dist/Sitzplan-Claude-2.7.3.apk` und Ablage der SHA-256-Prüfsumme
+4. Kopie nach `dist/Sitzplan-Claude-2.8.0.apk` und Ablage der SHA-256-Prüfsumme
 
 Weitere Optionen:
 
