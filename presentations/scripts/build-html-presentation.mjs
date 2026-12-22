@@ -2,8 +2,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderDataFlow } from './data-flow-diagram.mjs';
-import { renderStruktogram, renderCodeStruktogram, codeStruktogramStyles } from './struktogram.mjs';
+import { renderStruktogram, renderCodeStruktogram, codeStruktogramStyles, codeStruktogramLoopStyles, codeStruktogramForStyles } from './struktogram.mjs';
 import { renderRelationships, renderRecursiveRelationship, relationshipStyles } from './relationship-diagram.mjs';
+import { renderParticleMixing, shiftSteps, particleMixingStyles, particleMixingScript } from './particle-mixing.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const workspaceDir = path.resolve(scriptDir, '../..');
@@ -43,7 +44,7 @@ const richText = value => manifest.inlineCode
   : escapeHtml(value);
 
 // Java-Hervorhebung für context/solution.kind "code" und codeColumns in Ausfülltabellen.
-const javaKeywords = new Set(['int', 'double', 'String', 'boolean', 'true', 'false', 'if', 'else']);
+const javaKeywords = new Set(['int', 'double', 'String', 'boolean', 'true', 'false', 'if', 'else', 'while', 'for']);
 function highlightJava(line) {
   return String(line).split(/("(?:[^"\\]|\\.)*"|\/\/.*$|\b[A-Za-z_]\w*(?:\.\w+)*\b|\b\d+(?:\.\d+)?\b)/).map((part, index) => {
     if (index % 2 === 0) return escapeHtml(part);
@@ -313,7 +314,16 @@ function renderFillTable(context, solution, slideNumber) {
     throw new Error(`Folie ${slideNumber}: firstColumnWidth muss eine Prozentangabe wie "62%" sein`);
   }
   const headerCell = (header, column) => `<th scope="col"${column === 0 && firstWidth ? ` style="width:${firstWidth}"` : ''}>${escapeHtml(header)}</th>`;
-  return `<div class="fill-table-wrap"><table class="fill-table"><thead><tr>${context.headers.map(headerCell).join('')}</tr></thead><tbody>${rows}</tbody></table>${note}</div>`;
+  // Optional: context.code { lines, lineNumbers? } zeigt das Programm links neben der Tabelle.
+  let code = '';
+  if (context.code !== undefined) {
+    if (!validCodeLines(context.code?.lines) || (context.code.lineNumbers !== undefined && typeof context.code.lineNumbers !== 'boolean')) {
+      throw new Error(`Folie ${slideNumber}: Ungültiger Code neben der Ausfülltabelle`);
+    }
+    code = `<pre class="code-context fill-table-code${context.code.lineNumbers ? ' with-line-numbers' : ''}"><code>${context.code.lines.map((line, lineIndex) =>
+      `<span class="code-line">${context.code.lineNumbers ? `<span class="code-line-number" aria-hidden="true">${lineIndex + 1}</span>` : ''}<span class="code-text">${highlightJava(line)}</span></span>`).join('')}</code></pre>`;
+  }
+  return `${code}<div class="fill-table-wrap"><table class="fill-table"><thead><tr>${context.headers.map(headerCell).join('')}</tr></thead><tbody>${rows}</tbody></table>${note}</div>`;
 }
 
 function renderCloze(context, solution, slideNumber) {
@@ -429,19 +439,43 @@ async function renderSlide(slide, index) {
       <p class="recursive-explanation">${escapeHtml(slide.explanation)}<strong>${escapeHtml(slide.strongExplanation)}</strong></p>`;
   } else if (slide.kind === 'code-struktogram') {
     // Statische Folie: Struktogramm links, Java-Code rechts, Merksatz darunter. Kein Einblendschritt.
+    // branchLines: if/else (Zweige), loop (Kopfzeile der Schleife) und body (Rumpfzeilen).
+    // Optional für die for-Schleife: change (Zeile der Veränderung, etwa i++; der while-Fassung)
+    // und forHead (Zeilen for (A; B; C) {, in denen nur B und C ihre Farbe erhalten).
+    // Leerzeilen trennen etwa zwei Fassungen desselben Programms.
+    // Optional result: kurze Ergebniszeile unter dem Code. Optional question: Auftrag über der
+    // Darstellung; dann erscheinen result und rule erst mit je einem Weiter-Klick.
     const branches = slide.code?.branchLines ?? {};
-    const branchOf = line => ['if', 'else'].find(branch => branches[branch]?.includes(line));
-    if (slide.code?.language !== 'java' || !validCodeLines(slide.code.lines) || !nonEmptyText(slide.rule) ||
-        !Object.entries(branches).every(([branch, lines]) => ['if', 'else'].includes(branch) && Array.isArray(lines) &&
+    const branchKeys = ['if', 'else', 'loop', 'body', 'change', 'forHead'];
+    const branchOf = line => branchKeys.find(branch => branch !== 'forHead' && branches[branch]?.includes(line));
+    const forHeadPattern = /^(\s*for \()([^;]*)(;\s*)([^;]*)(;\s*)([^)]*)(\)\s*\{\s*)$/;
+    const codeLines = slide.code?.lines;
+    if (slide.code?.language !== 'java' || !Array.isArray(codeLines) || !codeLines.every(line => typeof line === 'string') ||
+        !validCodeLines(codeLines.filter(line => line.trim())) || !nonEmptyText(slide.rule) ||
+        !(branches.forHead ?? []).every(line => forHeadPattern.test(codeLines[line] ?? '')) ||
+        (slide.result !== undefined && !nonEmptyText(slide.result)) ||
+        (slide.question !== undefined && !nonEmptyText(slide.question)) ||
+        !Object.entries(branches).every(([branch, lines]) => branchKeys.includes(branch) && Array.isArray(lines) &&
           lines.every(line => Number.isInteger(line) && line >= 0 && line < slide.code.lines.length))) {
       throw new Error(`Folie ${index + 1}: Java-Code, Struktogramm und Merksatz erforderlich`);
     }
     // relationship-summary-slide: gleiche Beschriftung „Darstellung“ in der Referentenansicht.
-    slideClass = ' relationship-summary-slide code-struktogram-slide';
+    const asks = slide.question !== undefined;
+    slideClass = asks ? ' question-slide code-struktogram-slide with-code-struktogram-question' : ' relationship-summary-slide code-struktogram-slide';
+    let askStep = 0;
+    const reveal = () => asks ? [' reveal-step', ` data-step="${stepwiseSolutions ? ++askStep : 1}"`] : ['', ''];
+    const forHead = line => line.match(forHeadPattern).slice(1).map((part, partIndex) => partIndex === 3 || partIndex === 5
+      ? `<span class="cs-for-${partIndex === 3 ? 'cond' : 'change'}">${highlightJava(part)}</span>` : highlightJava(part)).join('');
     const lines = slide.code.lines.map((line, lineIndex) =>
-      `<span class="code-line${branchOf(lineIndex) ? ` cs-${branchOf(lineIndex)}-branch` : ''}">${highlightJava(line)}</span>`).join('');
-    content = `<div class="code-struktogram-row">${renderCodeStruktogram(slide.nodes, index + 1, { branchColors: true }).html}<pre class="struktogram-code"><code>${lines}</code></pre></div>
-      <p class="code-struktogram-rule">${richText(slide.rule)}</p>`;
+      `<span class="code-line${branchOf(lineIndex) ? ` cs-${branchOf(lineIndex)}-branch` : ''}">${!line.trim() ? ' '
+        : branches.forHead?.includes(lineIndex) ? forHead(line) : highlightJava(line)}</span>`).join('');
+    const codePre = `<pre class="struktogram-code"><code>${lines}</code></pre>`;
+    const codeColumn = slide.result === undefined ? codePre
+      : (([revealClass, data]) => `<div class="struktogram-code-column">${codePre}<p class="code-struktogram-result${revealClass}"${data}>${richText(slide.result)}</p></div>`)(reveal());
+    const [ruleClass, ruleData] = reveal();
+    const question = asks ? `<div class="question-text"><p class="question-prompt">${richText(slide.question)}</p></div>\n      ` : '';
+    content = `${question}<div class="code-struktogram-row">${renderCodeStruktogram(slide.nodes, index + 1, { branchColors: true }).html}${codeColumn}</div>
+      <p class="code-struktogram-rule${ruleClass}"${ruleData}>${richText(slide.rule)}</p>`;
   } else if (slide.kind === 'visual') {
     if (!['login-button', 'login-form', 'task'].includes(slide.visualStyle)) {
       throw new Error(`Folie ${index + 1}: Unbekannter Bildstil`);
@@ -481,6 +515,8 @@ async function renderSlide(slide, index) {
     const codeContext = slide.context?.kind === 'code' ? slide.context : null;
     const cardContext = slide.context?.kind === 'cards' ? slide.context : null;
     const imageContext = slide.context?.kind === 'images' ? slide.context : null;
+    const particleMixing = slide.context?.kind === 'particle-mixing' ? slide.context : null;
+    if (particleMixing && slide.solution?.kind !== 'bullets') throw new Error(`Folie ${index + 1}: Teilchenanimation benötigt eine Stichpunktlösung`);
     if (cardContext && ((cardContext.layout !== undefined && cardContext.layout !== 'right') ||
         (slide.solution?.kind === 'card-fill' && cardContext.layout !== undefined))) {
       throw new Error(`Folie ${index + 1}: Ungültige Kartenanordnung`);
@@ -531,7 +567,7 @@ async function renderSlide(slide, index) {
         !sqlContext.highlightLines.every(line => Number.isInteger(line) && line >= 0 && line < sqlContext.lines.length))) {
       throw new Error(`Folie ${index + 1}: Ungültige SQL-Markierung`);
     }
-    if (slide.context !== undefined && !fillTable && !cloze && !sqlContext && !sourceTables && !dataFlow && !robotBoard && !conditionalRule && !schemaContext && !codeContext && !cardContext && !struktogramContext && !imageContext &&
+    if (slide.context !== undefined && !fillTable && !cloze && !sqlContext && !sourceTables && !dataFlow && !robotBoard && !conditionalRule && !schemaContext && !codeContext && !cardContext && !struktogramContext && !imageContext && !particleMixing &&
         (!Array.isArray(paths) || paths.length !== 2 ||
          !paths.every(path => ['name', 'test', 'answer', 'result'].every(key => typeof path[key] === 'string' && path[key].trim())))) {
       throw new Error(`Folie ${index + 1}: Ungültige Baum-Pfade`);
@@ -556,11 +592,13 @@ async function renderSlide(slide, index) {
     if (struktogramContext) slideClass += ' with-struktogram-context';
     if (slide.solution?.kind === 'struktogram' && slide.solution.notation === 'java') slideClass += ' with-code-struktogram-solution';
     if (fillTable?.codeColumns !== undefined) slideClass += ' with-code-table';
+    if (fillTable?.code !== undefined) slideClass += ' with-fill-table-code';
     if (cardContext) slideClass += ` with-card-context${cardContext.layout === 'right' ? ' with-cards-right' : ''}`;
     if (slide.solution?.kind === 'card-fill') slideClass += ' with-card-fill';
     if (slide.solution?.kind === 'cards') slideClass += ' with-card-solution';
     if (imageContext) slideClass += ' with-image-context';
     if (slide.solution?.kind === 'columns') slideClass += ' with-column-solution';
+    if (particleMixing) slideClass += ' with-particle-mixing';
     if (slide.leadMarks !== undefined && slide.lead === undefined) throw new Error(`Folie ${index + 1}: Markierungen benötigen eine Einleitung`);
     const hasSolution = slide.solution !== undefined;
     content = `<div class="question-text${hasSolution ? '' : ' reveal-step'}"${hasSolution ? '' : ' data-step="1"'}>${slide.lead ? `<p class="question-lead">${renderLead(slide, index + 1)}</p>` : ''}
@@ -602,6 +640,8 @@ async function renderSlide(slide, index) {
     if (sourceTables) content += renderSourceTables(sourceTables, index + 1);
     if (dataFlow) content += `<figure class="dfd-context">${renderDataFlow(dataFlow, index + 1, 'context')}</figure>`;
     if (imageContext) content += await renderImageContext(imageContext, index + 1);
+    // Teilchenanimation: Schritt 1 startet sie, die Lösung folgt ab Schritt 2.
+    if (particleMixing) content += renderParticleMixing(particleMixing, index + 1, escapeHtml);
     if (robotBoard) content += `<figure class="robot-review-board"><img src="${await embedVisual(robotBoard.image, index + 1)}" alt="${escapeHtml(robotBoard.alt)}"></figure>`;
     if (conditionalRule) content += `<div class="conditional-rule"><img src="${await embedVisual(conditionalRule.image, index + 1)}" alt="${escapeHtml(conditionalRule.alt)}"><ul>${conditionalRule.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`;
     if (fillTable) content += renderFillTable(fillTable, slide.solution, index + 1);
@@ -628,7 +668,9 @@ async function renderSlide(slide, index) {
       const solutionHtml = slide.solution.kind === 'columns'
         ? await renderColumnSolution(slide.solution, index + 1)
         : renderQuestionSolution(slide.solution, index + 1);
-      content += `<div class="question-solution reveal-step" data-step="1"><h2>${conditionalRule ? 'Struktogramm' : 'Lösung'}</h2>${solutionHtml}</div>`;
+      content += particleMixing
+        ? `<div class="question-solution reveal-step" data-step="2"><h2>Lösung</h2>${shiftSteps(solutionHtml, 1)}</div>`
+        : `<div class="question-solution reveal-step" data-step="1"><h2>${conditionalRule ? 'Struktogramm' : 'Lösung'}</h2>${solutionHtml}</div>`;
     }
   } else if (slide.kind === 'link-summary') {
     for (const link of [slide.link, slide.additionalLink]) {
@@ -700,7 +742,22 @@ async function renderSlide(slide, index) {
     if (slide.kind === 'module') {
       slideClass = ' module-slide';
       content += `<p class="module-instruction">${escapeHtml(slide.instruction)}</p>`;
+      if (slide.feature !== undefined) {
+        if (!nonEmptyText(slide.feature?.label) || resources.get(first).teacherCode) {
+          throw new Error(`Folie ${index + 1}: Hervorgehobene Modulfolie benötigt eine Kennzeichnung und keinen Lehrercode`);
+        }
+        const background = await embedVisual(slide.feature.background, index + 1);
+        slideClass += ' module-feature';
+        content = `<img class="module-feature-background" src="${background}" alt="">
+      <p class="module-feature-label">${escapeHtml(slide.feature.label)}</p>
+      ${content}`;
+      }
     }
+  }
+  // Optional (slide.layoutClass): zusätzliche Klasse für das Modullayout, z. B. größere Bilder.
+  if (slide.layoutClass !== undefined) {
+    if (typeof slide.layoutClass !== 'string' || !/^[a-z][a-z0-9-]*$/.test(slide.layoutClass)) throw new Error(`Folie ${index + 1}: Ungültige layoutClass`);
+    slideClass += ` ${slide.layoutClass}`;
   }
   return `<section class="slide${slideClass}${index === 0 ? ' active' : ''}" id="folie-${index + 1}" aria-label="Folie ${index + 1}: ${escapeHtml(slide.title)}"${slide.speakerNote ? ` data-speaker-note="${escapeHtml(slide.speakerNote)}"` : ''} ${index === 0 ? '' : 'aria-hidden="true"'}>
     <header>${escapeHtml(slide.title)}</header>
@@ -882,6 +939,13 @@ const columnSolutionStyles = `
     .solution-columns-caption { margin: 6px 0 0; color: #4a6178; font-size: 20px; text-align: right; }
     .solution-columns-note { margin: 8px 0 0; padding: 8px 16px; border-left: 6px solid #f3b33d; background: #fff8e6; font-weight: bold; }
 `;
+// Ausfülltabelle mit Code daneben (context.code): Code links, Tabelle rechts, Hinweis unter der Tabelle.
+const fillTableCodeStyles = `
+    .with-fill-table-code .fill-table-code { top: 255px; width: 605px; font-size: 21px; }
+    .with-fill-table-code .fill-table-wrap { left: 690px; right: 60px; top: 255px; }
+    .with-fill-table-code .table-note { position: absolute; left: -630px; right: 0; top: calc(100% + 24px); margin: 0; font-size: 26px; line-height: 1.3; }
+    .with-fill-table-code .fill-table th:first-child, .with-fill-table-code .fill-table td:first-child { width: auto; text-align: center; }
+`;
 // Markierung in der Einleitung (slide.leadMarks): Hintergrund erscheint mit dem Lösungsschritt.
 const leadMarkStyles = `
     .lead-mark { position: relative; isolation: isolate; }
@@ -889,7 +953,31 @@ const leadMarkStyles = `
 `;
 
 const usesCode = manifest.inlineCode === true || manifest.slides.some(slide =>
-  slide.context?.kind === 'code' || slide.solution?.kind === 'code' || slide.context?.codeColumns !== undefined || slide.kind === 'code-struktogram');
+  slide.context?.kind === 'code' || slide.solution?.kind === 'code' || slide.context?.codeColumns !== undefined || slide.kind === 'code-struktogram' ||
+  (slide.context?.kind === 'fill-table' && slide.context.code !== undefined));
+
+const moduleFeatureStyles = `
+    .module-feature { isolation: isolate; background: #102a24; color: #fff6e3; }
+    .module-feature-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .module-feature::before { content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(90deg, transparent, #081d19b3 22%, #081d1977 72%, #081d1940); }
+    .module-feature header, .module-feature .resource, .module-feature .module-feature-label,
+    .module-feature .module-instruction { z-index: 2; }
+    .module-feature header { position: absolute; left: 222px; top: 254px; width: 624px; height: auto; padding: 0;
+      background: none; color: inherit; font: bold 72px/1.05 Georgia, serif; letter-spacing: -2px; }
+    .module-feature-label { position: absolute; left: 226px; top: 196px; margin: 0;
+      color: #ffda91; font: bold 23px/1.2 Arial, sans-serif; letter-spacing: 3px; text-transform: uppercase; }
+    .module-feature .module-instruction { left: 226px; top: 355px; width: 580px; color: #fff6e3;
+      font: 30px/1.36 Arial, sans-serif; text-wrap: pretty; }
+    .module-feature .resource.single .resource-link { left: 226px; top: 478px; width: auto; height: 58px; gap: 20px;
+      padding: 0 22px; border: 0; border-radius: 6px; background: #ffda91; color: #1a2a20; font: bold 23px/1 Arial, sans-serif; }
+    .module-feature .resource-link::after { content: '↗'; font-size: 24px; }
+    .module-feature .resource.single .qr-link { left: 872px; top: 167px; width: 328px; height: auto;
+      padding: 10px; border: 1px solid #e8c581; border-radius: 15px; background: #fff;
+      box-shadow: 0 14px 40px #03120cb3; }
+    .module-feature .qr-link img { height: auto; }
+    .module-feature a:focus-visible { outline: 4px solid #ffda91; outline-offset: 6px; }
+`;
 
 const html = `<!doctype html>
 <html lang="de">
@@ -927,7 +1015,7 @@ const html = `<!doctype html>
     .module-slide .resource.single .resource-link { left: 72px; top: 228px; width: 730px; }
     .module-slide .resource.single .qr-link { left: 880px; top: 170px; width: 320px; height: 320px; }
     .module-instruction { position: absolute; left: 88px; top: 354px; margin: 0; font: 48px/1.2 Arial, sans-serif; }
-    .module-slide .resource.single .code { left: 88px; top: 436px; font: 34px/1.2 Arial, sans-serif; }
+    .module-slide .resource.single .code { left: 88px; top: 436px; font: 34px/1.2 Arial, sans-serif; }${manifest.slides.some(slide => slide.kind === 'module' && slide.feature) ? moduleFeatureStyles : ''}
     .code-label, .code-value { display: block; }
     .code-value { width: fit-content; margin-top: 8px; padding: 2px 20px; border: 3px solid #000; background: #fff; font: 700 76px/1.05 Consolas, 'Courier New', monospace; letter-spacing: 4px; }
     .resource.single .code-value { font-size: 104px; }
@@ -1093,7 +1181,7 @@ const html = `<!doctype html>
     .class-box { display: grid; place-items: center; width: 255px; height: 105px; border: 3px solid #193653; background: #f5faff; font-weight: bold; text-align: center; }
     .class-relation { display: flex; align-items: center; justify-content: space-between; width: 250px; height: 3px; background: #193653; }
     .class-relation span { position: relative; top: -23px; background: #fff; padding: 0 5px; font-size: 29px; }
-${manifest.slides.some(slide => slide.solution?.kind === 'relationships' || slide.kind === 'relationship-summary') ? relationshipStyles : ''}${manifest.slides.some(slide => slide.context?.kind === 'schemas' || slide.solution?.kind === 'schemas' || slide.diagram?.kind === 'pair') ? schemaCardStyles : ''}${manifest.slides.some(slide => slide.context?.kind === 'sql' && slide.context.tables !== undefined) ? sqlTableStyles : ''}${usesCode ? codeStyles : ''}${usesCodeFill ? codeFillStyles : ''}${usesCards ? cardStyles : ''}${slidesHtml.includes('class="card-strike"') ? cardStrikeStyles : ''}${slidesHtml.includes('class="card-bottom-note ') ? cardBottomNoteStyles : ''}${slidesHtml.includes('class="code-struktogram"') ? codeStruktogramStyles : ''}${slidesHtml.includes('class="image-context"') ? imageContextStyles : ''}${slidesHtml.includes('class="solution-columns"') ? columnSolutionStyles : ''}${slidesHtml.includes('class="lead-mark"') ? leadMarkStyles : ''}
+${manifest.slides.some(slide => slide.solution?.kind === 'relationships' || slide.kind === 'relationship-summary') ? relationshipStyles : ''}${manifest.slides.some(slide => slide.context?.kind === 'schemas' || slide.solution?.kind === 'schemas' || slide.diagram?.kind === 'pair') ? schemaCardStyles : ''}${manifest.slides.some(slide => slide.context?.kind === 'sql' && slide.context.tables !== undefined) ? sqlTableStyles : ''}${usesCode ? codeStyles : ''}${usesCodeFill ? codeFillStyles : ''}${usesCards ? cardStyles : ''}${slidesHtml.includes('class="card-strike"') ? cardStrikeStyles : ''}${slidesHtml.includes('class="card-bottom-note ') ? cardBottomNoteStyles : ''}${slidesHtml.includes('class="code-struktogram"') ? codeStruktogramStyles : ''}${/cs-while|cs-loop-branch|code-struktogram-result|with-code-struktogram-question/.test(slidesHtml) ? codeStruktogramLoopStyles : ''}${/cs-change-branch|cs-for-cond/.test(slidesHtml) ? codeStruktogramForStyles : ''}${slidesHtml.includes('fill-table-code') ? fillTableCodeStyles : ''}${slidesHtml.includes('class="image-context"') ? imageContextStyles : ''}${slidesHtml.includes('class="solution-columns"') ? columnSolutionStyles : ''}${slidesHtml.includes('class="lead-mark"') ? leadMarkStyles : ''}${slidesHtml.includes('class="particle-mixing"') ? particleMixingStyles : ''}
     .sequence-line { position: absolute; left: 66px; right: 66px; top: 430px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: Arial, sans-serif; }
     .sequence-item { display: flex; align-items: center; justify-content: center; gap: 12px; width: 330px; height: 135px; padding: 16px; border: 2px solid #000; background: #fff; font-size: 30px; text-align: center; white-space: nowrap; }
     .sequence-item.current { border: 6px solid #2e62ed; font-weight: bold; }
@@ -1346,7 +1434,7 @@ ${manifest.slides.some(slide => slide.solution?.kind === 'relationships' || slid
       const match = location.hash.match(/^#folie-(\\d+)(?:-schritt-(\\d+))?$/);
       show(match ? Number(match[1]) - 1 : 0, match ? Number(match[2] ?? 0) : 0, false);
     }
-  </script>
+  </script>${slidesHtml.includes('class="particle-mixing"') ? particleMixingScript : ''}
 </body>
 </html>`;
 

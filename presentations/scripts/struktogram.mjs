@@ -51,8 +51,27 @@ export function renderCodeStruktogram(nodes, slideNumber, { label = 'Struktogram
         const [revealClass, data] = reveal();
         return `<div class="cs-cell cs-command${color}${revealClass}"${data}><span>${text(node)}</span></div>`;
       }
+      // Kopfgesteuerte Schleife { while, body } wie in Informatik 7 und \sgWhile im Sicherungsblatt:
+      // Kopf und linker Streifen bilden eine Fläche (ohne Linie dazwischen), rechts unten die
+      // Rumpfblöcke, deren Linien die Innenkante zeichnen. Kopf und Streifen erscheinen in einem
+      // Schritt. Nur auf oberster Ebene und nur mit einfachen Anweisungen im Rumpf.
+      // Optional change: Veränderung der for-Schleife wie \sgFor im Sicherungsblatt 4 als letzter
+      // Rumpfblock, eigener Aufdeckschritt, mit branchColors in der Veränderungsfarbe.
+      if (node && node.while !== undefined) {
+        if (typeof node.while !== 'string' || !node.while.trim() || branch !== null ||
+            !Array.isArray(node.body) || !node.body.every(item => typeof item === 'string') ||
+            (node.change !== undefined && (typeof node.change !== 'string' || !node.change.trim()))) {
+          throw new Error(`Folie ${slideNumber}: Ungültige Schleife im Struktogramm`);
+        }
+        const [revealClass, data] = reveal();
+        const loopColor = branchColors ? ' cs-loop-branch' : '';
+        const head = `<div class="cs-while-head"><span class="cs-while-label">wiederhole solange</span> <span class="cs-while-condition">${text(node.while)}</span></div>`;
+        const change = node.change === undefined ? '' : render([node.change], 'change', depth + 1);
+        return `<div class="cs-cell cs-while${loopColor}${revealClass}"${data}>${head}<div class="cs-while-body">${render(node.body, 'body', depth + 1)}${change}</div></div>`;
+      }
       const split = node?.split ?? 0.5;
-      if (!node || typeof node.condition !== 'string' || !node.condition.trim() || !(split >= 0.25 && split <= 0.75)) {
+      if (!node || typeof node.condition !== 'string' || !node.condition.trim() || !(split >= 0.25 && split <= 0.75) ||
+          branch === 'body') {
         throw new Error(`Folie ${slideNumber}: Ungültige bedingte Anweisung im Struktogramm`);
       }
       const [revealClass, data] = reveal();
@@ -69,6 +88,35 @@ export function renderCodeStruktogram(nodes, slideNumber, { label = 'Struktogram
   const html = `<div class="code-struktogram" role="group" aria-label="${escapeHtml(label)}">${render(nodes, null, 0)}</div>`;
   return { html, lastStep: step };
 }
+
+// Schleife im Struktogramm und Farbkopplung im Code (Farben WhileCondBg und WhileBodyBg der
+// Sicherungsblätter). Nur eingebunden, wenn eine Folie eine Schleife zeigt.
+export const codeStruktogramLoopStyles = `
+    .cs-while { display: flex; flex-direction: column; flex: 0 0 auto; }
+    .cs-while-head { display: flex; flex: 0 0 auto; align-items: center; gap: .45em; min-height: 54px; padding: 8px 16px; }
+    .cs-while-label { font-family: Arial, sans-serif; white-space: nowrap; }
+    .cs-while-condition { white-space: nowrap; }
+    .cs-while-body { display: flex; flex-direction: column; flex: 1 0 auto; margin-left: var(--cs-while-bar, 32px); }
+    .cs-loop-branch { background: #eaf3fa; }
+    .cs-body-branch { background: #e8f5ef; }
+    .struktogram-code .cs-loop-branch, .struktogram-code .cs-body-branch { margin: 0 -12px; padding: 0 12px; }
+    .code-struktogram-slide:has(.cs-while) .cs-command { min-height: 56px; }
+    .struktogram-code-column { min-width: 0; }
+    .code-struktogram-result { margin: 14px 0 0; color: #102f53; font: bold 24px/1.3 Arial, sans-serif; }
+    .with-code-struktogram-question .question-text { left: 50px; right: 50px; top: 84px; font-size: 32px; }
+    .with-code-struktogram-question .code-struktogram-row { top: 150px; }
+    .with-code-struktogram-question .code-struktogram-rule { top: 500px; }
+`;
+
+// for-Schleife (Farbe ForChangeBg des Sicherungsblatts 4): Veränderungsblock im Struktogramm,
+// Zeile i++; der while-Fassung und Teile des for-Kopfs im Code. Nur eingebunden, wenn genutzt.
+export const codeStruktogramForStyles = `
+    .cs-change-branch { background: #fff3d6; }
+    .struktogram-code .cs-change-branch { margin: 0 -12px; padding: 0 12px; }
+    .cs-for-cond, .cs-for-change { padding: 2px 3px; border-radius: 3px; }
+    .cs-for-cond { background: #eaf3fa; }
+    .cs-for-change { background: #fff3d6; }
+`;
 
 // Zellen zeichnen ihre Linien selbst (Outline), damit verborgene Teile keine Linien zeigen.
 export const codeStruktogramStyles = `

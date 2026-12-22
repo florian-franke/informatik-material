@@ -28,7 +28,11 @@ try {
     assert.equal(await slide.locator('.resource-link').textContent(), resource.displayUrl);
     assert.equal(await slide.locator('.resource-link').getAttribute('href'), resource.url);
     assert.equal(await slide.locator('.qr-link').getAttribute('href'), resource.url);
-    assert.equal(await slide.locator('img').evaluate(image => image.complete && image.naturalWidth > 0), true);
+    assert.equal(await slide.locator('.qr-link img').evaluate(image => image.complete && image.naturalWidth > 0), true);
+    if (definition.feature) {
+      assert.equal(await slide.locator('.module-feature-label').textContent(), definition.feature.label);
+      assert.equal(await slide.locator('.module-feature-background').evaluate(image => image.complete && image.naturalWidth > 0), true);
+    }
     assert.equal(await slide.locator('.code').count(), resource.teacherCode ? 1 : 0);
     if (resource.teacherCode) {
       assert.ok((await slide.locator('.code').textContent()).includes(resource.teacherCode));

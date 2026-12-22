@@ -14,11 +14,15 @@ sowie die fortlaufende Nummer der Zusatzlinks fest.
 
 - Fertige HTML-Wiederholungspräsentationen liegen je Themengebiet gemeinsam
   im Unterordner `Wiederholungspräsentationen/`, analog zu Informatik 10 und 11.
-  Für Informatik 7 ist dies `inf7/Wiederholungspräsentationen/`.
+  Für Informatik 7 ist dies `inf7/Wiederholungspräsentationen/`. Natur und
+  Technik 5 hat den Fachordner `nut5/`, zum Beispiel
+  `nut5/1-Teilchenmodell/Wiederholungspräsentationen/`.
 - Die Dateinamen folgen dem Muster
   `<Fach><Klasse>-Lernmodul-<Nummer>-<Thema>.html`, zum Beispiel
-  `Inf10-Lernmodul-3-Beziehungen.html` oder
-  `Phy7-Lernmodul-1-Experiment-Magnetismus.html`.
+  `Inf10-Lernmodul-3-Beziehungen.html`,
+  `Phy7-Lernmodul-1-Experiment-Magnetismus.html` oder
+  `NuT5-Lernmodul-1-Aggregatzustaende.html` und
+  `NuT5-Lernmodul-2-Tintenversuch.html`.
   Nummer und Thema entsprechen der jeweiligen Einheit. Teilnummern wie
   `3a` oder `5-1` bleiben erhalten; mehrere Präsentationen zur selben Nummer
   werden durch den Themennamen unterschieden.
@@ -187,6 +191,36 @@ die letzte Folie, ist `Weiter` bereits beim Öffnen deaktiviert.
   eine Ausfülltabelle mit `codeColumns` und `revealByRow`. Mit `inlineCode`
   erscheinen Bezeichner und Anweisungen in Backticks auch im Fließtext als
   Code. Beispiel: `presentations/modules/inf10-prog-aufgabe-1-variablen/`.
+  Lückencode verwendet `solution.kind: "code-fill"`; die Codezeilen enthalten
+  dann Lücken `{ "answer": "…" }`, die einzeln in Leserichtung erscheinen.
+  Beispiel: `presentations/modules/inf10-prog-aufgabe-1-spielstand/`.
+- Struktogramme zu Java-Code stehen mit `context.struktogram` neben dem Code,
+  mit `context.kind: "struktogram"` allein als Aufgabe oder mit
+  `solution.kind: "struktogram"` und `notation: "java"` als schrittweise
+  Lösung. Statische Begriffsfolien mit Struktogramm, Code und Merksatz verwenden
+  `kind: "code-struktogram"`. Beispiel:
+  `presentations/modules/inf10-prog-aufgabe-2-bedingte-anweisung/`.
+  Die while-Schleife steht als `{ "while": …, "body": […] }` in der L-Form der
+  Sicherungsblätter; Begriffsfolien färben Kopf und Rumpf (`branchLines` mit
+  `loop` und `body`) und können eine Ergebniszeile `result` zeigen; mit
+  `question` erscheinen Ergebniszeile und Merksatz erst nach Klicks. Werte
+  verfolgen mit Code neben der Ausfülltabelle: `context.code`. Beispiel:
+  `presentations/modules/inf10-prog-aufgabe-3-bedingte-wiederholung/`.
+  Die for-Schleife wird wie im Sicherungsblatt 4 als Initialisierungsblock vor
+  der Schleife und Veränderung `change` als letzter Rumpfblock gezeichnet; auf
+  Begriffsfolien färben `branchLines` mit `forHead` und `change` die Teile des
+  for-Kopfs. Beispiel: `presentations/modules/inf10-prog-aufgabe-4a-for-wiederholung/`.
+- Bilder zur Beobachtung stehen mit `context.kind: "images"` über der Lösung.
+  `solution.kind: "columns"` deckt zuerst Überschriften, dann Spalten mit Bild
+  und Text einzeln auf (etwa drei Modellbilder). `leadMarks` hinterlegt Stellen
+  einer Einleitung, etwa einen Fehler in einem Zitat, erst mit dem passenden
+  Lösungsschritt. Beispiel: `presentations/modules/nut5-aggregatzustaende/`.
+  Fotos aus dem Unterricht werden eng zugeschnitten (keine Personen
+  erkennbar) und als JPEG eingebettet. Eine Teilchenanimation, etwa ein
+  Versuch in kaltem und warmem Wasser, verwendet
+  `context.kind: "particle-mixing"`: Schritt 1 startet sie, die Stichpunkte
+  folgen. Mit `layoutClass` erhält eine einzelne Folie ein eigenes Modullayout.
+  Beispiel: `presentations/modules/nut5-tintenversuch/`.
 - Neue Darstellungen müssen vom Generator tatsächlich unterstützt und
   geprüft werden. Ein zusätzliches JSON-Feld allein erzeugt keine neue
   Darstellung. Änderungen am gemeinsamen Generator werden möglichst auf den
