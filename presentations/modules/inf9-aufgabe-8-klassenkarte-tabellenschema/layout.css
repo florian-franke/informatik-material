@@ -1,0 +1,24 @@
+/* Nur für diese Präsentation, eingebettet vom Bauskript. Grundfläche 1280 × 720.
+   Einzelne Folien über aria-label, weil die Vorschauen der Referentenansicht keine id haben. */
+/* Aufgabe 2: Platz für den Hinweis am unteren Rand. */
+[aria-label^="Folie 2:"] .card-context { top: 185px; }
+[aria-label^="Folie 2:"] .question-solution { top: 170px; }
+/* Aufgaben 3 und 5: feste Spaltenbreiten, damit beim Aufdecken nichts umbricht oder springt. */
+.fill-table { table-layout: fixed; }
+.with-fill-table .fill-table th:first-child, .with-fill-table .fill-table td:first-child { width: 34%; }
+[aria-label^="Folie 3:"] .fill-table th:first-child, [aria-label^="Folie 3:"] .fill-table td:first-child { width: 24%; }
+/* Aufgabe 3: Haken grün, Kreuz rot. */
+[aria-label^="Folie 3:"] .fill-table tbody tr:nth-child(-n+2) .filled { color: #1f8a4c; font: bold 38px/1 'Segoe UI Symbol', Arial, sans-serif; }
+[aria-label^="Folie 3:"] .fill-table tbody tr:nth-child(2) td:nth-child(2) .filled { color: #c43b47; }
+/* Aufgabe 4: Objektkarte rechts, entstehende Klassenkarte links auf gleicher Höhe. */
+.with-cards-right.with-card-solution .question-text { top: 100px; font-size: 35px; }
+.with-cards-right.with-card-solution .question-solution { top: 190px; padding: 16px 26px 24px; }
+.with-cards-right.with-card-solution .question-solution .card-lines { padding: 6px 0; }
+.with-cards-right.with-card-solution .question-solution .card-lines li { margin: 0; padding: 5px 20px; }
+.with-cards-right.with-card-solution .card-context { top: 239px; }
+/* Aufgabe 6: Objektkarte rechts, Tabellenschema mit Hinweis links. */
+.with-cards-right.with-sql-solution .question-text { top: 90px; font-size: 34px; }
+.with-cards-right.with-sql-solution .card-context { top: 205px; }
+.with-cards-right.with-sql-solution .question-solution { top: 205px; padding: 16px 26px 20px; }
+.with-cards-right.with-sql-solution .sql-code { font-size: 28px; }
+.with-cards-right.with-sql-solution .sql-note { margin-top: 14px; color: #102f53; font: bold 25px/1.25 Arial, sans-serif; }

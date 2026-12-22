@@ -1,0 +1,301 @@
+{
+  "id": "inf9-aufgabe-8-klassenkarte-tabellenschema",
+  "outputHtml": "inf9/2-Datenbanken/Wiederholungspräsentationen/Inf9-Lernmodul-8-Klassenkarte-und-Tabellenschema.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-9/2-Datenbanken/modellierung.js (Aufgabe 7, Reiter 4–5; Aufgabe 8, Reiter 1–2), sicherungsblatt-aufgabe-7-loesungen.tex und sicherungsblatt-aufgabe-8-loesungen.tex; Folienfolge nach PROMPT.md",
+  "solutionReveal": "step-by-step",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "1 · Relevante Attribute auswählen",
+      "question": "Nenne die drei Attribute, die für die Schülerverwaltung gestrichen werden, und begründe deine Auswahl.",
+      "context": {
+        "kind": "cards",
+        "layout": "right",
+        "cards": [
+          {
+            "shape": "object",
+            "head": "schüler1 : SCHÜLER",
+            "lines": [
+              "name = \"Klaus Petersen\"",
+              "geburtsdatum = 23.05.2011",
+              "wohnort = \"Sauerlach\"",
+              "klassenstufe = 9",
+              [
+                {
+                  "strike": "istBrillenträger = FALSCH",
+                  "step": 1
+                }
+              ],
+              "notendurchschnitt = 2.33",
+              [
+                {
+                  "strike": "istGlücklich = WAHR",
+                  "step": 3
+                }
+              ],
+              [
+                {
+                  "strike": "haarfarbe = \"rot\"",
+                  "step": 2
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "istBrillenträger ist für den Zweck nicht relevant.",
+          "haarfarbe ist für den Zweck nicht relevant.",
+          "istGlücklich ändert sich ständig."
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "2 · Aufbau einer einfachen Klassenkarte",
+      "question": "Beschreibe den Aufbau einer einfachen Klassenkarte.",
+      "context": {
+        "kind": "cards",
+        "layout": "right",
+        "cards": [
+          {
+            "shape": "class",
+            "head": [
+              {
+                "answer": "KLASSENNAME",
+                "step": 2,
+                "blank": true
+              }
+            ],
+            "lines": [
+              [
+                {
+                  "answer": "attribut1",
+                  "step": 3,
+                  "blank": true
+                }
+              ],
+              [
+                {
+                  "answer": "attribut2",
+                  "step": 3,
+                  "blank": true
+                }
+              ],
+              [
+                {
+                  "answer": "…",
+                  "step": 3,
+                  "blank": true
+                }
+              ]
+            ],
+            "labels": [
+              {
+                "target": "head",
+                "text": "Bereich 1"
+              },
+              {
+                "target": "body",
+                "text": "Bereich 2"
+              }
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Eine einfache Klassenkarte hat zwei Bereiche, die durch eine Linie getrennt sind.",
+          "Oben steht nur der KLASSENNAME.",
+          "Unten stehen nur die Attributnamen, ohne Werte."
+        ],
+        "note": "Bei Datenbanken verwenden wir diese einfache Klassenkarte mit zwei Bereichen. Bei der Programmierung verwenden wir später eine Klassenkarte mit drei Bereichen."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "3 · Klassenkarte und Objektkarte vergleichen",
+      "question": "Vergleiche die Klassenkarte mit der Objektkarte, indem du die Tabelle ergänzt.",
+      "context": {
+        "kind": "fill-table",
+        "headers": [
+          "",
+          "Klassenkarte",
+          "Objektkarte"
+        ],
+        "rows": [
+          [
+            "Attribute",
+            {
+              "answer": "✓"
+            },
+            {
+              "answer": "✓"
+            }
+          ],
+          [
+            "Attributwerte",
+            {
+              "answer": "✗"
+            },
+            {
+              "answer": "✓"
+            }
+          ],
+          [
+            "Bezeichner",
+            {
+              "answer": "KLASSENNAME"
+            },
+            {
+              "answer": "objektname : KLASSENNAME"
+            }
+          ],
+          [
+            "Form",
+            {
+              "answer": "eckige Ecken"
+            },
+            {
+              "answer": "abgerundete Ecken"
+            }
+          ]
+        ]
+      },
+      "solution": {
+        "kind": "table-fill"
+      },
+      "lead": "Ein Haken (✓) bedeutet, dass die Angabe aufgeführt wird. Ein Kreuz (✗) bedeutet, dass sie nicht aufgeführt wird."
+    },
+    {
+      "kind": "question",
+      "title": "4 · Klassenkarte skizzieren",
+      "question": "Skizziere anhand der Objektkarte die zugehörige Klassenkarte.",
+      "context": {
+        "kind": "cards",
+        "layout": "right",
+        "cards": [
+          {
+            "shape": "object",
+            "head": "schüler2 : SCHÜLER",
+            "lines": [
+              "name = \"Mia Hofmann\"",
+              "geburtsdatum = 14.02.2011",
+              "wohnort = \"Holzkirchen\"",
+              "klassenstufe = 9",
+              "notendurchschnitt = 1.8"
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "cards",
+        "cards": [
+          {
+            "shape": "class",
+            "head": "SCHÜLER",
+            "lines": [
+              "name",
+              "geburtsdatum",
+              "wohnort",
+              "klassenstufe",
+              "notendurchschnitt"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "5 · Datentypen wählen",
+      "lead": "Zur Auswahl stehen die Datentypen Text, Ganzzahl, Fließkommazahl, Datum und Wahrheitswert.",
+      "question": "Gib für jedes Attribut der Klasse SCHÜLER den passenden Datentyp an.",
+      "context": {
+        "kind": "fill-table",
+        "headers": [
+          "Attribut",
+          "Wert bei Klaus",
+          "Datentyp"
+        ],
+        "rows": [
+          [
+            "name",
+            "\"Klaus Petersen\"",
+            {
+              "answer": "Text"
+            }
+          ],
+          [
+            "geburtsdatum",
+            "23.05.2011",
+            {
+              "answer": "Datum"
+            }
+          ],
+          [
+            "wohnort",
+            "\"Sauerlach\"",
+            {
+              "answer": "Text"
+            }
+          ],
+          [
+            "klassenstufe",
+            "9",
+            {
+              "answer": "Ganzzahl"
+            }
+          ],
+          [
+            "notendurchschnitt",
+            "2.33",
+            {
+              "answer": "Fließkommazahl"
+            }
+          ]
+        ]
+      },
+      "solution": {
+        "kind": "table-fill"
+      }
+    },
+    {
+      "kind": "question",
+      "title": "6 · Tabellenschema schreiben",
+      "question": "Schreibe anhand der Objektkarte das Tabellenschema für die Klasse GESCHENKIDEE.",
+      "context": {
+        "kind": "cards",
+        "layout": "right",
+        "cards": [
+          {
+            "shape": "object",
+            "head": "idee1 : GESCHENKIDEE",
+            "lines": [
+              "bezeichnung = \"Puzzle\"",
+              "preis = 14.99",
+              "fürPerson = \"Oma\"",
+              "anlass = \"Geburtstag\"",
+              "bereitsGekauft = FALSCH"
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "sql",
+        "lines": [
+          "GESCHENKIDEE (",
+          "  bezeichnung:Text;",
+          "  preis:Fließkommazahl;",
+          "  fürPerson:Text;",
+          "  anlass:Text;",
+          "  bereitsGekauft:Wahrheitswert",
+          ")"
+        ],
+        "note": "Jedes Attribut steht mit seinem Datentyp in einer eigenen Zeile. Zwischen zwei Attributen steht ein Strichpunkt."
+      }
+    }
+  ]
+}
