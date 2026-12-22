@@ -1,6 +1,6 @@
 {
   "id": "inf10-datenbanken",
-  "outputHtml": "inf10/1-Datenbanken/inf10-datenbanken.html",
+  "outputHtml": "inf10/inf10.html",
   "sourcePresentation": "../../../inf10/1-Datenbanken/Inf10-Instahub-mit-Website.pptx",
   "teacherCodeSource": "../../../../unterricht/lehrercodes-dekodierung.pdf",
   "resources": {
@@ -94,13 +94,15 @@
       "qr": "qr/Inf-10.svg",
       "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe1.html",
       "teacherCode": "M3JF-XW2T",
-      "codeLabel": "Lehrercode für Sicherungsblatt Programmierung 1"
+      "codeLabel": "Lehrercode für Sicherungsblatt 1a und 1b"
     },
     "programmierung-aufgabe1-spielstand": {
       "url": "https://bycs.link/Inf-10",
       "displayUrl": "bycs.link/Inf-10",
       "qr": "qr/Inf-10.svg",
-      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe1-spielstand.html"
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe1-spielstand.html",
+      "teacherCode": "M3JF-XW2T",
+      "codeLabel": "Lehrercode für Sicherungsblatt 1a und 1b"
     },
     "programmierung-aufgabe2": {
       "url": "https://bycs.link/Inf-10",
@@ -108,7 +110,15 @@
       "qr": "qr/Inf-10.svg",
       "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe2.html",
       "teacherCode": "M7TD-XNPF",
-      "codeLabel": "Lehrercode für Sicherungsblatt Programmierung 2"
+      "codeLabel": "Lehrercode für Sicherungsblatt 2a und 2b"
+    },
+    "programmierung-aufgabe2-spielstand": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe2-spielstand.html",
+      "teacherCode": "M7TD-XNPF",
+      "codeLabel": "Lehrercode für Sicherungsblatt 2a und 2b"
     },
     "programmierung-aufgabe3": {
       "url": "https://bycs.link/Inf-10",
@@ -116,7 +126,15 @@
       "qr": "qr/Inf-10.svg",
       "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe3.html",
       "teacherCode": "M2GF-X7MV",
-      "codeLabel": "Lehrercode für Sicherungsblatt Programmierung 3"
+      "codeLabel": "Lehrercode für Sicherungsblatt 3a und 3b"
+    },
+    "programmierung-aufgabe3-spielstand": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe3-spielstand.html",
+      "teacherCode": "M2GF-X7MV",
+      "codeLabel": "Lehrercode für Sicherungsblatt 3a und 3b"
     },
     "programmierung-aufgabe4": {
       "url": "https://bycs.link/Inf-10",
@@ -124,7 +142,27 @@
       "qr": "qr/Inf-10.svg",
       "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe4.html",
       "teacherCode": "M8JL-XR7F",
-      "codeLabel": "Lehrercode für Sicherungsblatt Programmierung 4"
+      "codeLabel": "Lehrercode für Sicherungsblatt 4a und 4b"
+    },
+    "programmierung-aufgabe4-spielstand": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe4-spielstand.html",
+      "teacherCode": "M8JL-XR7F",
+      "codeLabel": "Lehrercode für Sicherungsblatt 4a und 4b"
+    },
+    "programmierung-aufgabe4-wichtelwerkstatt": {
+      "url": "https://franke-schule.de/faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe4-wichtelwerkstatt.html",
+      "displayUrl": "Escape Room öffnen",
+      "qr": "qr/aufgabe4-wichtelwerkstatt.png",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe4-wichtelwerkstatt.html"
+    },
+    "programmierung-aufgabe5": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/aufgabe5.html"
     },
     "aufgabe10": {
       "url": "https://bycs.link/Inf-10",
@@ -159,6 +197,18 @@
       "displayUrl": "bycs.link/Inf-10",
       "qr": "qr/Inf-10.svg",
       "websitePath": "faecher/informatik/klasse-10/2-1-Programmierung-mit-Python/aufgabe2.html"
+    },
+    "python-aufgabe3": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-1-Programmierung-mit-Python/aufgabe3.html"
+    },
+    "python-aufgabe4": {
+      "url": "https://bycs.link/Inf-10",
+      "displayUrl": "bycs.link/Inf-10",
+      "qr": "qr/Inf-10.svg",
+      "websitePath": "faecher/informatik/klasse-10/2-1-Programmierung-mit-Python/aufgabe4.html"
     }
   },
   "slides": [
@@ -268,43 +318,88 @@
     },
     {
       "kind": "module",
-      "title": "Aufgabe 1: Variablen und Datentypen",
+      "title": "Aufgabe 1a: Variablen und Datentypen",
       "resources": [
         "programmierung-aufgabe1"
       ],
-      "instruction": "Klicke auf Aufgabe 1."
+      "instruction": "Klicke auf Aufgabe 1a."
     },
     {
       "kind": "module",
-      "title": "Aufgabe 1+: Projekt Spielstand",
+      "title": "Aufgabe 1b: Projekt Spielstand",
       "resources": [
         "programmierung-aufgabe1-spielstand"
       ],
-      "instruction": "Klicke auf Aufgabe 1+."
+      "instruction": "Klicke auf Aufgabe 1b."
     },
     {
       "kind": "module",
-      "title": "Aufgabe 2: Bedingte Anweisung",
+      "title": "Aufgabe 2a: Bedingte Anweisung",
       "resources": [
         "programmierung-aufgabe2"
       ],
-      "instruction": "Klicke auf Aufgabe 2."
+      "instruction": "Klicke auf Aufgabe 2a."
     },
     {
       "kind": "module",
-      "title": "Aufgabe 3: Bedingte Wiederholung (while)",
+      "title": "Aufgabe 2b: Projekt Spielstand – bedingte Anweisungen",
+      "resources": [
+        "programmierung-aufgabe2-spielstand"
+      ],
+      "instruction": "Klicke auf Aufgabe 2b."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 3a: Bedingte Wiederholung (while)",
       "resources": [
         "programmierung-aufgabe3"
       ],
-      "instruction": "Klicke auf Aufgabe 3."
+      "instruction": "Klicke auf Aufgabe 3a."
     },
     {
       "kind": "module",
-      "title": "Aufgabe 4: Die for-Wiederholung",
+      "title": "Aufgabe 3b: Projekt Spielstand – Wiederholung mit while",
+      "resources": [
+        "programmierung-aufgabe3-spielstand"
+      ],
+      "instruction": "Klicke auf Aufgabe 3b."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 4a: Die for-Wiederholung",
       "resources": [
         "programmierung-aufgabe4"
       ],
-      "instruction": "Klicke auf Aufgabe 4."
+      "instruction": "Klicke auf Aufgabe 4a."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 4b: Projekt Spielstand – Wiederholung mit for",
+      "resources": [
+        "programmierung-aufgabe4-spielstand"
+      ],
+      "instruction": "Klicke auf Aufgabe 4b."
+    },
+    {
+      "kind": "module",
+      "title": "Wichtelwerkstatt",
+      "resources": [
+        "programmierung-aufgabe4-wichtelwerkstatt"
+      ],
+      "feature": {
+        "label": "Aufgabe 4c · Escape Room",
+        "background": "assets/wichtelwerkstatt.webp"
+      },
+      "instruction": "Helft den Wichteln, damit Weihnachten stattfinden kann.",
+      "speakerNote": "Der Countdown von 15 Minuten beginnt beim Klick auf „Werkstatt betreten“. Wechselt nach jedem Raum die Person an der Tastatur."
+    },
+    {
+      "kind": "module",
+      "title": "Aufgabe 5a: Das String-Array",
+      "resources": [
+        "programmierung-aufgabe5"
+      ],
+      "instruction": "Klicke auf Aufgabe 5a."
     },
     {
       "kind": "module",
@@ -329,6 +424,22 @@
         "python-aufgabe2"
       ],
       "instruction": "Klicke auf Python-Aufgabe 2."
+    },
+    {
+      "kind": "module",
+      "title": "Python-Aufgabe 3: Bedingte Wiederholung (while)",
+      "resources": [
+        "python-aufgabe3"
+      ],
+      "instruction": "Klicke auf Python-Aufgabe 3."
+    },
+    {
+      "kind": "module",
+      "title": "Python-Aufgabe 4: for mit range()",
+      "resources": [
+        "python-aufgabe4"
+      ],
+      "instruction": "Klicke auf Python-Aufgabe 4."
     }
   ]
 }
