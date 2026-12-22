@@ -1,0 +1,9 @@
+/* Scoped to this deck by the module builder. Coordinates use the 1280 × 720 canvas. */
+/* Aufgabe 3 (die Folie mit Markierungen im Zitat): Toms Aussage als Zitatkasten, Entscheidung fett.
+   Kein #folie-3: Die Referentenansicht entfernt die IDs der kopierten Folien. */
+.question-slide:has(.lead-mark) .question-text { top: 88px; font-size: 32px; }
+.question-slide:has(.lead-mark) .question-lead { margin-bottom: 16px; padding: 12px 22px; border-left: 8px solid #f3b33d; border-radius: 6px; background: #fff; box-shadow: 0 4px 12px #0b4a7530; font-size: 27px; line-height: 1.3; }
+.question-slide:has(.lead-mark) .question-solution { top: 360px; bottom: 16px; min-height: 0; padding: 14px 28px; font-size: 25px; line-height: 1.25; }
+.question-slide:has(.lead-mark) .question-solution h2 { margin-bottom: 6px; font-size: 22px; }
+.question-slide:has(.lead-mark) .question-solution li + li { margin-top: 8px; }
+.question-slide:has(.lead-mark) .question-solution li:first-child { font-weight: bold; }

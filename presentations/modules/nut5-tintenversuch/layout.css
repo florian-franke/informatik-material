@@ -1,0 +1,26 @@
+/* Scoped to this deck by the module builder. Coordinates use the 1280 × 720 canvas.
+   Keine Folien-IDs: Die Referentenansicht entfernt die IDs der kopierten Folien. */
+/* Folie 2: große Fotos, damit Fäden, Wolken und Tröpfchen erkennbar sind; Entscheidung fett. */
+.fotos-gross .image-context { left: 250px; right: 250px; top: 160px; gap: 24px; }
+.fotos-gross .image-context-item img { height: 250px; }
+.fotos-gross .question-solution { top: 462px; }
+.fotos-gross .question-solution li:nth-child(3) { font-weight: bold; }
+/* Folie 3: dieselben Fotos kleiner; nur die Temperatur ist verschieden – fett. */
+.with-image-context:not(.fotos-gross) .image-context { left: 330px; right: 330px; }
+.with-image-context:not(.fotos-gross) .question-solution li:nth-child(2) { font-weight: bold; }
+/* Folie 6: schmale Begriffsspalte, Inhalt links und normal. */
+.protokoll-teile .fill-table-wrap { top: 230px; }
+.protokoll-teile .fill-table th:first-child, .protokoll-teile .fill-table td:first-child { width: 24%; }
+.protokoll-teile .fill-table td { height: 62px; }
+.protokoll-teile .fill-table th:nth-child(2) { text-align: left; }
+.protokoll-teile .fill-table td:nth-child(2) .filled { place-items: center start; padding: 0 15px; font-size: 25px; font-weight: normal; text-align: left; }
+/* Folie 7: Tabelle höher, damit der Hinweis darunter Platz hat. */
+.protokoll-zuordnen .question-text { top: 92px; }
+.protokoll-zuordnen .fill-table-wrap { top: 214px; font-size: 24px; }
+.protokoll-zuordnen .fill-table th { height: 44px; font-size: 23px; }
+.protokoll-zuordnen .fill-table td { height: 50px; padding: 4px 15px; }
+.protokoll-zuordnen .table-note { margin-top: 12px; font-size: 25px; line-height: 1.25; }
+/* Folien 1 und 4: nur Frage und Stichpunkte; die Lösung nutzt die Fläche unter der Frage. */
+.stichpunkte .question-text { top: 100px; }
+.stichpunkte .question-solution { top: 208px; bottom: 24px; min-height: 0; padding: 14px 30px; font-size: 28px; line-height: 1.3; }
+.stichpunkte .question-solution li + li { margin-top: 10px; }

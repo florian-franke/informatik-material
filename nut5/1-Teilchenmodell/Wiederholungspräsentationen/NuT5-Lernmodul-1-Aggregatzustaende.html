@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Natur und Technik 5 · Teilchenmodell · Aggregatzustände</title>
+  <style>
+    :root { --scale: 1; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body { display: grid; place-items: center; overflow: hidden; background: #142235; }
+    #shell { width: calc(1280px * var(--scale)); height: calc(720px * var(--scale)); }
+    #deck { width: 1280px; height: 720px; position: relative; transform: scale(var(--scale)); transform-origin: top left; }
+    .slide { display: none; position: absolute; inset: 0; overflow: hidden; background: linear-gradient(90deg, #148fe5, #d5efff); }
+    .slide.active { display: block; }
+    .slide header { height: 65px; padding: 11px 30px 0; background: #2e62ed; color: #fff; font: 35px/1.2 Arial, sans-serif; }
+    .resource { position: absolute; inset: 0; font-family: 'Times New Roman', serif; color: #000; }
+    .resource-link { position: absolute; display: flex; align-items: center; height: 86px; padding: 0 10px; border: 2px solid #000; background: #fff; color: #000; font-size: var(--link-size); line-height: 1; text-decoration: none; white-space: nowrap; }
+    .resource-link:hover, .resource-link:focus-visible { text-decoration: underline; }
+    .code { position: absolute; margin: 0; font-size: 48px; line-height: 1.2; white-space: nowrap; }
+    .reveal-step { visibility: hidden; }
+    .reveal-step.revealed { visibility: visible; }
+    .qr-link { position: absolute; display: block; }
+    .qr-link img { display: block; width: 100%; height: 100%; }
+    .resource.single .resource-link { left: 10px; top: 335px; width: 734px; height: 88px; }
+    .resource.single .code { left: 20px; top: 434px; font-size: 40px; }
+    .resource.single .qr-link { left: 752px; top: 96px; width: 512px; height: 512px; }
+    .resource.top .resource-link { left: 72px; top: 167px; width: 758px; }
+    .resource.top .code { left: 95px; top: 259px; font-size: 30px; }
+    .resource.top .qr-link { left: 912px; top: 95px; width: 250px; height: 250px; }
+    .resource.bottom .resource-link { left: 72px; top: 486px; width: 758px; }
+    .resource.bottom .code { left: 95px; top: 572px; font-size: 30px; }
+    .resource.bottom .qr-link { left: 910px; top: 382px; width: 300px; height: 300px; }
+    .module-slide .resource.single .resource-link { left: 72px; top: 228px; width: 730px; }
+    .module-slide .resource.single .qr-link { left: 880px; top: 170px; width: 320px; height: 320px; }
+    .module-instruction { position: absolute; left: 88px; top: 354px; margin: 0; font: 48px/1.2 Arial, sans-serif; }
+    .module-slide .resource.single .code { left: 88px; top: 436px; font: 34px/1.2 Arial, sans-serif; }
+    .code-label, .code-value { display: block; }
+    .code-value { width: fit-content; margin-top: 8px; padding: 2px 20px; border: 3px solid #000; background: #fff; font: 700 76px/1.05 Consolas, 'Courier New', monospace; letter-spacing: 4px; }
+    .resource.single .code-value { font-size: 104px; }
+    .module-slide .resource.single .code-value { font-size: 120px; }
+    .visual-figure { position: absolute; margin: 0; }
+    .visual-figure img { display: block; width: 100%; height: auto; }
+    .visual-slide.login-button .visual-figure { left: 380px; top: 235px; width: 520px; }
+    .visual-slide.login-form .visual-figure { left: 120px; top: 190px; width: 1040px; }
+    .visual-slide.task .visual-figure { left: 165px; top: 180px; width: 950px; box-shadow: 0 6px 18px #0b4a7540; }
+    .visual-code { left: 135px; top: 405px; font: 68px/1.2 Arial, sans-serif; }
+    .visual-code strong { font-family: Consolas, monospace; letter-spacing: 3px; }
+    .question-slide { color: #102f53; font-family: Arial, sans-serif; }
+    .question-text { position: absolute; left: 88px; right: 88px; top: 160px; font: 40px/1.2 Arial, sans-serif; }
+    .question-lead { margin: 0 0 22px; font-size: 31px; }
+    .question-prompt { margin: 0; font-weight: 700; }
+    .question-solution { position: absolute; left: 88px; right: 88px; top: 365px; min-height: 220px; padding: 24px 32px; border-left: 8px solid #2e62ed; background: #fff; box-shadow: 0 6px 18px #0b4a7540; font: 32px/1.3 Arial, sans-serif; }
+    .question-solution h2 { margin: 0 0 15px; font-size: 26px; color: #2e62ed; }
+    .question-solution ul { margin: 0; padding-left: 36px; }
+    .question-solution li + li { margin-top: 10px; }
+    .with-robot-board { background: #fffefb; }
+    .with-robot-board .question-text { left: 60px; right: 60px; top: 108px; font-size: 34px; }
+    .with-robot-board .question-lead { font-size: 29px; margin-bottom: 14px; font-weight: normal; }
+    .robot-review-board { position: absolute; left: 50px; top: 260px; width: 590px; height: 365px; margin: 0; display: flex; align-items: center; }
+    .robot-review-board img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .with-robot-board .question-solution { left: 695px; right: 50px; top: 248px; padding: 0; border: 0; background: transparent; box-shadow: none; min-height: 0; }
+    .with-robot-board .question-solution h2 { font-size: 25px; margin: 0 0 12px; }
+    .struktogram { border: 2px solid #19334b; background: #fff; font: 28px/1.15 Arial, sans-serif; color: #19334b; }
+    .ns-node + .ns-node { border-top: 2px solid #19334b; }
+    .ns-command, .ns-loop-head { padding: 10px 17px; }
+    .ns-loop-head { background: #d8f1f0; }
+    .ns-loop-body { margin-left: 25px; border-left: 2px solid #19334b; border-top: 2px solid #19334b; }
+    .ns-if-head { position: relative; height: 106px; background: #edf4fb; }
+    .ns-if-head svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ns-if-head path { fill: none; stroke: #19334b; stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .ns-condition { position: absolute; top: 10px; left: 10px; right: 10px; text-align: center; font-size: 26px; }
+    .ns-true, .ns-false { position: absolute; bottom: 9px; font-size: 24px; }
+    .ns-true { left: 25px; }
+    .ns-false { right: 25px; }
+    .ns-branches { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid #19334b; }
+    .ns-branches > div + div { border-left: 2px solid #19334b; }
+    .ns-branches .ns-command { padding: 12px 13px; font-size: 26px; }
+    .ns-empty { text-align: center; }
+    .conditional-rule { position: absolute; left: 60px; top: 280px; width: 550px; font: 29px/1.3 Arial, sans-serif; }
+    .conditional-rule img { width: 330px; height: auto; display: block; margin-bottom: 32px; }
+    .conditional-rule ul { margin: 0; padding-left: 28px; }
+    .conditional-rule li + li { margin-top: 16px; }
+    .with-conditional-rule .question-solution { top: 300px; }
+    .link-summary-slide { background: #fffefb; color: #102f53; font-family: Arial, sans-serif; }
+    .link-summary-slide a { color: #16639c; text-underline-offset: 8px; }
+    .summary-main-link { position: absolute; left: 95px; top: 230px; margin: 0; font-size: 78px; font-weight: bold; }
+    .summary-extra-link { position: absolute; left: 95px; top: 435px; margin: 0; font-size: 40px; }
+    .with-summary-tasks .summary-main-link { top: 118px; font-size: 72px; }
+    .summary-tasks { position: absolute; left: 95px; right: 95px; top: 245px; font-size: 32px; line-height: 1.25; }
+    .summary-tasks p { margin: 0 0 15px; }
+    .summary-tasks ol { margin: 0; padding-left: 43px; }
+    .summary-tasks li + li { margin-top: 7px; }
+    .with-summary-tasks .summary-extra-link { top: 575px; }
+    .with-data-flow .question-text, .with-data-flow-solution .question-text { top: 105px; font-size: 35px; }
+    .with-data-flow .question-lead, .with-data-flow-solution .question-lead { margin-bottom: 14px; font-size: 29px; }
+    .dfd-context { position: absolute; left: 70px; top: 258px; width: 610px; height: 420px; margin: 0; }
+    .dfd-svg { display: block; width: 100%; height: 100%; overflow: visible; font: 27px Arial, sans-serif; fill: #102f53; }
+    .dfd-svg ellipse { fill: #fff; stroke: #193653; stroke-width: 2.5; }
+    .dfd-edge { fill: none; stroke: #193653; stroke-width: 2.5; }
+    .dfd-number { fill: #2e62ed; font-weight: bold; }
+    .with-data-flow .question-solution { left: 710px; right: 65px; top: 270px; min-height: 0; padding: 20px 24px; font-size: 29px; }
+    .with-data-flow .question-solution li + li { margin-top: 17px; }
+    .with-data-flow-solution .question-solution { left: 70px; right: 65px; top: 258px; height: 420px; padding: 0; border: 0; background: none; box-shadow: none; }
+    .with-data-flow-solution .question-solution h2 { display: none; }
+    .with-data-flow-solution .dfd-svg { width: 610px; }
+    .dfd-term { position: absolute; left: 645px; right: 0; top: 90px; margin: 0; padding: 20px 14px; background: #fff; font: 27px/1.6 Consolas, 'Courier New', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .with-tree-paths .question-text { top: 115px; font-size: 36px; }
+    .with-tree-paths .question-lead { margin-bottom: 14px; }
+    .tree-paths { position: absolute; left: 88px; right: 88px; top: 306px; display: grid; gap: 18px; font: 27px/1.1 Arial, sans-serif; }
+    .tree-path { display: grid; grid-template-columns: 135px 360px 105px 1fr; gap: 20px; align-items: center; }
+    .tree-path strong { color: #102f53; font-size: 30px; }
+    .tree-test, .tree-result { display: grid; place-items: center; min-height: 62px; padding: 8px 12px; border: 2px solid #193653; background: #fff; text-align: center; }
+    .tree-answer { color: #193653; font-weight: bold; text-align: center; }
+    .tree-answer::after { content: '→'; margin-left: 6px; }
+    .with-tree-paths .question-solution { top: 510px; min-height: 170px; padding: 17px 28px; font-size: 26px; }
+    .with-tree-paths .question-solution h2 { margin-bottom: 7px; font-size: 23px; }
+    .with-tree-paths .question-solution li + li { margin-top: 3px; }
+    .with-fill-table .question-text { top: 108px; font-size: 35px; }
+    .with-fill-table .question-lead { margin-bottom: 12px; font-size: 28px; }
+    .fill-table-wrap { position: absolute; left: 88px; right: 88px; top: 315px; font: 27px/1.15 Arial, sans-serif; }
+    .fill-table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 6px 18px #0b4a7540; }
+    .fill-table th, .fill-table td { height: 54px; padding: 6px 15px; border: 2px solid #97b5cc; text-align: center; }
+    .fill-table th { background: #eaf3f7; color: #102f53; font-size: 25px; }
+    .fill-table th:first-child, .fill-table td:first-child { width: 38%; text-align: left; }
+    .fill-table .answer-cell { position: relative; }
+    .fill-table .blank-slot { color: #6c8193; }
+    .fill-table .filled { position: absolute; inset: 0; display: grid; place-items: center; background: #fff; color: #143b60; }
+    .fill-table .corrected { color: #143b60; }
+    .fill-table .correction-cell:has(.corrected.revealed) .wrong { text-decoration: line-through; color: #8b4850; }
+    .table-note { margin: 14px 0 0; font-size: 28px; font-weight: bold; }
+    .with-cloze .question-text { top: 108px; font-size: 35px; }
+    .cloze-context { position: absolute; left: 88px; right: 88px; top: 280px; font: 35px/1.6 Arial, sans-serif; }
+    .cloze-context > p { margin: 0 0 28px; }
+    .cloze-slot { display: inline-grid; min-width: 100px; padding: 0 12px; border-bottom: 2px solid #102f53; vertical-align: baseline; text-align: center; white-space: nowrap; }
+    .cloze-placeholder, .cloze-answer { grid-area: 1 / 1; }
+    .cloze-slot:has(.cloze-answer.revealed) .cloze-placeholder { visibility: hidden; }
+    .cloze-context .cloze-note { margin-top: 32px; font-size: 28px; font-weight: bold; }
+    .with-fish-tree .question-text { top: 92px; font-size: 32px; }
+    .with-fish-tree .question-lead { margin-bottom: 12px; font-size: 26px; }
+    .with-fish-tree .question-solution { top: 300px; min-height: 382px; padding: 8px 15px; }
+    .with-fish-tree .question-solution h2 { margin: 0; font-size: 23px; }
+    .fish-tree-svg { display: block; width: 100%; height: 340px; overflow: visible; font-family: Arial, sans-serif; }
+    .fish-tree-svg line { stroke: #193653; stroke-width: 2.5; }
+    .fish-tree-svg .decision rect { fill: #eaf3f7; stroke: #193653; stroke-width: 2.5; }
+    .fish-tree-svg .leaf rect { fill: #f2f3f4; stroke: #66727a; stroke-width: 2.5; }
+    .fish-tree-svg g text { fill: #102f53; font-size: 23px; font-weight: bold; text-anchor: middle; }
+    .fish-tree-svg .edge-label { fill: #102f53; font-size: 19px; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5; stroke-linejoin: round; }
+    .with-schema .question-text { top: 105px; font-size: 35px; }
+    .with-schema .question-lead { margin-bottom: 14px; font-size: 29px; }
+    .with-schema .question-solution { top: 300px; min-height: 370px; padding: 15px 32px; }
+    .with-schema .question-solution h2 { margin-bottom: 7px; font-size: 24px; }
+    .schema-code { margin: 0; font: 29px/1.18 Consolas, 'Courier New', monospace; white-space: pre; }
+    .schema-note { margin: 9px 0 0; font-size: 26px; font-weight: bold; }
+    .with-sql-context .question-text { top: 118px; font-size: 38px; }
+    .sql-context { position: absolute; left: 88px; right: 88px; top: 285px; margin: 0; padding: 20px 28px; background: #fff; box-shadow: 0 6px 18px #0b4a7540; color: #102f53; font: 31px/1.24 Consolas, 'Courier New', monospace; }
+    .with-sql-context .question-solution { top: 485px; min-height: 190px; padding: 16px 28px; font-size: 27px; }
+    .with-sql-context .question-solution h2 { margin-bottom: 8px; font-size: 23px; }
+    .with-sql-context .question-solution li + li { margin-top: 5px; }
+    .with-sql-solution .question-text { top: 135px; font-size: 38px; }
+    .with-sql-solution .question-lead { margin-bottom: 15px; font-size: 30px; }
+    .with-sql-solution .question-solution { top: 335px; min-height: 305px; padding: 20px 30px; }
+    .with-sql-solution .question-solution h2 { margin-bottom: 12px; font-size: 24px; }
+    .sql-code { margin: 0; color: #102f53; font: 31px/1.25 Consolas, 'Courier New', monospace; white-space: pre; }
+    .with-sql-context.with-sql-solution .question-text { top: 118px; }
+    .with-sql-context.with-sql-solution .question-solution { top: 485px; min-height: 190px; padding: 16px 28px; }
+    .with-sql-context.with-sql-solution .question-solution h2 { margin-bottom: 8px; font-size: 23px; }
+    .with-sql-context.with-sql-solution .sql-code { font-size: 27px; line-height: 1.24; }
+    .sql-note { margin: 16px 0 0; font-size: 27px; }
+    .with-source-tables .question-text { top: 105px; font-size: 35px; }
+    .with-source-tables .question-lead { margin-bottom: 10px; font-size: 27px; }
+    .source-tables { position: absolute; left: 70px; right: 70px; top: 250px; display: grid; grid-template-columns: repeat(var(--table-count), minmax(0, 1fr)); gap: 24px; align-items: start; }
+    .source-table { width: 100%; border-collapse: collapse; background: #fff; font: 26px/1.15 Arial, sans-serif; }
+    .source-table caption { padding: 0 0 12px; color: #102f53; text-align: left; font-size: 29px; font-weight: bold; }
+    .source-table th, .source-table td { height: 42px; padding: 5px 10px; border: 2px solid #97b5cc; text-align: left; white-space: nowrap; }
+    .source-table th { background: #eaf3f7; font-size: 24px; }
+    .source-table .numeric-cell { text-align: right; }
+    .source-tables.tables-fit-content { display: flex; justify-content: center; }
+    .source-tables.tables-fit-content .source-table { width: max-content; }
+    .column-key { display: block; margin-top: 3px; font-size: 18px; font-weight: normal; }
+    .with-compact-tables .question-text { top: 100px; font-size: 33px; }
+    .with-compact-tables .question-lead { font-size: 26px; margin-bottom: 12px; }
+    .with-compact-tables > .source-tables { top: 230px; }
+    .with-compact-tables > .source-tables .source-table caption { font-size: 27px; padding-bottom: 10px; }
+    .with-compact-tables > .source-tables .source-table th { font-size: 23px; }
+    .with-compact-tables > .source-tables .source-table td { height: 37px; font-size: 25px; padding: 3px 10px; }
+    .with-source-tables.with-compact-tables .question-solution { top: 530px; font-size: 27px; }
+    .with-compact-tables:has(> .source-tables tr:nth-child(4)):not(:has(> .source-tables tr:nth-child(5))) .question-solution { top: 490px; }
+    .with-compact-tables:not(:has(> .source-tables tr:nth-child(4))) .question-solution { top: 450px; }
+    .with-source-tables .question-solution { top: 520px; min-height: 0; padding: 16px 28px; font-size: 28px; }
+    .with-source-tables .question-solution h2 { margin-bottom: 8px; font-size: 23px; }
+    .with-source-tables .question-solution li + li { margin-top: 5px; }
+    .with-table-solution .question-solution { top: 235px; min-height: 0; }
+    .with-source-tables.with-compact-tables.with-table-solution .question-solution { top: 235px; }
+    .with-table-solution .question-solution .source-tables { position: static; }
+    .with-table-solution .question-solution .source-table caption { font-size: 26px; }
+    .with-table-solution .question-solution .source-table th, .with-table-solution .question-solution .source-table td { height: 49px; text-align: left; }
+    .with-table-solution:has(.question-solution.revealed) > .source-tables { visibility: hidden; }
+    .class-diagram { display: flex; align-items: center; justify-content: center; margin: 12px 0 0; }
+    .class-box { display: grid; place-items: center; width: 255px; height: 105px; border: 3px solid #193653; background: #f5faff; font-weight: bold; text-align: center; }
+    .class-relation { display: flex; align-items: center; justify-content: space-between; width: 250px; height: 3px; background: #193653; }
+    .class-relation span { position: relative; top: -23px; background: #fff; padding: 0 5px; font-size: 29px; }
+
+    .with-image-context .question-text { top: 78px; font-size: 32px; }
+    .image-context { position: absolute; left: 70px; right: 70px; top: 164px; display: grid; grid-template-columns: repeat(var(--image-count), minmax(0, 1fr)); gap: 28px; }
+    .image-context-item { margin: 0; padding: 8px 10px 4px; border: 1px solid #c7d8e8; border-radius: 8px; background: #fff; text-align: center; }
+    .image-context-item img { display: block; width: 100%; height: 165px; object-fit: contain; }
+    .image-context-item figcaption { margin-top: 2px; color: #102f53; font: bold 22px/1.2 Arial, sans-serif; }
+    .with-image-context .question-solution { top: 378px; bottom: 14px; min-height: 0; padding: 10px 28px; font-size: 24px; line-height: 1.25; }
+    .with-image-context .question-solution h2 { margin-bottom: 4px; font-size: 22px; }
+    .with-image-context .question-solution li + li { margin-top: 6px; }
+
+    .with-column-solution .question-text { top: 90px; font-size: 34px; }
+    .with-column-solution .question-solution { left: 50px; right: 50px; top: 200px; bottom: 16px; min-height: 0; padding: 12px 24px; font-size: 24px; line-height: 1.25; }
+    .with-column-solution .question-solution h2 { margin-bottom: 4px; font-size: 22px; }
+    .solution-columns { display: grid; grid-template-columns: repeat(var(--column-count), minmax(0, 1fr)); gap: 24px; }
+    .solution-column-label { margin: 0 0 6px; color: #2e62ed; font: bold 28px/1.2 Arial, sans-serif; text-align: center; }
+    .solution-column-body img { display: block; width: 100%; height: 180px; object-fit: contain; }
+    .solution-column-body p { margin: 8px 0 0; }
+    .solution-columns-caption { margin: 6px 0 0; color: #4a6178; font-size: 20px; text-align: right; }
+    .solution-columns-note { margin: 8px 0 0; padding: 8px 16px; border-left: 6px solid #f3b33d; background: #fff8e6; font-weight: bold; }
+
+    .lead-mark { position: relative; isolation: isolate; }
+    .lead-mark-bg { position: absolute; inset: -1px -4px; z-index: -1; border-radius: 4px; background: #ffd76a; box-shadow: inset 0 -4px 0 #d97706; }
+
+    .sequence-line { position: absolute; left: 66px; right: 66px; top: 430px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: Arial, sans-serif; }
+    .sequence-item { display: flex; align-items: center; justify-content: center; gap: 12px; width: 330px; height: 135px; padding: 16px; border: 2px solid #000; background: #fff; font-size: 30px; text-align: center; white-space: nowrap; }
+    .sequence-item.current { border: 6px solid #2e62ed; font-weight: bold; }
+    .sequence-number { font-size: 42px; }
+    .sequence-arrow { color: #17355b; font-size: 49px; line-height: 1; }
+    .repeat-slide { font-family: Arial, sans-serif; color: #102f53; }
+    .repeat-slide header { font-size: 32px; padding-right: 280px; }
+    .repeat-board { position: absolute; left: 100px; top: 105px; width: 1080px; margin: 0; }
+    .repeat-board img { display: block; width: 100%; height: auto; }
+    .robot-block { display: flex; align-items: center; justify-content: center; min-height: 51px; border-radius: 11px; background: #824aa9; box-shadow: 0 4px 0 #5e337f; color: white; font-size: 26px; white-space: nowrap; }
+    .repeat-start { position: absolute; left: 92px; top: 398px; display: flex; gap: 18px; }
+    .repeat-start .robot-block { width: 275px; }
+    .repeat-many { position: absolute; left: 92px; right: 92px; top: 477px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px 12px; }
+    .repeat-many .robot-block { min-width: 0; font-size: 22px; }
+    .repeat-punchline { position: absolute; left: 92px; bottom: 23px; margin: 0; font-size: 35px; font-weight: 700; }
+    .repeat-solution { position: absolute; left: 150px; right: 150px; top: 405px; display: flex; align-items: center; gap: 130px; }
+    .loop-shell { width: 500px; min-height: 190px; border-radius: 13px; background: #3bb2b2; box-shadow: 0 6px 0 #238787; }
+    .loop-head { padding: 20px 30px 10px; color: #fff; font-size: 42px; }
+    .loop-head strong { display: inline-block; min-width: 70px; padding: 0 7px; border-radius: 8px; background: #e8f4f5; color: #103c43; text-align: center; }
+    .loop-body { min-height: 95px; padding: 10px 30px 22px 65px; }
+    .loop-body .robot-block { width: 350px; height: 60px; }
+    .repeat-payoff { display: grid; justify-items: start; color: #102f53; }
+    .repeat-payoff strong { font-size: 92px; line-height: 1; }
+    .repeat-payoff span { margin-left: 10px; font-size: 34px; font-weight: bold; }
+    .repeat-payoff small { margin-top: 14px; font-size: 29px; }
+    .repeat-rule-note { position: absolute; left: 150px; bottom: 30px; margin: 0; font-size: 33px; font-weight: 700; }
+    .repeat-task-instruction { margin: 52px 88px 0; font-size: 39px; line-height: 1.25; }
+    .repeat-task-list { display: grid; gap: 16px; margin: 45px 100px 0 142px; padding: 0; font-size: 33px; }
+    .repeat-task-list li { padding: 10px 20px 10px 12px; }
+    .repeat-task-list li.current { background: #fff; border-left: 9px solid #2e62ed; font-weight: bold; }
+    nav { position: absolute; right: 18px; top: 11px; display: flex; gap: 8px; align-items: center; padding: 5px 8px; border-radius: 8px; background: #ffffffeb; font: 16px Arial, sans-serif; }
+    nav button { min-width: 38px; height: 34px; border: 1px solid #8c99a8; border-radius: 5px; background: #fff; color: #182737; font: 21px Arial, sans-serif; cursor: pointer; }
+    nav #open-presenter { width: auto; padding: 0 10px; font-size: 16px; }
+    nav button:disabled { opacity: .4; cursor: default; }
+    nav output { min-width: 52px; text-align: center; }
+    #presenter-shell { display: none; }
+    body.presenter-mode { display: block; overflow: auto; color: #fff; font-family: Arial, sans-serif; }
+    body.presenter-mode #shell { display: none; }
+    body.presenter-mode #presenter-shell { display: block; width: 100%; padding: 20px 24px 28px; }
+    .presenter-toolbar { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+    .presenter-toolbar h1 { margin: 0 auto 0 0; font-size: 24px; }
+    .presenter-toolbar output { font-size: 17px; }
+    .presenter-toolbar button { min-width: 96px; padding: 9px 14px; border: 1px solid #aebccd; border-radius: 6px; background: #fff; color: #182737; font: 17px Arial, sans-serif; cursor: pointer; }
+    .presenter-toolbar button:disabled { opacity: .4; cursor: default; }
+    .presenter-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; }
+    .presenter-panel { min-width: 0; }
+    .presenter-notes { grid-column: 1 / -1; padding: 14px 18px; border-left: 4px solid #70b7ff; background: #26364a; font-size: 18px; line-height: 1.45; }
+    .presenter-notes[hidden] { display: none; }
+    .presenter-panel h2 { margin: 0 0 10px; font-size: 20px; font-weight: normal; }
+    .presenter-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #26364a; box-shadow: 0 8px 24px #0006; }
+    .presenter-stage .slide { display: block; width: 1280px; height: 720px; inset: 0 auto auto 0; transform-origin: top left; }
+    .presenter-empty { display: grid; place-items: center; height: 100%; color: #ccd6e1; font-size: 20px; }
+    @media (max-width: 900px) { .presenter-grid { grid-template-columns: 1fr; } .presenter-toolbar { flex-wrap: wrap; } }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { width: auto; height: auto; overflow: visible; display: block; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #shell, #deck { width: 1280px; height: auto; transform: none; }
+      .slide, .slide.active { display: block; position: relative; width: 1280px; height: 720px; break-after: page; page-break-after: always; }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+      .reveal-step { visibility: visible; }
+      .with-table-solution > .source-tables { visibility: hidden; }
+      .fill-table .blank-slot { visibility: hidden; }
+      .fill-table .wrong { text-decoration: line-through; }
+      nav { display: none; }
+      #presenter-shell { display: none !important; }
+    }
+  /* Scoped to this deck by the module builder. Coordinates use the 1280 × 720 canvas. */
+/* Aufgabe 3 (die Folie mit Markierungen im Zitat): Toms Aussage als Zitatkasten, Entscheidung fett.
+   Kein #folie-3: Die Referentenansicht entfernt die IDs der kopierten Folien. */
+.question-slide:has(.lead-mark) .question-text { top: 88px; font-size: 32px; }
+.question-slide:has(.lead-mark) .question-lead { margin-bottom: 16px; padding: 12px 22px; border-left: 8px solid #f3b33d; border-radius: 6px; background: #fff; box-shadow: 0 4px 12px #0b4a7530; font-size: 27px; line-height: 1.3; }
+.question-slide:has(.lead-mark) .question-solution { top: 360px; bottom: 16px; min-height: 0; padding: 14px 28px; font-size: 25px; line-height: 1.25; }
+.question-slide:has(.lead-mark) .question-solution h2 { margin-bottom: 6px; font-size: 22px; }
+.question-slide:has(.lead-mark) .question-solution li + li { margin-top: 8px; }
+.question-slide:has(.lead-mark) .question-solution li:first-child { font-weight: bold; }
+
+  </style>
+</head>
+<body>
+  <div id="shell"><main id="deck"><section class="slide question-slide with-image-context active" id="folie-1" aria-label="Folie 1: 1 · Was passiert hier?" data-speaker-note="Erst die Beobachtung (Stoffebene), dann die Erklärung mit Teilchen (Modellebene). Beim Trocknen wird kein Dampf gezeichnet; die Teilchen in der Luft sind unsichtbar. Das Fachwort Verdunsten stand in der ersten Stunde nicht im Material." >
+    <header>1 · Was passiert hier?</header>
+    <div class="question-text">
+      <p class="question-prompt">Erkläre den Vorgang, den du auf den beiden Bildern beobachten kannst.</p></div><div class="image-context" style="--image-count: 2"><figure class="image-context-item"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NjAgMjQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxpbmtzIGVpbiBncm/Dn2VyIEVpc3fDvHJmZWwgYXVmIGVpbmVtIFRlbGxlciwgcmVjaHRzIGRlcnNlbGJlIEVpc3fDvHJmZWwga2xlaW5lciB1bmQgYWJnZXJ1bmRldCBpbiBlaW5lciBXYXNzZXJsYWNoZSI+CiAgPHRpdGxlPkxpbmtzIGVpbiBncm/Dn2VyIEVpc3fDvHJmZWwgYXVmIGVpbmVtIFRlbGxlciwgcmVjaHRzIGRlcnNlbGJlIEVpc3fDvHJmZWwga2xlaW5lciB1bmQgYWJnZXJ1bmRldCBpbiBlaW5lciBXYXNzZXJsYWNoZTwvdGl0bGU+CiAgPGcgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzEwMmY1MyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+CiAgICA8dGV4dCB4PSIxMzAiIHk9IjMwIj52b3JoZXI8L3RleHQ+CiAgICA8dGV4dCB4PSI0MzAiIHk9IjMwIj5zcMOkdGVyPC90ZXh0PgogIDwvZz4KICA8IS0tIFBmZWlsOiBaZWl0IHZlcmdlaHQgLS0+CiAgPHBhdGggZD0iTTI2MiAxMzIgSDI5MiIgc3Ryb2tlPSIjMTczMjRkIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yODYgMTIyIEwzMDAgMTMyIEwyODYgMTQyIFoiIGZpbGw9IiMxNzMyNGQiLz4KICA8IS0tIHZvcmhlcjogVGVsbGVyIHVuZCBncm/Dn2VyIEVpc3fDvHJmZWwgLS0+CiAgPGVsbGlwc2UgY3g9IjEzMCIgY3k9IjIwMCIgcng9IjExMiIgcnk9IjE2IiBmaWxsPSIjZWVmM2Y3IiBzdHJva2U9IiM4Y2E1YjciIHN0cm9rZS13aWR0aD0iNCIvPgogIDxnIHN0cm9rZT0iIzM5NzlhNSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik04NCAxMDIgTDExMCA3OCBMMTk2IDc4IEwxNzAgMTAyIFoiIGZpbGw9IiNmN2ZjZmYiLz4KICAgIDxwYXRoIGQ9Ik0xNzAgMTAyIEwxOTYgNzggTDE5NiAxNjYgTDE3MCAxOTIgWiIgZmlsbD0iI2M5ZTZmNSIvPgogICAgPHJlY3QgeD0iODQiIHk9IjEwMiIgd2lkdGg9Ijg2IiBoZWlnaHQ9IjkwIiBmaWxsPSIjZTRmNGZjIi8+CiAgPC9nPgogIDxwYXRoIGQ9Ik05NiAxNzYgVjExNiBIMTI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBzcMOkdGVyOiBUZWxsZXIsIFdhc3NlcmxhY2hlLCBrbGVpbmVyIGFiZ2VydW5kZXRlciBFaXN3w7xyZmVsLCBUcm9wZmVuIC0tPgogIDxlbGxpcHNlIGN4PSI0MzAiIGN5PSIyMDAiIHJ4PSIxMTIiIHJ5PSIxNiIgZmlsbD0iI2VlZjNmNyIgc3Ryb2tlPSIjOGNhNWI3IiBzdHJva2Utd2lkdGg9IjQiLz4KICA8ZWxsaXBzZSBjeD0iNDMwIiBjeT0iMTk5IiByeD0iODIiIHJ5PSIxMCIgZmlsbD0iIzg4YzhlOSIgc3Ryb2tlPSIjM2Y4MmIxIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8ZyBzdHJva2U9IiMzOTc5YTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNNDA0IDE1MCBRNDA2IDEzOCA0MTggMTM2IEw0NTIgMTM2IFE0NjIgMTM3IDQ1NiAxNDYgTDQ1MCAxNTEgWiIgZmlsbD0iI2Y3ZmNmZiIvPgogICAgPHBhdGggZD0iTTQ1MCAxNTEgTDQ1NyAxNDUgUTQ2MiAxNDIgNDYyIDE1MCBMNDYyIDE3OCBRNDYyIDE4NiA0NTUgMTkxIEw0NTAgMTk1IFoiIGZpbGw9IiNjOWU2ZjUiLz4KICAgIDxwYXRoIGQ9Ik00MDQgMTU2IFE0MDQgMTUwIDQxMCAxNTAgTDQ0NCAxNTAgUTQ1MCAxNTAgNDUwIDE1NyBMNDUwIDE5MCBRNDUwIDE5NyA0NDMgMTk3IEw0MTEgMTk3IFE0MDQgMTk3IDQwNCAxOTAgWiIgZmlsbD0iI2U0ZjRmYyIvPgogIDwvZz4KICA8cGF0aCBkPSJNNDEyIDE4NiBWMTYwIEg0MjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8ZyBmaWxsPSIjODhjOGU5IiBzdHJva2U9IiMzZjgyYjEiIHN0cm9rZS13aWR0aD0iMi41Ij4KICAgIDxwYXRoIGQ9Ik00ODggMTUwIEM0OTEgMTYwIDQ5OCAxNjUgNDk4IDE3MiBBMTAgMTAgMCAwIDEgNDc4IDE3MiBDNDc4IDE2NSA0ODUgMTYwIDQ4OCAxNTAgWiIvPgogICAgPHBhdGggZD0iTTM3MiAxNjYgQzM3NCAxNzMgMzc5IDE3NiAzNzkgMTgxIEE3IDcgMCAwIDEgMzY1IDE4MSBDMzY1IDE3NiAzNzAgMTczIDM3MiAxNjYgWiIvPgogIDwvZz4KPC9zdmc+Cg==" alt="Bild 1: Links ein großer Eiswürfel auf einem Teller, rechts derselbe Eiswürfel kleiner und abgerundet in einer Wasserlache."><figcaption>Bild 1</figcaption></figure><figure class="image-context-item"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NjAgMjQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxpbmtzIGVpbmUgZ3Jvw59lIFBmw7x0emUgYXVmIGRlbSBCb2RlbiBpbiBkZXIgU29ubmUsIHJlY2h0cyBhbSBzZWxiZW4gT3J0IG51ciBub2NoIGVpbmUga2xlaW5lIFBmw7x0emUiPgogIDx0aXRsZT5MaW5rcyBlaW5lIGdyb8OfZSBQZsO8dHplIGF1ZiBkZW0gQm9kZW4gaW4gZGVyIFNvbm5lLCByZWNodHMgYW0gc2VsYmVuIE9ydCBudXIgbm9jaCBlaW5lIGtsZWluZSBQZsO8dHplPC90aXRsZT4KICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMTAyZjUzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KICAgIDx0ZXh0IHg9IjEzMCIgeT0iMzAiPnZvcmhlcjwvdGV4dD4KICAgIDx0ZXh0IHg9IjQzMCIgeT0iMzAiPnNww6R0ZXI8L3RleHQ+CiAgPC9nPgogIDwhLS0gUGZlaWw6IFplaXQgdmVyZ2VodCAtLT4KICA8cGF0aCBkPSJNMjYyIDEzMiBIMjkyIiBzdHJva2U9IiMxNzMyNGQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTI4NiAxMjIgTDMwMCAxMzIgTDI4NiAxNDIgWiIgZmlsbD0iIzE3MzI0ZCIvPgogIDwhLS0gU29ubmUgaW4gYmVpZGVuIEJpbGRlcm4gLS0+CiAgPGcgaWQ9InNvbm5lIiBzdHJva2U9IiNlOGEzMTciIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxjaXJjbGUgY3g9IjIxMiIgY3k9Ijc0IiByPSIxNyIgZmlsbD0iI2YzYjMzZCIvPgogICAgPHBhdGggZD0iTTIxMiA0NiBWNDAgTTIxMiAxMDIgVjEwOCBNMTg0IDc0IEgxNzggTTI0MCA3NCBIMjQ2IE0xOTIgNTQgTDE4OCA1MCBNMjMyIDU0IEwyMzYgNTAgTTE5MiA5NCBMMTg4IDk4IE0yMzIgOTQgTDIzNiA5OCIvPgogIDwvZz4KICA8dXNlIGhyZWY9IiNzb25uZSIgeD0iMzAwIi8+CiAgPCEtLSBCb2RlbiAtLT4KICA8cGF0aCBkPSJNMTQgMjA2IEgyNDYgTTMxNCAyMDYgSDU0NiIgc3Ryb2tlPSIjOGNhNWI3IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gdm9yaGVyOiBncm/Dn2UgUGbDvHR6ZSAtLT4KICA8cGF0aCBkPSJNMzAgMTg2IFE0NiAxNjYgODIgMTc0IFExMDggMTU0IDE0MiAxNzAgUTE4MCAxNjAgMjA0IDE3OCBRMjM0IDE4MCAyMjYgMTk0IFEyMDYgMjA2IDE3MCAxOTkgUTE0MCAyMTAgMTA0IDIwMSBRNjYgMjA4IDQ0IDIwMCBRMjAgMTk2IDMwIDE4NiBaIiBmaWxsPSIjODhjOGU5IiBzdHJva2U9IiMzZjgyYjEiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxwYXRoIGQ9Ik03OCAxODQgUTExOCAxNzQgMTYwIDE4MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhmM2ZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gc3DDpHRlcjogZnLDvGhlcmVyIFJhbmQgZ2VzdHJpY2hlbHQsIGtsZWluZSBQZsO8dHplIGFtIHNlbGJlbiBPcnQgLS0+CiAgPHBhdGggZD0iTTMzMCAxODYgUTM0NiAxNjYgMzgyIDE3NCBRNDA4IDE1NCA0NDIgMTcwIFE0ODAgMTYwIDUwNCAxNzggUTUzNCAxODAgNTI2IDE5NCBRNTA2IDIwNiA0NzAgMTk5IFE0NDAgMjEwIDQwNCAyMDEgUTM2NiAyMDggMzQ0IDIwMCBRMzIwIDE5NiAzMzAgMTg2IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I3YzZkMyIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNyIvPgogIDxwYXRoIGQ9Ik00MDQgMTkwIFE0MTQgMTgwIDQzNCAxODQgUTQ1NiAxNzggNDY2IDE5MCBRNDU4IDE5OSA0MzQgMTk3IFE0MTIgMjAwIDQwNCAxOTAgWiIgZmlsbD0iIzg4YzhlOSIgc3Ryb2tlPSIjM2Y4MmIxIiBzdHJva2Utd2lkdGg9IjQiLz4KPC9zdmc+Cg==" alt="Bild 2: Links eine große Pfütze auf dem Boden in der Sonne, rechts am selben Ort nur noch eine kleine Pfütze."><figcaption>Bild 2</figcaption></figure></div><div class="question-solution reveal-step" data-step="1"><h2>Lösung</h2><ul><li class="reveal-step" data-step="1">Bild 1: Der Eiswürfel schmilzt. Das feste Eis wird flüssig.</li><li class="reveal-step" data-step="2">Die Teilchen verlassen ihre festen Plätze. Sie bleiben nahe beieinander und wechseln ihre Nachbarn.</li><li class="reveal-step" data-step="3">Bild 2: Die Pfütze trocknet. Sie wird kleiner.</li><li class="reveal-step" data-step="4">Einige Teilchen verlassen die flüssige Pfütze und verteilen sich gasförmig in der Umgebung.</li><li class="reveal-step" data-step="5">In beiden Fällen bleiben die Teilchen dieselben. Sie verschwinden nicht. Es ändern sich nur Anordnung, Abstände und Bewegung.</li></ul></div>
+  </section>
+<section class="slide question-slide with-column-solution" id="folie-2" aria-label="Folie 2: 2 · Drei Aggregatzustände" data-speaker-note="In allen drei Kästen sind es dieselben 15 Teilchen mit gleicher Größe und Farbe. Abstände: fest am kleinsten, flüssig etwas größer, gasförmig groß." aria-hidden="true">
+    <header>2 · Drei Aggregatzustände</header>
+    <div class="question-text">
+      <p class="question-prompt">Nenne die drei Aggregatzustände. Beschreibe sie mit Hilfe des Teilchenmodells.</p></div><div class="question-solution reveal-step" data-step="1"><h2>Lösung</h2><div class="solution-columns" style="--column-count: 3"><div class="solution-column"><p class="solution-column-label reveal-step" data-step="1">fest</p><div class="solution-column-body reveal-step" data-step="2"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1vZGVsbGJpbGQgZmVzdDogMTUgZ2xlaWNoZSBUZWlsY2hlbiBpbiBlaW5lbSByZWdlbG3DpMOfaWdlbiBSYXN0ZXIgbWl0IGtsZWluZW4gQWJzdMOkbmRlbiI+CiAgPHRpdGxlPk1vZGVsbGJpbGQgZmVzdDogMTUgZ2xlaWNoZSBUZWlsY2hlbiBpbiBlaW5lbSByZWdlbG3DpMOfaWdlbiBSYXN0ZXIgbWl0IGtsZWluZW4gQWJzdMOkbmRlbjwvdGl0bGU+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjI5MiIgaGVpZ2h0PSIxOTIiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiM4YWE2YzAiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxnIGNsYXNzPSJ0ZWlsY2hlbiIgZmlsbD0iI2RmOGIzNSIgc3Ryb2tlPSIjOGM0YjE0IiBzdHJva2Utd2lkdGg9IjIiPgogICAgPGNpcmNsZSBjeD0iOTAiIGN5PSIxODAiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxODAiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIxNTAiIGN5PSIxODAiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIxODAiIGN5PSIxODAiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIyMTAiIGN5PSIxODAiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSI5MCIgY3k9IjE1MCIgcj0iMTAiLz4KICAgIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjE1MCIgcj0iMTAiLz4KICAgIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjE1MCIgcj0iMTAiLz4KICAgIDxjaXJjbGUgY3g9IjE4MCIgY3k9IjE1MCIgcj0iMTAiLz4KICAgIDxjaXJjbGUgY3g9IjIxMCIgY3k9IjE1MCIgcj0iMTAiLz4KICAgIDxjaXJjbGUgY3g9IjkwIiBjeT0iMTIwIiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iMTIwIiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTIwIiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMTgwIiBjeT0iMTIwIiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMjEwIiBjeT0iMTIwIiByPSIxMCIvPgogIDwvZz4KPC9zdmc+Cg==" alt="Modellbild fest: 15 gleiche Teilchen in einem regelmäßigen Raster mit kleinen Abständen"><p>Die Teilchen schwingen um feste Plätze.</p></div></div><div class="solution-column"><p class="solution-column-label reveal-step" data-step="1">flüssig</p><div class="solution-column-body reveal-step" data-step="3"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1vZGVsbGJpbGQgZmzDvHNzaWc6IGRpZXNlbGJlbiAxNSBUZWlsY2hlbiB1bmdlb3JkbmV0IHVuZCBuYWhlIGJlaWVpbmFuZGVyIGFtIEJvZGVuIj4KICA8dGl0bGU+TW9kZWxsYmlsZCBmbMO8c3NpZzogZGllc2VsYmVuIDE1IFRlaWxjaGVuIHVuZ2VvcmRuZXQgdW5kIG5haGUgYmVpZWluYW5kZXIgYW0gQm9kZW48L3RpdGxlPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIyOTIiIGhlaWdodD0iMTkyIiByeD0iNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjOGFhNmMwIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8ZyBjbGFzcz0idGVpbGNoZW4iIGZpbGw9IiNkZjhiMzUiIHN0cm9rZT0iIzhjNGIxNCIgc3Ryb2tlLXdpZHRoPSIyIj4KICAgIDxjaXJjbGUgY3g9IjM0IiBjeT0iMTc5IiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iNjkiIGN5PSIxNzciIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIxMDQiIGN5PSIxODAiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIxMzkiIGN5PSIxNzgiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIxNzQiIGN5PSIxODAiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIyMDkiIGN5PSIxNzciIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIyNDQiIGN5PSIxNzkiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIyNzYiIGN5PSIxNzUiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSI1MiIgY3k9IjE0NSIgcj0iMTAiLz4KICAgIDxjaXJjbGUgY3g9Ijg3IiBjeT0iMTQ3IiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMTIxIiBjeT0iMTQzIiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMTU3IiBjeT0iMTQ3IiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMTkyIiBjeT0iMTQ0IiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMjI3IiBjeT0iMTQ3IiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMjYxIiBjeT0iMTQzIiByPSIxMCIvPgogIDwvZz4KPC9zdmc+Cg==" alt="Modellbild flüssig: dieselben 15 Teilchen ungeordnet und nahe beieinander am Boden"><p>Die Teilchen bleiben nahe beieinander und wechseln ihre Nachbarn.</p></div></div><div class="solution-column"><p class="solution-column-label reveal-step" data-step="1">gasförmig</p><div class="solution-column-body reveal-step" data-step="4"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1vZGVsbGJpbGQgZ2FzZsO2cm1pZzogZGllc2VsYmVuIDE1IFRlaWxjaGVuIHdlaXQgdm9uZWluYW5kZXIgZW50ZmVybnQgaW0gZ2FuemVuIEthc3RlbiI+CiAgPHRpdGxlPk1vZGVsbGJpbGQgZ2FzZsO2cm1pZzogZGllc2VsYmVuIDE1IFRlaWxjaGVuIHdlaXQgdm9uZWluYW5kZXIgZW50ZmVybnQgaW0gZ2FuemVuIEthc3RlbjwvdGl0bGU+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjI5MiIgaGVpZ2h0PSIxOTIiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiM4YWE2YzAiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxnIGNsYXNzPSJ0ZWlsY2hlbiIgZmlsbD0iI2RmOGIzNSIgc3Ryb2tlPSIjOGM0YjE0IiBzdHJva2Utd2lkdGg9IjIiPgogICAgPGNpcmNsZSBjeD0iMzYiIGN5PSIzNiIgcj0iMTAiLz4KICAgIDxjaXJjbGUgY3g9Ijk4IiBjeT0iMjgiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIxNjAiIGN5PSI0NiIgcj0iMTAiLz4KICAgIDxjaXJjbGUgY3g9IjIyMiIgY3k9IjMwIiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMjcyIiBjeT0iNjIiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSI0MCIgY3k9IjEwNCIgcj0iMTAiLz4KICAgIDxjaXJjbGUgY3g9IjEwNCIgY3k9Ijk2IiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMTY2IiBjeT0iMTEyIiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMjI4IiBjeT0iOTgiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIyNzYiIGN5PSIxMjQiIHI9IjEwIi8+CiAgICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjE2NCIgcj0iMTAiLz4KICAgIDxjaXJjbGUgY3g9IjkyIiBjeT0iMTc0IiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMTU2IiBjeT0iMTYwIiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMjE0IiBjeT0iMTc2IiByPSIxMCIvPgogICAgPGNpcmNsZSBjeD0iMjcyIiBjeT0iMTc4IiByPSIxMCIvPgogIDwvZz4KPC9zdmc+Cg==" alt="Modellbild gasförmig: dieselben 15 Teilchen weit voneinander entfernt im ganzen Kasten"><p>Die Teilchen sind weit voneinander entfernt und bewegen sich frei durch den verfügbaren Raum.</p></div></div></div><p class="solution-columns-caption reveal-step" data-step="2">Modellbild – nicht maßstabsgetreu</p><p class="solution-columns-note reveal-step" data-step="5">Kräfte zwischen den Teilchen sorgen in festen und flüssigen Stoffen für Zusammenhalt. Zwischen den Teilchen ist leerer Raum.</p></div>
+  </section>
+<section class="slide question-slide" id="folie-3" aria-label="Folie 3: 3 · Hat Tom recht?" data-speaker-note="Typische Fehlvorstellung: Zwischen den Teilchen ist Luft. Im einfachen Teilchenmodell ist dort leerer Raum. Der erste Satz von Tom ist nicht falsch, aber ungenau." aria-hidden="true">
+    <header>3 · Hat Tom recht?</header>
+    <div class="question-text"><p class="question-lead">Tom sagt: „Die Teilchen bewegen sich mal mehr, mal weniger. Im festen Zustand ist wenig bis keine <span class="lead-mark">Luft<span class="lead-mark-bg reveal-step" data-step="3" aria-hidden="true"></span></span> zwischen den Teilchen. Im gasförmigen Zustand ist viel <span class="lead-mark">Luft<span class="lead-mark-bg reveal-step" data-step="3" aria-hidden="true"></span></span> zwischen den Teilchen.“</p>
+      <p class="question-prompt">Beurteile Toms Aussage. Entscheide, ob sie stimmt, und begründe deine Entscheidung.</p></div><div class="question-solution reveal-step" data-step="1"><h2>Lösung</h2><ul><li class="reveal-step" data-step="1">Die Aussage stimmt nicht.</li><li class="reveal-step" data-step="2">Richtig ist: Die Teilchen bewegen sich unterschiedlich stark. Im festen Zustand schwingen sie um feste Plätze, im gasförmigen bewegen sie sich frei. Im festen Zustand sind die Abstände klein, im gasförmigen groß.</li><li class="reveal-step" data-step="3">Falsch ist: Zwischen den Teilchen ist keine Luft, sondern leerer Raum. Luft besteht selbst aus Teilchen.</li><li class="reveal-step" data-step="4">So wäre es richtig: Im festen Zustand sind die Teilchen nahe beieinander, im gasförmigen weit voneinander entfernt. Dazwischen ist leerer Raum.</li></ul></div>
+  </section>
+    <nav aria-label="Foliennavigation">
+      <button id="open-presenter" type="button" title="Referentenansicht in einem zweiten Fenster öffnen">Referentenansicht</button>
+      <button id="previous" type="button" aria-label="Vorherige Folie">‹</button>
+      <output id="counter" aria-live="polite"></output>
+      <button id="next" type="button" aria-label="Nächster Schritt">›</button>
+    </nav>
+  </main></div>
+  <div id="presenter-shell">
+    <div class="presenter-toolbar">
+      <h1>Referentenansicht</h1>
+      <output id="presenter-status" aria-live="polite"></output>
+      <button id="presenter-previous" type="button">Zurück</button>
+      <button id="presenter-next" type="button">Weiter</button>
+    </div>
+    <div class="presenter-grid">
+      <section class="presenter-panel" aria-label="Aktuelle Folie">
+        <h2>Aktuelle Folie</h2>
+        <div class="presenter-stage" id="presenter-current-stage"></div>
+      </section>
+      <section class="presenter-panel" aria-label="Nächste Folie">
+        <h2>Nächste Folie</h2>
+        <div class="presenter-stage" id="presenter-next-stage"></div>
+      </section>
+      <section class="presenter-notes" id="presenter-notes" aria-label="Sprechernotiz" hidden></section>
+    </div>
+  </div>
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const presenterMode = new URLSearchParams(location.search).get('presenter') === '1';
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const counter = document.getElementById('counter');
+    let current = 0;
+    let revealed = 0;
+    let presenterWindow = null;
+    const stepCount = index => Math.max(0, ...[...slides[index].querySelectorAll('.reveal-step')].map(item => Number(item.dataset.step)));
+    function fit() {
+      const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+      document.documentElement.style.setProperty('--scale', Math.max(0.1, scale));
+    }
+    function sendPresenterState() {
+      if (presenterWindow && !presenterWindow.closed) {
+        presenterWindow.postMessage({ channel: 'module-presentation', type: 'state', index: current, revealed }, '*');
+      }
+    }
+    function show(index, step = 0, updateHash = true) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      revealed = Math.max(0, Math.min(stepCount(current), step));
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === current);
+        slide.setAttribute('aria-hidden', String(i !== current));
+        slide.querySelectorAll('.reveal-step').forEach(item => {
+          item.classList.toggle('revealed', i === current && Number(item.dataset.step) <= revealed);
+        });
+      });
+      counter.value = (current + 1) + ' / ' + slides.length;
+      previous.disabled = current === 0 && revealed === 0;
+      next.disabled = current === slides.length - 1 && revealed === stepCount(current);
+      if (updateHash) history.replaceState(null, '', '#folie-' + (current + 1) + (revealed ? '-schritt-' + revealed : ''));
+      sendPresenterState();
+    }
+    function advance() {
+      if (revealed < stepCount(current)) show(current, revealed + 1);
+      else if (current < slides.length - 1) show(current + 1);
+    }
+    function back() {
+      if (revealed > 0) show(current, revealed - 1);
+      else if (current > 0) show(current - 1, stepCount(current - 1));
+    }
+    function scalePresenterSlides() {
+      document.querySelectorAll('.presenter-stage').forEach(stage => {
+        const slide = stage.querySelector('.slide');
+        if (slide) slide.style.transform = 'scale(' + stage.clientWidth / 1280 + ')';
+      });
+    }
+    function showPresenterSlide(stage, index, step) {
+      if (index >= slides.length) {
+        const empty = document.createElement('div');
+        empty.className = 'presenter-empty';
+        empty.textContent = 'Keine weitere Folie';
+        stage.replaceChildren(empty);
+        return;
+      }
+      const clone = slides[index].cloneNode(true);
+      clone.removeAttribute('id');
+      // SVG references must point to this preview, not to the hidden main deck.
+      const svgIds = new Map();
+      clone.querySelectorAll('svg [id]').forEach(element => {
+        const originalId = element.id;
+        element.id = stage.id + '-' + originalId;
+        svgIds.set(originalId, element.id);
+      });
+      clone.querySelectorAll('svg, svg *').forEach(element => {
+        [...element.attributes].forEach(attribute => {
+          const value = attribute.value.replace(/url\(#([^)]+)\)/g, (match, id) =>
+            svgIds.has(id) ? 'url(#' + svgIds.get(id) + ')' : match);
+          if (value !== attribute.value) element.setAttribute(attribute.name, value);
+        });
+      });
+      clone.classList.add('active');
+      clone.setAttribute('aria-hidden', 'false');
+      clone.querySelectorAll('.reveal-step').forEach(item => {
+        item.classList.toggle('revealed', Number(item.dataset.step) <= step);
+      });
+      stage.replaceChildren(clone);
+      scalePresenterSlides();
+    }
+    if (presenterMode) {
+      document.body.classList.add('presenter-mode');
+      const currentStage = document.getElementById('presenter-current-stage');
+      const nextStage = document.getElementById('presenter-next-stage');
+      const status = document.getElementById('presenter-status');
+      const notes = document.getElementById('presenter-notes');
+      const presenterPrevious = document.getElementById('presenter-previous');
+      const presenterNext = document.getElementById('presenter-next');
+      presenterPrevious.disabled = true;
+      presenterNext.disabled = true;
+      function renderPresenter(index, step) {
+        showPresenterSlide(currentStage, index, step);
+        const note = slides[index].dataset.speakerNote;
+        notes.hidden = !note;
+        notes.textContent = note ?? '';
+        const total = stepCount(index);
+        if (step < total) showPresenterSlide(nextStage, index, step + 1);
+        else showPresenterSlide(nextStage, index + 1, 0);
+        const stepLabel = slides[index].classList.contains('question-slide') ? 'Frage' : slides[index].classList.contains('relationship-summary-slide') ? 'Darstellung' : slides[index].classList.contains('repeat-slide') || slides[index].classList.contains('link-summary-slide') ? 'Einblendungen' : 'Lehrercodes';
+        status.value = 'Folie ' + (index + 1) + ' / ' + slides.length + ' · ' + stepLabel + ' ' + step + ' / ' + total;
+        presenterPrevious.disabled = index === 0 && step === 0;
+        presenterNext.disabled = index === slides.length - 1 && step === total;
+      }
+      addEventListener('message', event => {
+        if (event.source !== window.opener || event.data?.channel !== 'module-presentation' || event.data.type !== 'state') return;
+        renderPresenter(event.data.index, event.data.revealed);
+      });
+      presenterPrevious.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'back' }, '*'));
+      presenterNext.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'advance' }, '*'));
+      addEventListener('keydown', event => {
+        const command = ['ArrowRight', 'PageDown', ' '].includes(event.key) ? 'advance' : ['ArrowLeft', 'PageUp'].includes(event.key) ? 'back' : null;
+        if (command) {
+          event.preventDefault();
+          window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command }, '*');
+        }
+      });
+      new ResizeObserver(scalePresenterSlides).observe(currentStage);
+      new ResizeObserver(scalePresenterSlides).observe(nextStage);
+      window.opener?.postMessage({ channel: 'module-presentation', type: 'ready' }, '*');
+    } else {
+      previous.addEventListener('click', back);
+      next.addEventListener('click', advance);
+      document.getElementById('open-presenter').addEventListener('click', () => {
+        if (presenterWindow && !presenterWindow.closed) {
+          presenterWindow.focus();
+          sendPresenterState();
+          return;
+        }
+        const presenterUrl = new URL(location.href);
+        presenterUrl.searchParams.set('presenter', '1');
+        presenterUrl.hash = '';
+        presenterWindow = window.open(presenterUrl.href, 'module-presenter', 'width=1400,height=850');
+        if (presenterWindow) presenterWindow.focus();
+      });
+      addEventListener('message', event => {
+        if (event.source !== presenterWindow || event.data?.channel !== 'module-presentation') return;
+        if (event.data.type === 'ready') sendPresenterState();
+        if (event.data.type === 'command' && event.data.command === 'advance') advance();
+        if (event.data.type === 'command' && event.data.command === 'back') back();
+      });
+      addEventListener('keydown', event => {
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); advance(); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); back(); }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1, stepCount(slides.length - 1));
+      });
+      addEventListener('hashchange', () => {
+        const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+        if (match) show(Number(match[1]) - 1, Number(match[2] ?? 0), false);
+      });
+      addEventListener('resize', fit);
+      fit();
+      const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+      show(match ? Number(match[1]) - 1 : 0, match ? Number(match[2] ?? 0) : 0, false);
+    }
+  </script>
+</body>
+</html>

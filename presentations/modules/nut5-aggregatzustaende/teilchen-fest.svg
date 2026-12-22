@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img" aria-label="Modellbild fest: 15 gleiche Teilchen in einem regelmäßigen Raster mit kleinen Abständen">
+  <title>Modellbild fest: 15 gleiche Teilchen in einem regelmäßigen Raster mit kleinen Abständen</title>
+  <rect x="4" y="4" width="292" height="192" rx="6" fill="#fff" stroke="#8aa6c0" stroke-width="3"/>
+  <g class="teilchen" fill="#df8b35" stroke="#8c4b14" stroke-width="2">
+    <circle cx="90" cy="180" r="10"/>
+    <circle cx="120" cy="180" r="10"/>
+    <circle cx="150" cy="180" r="10"/>
+    <circle cx="180" cy="180" r="10"/>
+    <circle cx="210" cy="180" r="10"/>
+    <circle cx="90" cy="150" r="10"/>
+    <circle cx="120" cy="150" r="10"/>
+    <circle cx="150" cy="150" r="10"/>
+    <circle cx="180" cy="150" r="10"/>
+    <circle cx="210" cy="150" r="10"/>
+    <circle cx="90" cy="120" r="10"/>
+    <circle cx="120" cy="120" r="10"/>
+    <circle cx="150" cy="120" r="10"/>
+    <circle cx="180" cy="120" r="10"/>
+    <circle cx="210" cy="120" r="10"/>
+  </g>
+</svg>

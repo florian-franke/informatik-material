@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img" aria-label="Modellbild flüssig: dieselben 15 Teilchen ungeordnet und nahe beieinander am Boden">
+  <title>Modellbild flüssig: dieselben 15 Teilchen ungeordnet und nahe beieinander am Boden</title>
+  <rect x="4" y="4" width="292" height="192" rx="6" fill="#fff" stroke="#8aa6c0" stroke-width="3"/>
+  <g class="teilchen" fill="#df8b35" stroke="#8c4b14" stroke-width="2">
+    <circle cx="34" cy="179" r="10"/>
+    <circle cx="69" cy="177" r="10"/>
+    <circle cx="104" cy="180" r="10"/>
+    <circle cx="139" cy="178" r="10"/>
+    <circle cx="174" cy="180" r="10"/>
+    <circle cx="209" cy="177" r="10"/>
+    <circle cx="244" cy="179" r="10"/>
+    <circle cx="276" cy="175" r="10"/>
+    <circle cx="52" cy="145" r="10"/>
+    <circle cx="87" cy="147" r="10"/>
+    <circle cx="121" cy="143" r="10"/>
+    <circle cx="157" cy="147" r="10"/>
+    <circle cx="192" cy="144" r="10"/>
+    <circle cx="227" cy="147" r="10"/>
+    <circle cx="261" cy="143" r="10"/>
+  </g>
+</svg>

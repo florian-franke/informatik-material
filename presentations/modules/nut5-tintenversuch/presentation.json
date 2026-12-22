@@ -1,0 +1,173 @@
+{
+  "id": "nut5-tintenversuch",
+  "outputHtml": "nut5/1-Teilchenmodell/Wiederholungspräsentationen/NuT5-Lernmodul-2-Tintenversuch.html",
+  "sourcePresentation": "Stunde mit dem Tintenversuch (kein Material in ../unterricht; Inhalte aus PROMPT.md), Foto aus der Stunde; Merksätze aus ../unterricht/faecher/natur-und-technik/klasse-5/1-Teilchenmodell/praesentation-erste-stunde-teilchenmodell.html (Folien 7 und 8)",
+  "solutionReveal": "step-by-step",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "1 · Wie haben wir den Versuch durchgeführt?",
+      "layoutClass": "stichpunkte",
+      "question": "Beschreibe, wie wir den Tintenversuch durchgeführt haben.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Wir haben zwei Bechergläser mit Wasser gefüllt: eins mit kaltem, eins mit warmem Wasser.",
+          "In jedes Glas haben wir vorsichtig einen Tropfen Tinte gegeben.",
+          "Wir haben nicht umgerührt und die Gläser nicht bewegt.",
+          "Wir haben beobachtet, wie sich die Tinte in beiden Gläsern verteilt, und die Gläser verglichen."
+        ]
+      },
+      "speakerNote": "Nur die Durchführung, noch keine Beobachtung und keine Erklärung. Nicht umrühren ist wichtig: Sonst sieht man nicht, wie sich die Tinte von selbst verteilt."
+    },
+    {
+      "kind": "question",
+      "title": "2 · Was beobachtest du?",
+      "layoutClass": "fotos-gross",
+      "question": "Beschreibe, was du in Glas A und in Glas B siehst. Entscheide, in welchem Glas warmes Wasser ist, und begründe.",
+      "context": {
+        "kind": "images",
+        "images": [
+          {
+            "image": "foto-glas-a.jpg",
+            "alt": "Glas A: kleines Becherglas mit wenig Wasser. Das Wasser ist hellblau gefärbt, unten blaue Wirbel. Oben hängen Tröpfchen an der Glaswand.",
+            "caption": "Glas A"
+          },
+          {
+            "image": "foto-glas-b.jpg",
+            "alt": "Glas B: großes Becherglas, fast voll. Dunkelblaue Fäden ziehen nach unten und bilden am Boden blaue Wolken. Darüber ist das Wasser klar.",
+            "caption": "Glas B"
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Glas A: Die Tinte hat sich schon im ganzen Wasser verteilt. Das Wasser ist hellblau.",
+          "Glas B: Die Tinte sinkt in dunklen Fäden nach unten. Das meiste Wasser ist noch klar.",
+          "In Glas A ist warmes Wasser. Dort verteilt sich die Tinte schneller.",
+          "Hinweis: Auch die Tröpfchen oben an der Glaswand von Glas A zeigen warmes Wasser."
+        ]
+      },
+      "speakerNote": "Das Foto ist eine Momentaufnahme aus der Stunde. Glas A ist auch am beschlagenen Glas als warm zu erkennen. Die Tinte sinkt im kalten Wasser nach unten, weil sie etwas schwerer als Wasser ist; das erklärt das einfache Teilchenmodell hier nicht. In der Beobachtung kommen keine Teilchen vor."
+    },
+    {
+      "kind": "question",
+      "title": "3 · War der Vergleich fair?",
+      "question": "Nenne, was in beiden Gläsern gleich sein muss, damit wir sie vergleichen können. Beurteile, ob das auf dem Foto eingehalten wurde.",
+      "context": {
+        "kind": "images",
+        "images": [
+          {
+            "image": "foto-glas-a.jpg",
+            "alt": "Glas A: kleines Becherglas mit wenig Wasser. Das Wasser ist hellblau gefärbt, unten blaue Wirbel. Oben hängen Tröpfchen an der Glaswand.",
+            "caption": "Glas A"
+          },
+          {
+            "image": "foto-glas-b.jpg",
+            "alt": "Glas B: großes Becherglas, fast voll. Dunkelblaue Fäden ziehen nach unten und bilden am Boden blaue Wolken. Darüber ist das Wasser klar.",
+            "caption": "Glas B"
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Gleich sein müssen: gleiche Gläser, gleich viel Wasser, gleich große Tintentropfen, gleichzeitig eintropfen, nicht umrühren.",
+          "Verschieden ist nur die Temperatur des Wassers.",
+          "Auf dem Foto sind die Gläser verschieden groß, und in Glas B ist viel mehr Wasser. Das ist nicht fair.",
+          "Besser: zwei gleiche Gläser mit gleich viel Wasser."
+        ]
+      },
+      "speakerNote": "Nur eine Größe wird verändert (die Temperatur), alles andere bleibt gleich. Das Foto zeigt bewusst einen ungeplanten Unterschied."
+    },
+    {
+      "kind": "question",
+      "title": "4 · Erklärung mit dem Teilchenmodell",
+      "layoutClass": "stichpunkte",
+      "question": "Erkläre die Beobachtung mit dem Teilchenmodell.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Wasser und Tinte bestehen aus winzigen Teilchen.",
+          "In Flüssigkeiten bewegen sich die Teilchen ständig. Die Teilchen bleiben nahe beieinander und wechseln ihre Nachbarn.",
+          "Bei höherer Temperatur bewegen sich die Teilchen im Mittel schneller.",
+          "Deshalb gelangen die Tintenteilchen im warmen Wasser schneller zwischen die Wasserteilchen. Die Tinte verteilt sich schneller.",
+          "Die Tintenteilchen verschwinden nicht. Sie verteilen sich nur."
+        ]
+      },
+      "speakerNote": "Merksätze aus der ersten Stunde (Folie 7 flüssig, Folie 8 Wärmer – schneller). Zwischen den Teilchen ist leerer Raum, keine Luft. Die Teilchen werden im warmen Wasser nicht größer."
+    },
+    {
+      "kind": "question",
+      "title": "5 · Der Tintenversuch im Teilchenmodell",
+      "question": "Beobachte die Tintenteilchen im kalten und im warmen Wasser. Beschreibe den Unterschied.",
+      "context": {
+        "kind": "particle-mixing",
+        "boxes": [
+          { "label": "kaltes Wasser", "speed": 1 },
+          { "label": "warmes Wasser", "speed": 2.5 }
+        ],
+        "columns": 10,
+        "rows": 7,
+        "tracer": 9,
+        "seed": 44,
+        "duration": 15000,
+        "caption": "Vergrößerter Ausschnitt · Modellbild – nicht maßstabsgetreu · Farben nur zur Unterscheidung",
+        "restartLabel": "Nochmal"
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Im warmen Wasser bewegen sich die Teilchen schneller. Die Tintenteilchen verteilen sich schneller zwischen den Wasserteilchen.",
+          "In beiden Kästen sind es dieselben Teilchen. Es kommen keine dazu, und keine verschwinden."
+        ]
+      },
+      "speakerNote": "Weiter startet die Animation in beiden Kästen gleichzeitig (etwa 15 Sekunden), „Nochmal“ startet sie neu. Modell – nicht maßstabsgetreu; Farben nur zur Unterscheidung, Teilchen sind nicht blau oder orange. Einziger Unterschied ist die Geschwindigkeit. Absinken der Tinte und Strömungen im Glas sind nicht dargestellt."
+    },
+    {
+      "kind": "question",
+      "title": "6 · Wie ist ein Protokoll aufgebaut?",
+      "layoutClass": "protokoll-teile",
+      "question": "Nenne die fünf Teile eines Protokolls in der richtigen Reihenfolge. Gib jeweils an, was hineingehört.",
+      "context": {
+        "kind": "fill-table",
+        "headers": ["Teil", "Was gehört hinein?"],
+        "revealByRow": true,
+        "rows": [
+          [{ "answer": "Titel" }, { "answer": "Name des Versuchs, zum Beispiel „Tinte in kaltem und warmem Wasser“" }],
+          [{ "answer": "Aufbau" }, { "answer": "Material und eine beschriftete Skizze" }],
+          [{ "answer": "Durchführung" }, { "answer": "Was wir nacheinander tun" }],
+          [{ "answer": "Beobachtung" }, { "answer": "Was wir sehen, ohne Erklärung" }],
+          [{ "answer": "Auswertung" }, { "answer": "Wir erklären die Beobachtung, zum Beispiel mit dem Teilchenmodell." }]
+        ]
+      },
+      "solution": { "kind": "table-fill" },
+      "speakerNote": "Je Klick erscheint eine Zeile. Beobachtung und Auswertung sauber trennen: erst sehen, dann erklären."
+    },
+    {
+      "kind": "question",
+      "title": "7 · In welchen Teil gehört der Satz?",
+      "layoutClass": "protokoll-zuordnen",
+      "lead": "Laura hat Sätze für ihr Protokoll aufgeschrieben.",
+      "question": "Ordne jeden Satz dem richtigen Teil des Protokolls zu.",
+      "context": {
+        "kind": "fill-table",
+        "headers": ["Satz", "Teil des Protokolls"],
+        "firstColumnWidth": "72%",
+        "rows": [
+          ["Im warmen Wasser verteilt sich die Tinte schneller als im kalten.", { "answer": "Beobachtung" }],
+          ["Tinte in kaltem und warmem Wasser", { "answer": "Titel" }],
+          ["Im warmen Wasser bewegen sich die Teilchen im Mittel schneller.", { "answer": "Auswertung" }],
+          ["Wir geben in jedes Glas vorsichtig einen Tropfen Tinte.", { "answer": "Durchführung" }],
+          ["Zwei gleiche Bechergläser, kaltes und warmes Wasser, Tinte", { "answer": "Aufbau" }]
+        ]
+      },
+      "solution": {
+        "kind": "table-fill",
+        "note": "Teilchen kann man nicht sehen. Sätze mit Teilchen gehören deshalb in die Auswertung, nicht in die Beobachtung."
+      },
+      "speakerNote": "Häufigster Fehler: Teilchen in der Beobachtung. Der dritte Satz ist eine Erklärung, keine Beobachtung."
+    }
+  ]
+}

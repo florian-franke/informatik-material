@@ -1,0 +1,89 @@
+{
+  "id": "nut5-aggregatzustaende",
+  "outputHtml": "nut5/1-Teilchenmodell/Wiederholungspräsentationen/NuT5-Lernmodul-1-Aggregatzustaende.html",
+  "sourcePresentation": "../unterricht/faecher/natur-und-technik/klasse-5/1-Teilchenmodell/praesentation-erste-stunde-teilchenmodell.html (Folien 4, 5, 7, 9, 10) und arbeitsblatt-1-teilchenmodell-loesungen.tex (A1, A3, A5); Second-Brain-Notiz Teilchenmodell und Aggregatzustände",
+  "solutionReveal": "step-by-step",
+  "slides": [
+    {
+      "kind": "question",
+      "title": "1 · Was passiert hier?",
+      "question": "Erkläre den Vorgang, den du auf den beiden Bildern beobachten kannst.",
+      "context": {
+        "kind": "images",
+        "images": [
+          {
+            "image": "bild-eiswuerfel.svg",
+            "alt": "Bild 1: Links ein großer Eiswürfel auf einem Teller, rechts derselbe Eiswürfel kleiner und abgerundet in einer Wasserlache.",
+            "caption": "Bild 1"
+          },
+          {
+            "image": "bild-pfuetze.svg",
+            "alt": "Bild 2: Links eine große Pfütze auf dem Boden in der Sonne, rechts am selben Ort nur noch eine kleine Pfütze.",
+            "caption": "Bild 2"
+          }
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Bild 1: Der Eiswürfel schmilzt. Das feste Eis wird flüssig.",
+          "Die Teilchen verlassen ihre festen Plätze. Sie bleiben nahe beieinander und wechseln ihre Nachbarn.",
+          "Bild 2: Die Pfütze trocknet. Sie wird kleiner.",
+          "Einige Teilchen verlassen die flüssige Pfütze und verteilen sich gasförmig in der Umgebung.",
+          "In beiden Fällen bleiben die Teilchen dieselben. Sie verschwinden nicht. Es ändern sich nur Anordnung, Abstände und Bewegung."
+        ]
+      },
+      "speakerNote": "Erst die Beobachtung (Stoffebene), dann die Erklärung mit Teilchen (Modellebene). Beim Trocknen wird kein Dampf gezeichnet; die Teilchen in der Luft sind unsichtbar. Das Fachwort Verdunsten stand in der ersten Stunde nicht im Material."
+    },
+    {
+      "kind": "question",
+      "title": "2 · Drei Aggregatzustände",
+      "question": "Nenne die drei Aggregatzustände. Beschreibe sie mit Hilfe des Teilchenmodells.",
+      "solution": {
+        "kind": "columns",
+        "columns": [
+          {
+            "label": "fest",
+            "image": "teilchen-fest.svg",
+            "alt": "Modellbild fest: 15 gleiche Teilchen in einem regelmäßigen Raster mit kleinen Abständen",
+            "text": "Die Teilchen schwingen um feste Plätze."
+          },
+          {
+            "label": "flüssig",
+            "image": "teilchen-fluessig.svg",
+            "alt": "Modellbild flüssig: dieselben 15 Teilchen ungeordnet und nahe beieinander am Boden",
+            "text": "Die Teilchen bleiben nahe beieinander und wechseln ihre Nachbarn."
+          },
+          {
+            "label": "gasförmig",
+            "image": "teilchen-gasfoermig.svg",
+            "alt": "Modellbild gasförmig: dieselben 15 Teilchen weit voneinander entfernt im ganzen Kasten",
+            "text": "Die Teilchen sind weit voneinander entfernt und bewegen sich frei durch den verfügbaren Raum."
+          }
+        ],
+        "caption": "Modellbild – nicht maßstabsgetreu",
+        "note": "Kräfte zwischen den Teilchen sorgen in festen und flüssigen Stoffen für Zusammenhalt. Zwischen den Teilchen ist leerer Raum."
+      },
+      "speakerNote": "In allen drei Kästen sind es dieselben 15 Teilchen mit gleicher Größe und Farbe. Abstände: fest am kleinsten, flüssig etwas größer, gasförmig groß."
+    },
+    {
+      "kind": "question",
+      "title": "3 · Hat Tom recht?",
+      "lead": "Tom sagt: „Die Teilchen bewegen sich mal mehr, mal weniger. Im festen Zustand ist wenig bis keine Luft zwischen den Teilchen. Im gasförmigen Zustand ist viel Luft zwischen den Teilchen.“",
+      "leadMarks": [
+        { "text": "Luft", "step": 3 }
+      ],
+      "question": "Beurteile Toms Aussage. Entscheide, ob sie stimmt, und begründe deine Entscheidung.",
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          "Die Aussage stimmt nicht.",
+          "Richtig ist: Die Teilchen bewegen sich unterschiedlich stark. Im festen Zustand schwingen sie um feste Plätze, im gasförmigen bewegen sie sich frei. Im festen Zustand sind die Abstände klein, im gasförmigen groß.",
+          "Falsch ist: Zwischen den Teilchen ist keine Luft, sondern leerer Raum. Luft besteht selbst aus Teilchen.",
+          "So wäre es richtig: Im festen Zustand sind die Teilchen nahe beieinander, im gasförmigen weit voneinander entfernt. Dazwischen ist leerer Raum."
+        ]
+      },
+      "speakerNote": "Typische Fehlvorstellung: Zwischen den Teilchen ist Luft. Im einfachen Teilchenmodell ist dort leerer Raum. Der erste Satz von Tom ist nicht falsch, aber ungenau."
+    }
+  ]
+}

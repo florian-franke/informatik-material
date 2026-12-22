@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" role="img" aria-label="Links eine große Pfütze auf dem Boden in der Sonne, rechts am selben Ort nur noch eine kleine Pfütze">
+  <title>Links eine große Pfütze auf dem Boden in der Sonne, rechts am selben Ort nur noch eine kleine Pfütze</title>
+  <g font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#102f53" text-anchor="middle">
+    <text x="130" y="30">vorher</text>
+    <text x="430" y="30">später</text>
+  </g>
+  <!-- Pfeil: Zeit vergeht -->
+  <path d="M262 132 H292" stroke="#17324d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M286 122 L300 132 L286 142 Z" fill="#17324d"/>
+  <!-- Sonne in beiden Bildern -->
+  <g id="sonne" stroke="#e8a317" stroke-width="4" stroke-linecap="round">
+    <circle cx="212" cy="74" r="17" fill="#f3b33d"/>
+    <path d="M212 46 V40 M212 102 V108 M184 74 H178 M240 74 H246 M192 54 L188 50 M232 54 L236 50 M192 94 L188 98 M232 94 L236 98"/>
+  </g>
+  <use href="#sonne" x="300"/>
+  <!-- Boden -->
+  <path d="M14 206 H246 M314 206 H546" stroke="#8ca5b7" stroke-width="4" stroke-linecap="round"/>
+  <!-- vorher: große Pfütze -->
+  <path d="M30 186 Q46 166 82 174 Q108 154 142 170 Q180 160 204 178 Q234 180 226 194 Q206 206 170 199 Q140 210 104 201 Q66 208 44 200 Q20 196 30 186 Z" fill="#88c8e9" stroke="#3f82b1" stroke-width="4"/>
+  <path d="M78 184 Q118 174 160 183" fill="none" stroke="#d8f3ff" stroke-width="5" stroke-linecap="round"/>
+  <!-- später: früherer Rand gestrichelt, kleine Pfütze am selben Ort -->
+  <path d="M330 186 Q346 166 382 174 Q408 154 442 170 Q480 160 504 178 Q534 180 526 194 Q506 206 470 199 Q440 210 404 201 Q366 208 344 200 Q320 196 330 186 Z" fill="none" stroke="#b7c6d3" stroke-width="2.5" stroke-dasharray="7 7"/>
+  <path d="M404 190 Q414 180 434 184 Q456 178 466 190 Q458 199 434 197 Q412 200 404 190 Z" fill="#88c8e9" stroke="#3f82b1" stroke-width="4"/>
+</svg>
