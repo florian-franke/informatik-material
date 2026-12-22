@@ -1,6 +1,6 @@
 {
   "id": "inf11-ki",
-  "outputHtml": "inf11/inf11-ki.html",
+  "outputHtml": "inf11/inf11.html",
   "teacherCodeSource": "../../../../unterricht/lehrercodes-dekodierung.pdf",
   "resources": {
     "aufgabe0": {
@@ -127,6 +127,14 @@
       "teacherCode": "M6LN-DH2T",
       "codeLabel": "Lehrercode für Sicherungsblatt CuV 1"
     },
+    "codierung-aufgabe2": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "qr": "qr/Inf-11.svg",
+      "websitePath": "faecher/informatik/klasse-11/2-Codierung-und-Verschluesselung/aufgabe2.html",
+      "teacherCode": "M3KT-D8PH",
+      "codeLabel": "Lehrercode für Sicherungsblatt CuV 2"
+    },
     "cryptocastle-teil-1": {
       "url": "https://bycs.link/Inf-11",
       "displayUrl": "bycs.link/Inf-11",
@@ -150,6 +158,14 @@
       "websitePath": "faecher/informatik/klasse-11/2-Codierung-und-Verschluesselung/sicherungsblaetter-cryptocastle.html",
       "teacherCode": "M5HQ-DNCM",
       "codeLabel": "Lehrercode für Cryptocastle-Skript Teil 3"
+    },
+    "cryptocastle-teil-4": {
+      "url": "https://bycs.link/Inf-11",
+      "displayUrl": "bycs.link/Inf-11",
+      "qr": "qr/Inf-11.svg",
+      "websitePath": "faecher/informatik/klasse-11/2-Codierung-und-Verschluesselung/sicherungsblaetter-cryptocastle.html",
+      "teacherCode": "M8VF-DLC7",
+      "codeLabel": "Lehrercode für Cryptocastle-Skript Teil 4"
     }
   },
   "slides": [
@@ -291,11 +307,19 @@
     },
     {
       "kind": "module",
+      "title": "Aufgabe 2: Cäsar-Verschlüsselung programmieren",
+      "resources": [
+        "codierung-aufgabe2"
+      ],
+      "instruction": "Öffne Aufgabe 2 unter Codierung."
+    },
+    {
+      "kind": "module",
       "title": "Cryptocastle Teil 1: Winkeralphabet und Cäsar",
       "resources": [
         "cryptocastle-teil-1"
       ],
-      "instruction": "Klicke auf die Cryptocastle-Kachel."
+      "instruction": "Wähle Teil 1 in Cryptocastle."
     },
     {
       "kind": "module",
@@ -303,7 +327,7 @@
       "resources": [
         "cryptocastle-teil-2"
       ],
-      "instruction": "Klicke auf die Cryptocastle-Kachel."
+      "instruction": "Wähle Teil 2 in Cryptocastle."
     },
     {
       "kind": "module",
@@ -311,7 +335,15 @@
       "resources": [
         "cryptocastle-teil-3"
       ],
-      "instruction": "Klicke auf die Cryptocastle-Kachel."
+      "instruction": "Wähle Teil 3 in Cryptocastle."
+    },
+    {
+      "kind": "module",
+      "title": "Cryptocastle Teil 4: Zahlensysteme im Burgturm",
+      "resources": [
+        "cryptocastle-teil-4"
+      ],
+      "instruction": "Wähle Teil 4 in Cryptocastle."
     }
   ]
 }

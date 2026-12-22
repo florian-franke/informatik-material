@@ -1,0 +1,507 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vigenère-Verschlüsselung · Inf11 Cryptocastle Skript 2</title><style>
+:root{--scale:1;--ink:#102f53;--blue:#2e62ed;--navy:#174a63;--lightblue:#eaf3f7;--orange:#b96a2b;--lightorange:#f6e7da;--green:#477a63;--midgray:#66727a;--answer:#174ea6}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%}body{display:grid;place-items:center;overflow:hidden;background:#142235;font-family:Arial,sans-serif;color:var(--ink)}#shell{width:calc(1280px * var(--scale));height:calc(720px * var(--scale))}#deck{position:relative;width:1280px;height:720px;transform:scale(var(--scale));transform-origin:top left}.slide{display:none;position:absolute;inset:0;overflow:hidden;background:#f7fbff}.slide.active{display:block}header{height:65px;padding:14px 455px 0 30px;background:var(--blue);color:white;font-size:31px;line-height:1.2;white-space:nowrap}.prompt{position:absolute;left:30px;right:30px;top:86px;margin:0;font-size:28px;font-weight:bold;line-height:1.25}.reveal-step{visibility:hidden}.reveal-step.revealed{visibility:visible}
+nav{position:absolute;right:18px;top:11px;display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;background:#ffffffeb;font:16px Arial}nav button{min-width:38px;height:34px;padding:0 9px;border:1px solid #8c99a8;border-radius:5px;background:white;color:#182737;font:16px Arial;cursor:pointer}nav output{min-width:62px;text-align:center}button:disabled{opacity:.4;cursor:default}#presenter-shell{display:none}body.presenter-mode{display:block;overflow:auto;color:white}body.presenter-mode #shell{display:none}body.presenter-mode #presenter-shell{display:block;width:100%;padding:20px 24px 28px}.presenter-toolbar{display:flex;align-items:center;gap:16px;margin-bottom:18px}.presenter-toolbar h1{margin:0 auto 0 0;font-size:24px}.presenter-toolbar button{padding:9px 14px;font:17px Arial}.presenter-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}.presenter-panel{min-width:0}.presenter-panel h2{font-size:20px;font-weight:normal}.presenter-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#26364a}.presenter-stage .slide{display:block;width:1280px;height:720px;inset:0 auto auto 0;transform-origin:top left;color:var(--ink)}.presenter-empty{display:grid;place-items:center;height:100%;color:#ccd6e1;font-size:20px}.presenter-notes{font-size:23px;line-height:1.45;margin-top:25px;max-width:1100px}@media(max-width:900px){.presenter-grid{grid-template-columns:1fr}.presenter-toolbar{flex-wrap:wrap}}@media print{@page{size:13.333in 7.5in;margin:0}html,body{width:auto;height:auto;overflow:visible;display:block;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#shell,#deck{width:1280px;height:auto;transform:none}.slide,.slide.active{display:block;position:relative;width:1280px;height:720px;break-after:page}.slide:last-of-type{break-after:auto}.reveal-step{visibility:visible}nav,#presenter-shell,.controls{display:none!important}}
+
+header{padding-right:460px;font-size:29px}
+.prompt{font-size:27px;line-height:1.24;right:30px}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:bold;letter-spacing:.04em}
+.comparison,.key-counts{border-collapse:collapse;position:absolute;left:40px;top:218px;width:1200px;font-size:27px;line-height:1.26}
+.comparison th,.comparison td,.key-counts th,.key-counts td{border-bottom:2px solid #b2c8d5;padding:18px 20px;vertical-align:middle;text-align:left}
+.comparison thead,.key-counts thead{background:var(--navy);color:white;font-size:25px}
+.comparison tbody th{width:30%;font-size:27px;color:var(--navy)}
+.comparison{top:192px}.comparison tbody td:nth-child(2){width:25%}.comparison tbody td{height:108px}
+.comparison .reveal-step{color:var(--answer)}
+.symmetry{position:absolute;left:60px;right:60px;top:644px;font-size:26px;line-height:1.3}
+.letter-block{position:absolute;left:30px;top:184px}
+.letter-row{display:flex;align-items:center;gap:8px;height:54px;margin-bottom:7px}
+.row-label{width:158px;font-size:25px;font-weight:bold}
+.letter-cell{position:relative;display:grid;place-items:center;width:52px;height:52px;border:2px solid var(--navy);border-radius:6px;background:white;color:var(--navy);font:bold 33px Consolas,"Courier New",monospace}
+.key .letter-cell{border-color:var(--orange);background:var(--lightorange);color:var(--orange)}
+.cipher .letter-cell{border-color:var(--blue);background:#e9efff;color:var(--answer)}
+.letter-cell.current{outline:4px solid var(--green);outline-offset:2px}
+.key .period-end{margin-right:10px}.key .period-end:after{content:"";position:absolute;left:59px;height:54px;border-right:3px dashed var(--orange)}
+.letter-row:not(.key) .period-end{margin-right:10px}
+.side-note{position:absolute;left:790px;top:185px;width:450px;font-size:25px;line-height:1.27}
+.side-note p{margin:14px 0 0}.calculation{margin-top:18px;font-size:24px}
+.square-wrap{position:absolute;left:46px;top:420px;width:1188px;height:200px}
+.square-label{position:absolute;top:-29px;left:44px;font-size:22px;font-weight:bold;color:var(--navy)}
+.square{border-collapse:collapse;table-layout:fixed;width:1188px;height:200px;font:700 25px/1 Consolas,"Courier New",monospace;text-align:center}
+.square th,.square td{border:1px solid #b8c7d1;width:44px;height:40px;padding:0;position:relative}
+.square thead th{background:var(--lightblue);color:var(--navy);border-bottom:3px solid var(--navy)}
+.square tbody th{background:var(--lightorange);color:var(--orange);border-right:3px solid var(--orange)}
+.square .row-active td{background:#fce7cc}.square .row-active th{background:var(--orange);color:white;outline:3px solid var(--orange);outline-offset:-2px}
+.square .trace{background:#daeee0!important}.square .scan{background:#c8daff!important;outline:3px solid var(--blue);outline-offset:-3px}
+.square .hit{background:var(--lightorange)!important;outline:4px solid var(--orange);outline-offset:-4px;color:#6d3400}
+.square .plain-hit{background:var(--green)!important;color:white!important;outline:4px solid var(--green);outline-offset:-4px}
+.lookup-arrow{position:absolute;inset:0;width:1188px;height:200px;pointer-events:none;overflow:visible}
+.arrow-line,.arrow-head{fill:none;stroke:#226444;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.full-result{position:absolute;right:42px;bottom:26px;font-size:29px;font-weight:bold;color:var(--answer)}
+.encode-slide .full-result{right:42px}
+.key-source{position:absolute;left:805px;top:184px;font-size:25px;color:var(--orange)}
+:is(.decode-phases,.encode-phases){position:absolute;left:796px;top:225px;width:440px;margin:0;padding-left:32px;font-size:24px;line-height:1.28}
+:is(.decode-phases,.encode-phases) li{padding:4px 6px;margin-bottom:5px;border-radius:3px}
+:is(.decode-phases,.encode-phases) li.phase-active{background:var(--lightorange);font-weight:bold;outline:2px solid var(--orange)}
+.animation-status{position:absolute;left:46px;right:40px;top:356px;margin:0;font-size:24px;font-weight:bold;line-height:1.25;color:var(--navy)}
+.animation-controls{position:absolute;left:46px;bottom:25px;display:flex;gap:10px;align-items:center}
+.animation-controls button{min-width:112px;padding:9px 15px;border:2px solid var(--navy);border-radius:7px;background:white;color:var(--navy);font:bold 21px Arial,sans-serif;cursor:pointer}
+.animation-controls button:disabled{opacity:.45;cursor:default}.animation-controls button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.key-flight{display:none;position:absolute;top:1px;width:52px;height:52px;place-items:center;border:3px solid var(--orange);border-radius:6px;background:var(--lightorange);color:var(--orange);font:bold 33px Consolas,monospace;pointer-events:none;z-index:2}
+.key-flight.flying{display:grid;animation:lay-key .4s ease-in-out both}
+@keyframes lay-key{from{transform:translate(var(--flight-x),-22px);opacity:.15}to{transform:translate(0,0);opacity:1}}
+.decode-slide[data-lookup-phase="up"] .arrow-line{stroke-dasharray:200;stroke-dashoffset:200;animation:trace-up .6s ease both}
+.encode-slide:is([data-lookup-phase="column"],[data-lookup-phase="cross"]) .arrow-line{stroke-dasharray:1600;stroke-dashoffset:1600;animation:trace-up .6s ease both}
+@keyframes trace-up{to{stroke-dashoffset:0}}
+.animation-paused .key-flight,.animation-paused .arrow-line{animation-play-state:paused}
+[data-animation-manual="true"] .arrow-line{animation:none!important;stroke-dashoffset:0!important}
+.key-counts{top:210px;left:65px;width:1150px;font-size:30px}.key-counts tbody th{width:42%;font-size:29px}.key-counts td{height:78px;color:var(--answer)}
+.identity-note{position:absolute;left:87px;top:535px;font-size:25px}
+.security-factor,.security-limit{position:absolute;left:65px;right:65px;font-size:27px;line-height:1.3}
+.security-factor{top:582px}.security-limit{top:646px;font-size:24px}
+.poly-explanation{position:absolute;left:820px;top:180px;width:410px;font-size:25px;line-height:1.27}
+.poly-explanation p{margin:9px 0 15px}.poly-rule{font-size:24px;color:var(--answer)}
+.full-square{position:absolute;left:208px;top:112px;width:864px;height:567px;border-collapse:collapse;table-layout:fixed;text-align:center;font:700 20px/20px Consolas,"Courier New",monospace}
+.full-square th,.full-square td{width:32px;height:21px;border:1px solid #b8c7d1;padding:0}
+.full-square thead th{background:var(--lightblue);color:var(--navy);border-bottom:2px solid var(--navy)}
+.full-square tbody th{background:var(--lightorange);color:var(--orange);border-right:2px solid var(--orange)}
+.full-square tbody tr:nth-child(even) td{background:#edf3f7}
+.full-square-label{position:absolute;left:240px;top:81px;font-size:24px;font-weight:bold;color:var(--navy)}
+.full-key-label{position:absolute;left:162px;top:336px;font-size:24px;font-weight:bold;color:var(--orange);writing-mode:vertical-rl;transform:rotate(180deg)}
+.full-square-note{position:absolute;top:687px;left:208px;margin:0;font-size:20px;color:var(--navy)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{.animation-controls{display:none}.key-flight{display:none!important}}
+</style></head><body><div id="shell"><main id="deck"><section class="slide question-slide " id="folie-1" data-notes="Quelle: Sicherungsblatt Teil 2, Abschnitte 1–3; PPTX-Folie 4 laut Second-Brain-Destillat. Vier Weiter-Schritte: Freimaurer, Cäsar, Vigenère, symmetrisch. Codierungen besitzen in dieser Fassung keinen geheimen Schlüssel. Polyalphabetisch heißt nicht, dass ein gleicher Buchstabe immer verschieden verschlüsselt wird." aria-label="1 Codierung und Verschlüsselung"><header>1 Codierung und Verschlüsselung</header><p class="prompt"><b>Vergleiche</b> das Freimaurer-Alphabet, die Cäsar- und die Vigenère-Verschlüsselung hinsichtlich des geheimen Schlüssels und der Zuordnung gleicher Klartextbuchstaben.</p><table class="comparison"><thead><tr><th>Verfahren</th><th>Geheimer Schlüssel</th><th>Gleicher Klartextbuchstabe</th></tr></thead><tbody><tr><th>Freimaurer-Alphabet</th><td><div class="reveal-step " data-step="1">Keiner;<br>bekannte Codierung</div></td><td><div class="reveal-step " data-step="1">Immer dasselbe Zeichen</div></td></tr><tr><th>Cäsar</th><td><div class="reveal-step " data-step="2">Eine Zahl</div></td><td><div class="reveal-step " data-step="2">Immer derselbe Buchstabe<br><b>monoalphabetisch</b></div></td></tr><tr><th>Vigenère</th><td><div class="reveal-step " data-step="3">Ein Schlüsselwort</div></td><td><div class="reveal-step " data-step="3">Je nach Schlüsselbuchstabe unterschiedlich<br><b>polyalphabetisch</b></div></td></tr></tbody></table><div class="reveal-step symmetry" data-step="4"><b>Cäsar und Vigenère sind symmetrisch:</b> Für beide Richtungen gilt derselbe geheime Schlüssel.</div></section>
+<section class="slide full-square-slide" id="folie-2" data-notes="Vollständiges Vigenère-Quadrat mit allen 26 Schlüsselzeilen und 26 Klartextspalten. Statische Übersicht ohne Frage oder Lösungsklick. Klartext oben, Schlüssel links, Geheimtext im Inneren. Die folgenden Aufgaben verwenden zur besseren Lesbarkeit nur die vier Schlüsselzeilen von BURG." aria-label="2 Das Vigenère-Quadrat"><header>2 Das Vigenère-Quadrat</header><div class="full-square-label">Klartext</div><div class="full-key-label">Schlüssel</div><table class="full-square" aria-label="Vollständiges Vigenère-Quadrat mit allen 26 mal 26 Zuordnungen"><thead><tr><th scope="col">↗</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th><th scope="col">J</th><th scope="col">K</th><th scope="col">L</th><th scope="col">M</th><th scope="col">N</th><th scope="col">O</th><th scope="col">P</th><th scope="col">Q</th><th scope="col">R</th><th scope="col">S</th><th scope="col">T</th><th scope="col">U</th><th scope="col">V</th><th scope="col">W</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th></tr></thead><tbody><tr><th scope="row">A</th><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr><tr><th scope="row">B</th><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td></tr><tr><th scope="row">C</th><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td></tr><tr><th scope="row">D</th><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td></tr><tr><th scope="row">E</th><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td></tr><tr><th scope="row">F</th><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td></tr><tr><th scope="row">G</th><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr><tr><th scope="row">H</th><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td></tr><tr><th scope="row">I</th><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td></tr><tr><th scope="row">J</th><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td></tr><tr><th scope="row">K</th><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td></tr><tr><th scope="row">L</th><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td></tr><tr><th scope="row">M</th><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td></tr><tr><th scope="row">N</th><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td></tr><tr><th scope="row">O</th><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td></tr><tr><th scope="row">P</th><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td></tr><tr><th scope="row">Q</th><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td></tr><tr><th scope="row">R</th><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td></tr><tr><th scope="row">S</th><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td></tr><tr><th scope="row">T</th><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td></tr><tr><th scope="row">U</th><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td></tr><tr><th scope="row">V</th><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td></tr><tr><th scope="row">W</th><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td></tr><tr><th scope="row">X</th><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td></tr><tr><th scope="row">Y</th><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td></tr><tr><th scope="row">Z</th><td>Z</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td></tr></tbody></table><p class="full-square-note">Klartext oben · Schlüssel links · Geheimtext im Inneren</p></section>
+<section class="slide question-slide encode-slide" id="folie-3" data-notes="Quelle: Sicherungsblatt Teil 2, Vigenère-Begriffe und Verschlüsselungsbeispiel; neues Übungsbeispiel. Zehn Weiter-Schritte: animiertes Anlegen von BURGBURG über WACHTURM, acht animierte Ablesewege, Ergebnis XUTNUOIS. Interne Phasen: Schlüsselzeile wählen, Klartextspalte wählen, Schnittpunkt ablesen, Geheimtext übernehmen. Start/Pause, Schritt und Neustart steuern den aktuellen Ablauf. B=1, U=20, R=17, G=6. Typische Fehler: A=1 statt 0, Schlüsselwort nicht wiederholt, falsche Richtung. U mit U: 20+20=40, minus 26 ergibt 14=O." aria-label="3 Mit Vigenère verschlüsseln"><header>3 Mit Vigenère verschlüsseln</header><p class="prompt"><b>Verschlüssele</b> das Wort <span class="mono">WACHTURM</span> mit dem Schlüsselwort <span class="mono">BURG</span>.</p><div class="letter-block"><div class="letter-row key"><span class="row-label">Schlüssel</span><span class="letter-cell " data-index="0" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="1" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="2" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell period-end" data-index="3" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="4" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="5" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="6" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="7" data-kind="key"><span class="cell-text"></span></span></div><div class="letter-row plain"><span class="row-label">Klartext</span><span class="letter-cell " data-index="0" data-kind="plain">W</span><span class="letter-cell " data-index="1" data-kind="plain">A</span><span class="letter-cell " data-index="2" data-kind="plain">C</span><span class="letter-cell period-end" data-index="3" data-kind="plain">H</span><span class="letter-cell " data-index="4" data-kind="plain">T</span><span class="letter-cell " data-index="5" data-kind="plain">U</span><span class="letter-cell " data-index="6" data-kind="plain">R</span><span class="letter-cell " data-index="7" data-kind="plain">M</span></div><div class="letter-row cipher"><span class="row-label">Geheimtext</span><span class="letter-cell " data-index="0" data-kind="cipher"><span class="cell-text"></span></span><span class="letter-cell " data-index="1" data-kind="cipher"><span class="cell-text"></span></span><span class="letter-cell " data-index="2" data-kind="cipher"><span class="cell-text"></span></span><span class="letter-cell period-end" data-index="3" data-kind="cipher"><span class="cell-text"></span></span><span class="letter-cell " data-index="4" data-kind="cipher"><span class="cell-text"></span></span><span class="letter-cell " data-index="5" data-kind="cipher"><span class="cell-text"></span></span><span class="letter-cell " data-index="6" data-kind="cipher"><span class="cell-text"></span></span><span class="letter-cell " data-index="7" data-kind="cipher"><span class="cell-text"></span></span></div><div class="key-flight" aria-hidden="true"></div></div><div class="key-source">Schlüsselwort <span class="mono">BURG</span></div><ol class="encode-phases reveal-step" data-step="1"><li>Schlüsselzeile wählen.</li><li>Klartextspalte wählen.</li><li>Am Schnittpunkt ablesen.</li><li>Geheimtext übernehmen.</li></ol><p class="animation-status encode-status reveal-step" data-step="1" aria-live="polite"></p><div class="square-wrap"><div class="square-label">Klartext</div><table class="square" aria-label="Ausschnitt des Vigenère-Quadrats: Klartext oben, Schlüssel links"><thead><tr><th scope="col" class="corner">↗</th><th scope="col" data-col="0">A</th><th scope="col" data-col="1">B</th><th scope="col" data-col="2">C</th><th scope="col" data-col="3">D</th><th scope="col" data-col="4">E</th><th scope="col" data-col="5">F</th><th scope="col" data-col="6">G</th><th scope="col" data-col="7">H</th><th scope="col" data-col="8">I</th><th scope="col" data-col="9">J</th><th scope="col" data-col="10">K</th><th scope="col" data-col="11">L</th><th scope="col" data-col="12">M</th><th scope="col" data-col="13">N</th><th scope="col" data-col="14">O</th><th scope="col" data-col="15">P</th><th scope="col" data-col="16">Q</th><th scope="col" data-col="17">R</th><th scope="col" data-col="18">S</th><th scope="col" data-col="19">T</th><th scope="col" data-col="20">U</th><th scope="col" data-col="21">V</th><th scope="col" data-col="22">W</th><th scope="col" data-col="23">X</th><th scope="col" data-col="24">Y</th><th scope="col" data-col="25">Z</th></tr></thead><tbody><tr data-key="B"><th scope="row" data-row="0" aria-label="Schlüssel B">B</th><td data-row="0" data-col="0">B</td><td data-row="0" data-col="1">C</td><td data-row="0" data-col="2">D</td><td data-row="0" data-col="3">E</td><td data-row="0" data-col="4">F</td><td data-row="0" data-col="5">G</td><td data-row="0" data-col="6">H</td><td data-row="0" data-col="7">I</td><td data-row="0" data-col="8">J</td><td data-row="0" data-col="9">K</td><td data-row="0" data-col="10">L</td><td data-row="0" data-col="11">M</td><td data-row="0" data-col="12">N</td><td data-row="0" data-col="13">O</td><td data-row="0" data-col="14">P</td><td data-row="0" data-col="15">Q</td><td data-row="0" data-col="16">R</td><td data-row="0" data-col="17">S</td><td data-row="0" data-col="18">T</td><td data-row="0" data-col="19">U</td><td data-row="0" data-col="20">V</td><td data-row="0" data-col="21">W</td><td data-row="0" data-col="22">X</td><td data-row="0" data-col="23">Y</td><td data-row="0" data-col="24">Z</td><td data-row="0" data-col="25">A</td></tr><tr data-key="U"><th scope="row" data-row="1" aria-label="Schlüssel U">U</th><td data-row="1" data-col="0">U</td><td data-row="1" data-col="1">V</td><td data-row="1" data-col="2">W</td><td data-row="1" data-col="3">X</td><td data-row="1" data-col="4">Y</td><td data-row="1" data-col="5">Z</td><td data-row="1" data-col="6">A</td><td data-row="1" data-col="7">B</td><td data-row="1" data-col="8">C</td><td data-row="1" data-col="9">D</td><td data-row="1" data-col="10">E</td><td data-row="1" data-col="11">F</td><td data-row="1" data-col="12">G</td><td data-row="1" data-col="13">H</td><td data-row="1" data-col="14">I</td><td data-row="1" data-col="15">J</td><td data-row="1" data-col="16">K</td><td data-row="1" data-col="17">L</td><td data-row="1" data-col="18">M</td><td data-row="1" data-col="19">N</td><td data-row="1" data-col="20">O</td><td data-row="1" data-col="21">P</td><td data-row="1" data-col="22">Q</td><td data-row="1" data-col="23">R</td><td data-row="1" data-col="24">S</td><td data-row="1" data-col="25">T</td></tr><tr data-key="R"><th scope="row" data-row="2" aria-label="Schlüssel R">R</th><td data-row="2" data-col="0">R</td><td data-row="2" data-col="1">S</td><td data-row="2" data-col="2">T</td><td data-row="2" data-col="3">U</td><td data-row="2" data-col="4">V</td><td data-row="2" data-col="5">W</td><td data-row="2" data-col="6">X</td><td data-row="2" data-col="7">Y</td><td data-row="2" data-col="8">Z</td><td data-row="2" data-col="9">A</td><td data-row="2" data-col="10">B</td><td data-row="2" data-col="11">C</td><td data-row="2" data-col="12">D</td><td data-row="2" data-col="13">E</td><td data-row="2" data-col="14">F</td><td data-row="2" data-col="15">G</td><td data-row="2" data-col="16">H</td><td data-row="2" data-col="17">I</td><td data-row="2" data-col="18">J</td><td data-row="2" data-col="19">K</td><td data-row="2" data-col="20">L</td><td data-row="2" data-col="21">M</td><td data-row="2" data-col="22">N</td><td data-row="2" data-col="23">O</td><td data-row="2" data-col="24">P</td><td data-row="2" data-col="25">Q</td></tr><tr data-key="G"><th scope="row" data-row="3" aria-label="Schlüssel G">G</th><td data-row="3" data-col="0">G</td><td data-row="3" data-col="1">H</td><td data-row="3" data-col="2">I</td><td data-row="3" data-col="3">J</td><td data-row="3" data-col="4">K</td><td data-row="3" data-col="5">L</td><td data-row="3" data-col="6">M</td><td data-row="3" data-col="7">N</td><td data-row="3" data-col="8">O</td><td data-row="3" data-col="9">P</td><td data-row="3" data-col="10">Q</td><td data-row="3" data-col="11">R</td><td data-row="3" data-col="12">S</td><td data-row="3" data-col="13">T</td><td data-row="3" data-col="14">U</td><td data-row="3" data-col="15">V</td><td data-row="3" data-col="16">W</td><td data-row="3" data-col="17">X</td><td data-row="3" data-col="18">Y</td><td data-row="3" data-col="19">Z</td><td data-row="3" data-col="20">A</td><td data-row="3" data-col="21">B</td><td data-row="3" data-col="22">C</td><td data-row="3" data-col="23">D</td><td data-row="3" data-col="24">E</td><td data-row="3" data-col="25">F</td></tr></tbody></table><svg class="lookup-arrow" viewBox="0 0 1188 200" aria-hidden="true"><path class="arrow-line" d=""/><path class="arrow-head" d=""/></svg></div><div class="reveal-step animation-controls encode-controls" data-step="1"><button type="button" data-animation="play">Start</button><button type="button" data-animation="step">Schritt</button><button type="button" data-animation="restart" title="Diesen Ablauf neu starten">Neu starten</button></div><div class="reveal-step full-result" data-step="10">Geheimtext: <span class="mono">XUTNUOIS</span></div></section>
+<section class="slide question-slide decode-slide" id="folie-4" data-notes="Quelle: Sicherungsblatt Teil 2, Entschlüsseln; PPTX-Folien 5/6 laut Destillat. Acht Weiter-Schritte: animiertes Anlegen von BURGBU über GUTQFF, sechs animierte Ablesewege, Ergebnis FACKEL. Interne Phasen: Schlüsselzeile, Geheimtext suchen, senkrecht zum Klartextkopf, Ergebnis übernehmen. Start/Pause, Schritt und Neu starten steuern nur den aktuellen Ablauf. G/B ergibt F, U/U ergibt A, T/R ergibt C, Q/G ergibt K, F/B ergibt E, F/U ergibt L. F mit U: 5−20+26=11=L. Die beiden Geheimtext-F stehen für E und L. Referentenvorschau zeigt den statischen Endzustand jeder Animation." aria-label="4 Mit Vigenère entschlüsseln"><header>4 Mit Vigenère entschlüsseln</header><p class="prompt"><b>Entschlüssele</b> den Geheimtext <span class="mono">GUTQFF</span> mit dem Schlüsselwort <span class="mono">BURG</span>.</p><div class="letter-block"><div class="letter-row key"><span class="row-label">Schlüssel</span><span class="letter-cell " data-index="0" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="1" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="2" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell period-end" data-index="3" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="4" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="5" data-kind="key"><span class="cell-text"></span></span></div><div class="letter-row cipher"><span class="row-label">Geheimtext</span><span class="letter-cell " data-index="0" data-kind="cipher">G</span><span class="letter-cell " data-index="1" data-kind="cipher">U</span><span class="letter-cell " data-index="2" data-kind="cipher">T</span><span class="letter-cell period-end" data-index="3" data-kind="cipher">Q</span><span class="letter-cell " data-index="4" data-kind="cipher">F</span><span class="letter-cell " data-index="5" data-kind="cipher">F</span></div><div class="letter-row plain"><span class="row-label">Klartext</span><span class="letter-cell " data-index="0" data-kind="plain"><span class="cell-text"></span></span><span class="letter-cell " data-index="1" data-kind="plain"><span class="cell-text"></span></span><span class="letter-cell " data-index="2" data-kind="plain"><span class="cell-text"></span></span><span class="letter-cell period-end" data-index="3" data-kind="plain"><span class="cell-text"></span></span><span class="letter-cell " data-index="4" data-kind="plain"><span class="cell-text"></span></span><span class="letter-cell " data-index="5" data-kind="plain"><span class="cell-text"></span></span></div><div class="key-flight" aria-hidden="true"></div></div><div class="key-source">Schlüsselwort <span class="mono">BURG</span></div><ol class="decode-phases reveal-step" data-step="1"><li>Schlüsselzeile wählen.</li><li>Geheimtext in der Zeile suchen.</li><li>In der Spalte nach oben gehen.</li><li>Klartextbuchstaben übernehmen.</li></ol><p class="animation-status decode-status reveal-step" data-step="1" aria-live="polite"></p><div class="square-wrap"><div class="square-label">Klartext</div><table class="square" aria-label="Ausschnitt des Vigenère-Quadrats: Klartext oben, Schlüssel links"><thead><tr><th scope="col" class="corner">↗</th><th scope="col" data-col="0">A</th><th scope="col" data-col="1">B</th><th scope="col" data-col="2">C</th><th scope="col" data-col="3">D</th><th scope="col" data-col="4">E</th><th scope="col" data-col="5">F</th><th scope="col" data-col="6">G</th><th scope="col" data-col="7">H</th><th scope="col" data-col="8">I</th><th scope="col" data-col="9">J</th><th scope="col" data-col="10">K</th><th scope="col" data-col="11">L</th><th scope="col" data-col="12">M</th><th scope="col" data-col="13">N</th><th scope="col" data-col="14">O</th><th scope="col" data-col="15">P</th><th scope="col" data-col="16">Q</th><th scope="col" data-col="17">R</th><th scope="col" data-col="18">S</th><th scope="col" data-col="19">T</th><th scope="col" data-col="20">U</th><th scope="col" data-col="21">V</th><th scope="col" data-col="22">W</th><th scope="col" data-col="23">X</th><th scope="col" data-col="24">Y</th><th scope="col" data-col="25">Z</th></tr></thead><tbody><tr data-key="B"><th scope="row" data-row="0" aria-label="Schlüssel B">B</th><td data-row="0" data-col="0">B</td><td data-row="0" data-col="1">C</td><td data-row="0" data-col="2">D</td><td data-row="0" data-col="3">E</td><td data-row="0" data-col="4">F</td><td data-row="0" data-col="5">G</td><td data-row="0" data-col="6">H</td><td data-row="0" data-col="7">I</td><td data-row="0" data-col="8">J</td><td data-row="0" data-col="9">K</td><td data-row="0" data-col="10">L</td><td data-row="0" data-col="11">M</td><td data-row="0" data-col="12">N</td><td data-row="0" data-col="13">O</td><td data-row="0" data-col="14">P</td><td data-row="0" data-col="15">Q</td><td data-row="0" data-col="16">R</td><td data-row="0" data-col="17">S</td><td data-row="0" data-col="18">T</td><td data-row="0" data-col="19">U</td><td data-row="0" data-col="20">V</td><td data-row="0" data-col="21">W</td><td data-row="0" data-col="22">X</td><td data-row="0" data-col="23">Y</td><td data-row="0" data-col="24">Z</td><td data-row="0" data-col="25">A</td></tr><tr data-key="U"><th scope="row" data-row="1" aria-label="Schlüssel U">U</th><td data-row="1" data-col="0">U</td><td data-row="1" data-col="1">V</td><td data-row="1" data-col="2">W</td><td data-row="1" data-col="3">X</td><td data-row="1" data-col="4">Y</td><td data-row="1" data-col="5">Z</td><td data-row="1" data-col="6">A</td><td data-row="1" data-col="7">B</td><td data-row="1" data-col="8">C</td><td data-row="1" data-col="9">D</td><td data-row="1" data-col="10">E</td><td data-row="1" data-col="11">F</td><td data-row="1" data-col="12">G</td><td data-row="1" data-col="13">H</td><td data-row="1" data-col="14">I</td><td data-row="1" data-col="15">J</td><td data-row="1" data-col="16">K</td><td data-row="1" data-col="17">L</td><td data-row="1" data-col="18">M</td><td data-row="1" data-col="19">N</td><td data-row="1" data-col="20">O</td><td data-row="1" data-col="21">P</td><td data-row="1" data-col="22">Q</td><td data-row="1" data-col="23">R</td><td data-row="1" data-col="24">S</td><td data-row="1" data-col="25">T</td></tr><tr data-key="R"><th scope="row" data-row="2" aria-label="Schlüssel R">R</th><td data-row="2" data-col="0">R</td><td data-row="2" data-col="1">S</td><td data-row="2" data-col="2">T</td><td data-row="2" data-col="3">U</td><td data-row="2" data-col="4">V</td><td data-row="2" data-col="5">W</td><td data-row="2" data-col="6">X</td><td data-row="2" data-col="7">Y</td><td data-row="2" data-col="8">Z</td><td data-row="2" data-col="9">A</td><td data-row="2" data-col="10">B</td><td data-row="2" data-col="11">C</td><td data-row="2" data-col="12">D</td><td data-row="2" data-col="13">E</td><td data-row="2" data-col="14">F</td><td data-row="2" data-col="15">G</td><td data-row="2" data-col="16">H</td><td data-row="2" data-col="17">I</td><td data-row="2" data-col="18">J</td><td data-row="2" data-col="19">K</td><td data-row="2" data-col="20">L</td><td data-row="2" data-col="21">M</td><td data-row="2" data-col="22">N</td><td data-row="2" data-col="23">O</td><td data-row="2" data-col="24">P</td><td data-row="2" data-col="25">Q</td></tr><tr data-key="G"><th scope="row" data-row="3" aria-label="Schlüssel G">G</th><td data-row="3" data-col="0">G</td><td data-row="3" data-col="1">H</td><td data-row="3" data-col="2">I</td><td data-row="3" data-col="3">J</td><td data-row="3" data-col="4">K</td><td data-row="3" data-col="5">L</td><td data-row="3" data-col="6">M</td><td data-row="3" data-col="7">N</td><td data-row="3" data-col="8">O</td><td data-row="3" data-col="9">P</td><td data-row="3" data-col="10">Q</td><td data-row="3" data-col="11">R</td><td data-row="3" data-col="12">S</td><td data-row="3" data-col="13">T</td><td data-row="3" data-col="14">U</td><td data-row="3" data-col="15">V</td><td data-row="3" data-col="16">W</td><td data-row="3" data-col="17">X</td><td data-row="3" data-col="18">Y</td><td data-row="3" data-col="19">Z</td><td data-row="3" data-col="20">A</td><td data-row="3" data-col="21">B</td><td data-row="3" data-col="22">C</td><td data-row="3" data-col="23">D</td><td data-row="3" data-col="24">E</td><td data-row="3" data-col="25">F</td></tr></tbody></table><svg class="lookup-arrow" viewBox="0 0 1188 200" aria-hidden="true"><path class="arrow-line" d=""/><path class="arrow-head" d=""/></svg></div><div class="reveal-step animation-controls decode-controls" data-step="1"><button type="button" data-animation="play">Start</button><button type="button" data-animation="step">Schritt</button><button type="button" data-animation="restart" title="Diesen Ablauf neu starten">Neu starten</button></div><div class="reveal-step full-result" data-step="8">Klartext: <span class="mono">FACKEL</span></div></section>
+<section class="slide question-slide " id="folie-5" data-notes="Quelle: gezielte Ergänzung aus PPTX-Folie 7 sowie Sicherheits-Merksatz im Sicherungsblatt. Fünf Weiter-Schritte. Korrektur: 26^n statt der falschen 25^n in der PPTX, weil A=0 erlaubt ist. Feste Länge n, A–Z, Wiederholungen erlaubt: 26, 676, 17 576 Zeichenfolgen. Keine unterschiedlichen Wirkungen bei beliebigen Periodenlängen zählen. Größerer Suchraum ist keine Garantie heutiger Sicherheit." aria-label="5 Schlüssellänge und Sicherheit"><header>5 Schlüssellänge und Sicherheit</header><p class="prompt"><b>Bestimme</b> die Anzahl möglicher Schlüsselwörter mit genau einem, zwei und drei Buchstaben aus A–Z. Buchstaben dürfen sich wiederholen. <b>Begründe</b> den Einfluss auf Brute Force.</p><table class="key-counts"><thead><tr><th>Schlüssellänge</th><th>Mögliche Schlüsselwörter</th></tr></thead><tbody><tr><th>1 Buchstabe</th><td><div class="reveal-step " data-step="1">26¹ = <b>26</b></div></td></tr><tr><th>2 Buchstaben</th><td><div class="reveal-step " data-step="2">26 · 26 = 26² = <b>676</b></div></td></tr><tr><th>3 Buchstaben</th><td><div class="reveal-step " data-step="3">26 · 26 · 26 = 26³ = <b>17 576</b></div></td></tr></tbody></table><div class="reveal-step identity-note" data-step="1">Auch A zählt mit: A bedeutet Verschiebung 0.</div><div class="reveal-step security-factor" data-step="4">Jede weitere Stelle bedeutet <b>26-mal so viele Kandidaten</b>. Brute Force wird aufwendiger.</div><div class="reveal-step security-limit" data-step="5">Kurze, nicht zufällige Schlüsselwörter bleiben angreifbar. Ein großer Schlüsselraum allein garantiert keine Sicherheit.</div></section>
+<section class="slide question-slide poly-slide" id="folie-6" data-notes="Quelle: Sicherungsblatt Teil 2, Begriff polyalphabetisch und wiederholtes Schlüsselwort. Drei Weiter-Schritte: Animation, Erklärung, Merksatz. TTTTTTTT mit BURGBURG ergibt UNKZUNKZ. Verschiebungen 1,20,17,6 wiederholen sich. Start/Pause, Schritt und Neu starten. Keine Häufigkeitsanalyse, keine Lösungscodes des Escape-Rooms." aria-label="6 Gleicher Buchstabe, andere Verschiebung"><header>6 Gleicher Buchstabe, andere Verschiebung</header><p class="prompt"><b>Erkläre</b> am Klartext <span class="mono">TTTTTTTT</span> und dem Schlüsselwort <span class="mono">BURG</span>, warum Vigenère polyalphabetisch ist.</p><div class="letter-block"><div class="letter-row key"><span class="row-label">Schlüssel</span><span class="letter-cell " data-index="0" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="1" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="2" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell period-end" data-index="3" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="4" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="5" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="6" data-kind="key"><span class="cell-text"></span></span><span class="letter-cell " data-index="7" data-kind="key"><span class="cell-text"></span></span></div><div class="letter-row plain"><span class="row-label">Klartext</span><span class="letter-cell " data-index="0" data-kind="plain">T</span><span class="letter-cell " data-index="1" data-kind="plain">T</span><span class="letter-cell " data-index="2" data-kind="plain">T</span><span class="letter-cell period-end" data-index="3" data-kind="plain">T</span><span class="letter-cell " data-index="4" data-kind="plain">T</span><span class="letter-cell " data-index="5" data-kind="plain">T</span><span class="letter-cell " data-index="6" data-kind="plain">T</span><span class="letter-cell " data-index="7" data-kind="plain">T</span></div><div class="letter-row cipher"><span class="row-label">Geheimtext</span><span class="letter-cell " data-index="0" data-kind="cipher"><span class="cell-text"></span></span><span class="letter-cell " data-index="1" data-kind="cipher"><span class="cell-text"></span></span><span class="letter-cell " data-index="2" data-kind="cipher"><span class="cell-text"></span></span><span class="letter-cell period-end" data-index="3" data-kind="cipher"><span class="cell-text"></span></span><span class="letter-cell " data-index="4" data-kind="cipher"><span class="cell-text"></span></span><span class="letter-cell " data-index="5" data-kind="cipher"><span class="cell-text"></span></span><span class="letter-cell " data-index="6" data-kind="cipher"><span class="cell-text"></span></span><span class="letter-cell " data-index="7" data-kind="cipher"><span class="cell-text"></span></span></div></div><div class="poly-explanation"><div class="reveal-step " data-step="2">Derselbe Klartextbuchstabe <b>T</b> wird zu <b>U, N, K oder Z</b>.<p>Der Schlüsselbuchstabe bestimmt das Verschiebealphabet.</p></div><div class="reveal-step poly-rule" data-step="3">Mit dem Schlüsselwort wiederholt sich auch die Folge der Verschiebungen.</div></div><p class="animation-status poly-status reveal-step" data-step="1" aria-live="polite"></p><div class="square-wrap"><div class="square-label">Klartext</div><table class="square" aria-label="Ausschnitt des Vigenère-Quadrats: Klartext oben, Schlüssel links"><thead><tr><th scope="col" class="corner">↗</th><th scope="col" data-col="0">A</th><th scope="col" data-col="1">B</th><th scope="col" data-col="2">C</th><th scope="col" data-col="3">D</th><th scope="col" data-col="4">E</th><th scope="col" data-col="5">F</th><th scope="col" data-col="6">G</th><th scope="col" data-col="7">H</th><th scope="col" data-col="8">I</th><th scope="col" data-col="9">J</th><th scope="col" data-col="10">K</th><th scope="col" data-col="11">L</th><th scope="col" data-col="12">M</th><th scope="col" data-col="13">N</th><th scope="col" data-col="14">O</th><th scope="col" data-col="15">P</th><th scope="col" data-col="16">Q</th><th scope="col" data-col="17">R</th><th scope="col" data-col="18">S</th><th scope="col" data-col="19">T</th><th scope="col" data-col="20">U</th><th scope="col" data-col="21">V</th><th scope="col" data-col="22">W</th><th scope="col" data-col="23">X</th><th scope="col" data-col="24">Y</th><th scope="col" data-col="25">Z</th></tr></thead><tbody><tr data-key="B"><th scope="row" data-row="0" aria-label="Schlüssel B">B</th><td data-row="0" data-col="0">B</td><td data-row="0" data-col="1">C</td><td data-row="0" data-col="2">D</td><td data-row="0" data-col="3">E</td><td data-row="0" data-col="4">F</td><td data-row="0" data-col="5">G</td><td data-row="0" data-col="6">H</td><td data-row="0" data-col="7">I</td><td data-row="0" data-col="8">J</td><td data-row="0" data-col="9">K</td><td data-row="0" data-col="10">L</td><td data-row="0" data-col="11">M</td><td data-row="0" data-col="12">N</td><td data-row="0" data-col="13">O</td><td data-row="0" data-col="14">P</td><td data-row="0" data-col="15">Q</td><td data-row="0" data-col="16">R</td><td data-row="0" data-col="17">S</td><td data-row="0" data-col="18">T</td><td data-row="0" data-col="19">U</td><td data-row="0" data-col="20">V</td><td data-row="0" data-col="21">W</td><td data-row="0" data-col="22">X</td><td data-row="0" data-col="23">Y</td><td data-row="0" data-col="24">Z</td><td data-row="0" data-col="25">A</td></tr><tr data-key="U"><th scope="row" data-row="1" aria-label="Schlüssel U">U</th><td data-row="1" data-col="0">U</td><td data-row="1" data-col="1">V</td><td data-row="1" data-col="2">W</td><td data-row="1" data-col="3">X</td><td data-row="1" data-col="4">Y</td><td data-row="1" data-col="5">Z</td><td data-row="1" data-col="6">A</td><td data-row="1" data-col="7">B</td><td data-row="1" data-col="8">C</td><td data-row="1" data-col="9">D</td><td data-row="1" data-col="10">E</td><td data-row="1" data-col="11">F</td><td data-row="1" data-col="12">G</td><td data-row="1" data-col="13">H</td><td data-row="1" data-col="14">I</td><td data-row="1" data-col="15">J</td><td data-row="1" data-col="16">K</td><td data-row="1" data-col="17">L</td><td data-row="1" data-col="18">M</td><td data-row="1" data-col="19">N</td><td data-row="1" data-col="20">O</td><td data-row="1" data-col="21">P</td><td data-row="1" data-col="22">Q</td><td data-row="1" data-col="23">R</td><td data-row="1" data-col="24">S</td><td data-row="1" data-col="25">T</td></tr><tr data-key="R"><th scope="row" data-row="2" aria-label="Schlüssel R">R</th><td data-row="2" data-col="0">R</td><td data-row="2" data-col="1">S</td><td data-row="2" data-col="2">T</td><td data-row="2" data-col="3">U</td><td data-row="2" data-col="4">V</td><td data-row="2" data-col="5">W</td><td data-row="2" data-col="6">X</td><td data-row="2" data-col="7">Y</td><td data-row="2" data-col="8">Z</td><td data-row="2" data-col="9">A</td><td data-row="2" data-col="10">B</td><td data-row="2" data-col="11">C</td><td data-row="2" data-col="12">D</td><td data-row="2" data-col="13">E</td><td data-row="2" data-col="14">F</td><td data-row="2" data-col="15">G</td><td data-row="2" data-col="16">H</td><td data-row="2" data-col="17">I</td><td data-row="2" data-col="18">J</td><td data-row="2" data-col="19">K</td><td data-row="2" data-col="20">L</td><td data-row="2" data-col="21">M</td><td data-row="2" data-col="22">N</td><td data-row="2" data-col="23">O</td><td data-row="2" data-col="24">P</td><td data-row="2" data-col="25">Q</td></tr><tr data-key="G"><th scope="row" data-row="3" aria-label="Schlüssel G">G</th><td data-row="3" data-col="0">G</td><td data-row="3" data-col="1">H</td><td data-row="3" data-col="2">I</td><td data-row="3" data-col="3">J</td><td data-row="3" data-col="4">K</td><td data-row="3" data-col="5">L</td><td data-row="3" data-col="6">M</td><td data-row="3" data-col="7">N</td><td data-row="3" data-col="8">O</td><td data-row="3" data-col="9">P</td><td data-row="3" data-col="10">Q</td><td data-row="3" data-col="11">R</td><td data-row="3" data-col="12">S</td><td data-row="3" data-col="13">T</td><td data-row="3" data-col="14">U</td><td data-row="3" data-col="15">V</td><td data-row="3" data-col="16">W</td><td data-row="3" data-col="17">X</td><td data-row="3" data-col="18">Y</td><td data-row="3" data-col="19">Z</td><td data-row="3" data-col="20">A</td><td data-row="3" data-col="21">B</td><td data-row="3" data-col="22">C</td><td data-row="3" data-col="23">D</td><td data-row="3" data-col="24">E</td><td data-row="3" data-col="25">F</td></tr></tbody></table><svg class="lookup-arrow" viewBox="0 0 1188 200" aria-hidden="true"><path class="arrow-line" d=""/><path class="arrow-head" d=""/></svg></div><div class="reveal-step animation-controls poly-controls" data-step="1"><button type="button" data-animation="play">Start</button><button type="button" data-animation="step">Schritt</button><button type="button" data-animation="restart" title="Diesen Ablauf neu starten">Neu starten</button></div></section>
+    <nav aria-label="Präsentationssteuerung">
+      <button id="open-presenter" type="button" title="Referentenansicht in einem zweiten Fenster öffnen">Referentenansicht</button>
+      <button id="previous" type="button" aria-label="Vorheriger Schritt">Zurück</button>
+      <output id="counter" aria-live="polite"></output>
+      <button id="next" type="button" aria-label="Nächster Schritt">Weiter</button>
+    </nav>
+  </main></div>
+  <div id="presenter-shell">
+    <div class="presenter-toolbar">
+      <h1>Referentenansicht</h1>
+      <output id="presenter-status" aria-live="polite"></output>
+      <button id="presenter-previous" type="button">Zurück</button>
+      <button id="presenter-next" type="button">Weiter</button>
+    </div>
+    <div class="presenter-grid">
+      <section class="presenter-panel" aria-label="Aktuelle Folie">
+        <h2>Aktuelle Folie</h2>
+        <div class="presenter-stage" id="presenter-current-stage"></div>
+      </section>
+      <section class="presenter-panel" aria-label="Nächste Folie">
+        <h2>Nächste Folie</h2>
+        <div class="presenter-stage" id="presenter-next-stage"></div>
+      </section>
+    </div>
+    <div class="presenter-notes" id="presenter-notes"></div>
+  </div>
+  <script>
+// The decryption animation is a sequence of semantic frames. Navigation,
+// presenter previews and reduced motion render the same final frame.
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const DECODE = { cipher: 'GUTQFF', key: 'BURGBU', plain: 'FACKEL' };
+const ENCODE = { plain: 'WACHTURM', key: 'BURGBURG', cipher: 'XUTNUOIS' };
+const POLY = { plain: 'TTTTTTTT', key: 'BURGBURG', cipher: 'UNKZUNKZ' };
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cellAt = (root, kind, i) => root.querySelector(`.letter-cell[data-kind="${kind}"][data-index="${i}"]`);
+function fillRow(root, kind, text, count) {
+  root.querySelectorAll(`.letter-cell[data-kind="${kind}"]`).forEach((cell,i) => {
+    cell.classList.remove('current');
+    const target = cell.querySelector('.cell-text');
+    if (target) target.textContent = i < count ? text[i] : '';
+    cell.setAttribute('aria-label', kind === 'key' ? `Schlüsselstelle ${i+1}${i<count ? ': '+text[i] : ': leer'}` : `Ergebnisstelle ${i+1}${i<count ? ': '+text[i] : ': leer'}`);
+  });
+}
+function markSquare(root, key, plain, phase, scanCol) {
+  root.querySelectorAll('.square .row-active').forEach(e => e.classList.remove('row-active'));
+  root.querySelectorAll('.square .hit,.square .scan,.square .trace,.square .plain-hit').forEach(e => e.classList.remove('hit','scan','trace','plain-hit'));
+  root.querySelectorAll('.arrow-line,.arrow-head').forEach(e => e.setAttribute('d',''));
+  if (!key) return;
+  const row = root.querySelector(`.square tr[data-key="${key}"]`);
+  row.classList.add('row-active');
+  const col = ALPHABET.indexOf(plain);
+  if (phase.startsWith('enc-')) {
+    if (phase === 'enc-row') return;
+    root.querySelectorAll(`.square [data-col="${col}"]`).forEach(e => e.classList.add('trace'));
+    root.querySelector(`.square thead [data-col="${col}"]`).classList.add('plain-hit');
+    const r = [...'BURG'].indexOf(key), x = (col+1)*44+22, y = (r+1)*40+20;
+    root.querySelector('.arrow-line').setAttribute('d',`M ${x} 33 V ${y-14}`);
+    root.querySelector('.arrow-head').setAttribute('d',`M ${x-7} ${y-22} L ${x} ${y-12} L ${x+7} ${y-22}`);
+    if (phase === 'enc-cross' || phase === 'enc-result') {
+      row.querySelector(`td[data-col="${col}"]`).classList.add('hit');
+      root.querySelector('.arrow-line').setAttribute('d',`M ${x} 33 V ${y-14} M 36 ${y+14} H ${x-14}`);
+      root.querySelector('.arrow-head').setAttribute('d',`M ${x-7} ${y-22} L ${x} ${y-12} L ${x+7} ${y-22} M ${x-22} ${y+7} L ${x-12} ${y+14} L ${x-22} ${y+21}`);
+    }
+    return;
+  }
+  if (phase === 'search') row.querySelector(`td[data-col="${scanCol}"]`).classList.add('scan');
+  if (['found','up','result','encrypt'].includes(phase)) row.querySelector(`td[data-col="${col}"]`).classList.add('hit');
+  if (['up','result','encrypt'].includes(phase)) {
+    root.querySelectorAll(`.square [data-col="${col}"]`).forEach(e => e.classList.add('trace'));
+    root.querySelector(`.square thead [data-col="${col}"]`).classList.add('plain-hit');
+    const r = [...'BURG'].indexOf(key), x = (col+1)*44+22, y = (r+1)*40+20;
+    if (phase !== 'encrypt') {
+      root.querySelector('.arrow-line').setAttribute('d',`M ${x} ${y-13} V 29`);
+      root.querySelector('.arrow-head').setAttribute('d',`M ${x-7} 37 L ${x} 27 L ${x+7} 37`);
+    }
+  }
+}
+function encodeFrames(step) {
+  if (step === 0) return [];
+  if (step === 1) return [...Array.from({length:8},(_,i)=>({phase:'key',i,ms:500})),{phase:'key-done',ms:500}];
+  const i=Math.min(7,step-2);
+  return [{phase:'row',i,ms:700},{phase:'column',i,ms:850},{phase:'cross',i,ms:850},{phase:'result',i,ms:700}];
+}
+const lastEncodeFrame = step => encodeFrames(step).length-1;
+function renderEncode(root,step,frameIndex) {
+  const frame=encodeFrames(step)[Math.max(0,frameIndex)];
+  const flight=root.querySelector('.key-flight');
+  flight.classList.remove('flying');flight.textContent='';
+  root.querySelectorAll('.letter-cell.current').forEach(e=>e.classList.remove('current'));
+  root.querySelectorAll('.encode-phases li').forEach(e=>e.classList.remove('phase-active'));
+  markSquare(root);
+  let keyCount=0, cipherCount=0, message='';
+  if(step===1&&frame){
+    keyCount=frame.phase==='key-done' ? 8 : frame.i;
+    if(frame.phase==='key'){
+      const i=frame.i,left=166+i*60+(i>3 ? 10 : 0);
+      if(root.dataset.animationManual==='true')keyCount=i+1;
+      else{
+        flight.style.left=`${left}px`;
+        flight.style.setProperty('--flight-x',`${780-left}px`);
+        flight.textContent=ENCODE.key[i];
+        void flight.offsetWidth;flight.classList.add('flying');
+      }
+      message=i<4 ? `Schlüsselwort legen: ${ENCODE.key[i]} steht über ${ENCODE.plain[i]}.` : `BURG wird wiederholt: ${ENCODE.key[i]} steht über ${ENCODE.plain[i]}.`;
+      cellAt(root,'plain',i).classList.add('current');
+    }else message='BURG wird wiederholt: BURGBURG steht über WACHTURM.';
+  }else if(step>=2&&frame){
+    keyCount=8;
+    const i=frame.i,key=ENCODE.key[i],plain=ENCODE.plain[i],cipher=ENCODE.cipher[i];
+    const phase=step>=10 ? 'result' : frame.phase;
+    cipherCount=i+(phase==='result' ? 1 : 0);
+    root.querySelectorAll('.encode-phases li')[{row:0,column:1,cross:2,result:3}[phase]].classList.add('phase-active');
+    markSquare(root,key,plain,{row:'enc-row',column:'enc-column',cross:'enc-cross',result:'enc-result'}[phase]);
+    message={row:`Schlüssel ${key}: Zeile ${key} wählen.`,column:`Klartext ${plain}: Spalte ${plain} wählen und nach unten gehen.`,cross:`Zeile ${key} und Spalte ${plain} treffen sich bei ${cipher}.`,result:`${plain} mit Schlüssel ${key} ergibt Geheimtext ${cipher}.`}[phase];
+    if(i===5&&phase==='result')message='U mit U ergibt O: 20 + 20 − 26 = 14.';
+    fillRow(root,'key',ENCODE.key,keyCount);
+    fillRow(root,'cipher',ENCODE.cipher,cipherCount);
+    ['key','plain'].forEach(kind=>cellAt(root,kind,i).classList.add('current'));
+    if(phase==='result')cellAt(root,'cipher',i).classList.add('current');
+    root.dataset.lookupPhase=phase;root.dataset.lookupIndex=String(i);
+    root.dataset.encodedCount=String(cipherCount);
+    root.querySelector('.encode-status').textContent=message;
+    return;
+  }
+  fillRow(root,'key',ENCODE.key,keyCount);
+  fillRow(root,'cipher',ENCODE.cipher,cipherCount);
+  root.dataset.lookupPhase=step ? frame?.phase ?? 'idle' : 'idle';
+  root.dataset.lookupIndex='-1';root.dataset.encodedCount=String(cipherCount);
+  root.querySelector('.encode-status').textContent=message;
+}
+function decodeFrames(step) {
+  if (step === 0) return [];
+  if (step === 1) return [...Array.from({length:6},(_,i)=>({phase:'key',i,ms:500})),{phase:'key-done',ms:500}];
+  const i = Math.min(5, step-2), col = ALPHABET.indexOf(DECODE.plain[i]);
+  return [{phase:'row',i,ms:650}, ...Array.from({length:col+1},(_,scanCol)=>({phase:'search',i,scanCol,ms:55})), {phase:'found',i,ms:700},{phase:'up',i,ms:850},{phase:'result',i,ms:650}];
+}
+const lastDecodeFrame = step => decodeFrames(step).length-1;
+function renderDecode(root, step, frameIndex) {
+  const frames = decodeFrames(step), frame = frames[Math.max(0,frameIndex)];
+  const flight = root.querySelector('.key-flight');
+  flight.classList.remove('flying');
+  flight.textContent = '';
+  root.querySelectorAll('.letter-cell.current').forEach(e=>e.classList.remove('current'));
+  root.querySelectorAll('.decode-phases li').forEach(e=>e.classList.remove('phase-active'));
+  markSquare(root);
+  let keyCount = 0, plainCount = 0, message = '';
+  if (step === 1 && frame) {
+    keyCount = frame.phase === 'key-done' ? 6 : frame.i;
+    if (frame.phase === 'key') {
+      const i=frame.i, left=166+i*60+(i>3 ? 10 : 0);
+      if(root.dataset.animationManual==='true'){
+        keyCount=i+1;
+      }else{
+        flight.style.left = `${left}px`;
+        flight.style.setProperty('--flight-x',`${780-left}px`);
+        flight.textContent = DECODE.key[i];
+        // A new DOM animation begins even when two consecutive frames use the same class.
+        void flight.offsetWidth;
+        flight.classList.add('flying');
+      }
+      message = i < 4 ? `Schlüsselwort legen: ${DECODE.key[i]} steht über ${DECODE.cipher[i]}.` : `BURG beginnt erneut: ${DECODE.key[i]} steht über ${DECODE.cipher[i]}.`;
+      cellAt(root,'cipher',i).classList.add('current');
+    } else message = 'BURG wird wiederholt: BURGBU steht über GUTQFF.';
+  } else if (step >= 2 && frame) {
+    keyCount=6;
+    const i=frame.i, key=DECODE.key[i], cipher=DECODE.cipher[i], plain=DECODE.plain[i];
+    const phase = step>=8 ? 'result' : frame.phase;
+    plainCount=i+(phase==='result' ? 1 : 0);
+    const label = {row:0,search:1,found:1,up:2,result:3}[phase];
+    root.querySelectorAll('.decode-phases li')[label].classList.add('phase-active');
+    markSquare(root,key,plain,phase,frame.scanCol);
+    message = {row:`Schlüssel ${key}: Zeile ${key} wählen.`,search:`Geheimtext ${cipher} in Zeile ${key} suchen.`,found:`${cipher} gefunden: In dieser Spalte steht oben der Klartext.`,up:`Von ${cipher} senkrecht nach oben: Klartext ${plain}.`,result:`${cipher} mit Schlüssel ${key} ergibt Klartext ${plain}.`}[phase];
+    if (i===5 && phase==='result') message = 'F mit U ergibt L: 5 − 20 + 26 = 11.';
+    root.dataset.lookupPhase=phase;
+    root.dataset.lookupIndex=String(i);
+    fillRow(root,'key',DECODE.key,keyCount);
+    fillRow(root,'plain',DECODE.plain,plainCount);
+    ['key','cipher'].forEach(kind=>cellAt(root,kind,i).classList.add('current'));
+    if (phase==='result') cellAt(root,'plain',i).classList.add('current');
+    root.querySelector('.decode-status').textContent=message;
+    root.dataset.decodedCount=String(plainCount);
+    return;
+  }
+  root.dataset.lookupPhase=step ? frame?.phase ?? 'idle' : 'idle';
+  root.dataset.lookupIndex='-1';
+  fillRow(root,'key',DECODE.key,keyCount);
+  fillRow(root,'plain',DECODE.plain,plainCount);
+  root.querySelector('.decode-status').textContent=message;
+  root.dataset.decodedCount=String(plainCount);
+}
+function renderPoly(root, step, frameIndex) {
+  const count = step ? Math.max(0,Math.min(8,frameIndex)) : 0;
+  fillRow(root,'key',POLY.key,count);
+  fillRow(root,'cipher',POLY.cipher,count);
+  root.querySelectorAll('.letter-cell.current').forEach(e=>e.classList.remove('current'));
+  if (count) {
+    const i=count-1;
+    ['key','plain','cipher'].forEach(kind=>cellAt(root,kind,i).classList.add('current'));
+    markSquare(root,POLY.key[i],'T','encrypt');
+    const shift=ALPHABET.indexOf(POLY.key[i]);
+    root.querySelector('.poly-status').textContent=`T mit ${POLY.key[i]}: um ${shift} Stellen verschieben ergibt ${POLY.cipher[i]}.${i===4 ? ' BURG beginnt wieder bei B.' : ''}`;
+  } else { markSquare(root); root.querySelector('.poly-status').textContent=''; }
+  root.dataset.encodedCount=String(count);
+}
+function makeController(root, render, getFrames, finalIndex) {
+  let outer=0, frame=-1, playing=false, timer=0;
+  const playButton=root.querySelector('[data-animation="play"]');
+  const stepButton=root.querySelector('[data-animation="step"]');
+  const final=()=>finalIndex(outer);
+  const update=()=>{
+    playButton.textContent=playing ? 'Pause' : frame>=final() ? 'Nochmal' : 'Start';
+    stepButton.disabled=frame>=final();
+    root.dataset.animationPlaying=String(playing);
+    root.dataset.animationFrame=String(frame);
+    root.classList.toggle('animation-paused',!playing);
+  };
+  function pause(){ playing=false; clearTimeout(timer); update(); }
+  function draw(){ render(root,outer,frame); update(); }
+  function finish(){ pause();frame=final();draw(); }
+  function tick(){
+    if(!playing)return;
+    if(frame>=final()){pause();return;}
+    frame++; draw();
+    if(frame>=final()){pause();return;}
+    timer=setTimeout(tick,getFrames(outer)[frame]?.ms ?? 700);
+  }
+  function play(){
+    if(reducedMotion()){finish();return;}
+    root.dataset.animationManual='false';
+    if(frame>=final())frame=-1;
+    playing=true;tick();
+  }
+  root.querySelector('.animation-controls').addEventListener('click',event=>{
+    const button=event.target.closest('button');if(!button)return;
+    const action=button.dataset.animation;
+    if(action==='play')playing ? pause() : play();
+    if(action==='step'){
+      pause();
+      root.dataset.animationManual='true';
+      if(frame<final()){
+        frame++;
+        const frames=getFrames(outer);
+        // The moving search is one semantic phase when demonstrated manually.
+        if(frames[frame]?.phase==='search'){
+          while(frame<final()&&frames[frame]?.phase==='search')frame++;
+        }
+        draw();
+      }
+    }
+    if(action==='restart'){pause();frame=-1;play();}
+  });
+  return {
+    sync(step,fresh){
+      if(step===outer&&!fresh)return;
+      pause();outer=step;
+      root.dataset.animationManual='false';
+      const canPlay=step>0 && (root.classList.contains('decode-slide') ? step<8 : root.classList.contains('encode-slide') ? step<10 : step===1);
+      if(fresh&&canPlay&&!reducedMotion()){frame=-1;play();}
+      else {frame=final();draw();}
+    },finish,pause
+  };
+}
+const encodeController=makeController(document.querySelector('.encode-slide'),renderEncode,encodeFrames,lastEncodeFrame);
+const decodeController=makeController(document.querySelector('.decode-slide'),renderDecode,decodeFrames,lastDecodeFrame);
+const polyFrames=()=>Array.from({length:9},()=>({ms:700}));
+const polyController=makeController(document.querySelector('.poly-slide'),renderPoly,polyFrames,step=>step ? 8 : -1);
+// Initial dynamic rows must also be blank in the presenter's source deck.
+renderEncode(document.querySelector('.encode-slide'),0,-1);
+renderDecode(document.querySelector('.decode-slide'),0,-1);
+renderPoly(document.querySelector('.poly-slide'),0,-1);
+
+    // ---------- Foliensteuerung (Vorlage Inf11-Wiederholungspräsentationen) ----------
+    const slides = [...document.querySelectorAll('.slide')];
+    const presenterMode = new URLSearchParams(location.search).get('presenter') === '1';
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const counter = document.getElementById('counter');
+    let current = 0;
+    let revealed = 0;
+    let presenterWindow = null;
+    const stepCount = index => Math.max(0, ...[...slides[index].querySelectorAll('.reveal-step')].map(item => Number(item.dataset.step)));
+    addEventListener('beforeprint', () => { encodeController.finish(); decodeController.finish(); polyController.finish(); });
+    addEventListener('afterprint', () => show(current, revealed, false));
+    function fit() {
+      const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+      document.documentElement.style.setProperty('--scale', Math.max(0.1, scale));
+    }
+    function sendPresenterState() {
+      if (!presenterMode && presenterWindow && !presenterWindow.closed) {
+        presenterWindow.postMessage({ channel: 'module-presentation', type: 'state', index: current, revealed }, '*');
+      }
+    }
+    function show(index, step = 0, updateHash = true) {
+      const oldIndex = current, oldRevealed = revealed;
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      revealed = Math.max(0, Math.min(stepCount(current), step));
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === current);
+        slide.classList.toggle('solved', i === current && revealed > 0);
+        slide.dataset.revealed = i === current ? revealed : 0;
+        slide.setAttribute('aria-hidden', String(i !== current));
+        slide.querySelectorAll('.reveal-step').forEach(item => {
+          item.setAttribute('aria-hidden', String(!(i === current && Number(item.dataset.step) <= revealed)));
+          item.classList.toggle('revealed', i === current && Number(item.dataset.step) <= revealed);
+        });
+        slide.querySelectorAll('[data-now]').forEach(item => item.classList.toggle('now', i === current && Number(item.dataset.now) === revealed));
+      });
+      const fresh = updateHash && oldIndex === current && revealed === oldRevealed + 1;
+      encodeController.sync(current === 2 ? revealed : 0, fresh && current === 2);
+      decodeController.sync(current === 3 ? revealed : 0, fresh && current === 3);
+      polyController.sync(current === 5 ? revealed : 0, fresh && current === 5);
+      counter.value = (current + 1) + ' / ' + slides.length;
+      previous.disabled = current === 0 && revealed === 0;
+      next.disabled = current === slides.length - 1 && revealed === stepCount(current);
+      if (updateHash) history.replaceState(null, '', '#folie-' + (current + 1) + (revealed ? '-schritt-' + revealed : ''));
+      sendPresenterState();
+    }
+    function advance() {
+      if (revealed < stepCount(current)) show(current, revealed + 1);
+      else if (current < slides.length - 1) show(current + 1);
+    }
+    function back() {
+      if (revealed > 0) show(current, revealed - 1);
+      else if (current > 0) show(current - 1, stepCount(current - 1));
+    }
+    function scalePresenterSlides() {
+      document.querySelectorAll('.presenter-stage').forEach(stage => {
+        const slide = stage.querySelector('.slide');
+        if (slide) slide.style.transform = 'scale(' + stage.clientWidth / 1280 + ')';
+      });
+    }
+    function showPresenterSlide(stage, index, step) {
+      if (index >= slides.length) {
+        const empty = document.createElement('div');
+        empty.className = 'presenter-empty';
+        empty.textContent = 'Keine weitere Folie';
+        stage.replaceChildren(empty);
+        return;
+      }
+      const clone = slides[index].cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.add('active');
+      clone.classList.toggle('solved', step > 0);
+      clone.dataset.revealed = step;
+      clone.setAttribute('aria-hidden', 'false');
+      clone.querySelectorAll('.reveal-step').forEach(item => {
+        item.setAttribute('aria-hidden', String(Number(item.dataset.step) > step));
+        item.classList.toggle('revealed', Number(item.dataset.step) <= step);
+      });
+      clone.querySelectorAll('[data-now]').forEach(item => item.classList.toggle('now', Number(item.dataset.now) === step));
+      if (index === 2) renderEncode(clone, step, lastEncodeFrame(step));
+      if (index === 3) renderDecode(clone, step, lastDecodeFrame(step));
+      if (index === 5) renderPoly(clone, step, step ? 8 : -1);
+      stage.replaceChildren(clone);
+      scalePresenterSlides();
+    }
+    if (presenterMode) {
+      document.body.classList.add('presenter-mode');
+      const currentStage = document.getElementById('presenter-current-stage');
+      const nextStage = document.getElementById('presenter-next-stage');
+      const status = document.getElementById('presenter-status');
+      const presenterPrevious = document.getElementById('presenter-previous');
+      const presenterNext = document.getElementById('presenter-next');
+      presenterPrevious.disabled = true;
+      presenterNext.disabled = true;
+      function renderPresenter(index, step) {
+        showPresenterSlide(currentStage, index, step);
+        const total = stepCount(index);
+        if (step < total) showPresenterSlide(nextStage, index, step + 1);
+        else showPresenterSlide(nextStage, index + 1, 0);
+        document.getElementById('presenter-notes').textContent = slides[index].dataset.notes;
+        status.value = 'Folie ' + (index + 1) + ' / ' + slides.length + ' · ' + (step ? 'Lösung' + (total > 1 ? ' ' + step + ' / ' + total : '') : 'Aufgabe');
+        presenterPrevious.disabled = index === 0 && step === 0;
+        presenterNext.disabled = index === slides.length - 1 && step === total;
+      }
+      addEventListener('message', event => {
+        if (event.source !== window.opener || event.data?.channel !== 'module-presentation' || event.data.type !== 'state') return;
+        renderPresenter(event.data.index, event.data.revealed);
+      });
+      presenterPrevious.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'back' }, '*'));
+      presenterNext.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'advance' }, '*'));
+      addEventListener('keydown', event => {
+        const command = ['ArrowRight', 'PageDown', ' '].includes(event.key) ? 'advance' : ['ArrowLeft', 'PageUp'].includes(event.key) ? 'back' : null;
+        if (command) {
+          event.preventDefault();
+          window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command }, '*');
+        }
+      });
+      new ResizeObserver(scalePresenterSlides).observe(currentStage);
+      new ResizeObserver(scalePresenterSlides).observe(nextStage);
+      window.opener?.postMessage({ channel: 'module-presentation', type: 'ready' }, '*');
+    } else {
+      previous.addEventListener('click', back);
+      next.addEventListener('click', advance);
+      document.getElementById('open-presenter').addEventListener('click', () => {
+        if (presenterWindow && !presenterWindow.closed) {
+          presenterWindow.focus();
+          sendPresenterState();
+          return;
+        }
+        const presenterUrl = new URL(location.href);
+        presenterUrl.searchParams.set('presenter', '1');
+        presenterUrl.hash = '';
+        presenterWindow = window.open(presenterUrl.href, 'module-presenter', 'width=1400,height=850');
+        if (presenterWindow) presenterWindow.focus();
+      });
+      addEventListener('message', event => {
+        if (event.source !== presenterWindow || event.data?.channel !== 'module-presentation') return;
+        if (event.data.type === 'ready') sendPresenterState();
+        if (event.data.type === 'command' && event.data.command === 'advance') advance();
+        if (event.data.type === 'command' && event.data.command === 'back') back();
+      });
+      addEventListener('keydown', event => {
+        if (event.target.closest('button') && [' ', 'Enter'].includes(event.key)) return;
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); advance(); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); back(); }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1, stepCount(slides.length - 1));
+      });
+      addEventListener('hashchange', () => {
+        const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+        if (match) show(Number(match[1]) - 1, Number(match[2] ?? 0), false);
+      });
+      addEventListener('resize', fit);
+      fit();
+      const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+      show(match ? Number(match[1]) - 1 : 0, match ? Number(match[2] ?? 0) : 0, false);
+    }
+
+</script></body></html>

@@ -1,0 +1,751 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cäsar-Verschlüsselung programmieren · Einführung · Inf11 Aufgabe 2</title><style>
+:root{--scale:1;--ink:#102f53;--blue:#2e62ed;--navy:#174a63;--lightblue:#eaf3f7;--orange:#b96a2b;--lightorange:#f6e7da;--green:#477a63;--midgray:#66727a;--answer:#174ea6}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%}body{display:grid;place-items:center;overflow:hidden;background:#142235;font-family:Arial,sans-serif;color:var(--ink)}#shell{width:calc(1280px * var(--scale));height:calc(720px * var(--scale))}#deck{position:relative;width:1280px;height:720px;transform:scale(var(--scale));transform-origin:top left}.slide{display:none;position:absolute;inset:0;overflow:hidden;background:#f7fbff}.slide.active{display:block}header{height:65px;padding:14px 455px 0 30px;background:var(--blue);color:white;font-size:31px;line-height:1.2;white-space:nowrap}.prompt{position:absolute;left:30px;right:30px;top:86px;margin:0;font-size:28px;font-weight:bold;line-height:1.25}.reveal-step{visibility:hidden}.reveal-step.revealed{visibility:visible}
+nav{position:absolute;right:18px;top:11px;display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;background:#ffffffeb;font:16px Arial}nav button{min-width:38px;height:34px;padding:0 9px;border:1px solid #8c99a8;border-radius:5px;background:white;color:#182737;font:16px Arial;cursor:pointer}nav output{min-width:62px;text-align:center}button:disabled{opacity:.4;cursor:default}#presenter-shell{display:none}body.presenter-mode{display:block;overflow:auto;color:white}body.presenter-mode #shell{display:none}body.presenter-mode #presenter-shell{display:block;width:100%;padding:20px 24px 28px}.presenter-toolbar{display:flex;align-items:center;gap:16px;margin-bottom:18px}.presenter-toolbar h1{margin:0 auto 0 0;font-size:24px}.presenter-toolbar button{padding:9px 14px;font:17px Arial}.presenter-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}.presenter-panel{min-width:0}.presenter-panel h2{font-size:20px;font-weight:normal}.presenter-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#26364a}.presenter-stage .slide{display:block;width:1280px;height:720px;inset:0 auto auto 0;transform-origin:top left;color:var(--ink)}.presenter-empty{display:grid;place-items:center;height:100%;color:#ccd6e1;font-size:20px}.presenter-notes{font-size:23px;line-height:1.45;margin-top:25px;max-width:1100px}@media(max-width:900px){.presenter-grid{grid-template-columns:1fr}.presenter-toolbar{flex-wrap:wrap}}@media print{@page{size:13.333in 7.5in;margin:0}html,body{width:auto;height:auto;overflow:visible;display:block;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#shell,#deck{width:1280px;height:auto;transform:none}.slide,.slide.active{display:block;position:relative;width:1280px;height:720px;break-after:page}.slide:last-of-type{break-after:auto}.reveal-step{visibility:visible}nav,#presenter-shell,.controls{display:none!important}}
+
+/* Einführung Inf11 Aufgabe 2 – ergänzt das Grundlayout der Wiederholung Teil 1. Skriptfarben, nichts unter 20 px. */
+:root{--sblue:#2e7698;--gapgreen:#dee7e3}
+code.mono,.mono{font-family:Consolas,"Courier New",monospace;font-weight:bold}
+.plain{color:var(--navy)}.cipher{color:var(--orange)}
+.prompt code.mono{font-size:28px}
+
+/* ---------- Scheibe ---------- */
+.disc-ui{position:absolute;width:460px}
+.disc-ui svg.disc{display:block;width:460px;height:460px;overflow:visible}
+.disc-ui.mini{width:380px}.disc-ui.mini svg.disc{width:380px;height:380px}
+.disc .ring-out{fill:var(--lightblue);stroke:var(--navy);stroke-width:3}
+.disc .ring-mid{fill:var(--lightorange);stroke:var(--orange);stroke-width:3}
+.disc .ring-in{fill:#fff;stroke:var(--orange);stroke-width:2}
+.disc .sep-out{stroke:#174a6355;stroke-width:1.2}
+.disc .sep-in{stroke:#b96a2b55;stroke-width:1.2}
+.disc text{text-anchor:middle;dominant-baseline:central;font-family:Arial,sans-serif;font-weight:bold;pointer-events:none}
+.disc .out{fill:var(--navy);font-size:25px}
+.disc .in{fill:var(--orange);font-size:23px}
+.disc .num{fill:#4b5563;font-size:21px;font-weight:normal}
+.mini .disc .out{font-size:30px}.mini .disc .num{font-size:26px}
+.disc .key-label{fill:#5d7889;font-size:21px;font-weight:normal}
+.disc .key-num{fill:var(--navy);font-size:46px}
+.disc .letter.sel .out{font-size:31px;text-decoration:underline}
+.mini .disc .letter.sel .out{font-size:36px}
+.disc .in.sel{font-size:29px}
+.disc .letter .hit{fill:transparent;cursor:pointer}
+.disc .letter:focus,.disc .inner-hit:focus{outline:none}
+.disc .letter:focus-visible .hit{fill:#2e62ed1f;stroke:var(--blue);stroke-width:4}
+.disc .inner-hit{fill:transparent;cursor:grab;touch-action:none}
+.dragging .disc .inner-hit{cursor:grabbing}
+.disc .inner-hit:focus-visible{stroke:var(--blue);stroke-width:5;stroke-dasharray:12 6}
+.mark.window,.mark.sel-out{fill:#477a6326;stroke:var(--green);stroke-width:5}
+.mark.path{fill:#2e769833;stroke:var(--sblue);stroke-width:2}
+.mark.pointer{fill:none;stroke:var(--blue);stroke-width:5}
+.mark.back{fill:#b96a2b3a;stroke:var(--orange);stroke-width:3;stroke-dasharray:7 5}
+.mark.start{fill:none;stroke:var(--navy);stroke-width:3;stroke-dasharray:3 4}
+.swatch{width:34px;height:24px;vertical-align:-4px}
+.disc-bar{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:2px}
+.disc-bar button{width:54px;height:44px;border:2px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);font:bold 28px Arial,sans-serif;line-height:1;cursor:pointer}
+.disc-bar button:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.key-out{min-width:170px;text-align:center;font:bold 24px Arial,sans-serif;color:var(--navy)}
+.calc{margin:6px 0 0;min-height:56px;text-align:center;font-size:21px;line-height:1.3;color:var(--ink)}
+
+/* ---------- Folien 1–3: Scheibe links, Text rechts ---------- */
+.disc-slide .panel{position:absolute;left:530px}
+.row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.row .label{width:170px;font-size:24px;font-weight:bold}
+.box{width:60px;height:60px;display:grid;place-items:center;border:2px solid var(--navy);border-radius:6px;background:#fff;color:var(--navy);font:bold 32px Consolas,"Courier New",monospace}
+.box.cipher{border-color:var(--orange);background:var(--lightorange);color:var(--orange)}
+.steps{position:absolute;left:530px;width:720px;margin:0;padding:0 0 0 28px;font-size:25px;line-height:1.3;color:var(--answer)}
+.steps li{margin-bottom:16px}
+.steps b{color:var(--ink)}.steps b.cipher{color:var(--orange)}
+.merke{position:absolute;left:530px;right:30px;bottom:22px;margin:0;padding:14px 18px;border:2px solid var(--navy);border-radius:8px;background:var(--lightblue);font-size:24px;line-height:1.3}
+.strip{position:absolute;left:530px;top:262px}
+.srow{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.slabel{width:140px;font-size:21px;color:var(--midgray)}
+.scell{width:72px;height:56px;display:grid;place-items:center;border:2px solid var(--navy);border-radius:6px;background:#fff;font:bold 28px Consolas,"Courier New",monospace;color:var(--ink)}
+.scell.plain{color:var(--navy)}
+.scell.over{border:2px dashed var(--orange)}
+.scell .q,.scell .w{display:none}
+.strip[data-state="2"] .q{display:inline;color:var(--orange)}
+.strip[data-state="3"] .w,.strip[data-state="4"] .w{display:inline}
+.strip[data-state="3"] .scell:has(.w),.strip[data-state="4"] .scell:has(.w){border:2px solid var(--green);background:var(--gapgreen)}
+
+/* ---------- Folie 4: Code-Landkarte ---------- */
+.m-title code.mono{font-size:24px;color:var(--navy)}
+.main-box{position:absolute;left:30px;top:190px;width:232px;padding:12px 14px;border:2px solid var(--navy);border-radius:10px;background:#fff}
+.main-box .m-title code.mono{font-size:21px}
+.main-box p{margin:8px 0 0;font-size:20px;line-height:1.3;color:var(--midgray)}
+.class-frame{position:absolute;left:318px;top:150px;width:932px;height:556px;border:3px solid var(--navy);border-radius:14px;background:#eaf3f799}
+.class-label{position:absolute;left:16px;top:8px;font-size:21px;color:var(--navy)}
+.map-arrows{position:absolute;inset:0;pointer-events:none}
+.map-arrows path{fill:none;stroke:var(--navy);stroke-width:3;marker-end:url(#arrow-head)}
+.arrow-label{position:absolute;font-size:20px;color:var(--navy);background:#f7fbffcc;padding:0 4px}
+.method{position:absolute;width:430px;height:206px;padding:10px 16px;border:2px solid var(--navy);border-radius:10px;background:#fff;isolation:isolate}
+.m-ver{left:340px;top:196px}.m-ent{left:800px;top:196px}.m-shift{left:565px;top:508px;height:186px}
+.m-row{display:flex;gap:10px;align-items:baseline;margin-top:8px;font-size:21px}
+.m-row code.mono{font-size:21px}
+.m-key{flex:none;width:122px;font-size:20px;color:var(--midgray)}
+.m-ex{display:block}.m-ex .m-key{display:none}
+.gap-tag{float:right;padding:1px 10px;border-radius:6px;background:var(--green);color:#fff;font-size:20px;font-weight:bold}
+.gap-bg{position:absolute;inset:0;z-index:-1;border-radius:8px;background:var(--gapgreen);box-shadow:inset 8px 0 var(--green)}
+.gap-legend{position:absolute;left:30px;top:420px;width:262px;font-size:21px;line-height:1.35}
+.gap-sample{display:inline-block;padding:0 8px;border-left:6px solid var(--green);background:var(--gapgreen);color:var(--green);font-weight:bold}
+
+/* ---------- Folie 5: Startcode ---------- */
+.code-box{position:absolute;left:22px;top:76px;width:1010px;padding:6px 0;border:2px solid #c9d6df;border-radius:8px;background:#fff}
+.code-line{display:flex;align-items:center;height:23.5px;padding-right:6px}
+.code-line code{font:20px/23px Consolas,"Courier New",monospace;white-space:pre;color:#1f2937}
+.gut{flex:none;width:30px;text-align:center;font:bold 20px Arial,sans-serif;color:var(--blue)}
+.code-line.now{background:#2e62ed1f;box-shadow:inset 4px 0 var(--blue)}
+.code-line.gap.now{background:var(--gapgreen);box-shadow:inset 8px 0 var(--green)}
+.code-line.gap .gut{color:var(--green)}
+.gap-badge{margin-left:12px;padding:0 8px;border-radius:5px;background:var(--green);color:#fff;font:bold 20px/22px Arial,sans-serif;white-space:nowrap}
+.jk{color:var(--navy);font-weight:bold}.js{color:var(--green)}.jn{color:var(--orange)}.jc{color:var(--midgray);font-style:italic}
+.side-prompt{position:absolute;left:1046px;right:16px;top:80px;margin:0;font-size:24px;line-height:1.25;font-weight:normal}
+.code-legend{position:absolute;left:1046px;right:12px;top:190px;margin:0;padding:0;list-style:none;font-size:20px;line-height:1.3}
+.code-legend li{display:flex;gap:8px;margin-bottom:12px}
+.code-legend .sym,.numbered .sym,.stones .sym{flex:none;font-weight:bold;color:var(--blue)}
+.code-legend li:last-child .sym{color:var(--green)}
+.merke.code-merke{left:1046px;right:12px;bottom:14px;padding:10px 12px;font-size:22px}
+
+/* ---------- Folie 6: Rechenkette ---------- */
+.chain{position:absolute;left:450px;top:150px;display:flex;align-items:center;gap:12px}
+.chain-part{display:flex;align-items:center;gap:12px}
+.chip{display:grid;place-items:center;min-width:84px;height:84px;padding:0 12px;border:3px solid var(--navy);border-radius:10px;background:#fff;font:bold 44px Consolas,"Courier New",monospace}
+.chip.plain{background:var(--lightblue)}
+.chip.num{border-color:var(--sblue);color:var(--ink)}
+.chip.cipher{border-color:var(--orange);background:var(--lightorange)}
+.link{font:bold 30px Arial,sans-serif;color:var(--blue)}
+.link::after{content:" →";color:var(--navy)}
+.steps.numbered{left:450px;width:800px;padding:0;list-style:none}
+.numbered li{display:flex;gap:12px}
+.tools{position:absolute;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 30px;padding:12px 18px;border:2px solid var(--green);border-radius:10px;background:#fff;font-size:22px;line-height:1.3}
+.tools-title{color:var(--green);margin-right:6px}
+.tool{display:flex;gap:10px;align-items:baseline}
+.tool-name{font-weight:bold}.tool-name::after{content:":"}
+
+/* ---------- Folie 7: Klick-Animation ---------- */
+.str-row,.idx-row{position:absolute;left:30px;display:flex;align-items:center;gap:8px}
+.str-row.klar{top:196px}.idx-row{top:266px}.str-row.geheim{top:468px}
+.str-label{flex:none;width:214px;font-size:22px}
+.str-label code.mono{font-size:24px}
+.cell{width:64px;height:64px;display:grid;place-items:center;border:2px solid var(--navy);border-radius:6px;background:#fff;color:var(--navy);font:bold 32px Consolas,"Courier New",monospace}
+.geheim .cell{border:2px dashed var(--orange);color:var(--orange)}
+.geheim .cell.filled{border-style:solid;background:var(--lightorange)}
+.cell.now{box-shadow:0 0 0 4px var(--blue)}
+.idx{width:64px;text-align:center;font:bold 22px Consolas,"Courier New",monospace;color:var(--midgray)}
+.now-tag{position:absolute;top:300px;left:calc(252px + var(--i, 0) * 72px + 32px);transform:translateX(-50%);padding:2px 12px;border-radius:6px;background:var(--blue);color:#fff;font:bold 22px Consolas,"Courier New",monospace;white-space:nowrap}
+.now-tag::before{content:"▲ "}
+.now-tag[hidden]{display:none}
+.machine{position:absolute;left:252px;top:352px;display:flex;align-items:center;gap:14px}
+.machine.idle{opacity:.35}
+.machine .cipher{border-color:var(--orange);background:var(--lightorange);color:var(--orange)}
+.m-box{display:flex;flex-direction:column;align-items:center;padding:6px 18px;border:3px solid var(--sblue);border-radius:10px;background:var(--lightblue)}
+.m-box code.mono{font-size:26px;color:var(--navy)}
+.m-box small{font-size:20px;color:var(--midgray)}
+.m-arrow{font:bold 30px Arial,sans-serif;color:var(--sblue)}
+.m-append{font-size:22px}
+.anim-status{position:absolute;left:30px;right:30px;top:548px;margin:0;font-size:23px;line-height:1.3}
+
+/* ---------- Folie 8: Vergleich ---------- */
+.cmp-card{position:absolute;top:150px;width:600px;padding:12px 16px;border:2px solid var(--navy);border-radius:10px;background:#fff}
+.cmp-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:6px 10px;border-top:1px solid #d5dee5;font-size:23px;line-height:1.3}
+.cmp-slide[data-revealed="2"] .cmp-row.diff,.cmp-slide[data-revealed="3"] .cmp-row.diff{background:var(--lightorange)}
+.cmp-mark{flex:none;font-weight:bold;color:var(--green)}
+.cmp-mark.neq{color:var(--orange)}
+.back-ref{position:absolute;left:650px;top:462px;width:600px;font-size:22px;color:var(--midgray)}
+.merke.general{left:30px;right:30px;top:508px;bottom:auto}
+.key-table{display:inline-table;margin:0 0 0 24px;border-collapse:collapse;font-size:22px;vertical-align:middle}
+.key-table th,.key-table td{padding:3px 14px;border:1px solid var(--navy);text-align:center;background:#fff}
+.key-table th{text-align:left;font-weight:normal;color:var(--midgray)}
+.probe{display:block;margin-top:10px;font-size:22px}
+
+/* ---------- Folie 9: Fahrplan ---------- */
+.timeline{position:absolute;left:30px;right:30px;top:146px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin:0;padding:0;list-style:none}
+.seg{position:relative;display:flex;flex-direction:column;gap:4px;min-height:136px;padding:10px 14px 12px 20px;border:2px solid var(--navy);border-radius:10px;background:var(--lightblue);font-size:22px}
+.seg:not(:last-child)::after{content:"→";position:absolute;right:-28px;top:50%;transform:translateY(-50%);font:bold 28px Arial,sans-serif;color:var(--navy)}
+.seg-tabs{font-size:20px;font-weight:bold;color:var(--sblue)}
+.seg b{font-size:25px}
+.seg-sub{font-size:20px;color:var(--midgray)}
+.seg.gapseg{border-color:var(--green);background:var(--gapgreen);box-shadow:inset 8px 0 var(--green)}
+.stones{position:absolute;left:30px;top:316px;width:880px}
+.stones-title{font-size:25px}
+.stones ol{margin:10px 0 0;padding:0;list-style:none}
+.stones li{display:flex;gap:12px;margin-bottom:14px;font-size:23px;line-height:1.3}
+.stones .sym{display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--blue);border-radius:50%;font-size:20px}
+.resource{position:absolute;right:24px;top:308px;width:310px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.qr-link img{display:block;width:200px;height:200px}
+.resource-link{font-size:20px;line-height:1.25;text-align:center;color:var(--answer)}
+@media print{.disc-bar{display:none}}
+</style></head><body><div id="shell"><main id="deck"><section class="slide question-slide disc-slide" id="folie-1" data-notes="Ziel: Cäsar-Verfahren an der Scheibe wiederholen (Skript Teil 1). Drei Klicks: Scheibe dreht auf Schlüssel 3 (unter a steht d) · h wird markiert, darunter die Rechnung 7 + 3 = 10 → k · Geheimtext kdoor. Erwartet: „Ich suche h außen und lese innen k ab“; Positionen 7, 0, 11, 11, 14 → 10, 3, 14, 14, 17. Typische Fehler: Scheibe in die falsche Richtung drehen (Ergebnis exiil = Schlüssel −3); Positionen ab 1 statt ab 0 zählen. Die Scheibe ist bedienbar: inneren Ring ziehen, − und + oder Pfeiltasten auf dem Ring; Klick auf einen Außenbuchstaben zeigt die Rechnung Position + Schlüssel. Solange der Fokus in der Scheibe liegt, blättern Leertaste und Pfeiltasten nicht weiter: dann den Weiter-Knopf, Bild ab oder einen Klick neben die Scheibe nutzen. Bezug: Reiter 1 im Modul." aria-label="1 Wiederholung: Cäsar-Scheibe"><header>1 Wiederholung: Cäsar-Scheibe</header><p class="prompt"><b>Verschlüssele</b> <code class="mono">hallo</code> mit dem Schlüssel 3.</p><div class="disc-ui interactive" style="left:30px;top:132px"><svg class="disc" role="img" aria-label="Cäsar-Scheibe"></svg><div class="disc-bar"><button type="button" data-disc="minus" aria-label="Schlüssel um eins verkleinern">−</button><output class="key-out" aria-live="polite">Schlüssel: 0</output><button type="button" data-disc="plus" aria-label="Schlüssel um eins vergrößern">+</button></div><p class="calc" aria-live="polite"></p></div><div class="panel" style="top:150px"><div class="row"><span class="label plain">Klartext</span><span class="box plain">h</span><span class="box plain">a</span><span class="box plain">l</span><span class="box plain">l</span><span class="box plain">o</span></div><div class="row"><span class="label cipher">Geheimtext</span><span class="box cipher"><span class="reveal-step " data-step="2">k</span></span><span class="box cipher"><span class="reveal-step " data-step="3">d</span></span><span class="box cipher"><span class="reveal-step " data-step="3">o</span></span><span class="box cipher"><span class="reveal-step " data-step="3">o</span></span><span class="box cipher"><span class="reveal-step " data-step="3">r</span></span></div></div><ul class="steps" style="top:320px"><li class="reveal-step " data-step="1"><b>Schlüssel 3:</b> Den inneren Ring drehen, bis unter a das d steht.</li><li class="reveal-step " data-step="2"><b>h</b> außen suchen: Position 7. 7 + 3 = 10 → innen <b class="cipher">k</b>.</li><li class="reveal-step " data-step="3">Jeden Buchstaben außen suchen, innen ablesen: <b class="cipher mono">kdoor</b></li></ul></section>
+<section class="slide question-slide disc-slide" id="folie-2" data-notes="Ziel: Übergang über z hinaus – die Scheibe ist ein Kreis (Vorbereitung auf Modulo, Reiter 1 und 2). Vier Klicks: w steht auf Position 22 · 22 + 6 = 28, Zeiger läuft 23, 24, 25, Zahlen 26–28 gibt es nicht · nach 25 weiter bei 0: 26 → 0, 27 → 1, 28 → 2 · Scheibe dreht auf Schlüssel 6, unter w steht c (Position 2). Erwartet: „Nach z geht es wieder bei a weiter.“ Typische Fehler: 28 als Position stehen lassen; bei 1 statt 0 weiterzählen (Ergebnis d). Das Wort Modulo noch nicht nennen – das kommt in Reiter 2. Beispiel bewusst nicht aus Reiter 1 (dort k + 5, x + 5, y + 3)." aria-label="2 Wiederholung: Über z hinaus"><header>2 Wiederholung: Über z hinaus</header><p class="prompt"><b>Verschlüssele</b> <code class="mono">w</code> mit dem Schlüssel 6.</p><div class="disc-ui interactive" style="left:30px;top:132px"><svg class="disc" role="img" aria-label="Cäsar-Scheibe"></svg><div class="disc-bar"><button type="button" data-disc="minus" aria-label="Schlüssel um eins verkleinern">−</button><output class="key-out" aria-live="polite">Schlüssel: 0</output><button type="button" data-disc="plus" aria-label="Schlüssel um eins vergrößern">+</button></div><p class="calc" aria-live="polite"></p></div><ul class="steps" style="top:150px"><li class="reveal-step " data-step="1"><b>w</b> steht außen auf Position 22.</li><li class="reveal-step " data-step="2">22 + 6 = 28 – aber Position 28 gibt es nicht.</li></ul><div class="strip reveal-step" data-step="2" data-state="0" aria-label="Zählen von 22 bis 28"><div class="srow"><span class="slabel">gezählt</span><span class="scell">22</span><span class="scell">23</span><span class="scell">24</span><span class="scell">25</span><span class="scell over">26</span><span class="scell over">27</span><span class="scell over">28</span></div><div class="srow"><span class="slabel">Position</span><span class="scell">22</span><span class="scell">23</span><span class="scell">24</span><span class="scell">25</span><span class="scell over"><span class="q">?</span><span class="w">0</span></span><span class="scell over"><span class="q">?</span><span class="w">1</span></span><span class="scell over"><span class="q">?</span><span class="w">2</span></span></div><div class="srow"><span class="slabel">Buchstabe</span><span class="scell plain">w</span><span class="scell plain">x</span><span class="scell plain">y</span><span class="scell plain">z</span><span class="scell over plain"><span class="q">–</span><span class="w">a</span></span><span class="scell over plain"><span class="q">–</span><span class="w">b</span></span><span class="scell over plain"><span class="q">–</span><span class="w">c</span></span></div></div><ul class="steps" style="top:520px"><li class="reveal-step " data-step="3">Nach 25 geht es bei 0 weiter: 26 → 0, 27 → 1, 28 → 2.</li><li class="reveal-step " data-step="4">Ergebnis: <b class="cipher">c</b> (Position 2) – unter w steht innen c.</li></ul><p class="reveal-step merke" data-step="4"><b>Die Scheibe ist ein Kreis:</b> Nach 25 kommt wieder 0.</p></section>
+<section class="slide question-slide disc-slide" id="folie-3" data-notes="Ziel: Entschlüsseln wiederholen und die Idee für Lücke 3 vorbereiten. Vier Klicks: innen k suchen, außen h ablesen (3 Felder zurück) · Klartext hallo · 3 zurück auf dem äußeren Ring (gestrichelt, von k = 10 nach h = 7) · Zeiger läuft 23 Felder vorwärts und landet ebenfalls auf h (durchgezogen). Erwartet: „3 zurück und 23 vorwärts ergeben zusammen eine volle Runde: 3 + 23 = 26.“ Typischer Fehler: beim Entschlüsseln vorwärts drehen (Ergebnis ngrru). Folie 8 greift die Erkenntnis wieder auf. Warum ein negativer Schlüssel im Programm scheitert, klärt Reiter 6 – hier nicht vorwegnehmen." aria-label="3 Wiederholung: Entschlüsseln"><header>3 Wiederholung: Entschlüsseln</header><p class="prompt"><b>Entschlüssele</b> <code class="mono">kdoor</code> mit dem Schlüssel 3.</p><div class="disc-ui interactive" style="left:30px;top:132px"><svg class="disc" role="img" aria-label="Cäsar-Scheibe"></svg><div class="disc-bar"><button type="button" data-disc="minus" aria-label="Schlüssel um eins verkleinern">−</button><output class="key-out" aria-live="polite">Schlüssel: 0</output><button type="button" data-disc="plus" aria-label="Schlüssel um eins vergrößern">+</button></div><p class="calc" aria-live="polite"></p></div><div class="panel" style="top:150px"><div class="row"><span class="label cipher">Geheimtext</span><span class="box cipher">k</span><span class="box cipher">d</span><span class="box cipher">o</span><span class="box cipher">o</span><span class="box cipher">r</span></div><div class="row"><span class="label plain">Klartext</span><span class="box plain"><span class="reveal-step " data-step="1">h</span></span><span class="box plain"><span class="reveal-step " data-step="2">a</span></span><span class="box plain"><span class="reveal-step " data-step="2">l</span></span><span class="box plain"><span class="reveal-step " data-step="2">l</span></span><span class="box plain"><span class="reveal-step " data-step="2">o</span></span></div></div><ul class="steps" style="top:320px"><li class="reveal-step " data-step="1">Innen <b class="cipher">k</b> suchen, außen ablesen: <b>h</b> – 3 Felder zurück.</li><li class="reveal-step " data-step="3"><svg class="swatch" viewBox="0 0 34 24" aria-hidden="true"><rect class="mark back" x="2" y="2" width="30" height="20" rx="4"/></svg> <b>3 zurück:</b> von k (Position 10) nach h (Position 7).</li><li class="reveal-step " data-step="4"><svg class="swatch" viewBox="0 0 34 24" aria-hidden="true"><rect class="mark path" x="2" y="2" width="30" height="20" rx="4"/></svg> <b>23 vorwärts:</b> von k fast einmal rundherum – auch nach h.</li></ul><p class="reveal-step merke" data-step="4"><b>3 zurück landet am selben Feld wie 23 vorwärts.</b> Denn 3&nbsp;+&nbsp;23&nbsp;=&nbsp;26 ist eine volle Runde.</p></section>
+<section class="slide question-slide map-slide" id="folie-4" data-notes="Ziel: Überblick über die Klasse Caesar, bevor der Code kommt. Vier Klicks: shift (bekommt einen Buchstaben und den Schlüssel, gibt einen Buchstaben zurück: char → char) · verschluesseln (String → String) · entschluesseln (String → String) · grüne Markierung ✎ Lücke 1–3: In allen drei Methoden ergänzen die Schülerinnen und Schüler Code (Reiter 4–6). Grün mit ✎ ist dieselbe Markierung wie auf dem Sicherungsblatt. Erwartet: „verschluesseln ruft für jedes Zeichen shift auf.“ Typische Fehlvorstellung: verschluesseln verschiebt den ganzen Text auf einmal. Das Hauptprogramm testet mit den erwarteten Ausgaben aus Reiter 7." aria-label="4 Projekt: Die Klasse Caesar"><header>4 Projekt: Die Klasse Caesar</header><p class="prompt"><b>Beschreibe</b>, was jede Methode bekommt und zurückgibt.</p><div class="main-box"><div class="m-title"><code class="mono">Hauptprogramm.java</code></div><p>ruft die Methoden mit Beispielen auf und zeigt das Ergebnis</p></div><div class="class-frame"><span class="class-label"><code class="mono">Caesar.java</code> · Klasse <code class="mono">Caesar</code></span></div><svg class="map-arrows" viewBox="0 0 1280 720" aria-hidden="true"><defs><marker id="arrow-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#174a63"/></marker></defs><path d="M262 250 H318"/><path d="M545 412 L700 508"/><path d="M1015 412 L860 508"/></svg><span class="arrow-label" style="left:262px;top:212px">testet</span><span class="arrow-label" style="left:650px;top:430px;width:260px;text-align:center">ruft für jedes Zeichen auf</span><div class="method m-ver"><div class="m-title"><code class="mono">verschluesseln</code><span class="reveal-step gap-tag" data-step="4">✎ Lücke 2</span></div><div class="reveal-step m-body" data-step="2"><div class="m-row"><span class="m-key">bekommt</span><code class="mono">String klartext, int verschiebung</code></div><div class="m-row"><span class="m-key">gibt zurück</span><code class="mono">String</code></div><div class="m-row m-ex"><span class="m-key">Beispiel</span><code class="mono">&quot;guten tag!&quot;</code>, 3 → <code class="mono">&quot;jxwhq wdj!&quot;</code></div></div><div class="reveal-step gap-bg" data-step="4"></div></div><div class="method m-ent"><div class="m-title"><code class="mono">entschluesseln</code><span class="reveal-step gap-tag" data-step="4">✎ Lücke 3</span></div><div class="reveal-step m-body" data-step="3"><div class="m-row"><span class="m-key">bekommt</span><code class="mono">String geheimtext, int verschiebung</code></div><div class="m-row"><span class="m-key">gibt zurück</span><code class="mono">String</code></div><div class="m-row m-ex"><span class="m-key">Beispiel</span><code class="mono">&quot;jxwhq wdj!&quot;</code>, 3 → <code class="mono">&quot;guten tag!&quot;</code></div></div><div class="reveal-step gap-bg" data-step="4"></div></div><div class="method m-shift"><div class="m-title"><code class="mono">shift</code><span class="reveal-step gap-tag" data-step="4">✎ Lücke 1</span></div><div class="reveal-step m-body" data-step="1"><div class="m-row"><span class="m-key">bekommt</span><code class="mono">char letter, int shift</code></div><div class="m-row"><span class="m-key">gibt zurück</span><code class="mono">char</code></div><div class="m-row m-ex"><span class="m-key">Beispiel</span><code class="mono">'y'</code>, 3 → <code class="mono">'b'</code></div></div><div class="reveal-step gap-bg" data-step="4"></div></div><div class="reveal-step gap-legend" data-step="4"><span class="gap-sample">✎</span> grün hinterlegt: <b>hier ergänzt du</b> – wie auf dem Sicherungsblatt</div></section>
+<section class="slide question-slide code-slide" id="folie-5" data-notes="Ziel: Den Startcode lesen, bevor die Lücken gefüllt werden. Fünf Klicks, jeweils blau hinterlegt und am Rand nummeriert: ① Methodenköpfe (Name, Parameter, Rückgabetyp) · ② die Bedingung „nur a bis z“: Leerzeichen und Satzzeichen bleiben unverändert · ③ String geheimtext = &quot;&quot;; bzw. String klartext = &quot;&quot;; (das Ergebnis startet leer) und toLowerCase() (darum reichen Kleinbuchstaben) · ④ die return-Zeilen geben das Ergebnis zurück · ✎ die drei Lückenkommentare = Lücke 1, 2, 3 (grün wie auf dem Sicherungsblatt). Der Code ist zeichengleich mit Caesar.java aus Reiter 7. Erwartet: „Ohne Ergänzung gibt verschluesseln einen leeren Text zurück.“ Bezug: Reiter 4–7." aria-label="5 Projekt: Der Startcode"><header>5 Projekt: Der Startcode</header><div class="code-box" aria-label="Startcode Caesar.java"><div class="code-line"><span class="gut"></span><code><span class="jk">public</span> <span class="jk">class</span> Caesar {</code></div><div class="code-line"><span class="gut"></span><code> </code></div><div class="code-line"><span class="gut"></span><code>    <span class="jc">/* Verschiebt den Buchstaben letter um shift Felder weiter. */</span></code></div><div class="code-line" data-now="1"><span class="reveal-step gut" data-step="1">①</span><code>    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">char</span> shift(<span class="jk">char</span> letter, <span class="jk">int</span> shift) {</code></div><div class="code-line" data-now="2"><span class="reveal-step gut" data-step="2">②</span><code>        <span class="jk">if</span> (letter &gt;= <span class="js">'a'</span> &amp;&amp; letter &lt;= <span class="js">'z'</span>) { <span class="jc">// Sonderzeichen nicht verändern</span></code></div><div class="code-line gap" data-now="5"><span class="reveal-step gut" data-step="5">✎</span><code>            <span class="jc">// Position berechnen, weiterdrehen, zurück in einen Buchstaben</span></code><span class="reveal-step gap-badge" data-step="5">✎ Lücke 1</span></div><div class="code-line"><span class="gut"></span><code>        }</code></div><div class="code-line" data-now="4"><span class="reveal-step gut" data-step="4">④</span><code>        <span class="jk">return</span> letter;</code></div><div class="code-line"><span class="gut"></span><code>    }</code></div><div class="code-line"><span class="gut"></span><code> </code></div><div class="code-line"><span class="gut"></span><code>    <span class="jc">/* Verschlüsselt den Klartext mit dem Schlüssel verschiebung. */</span></code></div><div class="code-line" data-now="1"><span class="reveal-step gut" data-step="1">①</span><code>    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">String</span> verschluesseln(<span class="jk">String</span> klartext, <span class="jk">int</span> verschiebung) {</code></div><div class="code-line" data-now="3"><span class="reveal-step gut" data-step="3">③</span><code>        <span class="jk">String</span> geheimtext = <span class="js">&quot;&quot;</span>;</code></div><div class="code-line" data-now="3"><span class="reveal-step gut" data-step="3">③</span><code>        klartext = klartext.toLowerCase(); <span class="jc">// alles in Kleinbuchstaben umwandeln</span></code></div><div class="code-line gap" data-now="5"><span class="reveal-step gut" data-step="5">✎</span><code>        <span class="jc">// Jedes Zeichen verschieben und an geheimtext anhängen</span></code><span class="reveal-step gap-badge" data-step="5">✎ Lücke 2</span></div><div class="code-line" data-now="4"><span class="reveal-step gut" data-step="4">④</span><code>        <span class="jk">return</span> geheimtext;</code></div><div class="code-line"><span class="gut"></span><code>    }</code></div><div class="code-line"><span class="gut"></span><code> </code></div><div class="code-line"><span class="gut"></span><code>    <span class="jc">/* Entschlüsselt den Geheimtext mit dem Schlüssel verschiebung. */</span></code></div><div class="code-line" data-now="1"><span class="reveal-step gut" data-step="1">①</span><code>    <span class="jk">public</span> <span class="jk">static</span> <span class="jk">String</span> entschluesseln(<span class="jk">String</span> geheimtext, <span class="jk">int</span> verschiebung) {</code></div><div class="code-line" data-now="3"><span class="reveal-step gut" data-step="3">③</span><code>        <span class="jk">String</span> klartext = <span class="js">&quot;&quot;</span>;</code></div><div class="code-line" data-now="3"><span class="reveal-step gut" data-step="3">③</span><code>        geheimtext = geheimtext.toLowerCase(); <span class="jc">// alles in Kleinbuchstaben umwandeln</span></code></div><div class="code-line gap" data-now="5"><span class="reveal-step gut" data-step="5">✎</span><code>        <span class="jc">// Jedes Zeichen zurückdrehen und an klartext anhängen</span></code><span class="reveal-step gap-badge" data-step="5">✎ Lücke 3</span></div><div class="code-line" data-now="4"><span class="reveal-step gut" data-step="4">④</span><code>        <span class="jk">return</span> klartext;</code></div><div class="code-line"><span class="gut"></span><code>    }</code></div><div class="code-line"><span class="gut"></span><code>}</code></div></div><p class="side-prompt"><b>Beschreibe</b>, was der Startcode schon erledigt.</p><ol class="code-legend"><li class="reveal-step " data-step="1"><span class="sym">①</span><span><b>Methodenköpfe:</b> Name, Parameter, Rückgabetyp</span></li><li class="reveal-step " data-step="2"><span class="sym">②</span><span><b>nur a bis z</b> wird verschoben, alles andere bleibt</span></li><li class="reveal-step " data-step="3"><span class="sym">③</span><span><b>Ergebnis startet leer</b>, Text wird klein geschrieben</span></li><li class="reveal-step " data-step="4"><span class="sym">④</span><span><b>return</b> gibt das Ergebnis zurück</span></li><li class="reveal-step " data-step="5"><span class="sym">✎</span><span><b>Lücke 1, 2, 3:</b> hier ergänzt du</span></li></ol><p class="reveal-step merke code-merke" data-step="5">Der Rahmen steht. Du füllst drei Stellen.</p></section>
+<section class="slide question-slide chain-slide" id="folie-6" data-notes="Ziel: Lücke 1 in Worten vorbereiten, ohne Java-Zeile. Vier Klicks: ① Buchstabe → Position: y → 24 · ② weiterdrehen, nach z vorne weiter: 24 + 3 = 27 → 1 (Zeiger auf der Mini-Scheibe) · ③ Position → Buchstabe: 1 → b · Kasten „Deine Werkzeuge“: Buchstaben sind Zahlen (Reiter 3) und Rest beim Teilen % (Reiter 2). Erwartet: drei Schritte in eigenen Worten. y + 3 ist das durchgehende Beispiel des Moduls. Typische Fehler: Schritt 1 vergessen und mit dem Zeichencode 121 rechnen; Ergebnis als Zahl statt als Buchstabe zurückgeben; &quot;a&quot; statt 'a'. Die fertigen Zeilen erarbeitet Reiter 4." aria-label="6 Lücke 1: shift"><header>6 Lücke 1: shift</header><p class="prompt"><b>Beschreibe</b> die drei Schritte von <code class="mono">y</code> zu <code class="mono">b</code> beim Schlüssel 3.</p><div class="disc-ui no-inner mini" style="left:30px;top:150px"><svg class="disc" role="img" aria-label="Scheibe mit den Buchstaben a bis z"></svg></div><div class="chain"><span class="chip plain">y</span><span class="reveal-step chain-part" data-step="1"><span class="link">①</span><span class="chip num">24</span></span><span class="reveal-step chain-part" data-step="2"><span class="link">②</span><span class="chip num">1</span></span><span class="reveal-step chain-part" data-step="3"><span class="link">③</span><span class="chip cipher">b</span></span></div><ol class="steps numbered" style="top:270px"><li class="reveal-step " data-step="1"><span class="sym">①</span><span><b>Buchstabe → Position:</b> y steht auf Position 24.</span></li><li class="reveal-step " data-step="2"><span class="sym">②</span><span><b>Weiterdrehen, nach z vorne weiter:</b> 24 + 3 = 27, nach 25 geht es bei 0 weiter → 1.</span></li><li class="reveal-step " data-step="3"><span class="sym">③</span><span><b>Position → Buchstabe:</b> 1 → b.</span></li></ol><div class="tools reveal-step" data-step="4" style="left:450px;top:540px;width:800px"><b class="tools-title">Deine Werkzeuge</b><div class="tool"><span class="tool-name">Buchstaben sind Zahlen</span><span><code class="mono">'a'</code> hat die Nummer 97, <code class="mono">'b'</code> die 98, … (Reiter 3)</span></div><div class="tool"><span class="tool-name">Rest beim Teilen</span><span><code class="mono">%</code> (Reiter 2)</span></div></div></section>
+<section class="slide question-slide anim-slide" id="folie-7" data-notes="Ziel: Lücke 2 als Ablauf verstehen: Schleife über alle Zeichen, jedes Zeichen durch shift, hinten anhängen. Acht Klicks, nichts läuft automatisch: Indizes 0–9 (Länge 10) · i = 0: g → j, geheimtext „“ → „j“ · i = 1: u → x · i = 2: t → w · i = 3 und 4 · i = 5: Leerzeichen bleibt Leerzeichen (shift lässt alles außer a–z unverändert) · Sprung zum Ende: „jxwhq wdj!“ · Kasten „Deine Werkzeuge“ (for, charAt(i), length(), +). Erwartet: „Für jeden Index i hole ich das Zeichen, verschiebe es und hänge es hinten an.“ Typische Fehler: Indizes ab 1 zählen; Schleife bis zur Länge einschließlich; Ergebnis von shift nicht anhängen. Bezug: Reiter 5. Die fertigen Zeilen nicht nennen." aria-label="7 Lücke 2: verschluesseln"><header>7 Lücke 2: verschluesseln</header><p class="prompt"><b>Beschreibe</b> Zeichen für Zeichen den Weg von <code class="mono">&quot;guten tag!&quot;</code> zu <code class="mono">&quot;jxwhq wdj!&quot;</code>.</p><div class="str-row klar"><span class="str-label"><code class="mono">klartext</code></span><span class="cell">g</span><span class="cell">u</span><span class="cell">t</span><span class="cell">e</span><span class="cell">n</span><span class="cell">␣</span><span class="cell">t</span><span class="cell">a</span><span class="cell">g</span><span class="cell">!</span></div><div class="reveal-step idx-row" data-step="1"><span class="str-label">Index <code class="mono">i</code></span><span class="idx">0</span><span class="idx">1</span><span class="idx">2</span><span class="idx">3</span><span class="idx">4</span><span class="idx">5</span><span class="idx">6</span><span class="idx">7</span><span class="idx">8</span><span class="idx">9</span></div><div class="now-tag" hidden></div><div class="machine idle"><span class="cell m-in plain"></span><span class="m-arrow">→</span><span class="m-box"><code class="mono">shift</code><small>Schlüssel 3</small></span><span class="m-arrow">→</span><span class="cell m-out cipher"></span><span class="m-arrow m-append">→ hinten anhängen</span></div><div class="str-row geheim"><span class="str-label"><code class="mono">geheimtext</code></span><span class="cell">␣</span><span class="cell">␣</span><span class="cell">␣</span><span class="cell">␣</span><span class="cell">␣</span><span class="cell">␣</span><span class="cell">␣</span><span class="cell">␣</span><span class="cell">␣</span><span class="cell">␣</span></div><p class="anim-status" aria-live="polite"></p><div class="tools reveal-step" data-step="8" style="left:30px;top:606px;width:1220px"><b class="tools-title">Deine Werkzeuge</b><div class="tool"><span class="tool-name">Schleife über alle Zeichen</span><span><code class="mono">for</code></span></div><div class="tool"><span class="tool-name">Zeichen an Stelle i</span><span><code class="mono">charAt(i)</code></span></div><div class="tool"><span class="tool-name">Anzahl der Zeichen</span><span><code class="mono">length()</code></span></div><div class="tool"><span class="tool-name">hinten anhängen</span><span><code class="mono">+</code></span></div></div></section>
+<section class="slide question-slide cmp-slide" id="folie-8" data-notes="Ziel: Lücke 3 auf Lücke 2 zurückführen. Drei Klicks: gleicher Aufbau (Schleife, holen, verschieben, anhängen) · einziger Unterschied: der Schlüssel – nicht 3 zurück, sondern 23 vorwärts (Rückgriff auf Folie 3) · allgemein: vorwärts um 26 minus Schlüssel, Probe: jxwhq wdj! mit 23 vorwärts ergibt guten tag!. Erwartet: „Ich verschiebe vorwärts um 26 minus Schlüssel.“ Hinweis: Warum -verschiebung scheitert (bei a, b, c entstehen ^, _ und `), klärt Reiter 6 – nicht vorwegnehmen. Fehlvorstellung: Rückwärts verschieben geht mit negativem Schlüssel." aria-label="8 Lücke 3: entschluesseln"><header>8 Lücke 3: entschluesseln</header><p class="prompt"><b>Nenne</b> den einzigen Unterschied zu <code class="mono">verschluesseln</code>.</p><div class="cmp-card" style="left:30px"><div class="m-title"><code class="mono">verschluesseln</code></div><div class="cmp-row "><span>Schleife über alle Zeichen</span></div><div class="cmp-row "><span>Zeichen an Stelle i holen</span></div><div class="cmp-row diff"><span>verschieben: <b>3 vorwärts</b></span></div><div class="cmp-row "><span>hinten anhängen</span></div></div><div class="cmp-card" style="left:650px"><div class="m-title"><code class="mono">entschluesseln</code></div><div class="cmp-row "><span>Schleife über alle Zeichen</span><span class="reveal-step cmp-mark" data-step="1">= gleich</span></div><div class="cmp-row "><span>Zeichen an Stelle i holen</span><span class="reveal-step cmp-mark" data-step="1">= gleich</span></div><div class="cmp-row diff"><span>verschieben: <span class="reveal-step " data-step="2"><b>nicht 3 zurück, sondern 23 vorwärts</b></span></span><span class="reveal-step cmp-mark neq" data-step="2">≠ anders</span></div><div class="cmp-row "><span>hinten anhängen</span><span class="reveal-step cmp-mark" data-step="1">= gleich</span></div></div><div class="reveal-step back-ref" data-step="2">↺ Folie 3: 3 zurück landet am selben Feld wie 23 vorwärts.</div><div class="reveal-step merke general" data-step="3"><b>Allgemein:</b> vorwärts um <b>26 − Schlüssel</b>.<table class="key-table"><tr><th>Schlüssel</th><td>3</td><td>5</td><td>10</td></tr><tr><th>vorwärts um</th><td>23</td><td>21</td><td>16</td></tr></table><span class="probe">Probe: <code class="mono">jxwhq wdj!</code> mit 23 vorwärts → <code class="mono">guten tag!</code></span></div></section>
+<section class="slide question-slide go-slide" id="folie-9" data-notes="Ziel: Arbeitsauftrag und Ablauf. Drei Klicks decken die Stolpersteine auf: 'a' statt &quot;a&quot; (Reiter 3/4) · i &lt; length(), weil der letzte Index eins kleiner als die Länge ist (Reiter 5) · Ergebnis zuweisen, nicht nur berechnen (Reiter 4–6). Fahrplan: Reiter 1–3 Vorbereitung, 4–6 die drei Lücken, 7 Gesamtcode in der Online-IDE testen (optional: Uzradymfuw! knacken), 8 Abschlussquiz. Link und QR-Code führen zu https://franke-schule.de/faecher/informatik/klasse-11/2-Codierung-und-Verschluesselung/aufgabe2.html (QR-Code mit Decoder geprüft)." aria-label="9 Los geht’s"><header>9 Los geht’s</header><p class="prompt"><b>Bearbeite</b> Aufgabe 2 Reiter für Reiter.</p><ol class="timeline" aria-label="Fahrplan"><li class="seg "><span class="seg-tabs">Reiter 1–3</span><b>Vorbereitung</b><span class="seg-sub">Scheibe, Modulo, Buchstaben als Zahlen</span></li><li class="seg gapseg"><span class="seg-tabs">Reiter 4–6</span><b>Die drei Lücken</b><span class="seg-sub">✎ shift, verschluesseln, entschluesseln</span></li><li class="seg "><span class="seg-tabs">Reiter 7</span><b>Gesamtcode testen</b><span class="seg-sub">Online-IDE, Hauptprogramm starten</span></li><li class="seg "><span class="seg-tabs">Reiter 8</span><b>Quiz</b><span class="seg-sub">Abschlussquiz</span></li></ol><div class="stones"><b class="stones-title">Drei Stolpersteine</b><ol><li class="reveal-step " data-step="1"><span class="sym">1</span><span><code class="mono">'a'</code> statt <code class="mono">&quot;a&quot;</code>: Ein einzelnes Zeichen steht in einfachen Anführungszeichen.</span></li><li class="reveal-step " data-step="2"><span class="sym">2</span><span><code class="mono">i &lt; length()</code>: Der letzte Index ist eins kleiner als die Länge.</span></li><li class="reveal-step " data-step="3"><span class="sym">3</span><span>Ergebnis zuweisen, nicht nur berechnen: Sonst bleibt die Variable unverändert.</span></li></ol></div><div class="resource"><a class="qr-link" href="https://franke-schule.de/faecher/informatik/klasse-11/2-Codierung-und-Verschluesselung/aufgabe2.html" target="_blank" rel="noopener noreferrer" aria-label="QR-Code: https://franke-schule.de/faecher/informatik/klasse-11/2-Codierung-und-Verschluesselung/aufgabe2.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OSA0OSIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cmVjdCB3aWR0aD0iNDkiIGhlaWdodD0iNDkiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCA0aDF2MWgtMXpNNSA0aDF2MWgtMXpNNiA0aDF2MWgtMXpNNyA0aDF2MWgtMXpNOCA0aDF2MWgtMXpNOSA0aDF2MWgtMXpNMTAgNGgxdjFoLTF6TTE0IDRoMXYxaC0xek0xNyA0aDF2MWgtMXpNMTggNGgxdjFoLTF6TTE5IDRoMXYxaC0xek0yMCA0aDF2MWgtMXpNMjMgNGgxdjFoLTF6TTI0IDRoMXYxaC0xek0yNiA0aDF2MWgtMXpNMjcgNGgxdjFoLTF6TTMyIDRoMXYxaC0xek0zNSA0aDF2MWgtMXpNMzYgNGgxdjFoLTF6TTM4IDRoMXYxaC0xek0zOSA0aDF2MWgtMXpNNDAgNGgxdjFoLTF6TTQxIDRoMXYxaC0xek00MiA0aDF2MWgtMXpNNDMgNGgxdjFoLTF6TTQ0IDRoMXYxaC0xek00IDVoMXYxaC0xek0xMCA1aDF2MWgtMXpNMTMgNWgxdjFoLTF6TTE1IDVoMXYxaC0xek0xNiA1aDF2MWgtMXpNMTkgNWgxdjFoLTF6TTIyIDVoMXYxaC0xek0yNSA1aDF2MWgtMXpNMjYgNWgxdjFoLTF6TTMwIDVoMXYxaC0xek0zMSA1aDF2MWgtMXpNMzIgNWgxdjFoLTF6TTM4IDVoMXYxaC0xek00NCA1aDF2MWgtMXpNNCA2aDF2MWgtMXpNNiA2aDF2MWgtMXpNNyA2aDF2MWgtMXpNOCA2aDF2MWgtMXpNMTAgNmgxdjFoLTF6TTEyIDZoMXYxaC0xek0xOSA2aDF2MWgtMXpNMjQgNmgxdjFoLTF6TTI1IDZoMXYxaC0xek0yNiA2aDF2MWgtMXpNMzAgNmgxdjFoLTF6TTMxIDZoMXYxaC0xek0zMiA2aDF2MWgtMXpNMzUgNmgxdjFoLTF6TTM4IDZoMXYxaC0xek00MCA2aDF2MWgtMXpNNDEgNmgxdjFoLTF6TTQyIDZoMXYxaC0xek00NCA2aDF2MWgtMXpNNCA3aDF2MWgtMXpNNiA3aDF2MWgtMXpNNyA3aDF2MWgtMXpNOCA3aDF2MWgtMXpNMTAgN2gxdjFoLTF6TTEyIDdoMXYxaC0xek0xMyA3aDF2MWgtMXpNMTQgN2gxdjFoLTF6TTIwIDdoMXYxaC0xek0yMiA3aDF2MWgtMXpNMjMgN2gxdjFoLTF6TTI2IDdoMXYxaC0xek0yOCA3aDF2MWgtMXpNMjkgN2gxdjFoLTF6TTMxIDdoMXYxaC0xek0zMiA3aDF2MWgtMXpNMzMgN2gxdjFoLTF6TTM4IDdoMXYxaC0xek00MCA3aDF2MWgtMXpNNDEgN2gxdjFoLTF6TTQyIDdoMXYxaC0xek00NCA3aDF2MWgtMXpNNCA4aDF2MWgtMXpNNiA4aDF2MWgtMXpNNyA4aDF2MWgtMXpNOCA4aDF2MWgtMXpNMTAgOGgxdjFoLTF6TTEyIDhoMXYxaC0xek0xMyA4aDF2MWgtMXpNMTQgOGgxdjFoLTF6TTE2IDhoMXYxaC0xek0xNyA4aDF2MWgtMXpNMjMgOGgxdjFoLTF6TTI1IDhoMXYxaC0xek0yNyA4aDF2MWgtMXpNMzAgOGgxdjFoLTF6TTMyIDhoMXYxaC0xek0zNCA4aDF2MWgtMXpNMzUgOGgxdjFoLTF6TTM2IDhoMXYxaC0xek0zOCA4aDF2MWgtMXpNNDAgOGgxdjFoLTF6TTQxIDhoMXYxaC0xek00MiA4aDF2MWgtMXpNNDQgOGgxdjFoLTF6TTQgOWgxdjFoLTF6TTEwIDloMXYxaC0xek0xMiA5aDF2MWgtMXpNMTUgOWgxdjFoLTF6TTE4IDloMXYxaC0xek0yNCA5aDF2MWgtMXpNMjUgOWgxdjFoLTF6TTI2IDloMXYxaC0xek0zMCA5aDF2MWgtMXpNMzEgOWgxdjFoLTF6TTMyIDloMXYxaC0xek0zMyA5aDF2MWgtMXpNMzggOWgxdjFoLTF6TTQ0IDloMXYxaC0xek00IDEwaDF2MWgtMXpNNSAxMGgxdjFoLTF6TTYgMTBoMXYxaC0xek03IDEwaDF2MWgtMXpNOCAxMGgxdjFoLTF6TTkgMTBoMXYxaC0xek0xMCAxMGgxdjFoLTF6TTEyIDEwaDF2MWgtMXpNMTQgMTBoMXYxaC0xek0xNiAxMGgxdjFoLTF6TTE4IDEwaDF2MWgtMXpNMjAgMTBoMXYxaC0xek0yMiAxMGgxdjFoLTF6TTI0IDEwaDF2MWgtMXpNMjYgMTBoMXYxaC0xek0yOCAxMGgxdjFoLTF6TTMwIDEwaDF2MWgtMXpNMzIgMTBoMXYxaC0xek0zNCAxMGgxdjFoLTF6TTM2IDEwaDF2MWgtMXpNMzggMTBoMXYxaC0xek0zOSAxMGgxdjFoLTF6TTQwIDEwaDF2MWgtMXpNNDEgMTBoMXYxaC0xek00MiAxMGgxdjFoLTF6TTQzIDEwaDF2MWgtMXpNNDQgMTBoMXYxaC0xek0xMiAxMWgxdjFoLTF6TTE0IDExaDF2MWgtMXpNMTUgMTFoMXYxaC0xek0xOSAxMWgxdjFoLTF6TTIwIDExaDF2MWgtMXpNMjQgMTFoMXYxaC0xek0yNSAxMWgxdjFoLTF6TTI2IDExaDF2MWgtMXpNMjcgMTFoMXYxaC0xek0yOCAxMWgxdjFoLTF6TTMwIDExaDF2MWgtMXpNMzEgMTFoMXYxaC0xek0zNCAxMWgxdjFoLTF6TTM1IDExaDF2MWgtMXpNMzYgMTFoMXYxaC0xek00IDEyaDF2MWgtMXpNNiAxMmgxdjFoLTF6TTcgMTJoMXYxaC0xek04IDEyaDF2MWgtMXpNOSAxMmgxdjFoLTF6TTEwIDEyaDF2MWgtMXpNMTQgMTJoMXYxaC0xek0xNSAxMmgxdjFoLTF6TTE2IDEyaDF2MWgtMXpNMTcgMTJoMXYxaC0xek0yMSAxMmgxdjFoLTF6TTIyIDEyaDF2MWgtMXpNMjYgMTJoMXYxaC0xek0yNyAxMmgxdjFoLTF6TTI5IDEyaDF2MWgtMXpNMzEgMTJoMXYxaC0xek0zMyAxMmgxdjFoLTF6TTM1IDEyaDF2MWgtMXpNMzggMTJoMXYxaC0xek0zOSAxMmgxdjFoLTF6TTQwIDEyaDF2MWgtMXpNNDEgMTJoMXYxaC0xek00MiAxMmgxdjFoLTF6TTUgMTNoMXYxaC0xek02IDEzaDF2MWgtMXpNNyAxM2gxdjFoLTF6TTE1IDEzaDF2MWgtMXpNMTYgMTNoMXYxaC0xek0xNyAxM2gxdjFoLTF6TTIxIDEzaDF2MWgtMXpNMjIgMTNoMXYxaC0xek0yMyAxM2gxdjFoLTF6TTI0IDEzaDF2MWgtMXpNMjcgMTNoMXYxaC0xek0zMiAxM2gxdjFoLTF6TTM1IDEzaDF2MWgtMXpNMzYgMTNoMXYxaC0xek0zNyAxM2gxdjFoLTF6TTM4IDEzaDF2MWgtMXpNMzkgMTNoMXYxaC0xek00MCAxM2gxdjFoLTF6TTQyIDEzaDF2MWgtMXpNNDMgMTNoMXYxaC0xek00NCAxM2gxdjFoLTF6TTYgMTRoMXYxaC0xek03IDE0aDF2MWgtMXpNOCAxNGgxdjFoLTF6TTkgMTRoMXYxaC0xek0xMCAxNGgxdjFoLTF6TTExIDE0aDF2MWgtMXpNMTQgMTRoMXYxaC0xek0xNSAxNGgxdjFoLTF6TTE2IDE0aDF2MWgtMXpNMTggMTRoMXYxaC0xek0yMCAxNGgxdjFoLTF6TTI1IDE0aDF2MWgtMXpNMjYgMTRoMXYxaC0xek0yOCAxNGgxdjFoLTF6TTMwIDE0aDF2MWgtMXpNMzEgMTRoMXYxaC0xek0zMiAxNGgxdjFoLTF6TTMzIDE0aDF2MWgtMXpNMzYgMTRoMXYxaC0xek0zOCAxNGgxdjFoLTF6TTM5IDE0aDF2MWgtMXpNNiAxNWgxdjFoLTF6TTkgMTVoMXYxaC0xek0xMiAxNWgxdjFoLTF6TTE1IDE1aDF2MWgtMXpNMTcgMTVoMXYxaC0xek0xOCAxNWgxdjFoLTF6TTI0IDE1aDF2MWgtMXpNMjUgMTVoMXYxaC0xek0yOCAxNWgxdjFoLTF6TTM0IDE1aDF2MWgtMXpNMzUgMTVoMXYxaC0xek0zNiAxNWgxdjFoLTF6TTM3IDE1aDF2MWgtMXpNMzggMTVoMXYxaC0xek0zOSAxNWgxdjFoLTF6TTQxIDE1aDF2MWgtMXpNNDQgMTVoMXYxaC0xek00IDE2aDF2MWgtMXpNOSAxNmgxdjFoLTF6TTEwIDE2aDF2MWgtMXpNMTEgMTZoMXYxaC0xek0xMyAxNmgxdjFoLTF6TTE0IDE2aDF2MWgtMXpNMTYgMTZoMXYxaC0xek0yMSAxNmgxdjFoLTF6TTIyIDE2aDF2MWgtMXpNMjYgMTZoMXYxaC0xek0yNyAxNmgxdjFoLTF6TTI4IDE2aDF2MWgtMXpNMjkgMTZoMXYxaC0xek0zMCAxNmgxdjFoLTF6TTMzIDE2aDF2MWgtMXpNMzUgMTZoMXYxaC0xek0zNiAxNmgxdjFoLTF6TTM5IDE2aDF2MWgtMXpNNDEgMTZoMXYxaC0xek00MiAxNmgxdjFoLTF6TTQzIDE2aDF2MWgtMXpNNCAxN2gxdjFoLTF6TTUgMTdoMXYxaC0xek03IDE3aDF2MWgtMXpNOCAxN2gxdjFoLTF6TTkgMTdoMXYxaC0xek0xMiAxN2gxdjFoLTF6TTEzIDE3aDF2MWgtMXpNMTUgMTdoMXYxaC0xek0xNyAxN2gxdjFoLTF6TTE4IDE3aDF2MWgtMXpNMTkgMTdoMXYxaC0xek0yNCAxN2gxdjFoLTF6TTI1IDE3aDF2MWgtMXpNMjcgMTdoMXYxaC0xek0yOSAxN2gxdjFoLTF6TTMyIDE3aDF2MWgtMXpNMzQgMTdoMXYxaC0xek0zNSAxN2gxdjFoLTF6TTM2IDE3aDF2MWgtMXpNMzcgMTdoMXYxaC0xek0zOCAxN2gxdjFoLTF6TTM5IDE3aDF2MWgtMXpNNDAgMTdoMXYxaC0xek00MSAxN2gxdjFoLTF6TTQ0IDE3aDF2MWgtMXpNNCAxOGgxdjFoLTF6TTUgMThoMXYxaC0xek02IDE4aDF2MWgtMXpNNyAxOGgxdjFoLTF6TTggMThoMXYxaC0xek0xMCAxOGgxdjFoLTF6TTEyIDE4aDF2MWgtMXpNMTYgMThoMXYxaC0xek0xNyAxOGgxdjFoLTF6TTE4IDE4aDF2MWgtMXpNMjAgMThoMXYxaC0xek0yMyAxOGgxdjFoLTF6TTI4IDE4aDF2MWgtMXpNMjkgMThoMXYxaC0xek0zMCAxOGgxdjFoLTF6TTMxIDE4aDF2MWgtMXpNMzYgMThoMXYxaC0xek0zNyAxOGgxdjFoLTF6TTM5IDE4aDF2MWgtMXpNNDAgMThoMXYxaC0xek00MSAxOGgxdjFoLTF6TTQzIDE4aDF2MWgtMXpNNiAxOWgxdjFoLTF6TTcgMTloMXYxaC0xek05IDE5aDF2MWgtMXpNMTEgMTloMXYxaC0xek0xMyAxOWgxdjFoLTF6TTE0IDE5aDF2MWgtMXpNMTYgMTloMXYxaC0xek0yMyAxOWgxdjFoLTF6TTI0IDE5aDF2MWgtMXpNMjUgMTloMXYxaC0xek0zOCAxOWgxdjFoLTF6TTM5IDE5aDF2MWgtMXpNNDAgMTloMXYxaC0xek00MSAxOWgxdjFoLTF6TTQ0IDE5aDF2MWgtMXpNNCAyMGgxdjFoLTF6TTcgMjBoMXYxaC0xek04IDIwaDF2MWgtMXpNOSAyMGgxdjFoLTF6TTEwIDIwaDF2MWgtMXpNMTIgMjBoMXYxaC0xek0xNCAyMGgxdjFoLTF6TTE1IDIwaDF2MWgtMXpNMTYgMjBoMXYxaC0xek0xNyAyMGgxdjFoLTF6TTE4IDIwaDF2MWgtMXpNMjAgMjBoMXYxaC0xek0yMSAyMGgxdjFoLTF6TTIzIDIwaDF2MWgtMXpNMjYgMjBoMXYxaC0xek0yOCAyMGgxdjFoLTF6TTI5IDIwaDF2MWgtMXpNMzAgMjBoMXYxaC0xek0zMSAyMGgxdjFoLTF6TTMyIDIwaDF2MWgtMXpNMzMgMjBoMXYxaC0xek0zNiAyMGgxdjFoLTF6TTM3IDIwaDF2MWgtMXpNMzkgMjBoMXYxaC0xek00MiAyMGgxdjFoLTF6TTQ0IDIwaDF2MWgtMXpNNCAyMWgxdjFoLTF6TTUgMjFoMXYxaC0xek02IDIxaDF2MWgtMXpNOSAyMWgxdjFoLTF6TTEyIDIxaDF2MWgtMXpNMTQgMjFoMXYxaC0xek0xNSAyMWgxdjFoLTF6TTE2IDIxaDF2MWgtMXpNMTcgMjFoMXYxaC0xek0yMSAyMWgxdjFoLTF6TTIyIDIxaDF2MWgtMXpNMjMgMjFoMXYxaC0xek0yNCAyMWgxdjFoLTF6TTI2IDIxaDF2MWgtMXpNMjcgMjFoMXYxaC0xek0zMiAyMWgxdjFoLTF6TTM0IDIxaDF2MWgtMXpNMzUgMjFoMXYxaC0xek0zNiAyMWgxdjFoLTF6TTM4IDIxaDF2MWgtMXpNMzkgMjFoMXYxaC0xek00MCAyMWgxdjFoLTF6TTQzIDIxaDF2MWgtMXpNNDQgMjFoMXYxaC0xek00IDIyaDF2MWgtMXpNOCAyMmgxdjFoLTF6TTEwIDIyaDF2MWgtMXpNMTEgMjJoMXYxaC0xek0xMiAyMmgxdjFoLTF6TTE1IDIyaDF2MWgtMXpNMTggMjJoMXYxaC0xek0xOSAyMmgxdjFoLTF6TTIwIDIyaDF2MWgtMXpNMjEgMjJoMXYxaC0xek0yNSAyMmgxdjFoLTF6TTI2IDIyaDF2MWgtMXpNMjggMjJoMXYxaC0xek0yOSAyMmgxdjFoLTF6TTMxIDIyaDF2MWgtMXpNMzIgMjJoMXYxaC0xek0zMyAyMmgxdjFoLTF6TTM2IDIyaDF2MWgtMXpNMzcgMjJoMXYxaC0xek00MCAyMmgxdjFoLTF6TTQyIDIyaDF2MWgtMXpNNCAyM2gxdjFoLTF6TTYgMjNoMXYxaC0xek03IDIzaDF2MWgtMXpNOCAyM2gxdjFoLTF6TTkgMjNoMXYxaC0xek0xMiAyM2gxdjFoLTF6TTEzIDIzaDF2MWgtMXpNMTUgMjNoMXYxaC0xek0yMSAyM2gxdjFoLTF6TTIyIDIzaDF2MWgtMXpNMjUgMjNoMXYxaC0xek0yNyAyM2gxdjFoLTF6TTMxIDIzaDF2MWgtMXpNMzIgMjNoMXYxaC0xek0zNCAyM2gxdjFoLTF6TTM2IDIzaDF2MWgtMXpNMzcgMjNoMXYxaC0xek0zOCAyM2gxdjFoLTF6TTQwIDIzaDF2MWgtMXpNNyAyNGgxdjFoLTF6TTggMjRoMXYxaC0xek05IDI0aDF2MWgtMXpNMTAgMjRoMXYxaC0xek0xMSAyNGgxdjFoLTF6TTEyIDI0aDF2MWgtMXpNMTMgMjRoMXYxaC0xek0xNCAyNGgxdjFoLTF6TTE1IDI0aDF2MWgtMXpNMTkgMjRoMXYxaC0xek0yMyAyNGgxdjFoLTF6TTI1IDI0aDF2MWgtMXpNMjggMjRoMXYxaC0xek0yOSAyNGgxdjFoLTF6TTMzIDI0aDF2MWgtMXpNMzcgMjRoMXYxaC0xek00MiAyNGgxdjFoLTF6TTQzIDI0aDF2MWgtMXpNNiAyNWgxdjFoLTF6TTggMjVoMXYxaC0xek05IDI1aDF2MWgtMXpNMTIgMjVoMXYxaC0xek0xNSAyNWgxdjFoLTF6TTE2IDI1aDF2MWgtMXpNMTcgMjVoMXYxaC0xek0xOCAyNWgxdjFoLTF6TTE5IDI1aDF2MWgtMXpNMjEgMjVoMXYxaC0xek0yMiAyNWgxdjFoLTF6TTIzIDI1aDF2MWgtMXpNMjQgMjVoMXYxaC0xek0yNyAyNWgxdjFoLTF6TTI5IDI1aDF2MWgtMXpNMzIgMjVoMXYxaC0xek0zNCAyNWgxdjFoLTF6TTM1IDI1aDF2MWgtMXpNMzYgMjVoMXYxaC0xek0zNyAyNWgxdjFoLTF6TTM4IDI1aDF2MWgtMXpNMzkgMjVoMXYxaC0xek00MCAyNWgxdjFoLTF6TTQxIDI1aDF2MWgtMXpNNDMgMjVoMXYxaC0xek00NCAyNWgxdjFoLTF6TTcgMjZoMXYxaC0xek04IDI2aDF2MWgtMXpNMTAgMjZoMXYxaC0xek0xMiAyNmgxdjFoLTF6TTE5IDI2aDF2MWgtMXpNMjAgMjZoMXYxaC0xek0yMSAyNmgxdjFoLTF6TTI0IDI2aDF2MWgtMXpNMjUgMjZoMXYxaC0xek0yNiAyNmgxdjFoLTF6TTMwIDI2aDF2MWgtMXpNMzEgMjZoMXYxaC0xek0zMiAyNmgxdjFoLTF6TTMzIDI2aDF2MWgtMXpNMzQgMjZoMXYxaC0xek0zNiAyNmgxdjFoLTF6TTM5IDI2aDF2MWgtMXpNNDAgMjZoMXYxaC0xek00MSAyNmgxdjFoLTF6TTYgMjdoMXYxaC0xek04IDI3aDF2MWgtMXpNMTEgMjdoMXYxaC0xek0xMiAyN2gxdjFoLTF6TTE0IDI3aDF2MWgtMXpNMTUgMjdoMXYxaC0xek0xNiAyN2gxdjFoLTF6TTE3IDI3aDF2MWgtMXpNMjMgMjdoMXYxaC0xek0yNSAyN2gxdjFoLTF6TTI3IDI3aDF2MWgtMXpNMzAgMjdoMXYxaC0xek0zMSAyN2gxdjFoLTF6TTMyIDI3aDF2MWgtMXpNMzQgMjdoMXYxaC0xek0zNyAyN2gxdjFoLTF6TTM5IDI3aDF2MWgtMXpNNDAgMjdoMXYxaC0xek00MSAyN2gxdjFoLTF6TTQzIDI3aDF2MWgtMXpNNCAyOGgxdjFoLTF6TTUgMjhoMXYxaC0xek04IDI4aDF2MWgtMXpNOSAyOGgxdjFoLTF6TTEwIDI4aDF2MWgtMXpNMTEgMjhoMXYxaC0xek0xMiAyOGgxdjFoLTF6TTE2IDI4aDF2MWgtMXpNMTggMjhoMXYxaC0xek0xOSAyOGgxdjFoLTF6TTIwIDI4aDF2MWgtMXpNMjEgMjhoMXYxaC0xek0yNiAyOGgxdjFoLTF6TTI3IDI4aDF2MWgtMXpNMjggMjhoMXYxaC0xek0yOSAyOGgxdjFoLTF6TTMwIDI4aDF2MWgtMXpNMzMgMjhoMXYxaC0xek0zNSAyOGgxdjFoLTF6TTQyIDI4aDF2MWgtMXpNNiAyOWgxdjFoLTF6TTcgMjloMXYxaC0xek04IDI5aDF2MWgtMXpNOSAyOWgxdjFoLTF6TTExIDI5aDF2MWgtMXpNMTQgMjloMXYxaC0xek0xOSAyOWgxdjFoLTF6TTIwIDI5aDF2MWgtMXpNMjIgMjloMXYxaC0xek0yMyAyOWgxdjFoLTF6TTI0IDI5aDF2MWgtMXpNMjUgMjloMXYxaC0xek0yNyAyOWgxdjFoLTF6TTI5IDI5aDF2MWgtMXpNMzAgMjloMXYxaC0xek0zMiAyOWgxdjFoLTF6TTMzIDI5aDF2MWgtMXpNMzQgMjloMXYxaC0xek0zNSAyOWgxdjFoLTF6TTM3IDI5aDF2MWgtMXpNMzggMjloMXYxaC0xek0zOSAyOWgxdjFoLTF6TTQwIDI5aDF2MWgtMXpNNDEgMjloMXYxaC0xek00NCAyOWgxdjFoLTF6TTQgMzBoMXYxaC0xek02IDMwaDF2MWgtMXpNNyAzMGgxdjFoLTF6TTEwIDMwaDF2MWgtMXpNMTEgMzBoMXYxaC0xek0xMyAzMGgxdjFoLTF6TTE1IDMwaDF2MWgtMXpNMTYgMzBoMXYxaC0xek0xNyAzMGgxdjFoLTF6TTE4IDMwaDF2MWgtMXpNMTkgMzBoMXYxaC0xek0yMCAzMGgxdjFoLTF6TTIyIDMwaDF2MWgtMXpNMjUgMzBoMXYxaC0xek0zMSAzMGgxdjFoLTF6TTMzIDMwaDF2MWgtMXpNMzYgMzBoMXYxaC0xek0zOSAzMGgxdjFoLTF6TTcgMzFoMXYxaC0xek04IDMxaDF2MWgtMXpNMTEgMzFoMXYxaC0xek0xMiAzMWgxdjFoLTF6TTE0IDMxaDF2MWgtMXpNMTYgMzFoMXYxaC0xek0xOCAzMWgxdjFoLTF6TTE5IDMxaDF2MWgtMXpNMjMgMzFoMXYxaC0xek0yNCAzMWgxdjFoLTF6TTI1IDMxaDF2MWgtMXpNMjYgMzFoMXYxaC0xek0yNyAzMWgxdjFoLTF6TTI4IDMxaDF2MWgtMXpNMzAgMzFoMXYxaC0xek0zMiAzMWgxdjFoLTF6TTM1IDMxaDF2MWgtMXpNMzYgMzFoMXYxaC0xek0zOCAzMWgxdjFoLTF6TTQwIDMxaDF2MWgtMXpNNDEgMzFoMXYxaC0xek00NCAzMWgxdjFoLTF6TTQgMzJoMXYxaC0xek01IDMyaDF2MWgtMXpNNiAzMmgxdjFoLTF6TTggMzJoMXYxaC0xek0xMCAzMmgxdjFoLTF6TTEyIDMyaDF2MWgtMXpNMTQgMzJoMXYxaC0xek0xNyAzMmgxdjFoLTF6TTE5IDMyaDF2MWgtMXpNMjAgMzJoMXYxaC0xek0yMSAzMmgxdjFoLTF6TTIyIDMyaDF2MWgtMXpNMjMgMzJoMXYxaC0xek0yNCAzMmgxdjFoLTF6TTI2IDMyaDF2MWgtMXpNMjkgMzJoMXYxaC0xek0zMCAzMmgxdjFoLTF6TTMzIDMyaDF2MWgtMXpNMzUgMzJoMXYxaC0xek0zNyAzMmgxdjFoLTF6TTQxIDMyaDF2MWgtMXpNNDIgMzJoMXYxaC0xek00MyAzMmgxdjFoLTF6TTQgMzNoMXYxaC0xek01IDMzaDF2MWgtMXpNNiAzM2gxdjFoLTF6TTggMzNoMXYxaC0xek0xMiAzM2gxdjFoLTF6TTEzIDMzaDF2MWgtMXpNMTUgMzNoMXYxaC0xek0xNyAzM2gxdjFoLTF6TTIwIDMzaDF2MWgtMXpNMjUgMzNoMXYxaC0xek0yNiAzM2gxdjFoLTF6TTI3IDMzaDF2MWgtMXpNMzIgMzNoMXYxaC0xek0zMyAzM2gxdjFoLTF6TTM1IDMzaDF2MWgtMXpNMzYgMzNoMXYxaC0xek0zNyAzM2gxdjFoLTF6TTM4IDMzaDF2MWgtMXpNMzkgMzNoMXYxaC0xek00MCAzM2gxdjFoLTF6TTQzIDMzaDF2MWgtMXpNNDQgMzNoMXYxaC0xek00IDM0aDF2MWgtMXpNMTAgMzRoMXYxaC0xek0xMSAzNGgxdjFoLTF6TTEzIDM0aDF2MWgtMXpNMTcgMzRoMXYxaC0xek0xOSAzNGgxdjFoLTF6TTIwIDM0aDF2MWgtMXpNMjQgMzRoMXYxaC0xek0yOCAzNGgxdjFoLTF6TTMwIDM0aDF2MWgtMXpNMzEgMzRoMXYxaC0xek0zMiAzNGgxdjFoLTF6TTMzIDM0aDF2MWgtMXpNMzYgMzRoMXYxaC0xek0zNyAzNGgxdjFoLTF6TTM4IDM0aDF2MWgtMXpNNDAgMzRoMXYxaC0xek00MSAzNGgxdjFoLTF6TTQyIDM0aDF2MWgtMXpNNDMgMzRoMXYxaC0xek00IDM1aDF2MWgtMXpNNyAzNWgxdjFoLTF6TTggMzVoMXYxaC0xek05IDM1aDF2MWgtMXpNMTIgMzVoMXYxaC0xek0xMyAzNWgxdjFoLTF6TTE1IDM1aDF2MWgtMXpNMTYgMzVoMXYxaC0xek0xNyAzNWgxdjFoLTF6TTE4IDM1aDF2MWgtMXpNMjAgMzVoMXYxaC0xek0yNSAzNWgxdjFoLTF6TTI2IDM1aDF2MWgtMXpNMjggMzVoMXYxaC0xek0zMSAzNWgxdjFoLTF6TTM0IDM1aDF2MWgtMXpNMzUgMzVoMXYxaC0xek0zNiAzNWgxdjFoLTF6TTM3IDM1aDF2MWgtMXpNMzggMzVoMXYxaC0xek00MSAzNWgxdjFoLTF6TTQgMzZoMXYxaC0xek02IDM2aDF2MWgtMXpNOSAzNmgxdjFoLTF6TTEwIDM2aDF2MWgtMXpNMTEgMzZoMXYxaC0xek0xMiAzNmgxdjFoLTF6TTE0IDM2aDF2MWgtMXpNMTggMzZoMXYxaC0xek0xOSAzNmgxdjFoLTF6TTIwIDM2aDF2MWgtMXpNMjEgMzZoMXYxaC0xek0yNiAzNmgxdjFoLTF6TTI3IDM2aDF2MWgtMXpNMjkgMzZoMXYxaC0xek0zMSAzNmgxdjFoLTF6TTMzIDM2aDF2MWgtMXpNMzUgMzZoMXYxaC0xek0zNiAzNmgxdjFoLTF6TTM3IDM2aDF2MWgtMXpNMzggMzZoMXYxaC0xek0zOSAzNmgxdjFoLTF6TTQwIDM2aDF2MWgtMXpNNDIgMzZoMXYxaC0xek00MyAzNmgxdjFoLTF6TTEyIDM3aDF2MWgtMXpNMTUgMzdoMXYxaC0xek0xNiAzN2gxdjFoLTF6TTE3IDM3aDF2MWgtMXpNMTggMzdoMXYxaC0xek0yMyAzN2gxdjFoLTF6TTI0IDM3aDF2MWgtMXpNMjkgMzdoMXYxaC0xek0zNCAzN2gxdjFoLTF6TTM2IDM3aDF2MWgtMXpNNDAgMzdoMXYxaC0xek00MSAzN2gxdjFoLTF6TTQyIDM3aDF2MWgtMXpNNDMgMzdoMXYxaC0xek00NCAzN2gxdjFoLTF6TTQgMzhoMXYxaC0xek01IDM4aDF2MWgtMXpNNiAzOGgxdjFoLTF6TTcgMzhoMXYxaC0xek04IDM4aDF2MWgtMXpNOSAzOGgxdjFoLTF6TTEwIDM4aDF2MWgtMXpNMTQgMzhoMXYxaC0xek0xNiAzOGgxdjFoLTF6TTE4IDM4aDF2MWgtMXpNMjAgMzhoMXYxaC0xek0yMiAzOGgxdjFoLTF6TTI0IDM4aDF2MWgtMXpNMjYgMzhoMXYxaC0xek0yOSAzOGgxdjFoLTF6TTMwIDM4aDF2MWgtMXpNMzEgMzhoMXYxaC0xek0zMiAzOGgxdjFoLTF6TTMzIDM4aDF2MWgtMXpNMzUgMzhoMXYxaC0xek0zNiAzOGgxdjFoLTF6TTM4IDM4aDF2MWgtMXpNNDAgMzhoMXYxaC0xek00MSAzOGgxdjFoLTF6TTQgMzloMXYxaC0xek0xMCAzOWgxdjFoLTF6TTEyIDM5aDF2MWgtMXpNMTMgMzloMXYxaC0xek0yMCAzOWgxdjFoLTF6TTIzIDM5aDF2MWgtMXpNMzIgMzloMXYxaC0xek0zNSAzOWgxdjFoLTF6TTM2IDM5aDF2MWgtMXpNNDAgMzloMXYxaC0xek00MSAzOWgxdjFoLTF6TTQzIDM5aDF2MWgtMXpNNDQgMzloMXYxaC0xek00IDQwaDF2MWgtMXpNNiA0MGgxdjFoLTF6TTcgNDBoMXYxaC0xek04IDQwaDF2MWgtMXpNMTAgNDBoMXYxaC0xek0xMiA0MGgxdjFoLTF6TTE0IDQwaDF2MWgtMXpNMTUgNDBoMXYxaC0xek0xNiA0MGgxdjFoLTF6TTIwIDQwaDF2MWgtMXpNMjIgNDBoMXYxaC0xek0yNCA0MGgxdjFoLTF6TTI1IDQwaDF2MWgtMXpNMjYgNDBoMXYxaC0xek0yNyA0MGgxdjFoLTF6TTI4IDQwaDF2MWgtMXpNMjkgNDBoMXYxaC0xek0zMCA0MGgxdjFoLTF6TTMxIDQwaDF2MWgtMXpNMzMgNDBoMXYxaC0xek0zNiA0MGgxdjFoLTF6TTM3IDQwaDF2MWgtMXpNMzggNDBoMXYxaC0xek0zOSA0MGgxdjFoLTF6TTQwIDQwaDF2MWgtMXpNNCA0MWgxdjFoLTF6TTYgNDFoMXYxaC0xek03IDQxaDF2MWgtMXpNOCA0MWgxdjFoLTF6TTEwIDQxaDF2MWgtMXpNMTIgNDFoMXYxaC0xek0xMyA0MWgxdjFoLTF6TTE0IDQxaDF2MWgtMXpNMTUgNDFoMXYxaC0xek0xNiA0MWgxdjFoLTF6TTE3IDQxaDF2MWgtMXpNMTggNDFoMXYxaC0xek0yMSA0MWgxdjFoLTF6TTIzIDQxaDF2MWgtMXpNMjQgNDFoMXYxaC0xek0yNSA0MWgxdjFoLTF6TTI3IDQxaDF2MWgtMXpNMjggNDFoMXYxaC0xek0zMiA0MWgxdjFoLTF6TTM0IDQxaDF2MWgtMXpNMzUgNDFoMXYxaC0xek0zNyA0MWgxdjFoLTF6TTM5IDQxaDF2MWgtMXpNNDEgNDFoMXYxaC0xek00MiA0MWgxdjFoLTF6TTQzIDQxaDF2MWgtMXpNNDQgNDFoMXYxaC0xek00IDQyaDF2MWgtMXpNNiA0MmgxdjFoLTF6TTcgNDJoMXYxaC0xek04IDQyaDF2MWgtMXpNMTAgNDJoMXYxaC0xek0xMiA0MmgxdjFoLTF6TTE4IDQyaDF2MWgtMXpNMTkgNDJoMXYxaC0xek0yMCA0MmgxdjFoLTF6TTIxIDQyaDF2MWgtMXpNMjIgNDJoMXYxaC0xek0yNCA0MmgxdjFoLTF6TTI1IDQyaDF2MWgtMXpNMjYgNDJoMXYxaC0xek0yOSA0MmgxdjFoLTF6TTMxIDQyaDF2MWgtMXpNMzQgNDJoMXYxaC0xek0zNiA0MmgxdjFoLTF6TTM3IDQyaDF2MWgtMXpNMzggNDJoMXYxaC0xek0zOSA0MmgxdjFoLTF6TTQwIDQyaDF2MWgtMXpNNCA0M2gxdjFoLTF6TTEwIDQzaDF2MWgtMXpNMTUgNDNoMXYxaC0xek0xNiA0M2gxdjFoLTF6TTE3IDQzaDF2MWgtMXpNMTggNDNoMXYxaC0xek0xOSA0M2gxdjFoLTF6TTIwIDQzaDF2MWgtMXpNMjEgNDNoMXYxaC0xek0yMiA0M2gxdjFoLTF6TTIzIDQzaDF2MWgtMXpNMjUgNDNoMXYxaC0xek0yNiA0M2gxdjFoLTF6TTI3IDQzaDF2MWgtMXpNMjggNDNoMXYxaC0xek0zMCA0M2gxdjFoLTF6TTM2IDQzaDF2MWgtMXpNMzggNDNoMXYxaC0xek00MCA0M2gxdjFoLTF6TTQxIDQzaDF2MWgtMXpNNDMgNDNoMXYxaC0xek00IDQ0aDF2MWgtMXpNNSA0NGgxdjFoLTF6TTYgNDRoMXYxaC0xek03IDQ0aDF2MWgtMXpNOCA0NGgxdjFoLTF6TTkgNDRoMXYxaC0xek0xMCA0NGgxdjFoLTF6TTEyIDQ0aDF2MWgtMXpNMTMgNDRoMXYxaC0xek0xNCA0NGgxdjFoLTF6TTE1IDQ0aDF2MWgtMXpNMTkgNDRoMXYxaC0xek0yMiA0NGgxdjFoLTF6TTI3IDQ0aDF2MWgtMXpNMjggNDRoMXYxaC0xek0yOSA0NGgxdjFoLTF6TTMwIDQ0aDF2MWgtMXpNMzEgNDRoMXYxaC0xek0zMyA0NGgxdjFoLTF6TTM1IDQ0aDF2MWgtMXpNMzggNDRoMXYxaC0xek0zOSA0NGgxdjFoLTF6TTQwIDQ0aDF2MWgtMXpNNDEgNDRoMXYxaC0xek00MiA0NGgxdjFoLTF6IiBmaWxsPSIjMDAwIi8+PC9zdmc+" alt="QR-Code für https://franke-schule.de/faecher/informatik/klasse-11/2-Codierung-und-Verschluesselung/aufgabe2.html" width="200" height="200"></a><a class="resource-link" href="https://franke-schule.de/faecher/informatik/klasse-11/2-Codierung-und-Verschluesselung/aufgabe2.html" target="_blank" rel="noopener noreferrer">franke-schule.de/<wbr>faecher/<wbr>informatik/<wbr>klasse-11/<wbr>2-Codierung-und-Verschluesselung/<wbr>aufgabe2.html</a></div></section>
+    <nav aria-label="Präsentationssteuerung">
+      <button id="open-presenter" type="button" title="Referentenansicht in einem zweiten Fenster öffnen">Referentenansicht</button>
+      <button id="previous" type="button" aria-label="Vorheriger Schritt">Zurück</button>
+      <output id="counter" aria-live="polite"></output>
+      <button id="next" type="button" aria-label="Nächster Schritt">Weiter</button>
+    </nav>
+  </main></div>
+  <div id="presenter-shell">
+    <div class="presenter-toolbar">
+      <h1>Referentenansicht</h1>
+      <output id="presenter-status" aria-live="polite"></output>
+      <button id="presenter-previous" type="button">Zurück</button>
+      <button id="presenter-next" type="button">Weiter</button>
+    </div>
+    <div class="presenter-grid">
+      <section class="presenter-panel" aria-label="Aktuelle Folie">
+        <h2>Aktuelle Folie</h2>
+        <div class="presenter-stage" id="presenter-current-stage"></div>
+      </section>
+      <section class="presenter-panel" aria-label="Nächste Folie">
+        <h2>Nächste Folie</h2>
+        <div class="presenter-stage" id="presenter-next-stage"></div>
+      </section>
+    </div>
+    <div class="presenter-notes" id="presenter-notes"></div>
+  </div>
+  <script>
+    // ---------- Cäsar-Scheibe ----------
+    // Übernommen aus dem Modul (unterricht: faecher/informatik/klasse-11/2-Codierung-und-Verschluesselung/caesar/
+    // caesar-scheibe.mjs und caesar-logik.mjs) und eingebettet: Position 0 oben, im Uhrzeigersinn, außen Klartext,
+    // innen Geheimtext; innen steht Buchstabe j auf Position j - k. Der Zustand liegt in data-Attributen der
+    // .disc-ui, damit die Referentenansicht ihn beim Klonen mitnimmt.
+    const ALPHABET = 'abcdefghijklmnopqrstuvwxyz';
+    const letterAt = p => ALPHABET[((p % 26) + 26) % 26];
+    const shiftLetter = (c, k) => {
+      const pos = ALPHABET.indexOf(c);
+      return c.length !== 1 || pos < 0 ? c : String.fromCharCode((pos + k) % 26 + 97);
+    };
+    const encrypt = (text, k) => [...text.toLowerCase()].map(c => shiftLetter(c, k)).join('');
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const R = { c: 200, ro: 192, rm: 140, ri: 92, textOut: 166, textIn: 116, numbers: 216 };
+    const FIELD = 360 / 26;
+    const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mod26 = k => ((Math.round(k) % 26) + 26) % 26;
+
+    function svgEl(tag, attrs, parent, text) {
+      const element = document.createElementNS(SVG_NS, tag);
+      for (const key in attrs) element.setAttribute(key, attrs[key]);
+      if (text != null) element.textContent = text;
+      if (parent) parent.appendChild(element);
+      return element;
+    }
+    function polar(p, r) {
+      const a = (p * FIELD - 90) * Math.PI / 180;
+      return [R.c + r * Math.cos(a), R.c + r * Math.sin(a)];
+    }
+    function sectorPath(p, r1, r2) {
+      const [ax, ay] = polar(p - .5, r2), [bx, by] = polar(p + .5, r2), [cx, cy] = polar(p + .5, r1), [dx, dy] = polar(p - .5, r1);
+      const f = v => v.toFixed(2);
+      return `M${f(ax)} ${f(ay)}A${r2} ${r2} 0 0 1 ${f(bx)} ${f(by)}L${f(cx)} ${f(cy)}A${r1} ${r1} 0 0 0 ${f(dx)} ${f(dy)}Z`;
+    }
+
+    function buildDisc(ui) {
+      const svg = ui.querySelector('svg.disc');
+      const inner = !ui.classList.contains('no-inner');
+      const interactive = ui.classList.contains('interactive');
+      svg.setAttribute('viewBox', '-34 -34 468 468');
+      svgEl('circle', { cx: R.c, cy: R.c, r: R.ro, class: 'ring-out' }, svg);
+      svgEl('circle', { cx: R.c, cy: R.c, r: R.rm, class: inner ? 'ring-mid' : 'ring-in' }, svg);
+      if (inner) svgEl('circle', { cx: R.c, cy: R.c, r: R.ri, class: 'ring-in' }, svg);
+      for (let i = 0; i < 26; i++) {
+        const [x1, y1] = polar(i + .5, R.rm), [x2, y2] = polar(i + .5, R.ro);
+        svgEl('line', { x1, y1, x2, y2, class: 'sep-out' }, svg);
+      }
+      const seps = svgEl('g', { class: 'inner-seps' }, svg);
+      if (inner) for (let i = 0; i < 26; i++) {
+        const [x1, y1] = polar(i + .5, R.ri), [x2, y2] = polar(i + .5, R.rm);
+        svgEl('line', { x1, y1, x2, y2, class: 'sep-in' }, seps);
+      }
+      svgEl('g', { class: 'marks' }, svg);
+      for (let i = 0; i < 26; i++) {
+        const [x, y] = polar(i, R.numbers);
+        svgEl('text', { x: x.toFixed(2), y: y.toFixed(2), class: 'num' }, svg, String(i));
+      }
+      if (inner) for (let j = 0; j < 26; j++) svgEl('text', { class: 'in', 'data-j': j }, svg, ALPHABET[j]);
+      const letters = svgEl('g', { class: 'letters' }, svg);
+      for (let i = 0; i < 26; i++) {
+        const g = svgEl('g', { class: 'letter', 'data-p': i }, letters);
+        if (interactive) {
+          g.setAttribute('role', 'button');
+          g.setAttribute('tabindex', i === 0 ? '0' : '-1');
+          g.setAttribute('aria-label', `Klartextbuchstabe ${ALPHABET[i]}, Position ${i}`);
+          svgEl('path', { d: sectorPath(i, R.rm, R.ro + 36), class: 'hit' }, g);
+        }
+        const [x, y] = polar(i, R.textOut);
+        svgEl('text', { x: x.toFixed(2), y: y.toFixed(2), class: 'out' }, g, ALPHABET[i]);
+      }
+      if (inner) {
+        svgEl('text', { x: R.c, y: 174, class: 'key-label' }, svg, 'Schlüssel');
+        svgEl('text', { x: R.c, y: 222, class: 'key-num' }, svg, '0');
+        if (interactive) {
+          const d = `M${R.c - R.rm} ${R.c}A${R.rm} ${R.rm} 0 1 0 ${R.c + R.rm} ${R.c}A${R.rm} ${R.rm} 0 1 0 ${R.c - R.rm} ${R.c}Z`
+            + `M${R.c - R.ri} ${R.c}A${R.ri} ${R.ri} 0 1 1 ${R.c + R.ri} ${R.c}A${R.ri} ${R.ri} 0 1 1 ${R.c - R.ri} ${R.c}Z`;
+          svgEl('path', { d, class: 'inner-hit', 'fill-rule': 'evenodd', role: 'slider', tabindex: '0', 'aria-label': 'Innerer Ring (Geheimtext): Schlüssel einstellen', 'aria-valuemin': '0', 'aria-valuemax': '25', 'aria-valuenow': '0' }, svg);
+        }
+      }
+    }
+
+    function discKey(svg, k) {
+      svg.querySelectorAll('text.in').forEach(t => {
+        const [x, y] = polar(Number(t.dataset.j) - k, R.textIn);
+        t.setAttribute('x', x.toFixed(2));
+        t.setAttribute('y', y.toFixed(2));
+      });
+      svg.querySelector('.inner-seps').setAttribute('transform', `rotate(${(-k * FIELD).toFixed(3)} ${R.c} ${R.c})`);
+      const num = svg.querySelector('.key-num');
+      if (num) num.textContent = mod26(k);
+    }
+    // Markierungen: window = beide Ringe (grüner Rahmen), sonst nur der äußere Ring.
+    function discMarks(svg, specs, inner) {
+      const group = svg.querySelector('.marks');
+      group.replaceChildren();
+      specs.forEach(({ p, cls }) => {
+        const bottom = cls === 'window' && inner ? R.ri + 3 : R.rm + 3;
+        svgEl('path', { d: sectorPath(((p % 26) + 26) % 26, bottom, R.ro - 3), class: 'mark ' + cls }, group);
+      });
+    }
+
+    function calcText(p, k) {
+      const sum = p + k, q = sum % 26;
+      return `<b>${letterAt(p)}</b>: Position ${p} + Schlüssel ${k} = ${sum}`
+        + (sum > 25 ? ` → nach 25 weiter bei 0: Position ${q}` : '') + ` → <b class="cipher">${letterAt(q)}</b>`;
+    }
+    const HINT = 'Ziehe am inneren Ring oder nutze − und +. Klicke außen einen Buchstaben an.';
+
+    // Zustand der Scheibe neu zeichnen; frac = gebrochener Schlüssel während einer Drehung.
+    function uiRender(ui, frac) {
+      const svg = ui.querySelector('svg.disc');
+      const inner = !ui.classList.contains('no-inner');
+      const key = Number(ui.dataset.key || 0);
+      const k = frac ?? key;
+      const sel = ui.dataset.sel === undefined || ui.dataset.sel === '' ? null : Number(ui.dataset.sel);
+      const extra = JSON.parse(ui.dataset.extra || '[]');
+      if (inner) discKey(svg, k);
+      discMarks(svg, sel === null ? extra : [...extra, { p: sel, cls: ui.dataset.selCls || 'window' }], inner);
+      svg.querySelectorAll('.sel').forEach(t => t.classList.remove('sel'));
+      if (sel !== null) {
+        svg.querySelector(`.letter[data-p="${sel}"]`)?.classList.add('sel');
+        if (inner && (ui.dataset.selCls || 'window') === 'window') svg.querySelector(`text.in[data-j="${mod26(sel + k)}"]`)?.classList.add('sel');
+      }
+      const shown = mod26(k);
+      if (inner) svg.setAttribute('aria-label', `Cäsar-Scheibe mit Schlüssel ${shown}: unter a steht ${letterAt(shown)}` + (sel !== null ? `, markiert ist ${letterAt(sel)} auf Position ${sel}` : ''));
+      else svg.setAttribute('aria-label', 'Scheibe mit den Buchstaben a bis z auf den Positionen 0 bis 25' + (sel !== null ? `, markiert ist ${letterAt(sel)} auf Position ${sel}` : ''));
+      const out = ui.querySelector('.key-out');
+      if (out) out.textContent = 'Schlüssel: ' + shown;
+      const slider = svg.querySelector('.inner-hit');
+      if (slider) { slider.setAttribute('aria-valuenow', shown); slider.setAttribute('aria-valuetext', `Schlüssel ${shown}, unter a steht ${letterAt(shown)}`); }
+      const calc = ui.querySelector('.calc');
+      if (calc) calc.innerHTML = sel !== null && ui.dataset.calc === 'on' ? calcText(sel, shown) : HINT;
+      const focusP = sel ?? Number(ui.dataset.focus || 0);
+      svg.querySelectorAll('.letter[role="button"]').forEach(g => g.setAttribute('tabindex', Number(g.dataset.p) === focusP ? '0' : '-1'));
+    }
+
+    function stopAnim(ui) {
+      if (ui._anim) cancelAnimationFrame(ui._anim);
+      ui._anim = 0;
+    }
+    // Kurzer Übergang ohne Timer-Schleife; bei reduzierter Bewegung sofort der Endzustand.
+    function animate(ui, ms, frame, end) {
+      stopAnim(ui);
+      if (reducedMotion() || ms <= 0) { end(); return; }
+      const start = performance.now();
+      const tick = now => {
+        const t = Math.min(1, (now - start) / ms);
+        frame(t);
+        if (t < 1) ui._anim = requestAnimationFrame(tick);
+        else { ui._anim = 0; end(); }
+      };
+      ui._anim = requestAnimationFrame(tick);
+    }
+    const ease = t => t * t * (3 - 2 * t);
+
+    // Zustand setzen (für die Foliensteuerung): key, sel, selCls, extra, calc ('on'/'off').
+    function setDisc(ui, { key = 0, sel = null, selCls = 'window', extra = [], calc = 'off' } = {}) {
+      stopAnim(ui);
+      ui.dataset.key = mod26(key);
+      ui.dataset.sel = sel === null ? '' : sel;
+      ui.dataset.selCls = selCls;
+      ui.dataset.extra = JSON.stringify(extra);
+      ui.dataset.calc = calc;
+      uiRender(ui);
+    }
+    function tweenKey(ui, from, to, ms) {
+      ui.dataset.key = mod26(to);
+      animate(ui, ms, t => uiRender(ui, from + (to - from) * ease(t)), () => uiRender(ui));
+    }
+    // Zeiger läuft Feld für Feld über seq; base bleibt stehen.
+    function walk(ui, base, seq, cls, ms) {
+      const set = n => {
+        const marks = [...base, ...seq.slice(0, n).map(p => ({ p, cls }))];
+        if (n) marks.push({ p: seq[n - 1], cls: 'pointer' });
+        ui.dataset.extra = JSON.stringify(marks);
+        uiRender(ui);
+      };
+      animate(ui, ms, t => set(Math.floor(t * seq.length)), () => set(seq.length));
+    }
+    const range = (from, count, dir = 1) => Array.from({ length: count }, (_, i) => ((from + dir * (i + 1)) % 26 + 26) % 26);
+
+    function setupInteraction(ui) {
+      const svg = ui.querySelector('svg.disc');
+      const changeKey = delta => {
+        const from = Number(ui.dataset.key);
+        ui.dataset.calc = ui.dataset.sel === '' ? 'off' : 'on';
+        tweenKey(ui, from, from + delta, 220);
+      };
+      ui.querySelector('[data-disc="minus"]').addEventListener('click', () => changeKey(-1));
+      ui.querySelector('[data-disc="plus"]').addEventListener('click', () => changeKey(1));
+      const select = p => {
+        stopAnim(ui);
+        const same = ui.dataset.sel === String(p) && ui.dataset.selCls === 'window';
+        ui.dataset.sel = same ? '' : p;
+        ui.dataset.selCls = 'window';
+        ui.dataset.focus = p;
+        ui.dataset.calc = same ? 'off' : 'on';
+        uiRender(ui);
+      };
+      svg.addEventListener('click', event => {
+        const letter = event.target.closest('.letter[role="button"]');
+        if (letter) select(Number(letter.dataset.p));
+      });
+      svg.addEventListener('keydown', event => {
+        const letter = event.target.closest('.letter[role="button"]');
+        if (letter) {
+          const p = Number(letter.dataset.p);
+          if ([' ', 'Enter'].includes(event.key)) { event.preventDefault(); select(p); }
+          const move = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+          if (move) {
+            event.preventDefault();
+            const q = (p + move + 26) % 26;
+            ui.dataset.focus = q;
+            svg.querySelectorAll('.letter[role="button"]').forEach(g => g.setAttribute('tabindex', Number(g.dataset.p) === q ? '0' : '-1'));
+            svg.querySelector(`.letter[data-p="${q}"]`).focus();
+          }
+        }
+        if (event.target.classList.contains('inner-hit')) {
+          const delta = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+          if (delta) { event.preventDefault(); changeKey(delta); }
+          if (event.key === 'Home') { event.preventDefault(); stopAnim(ui); ui.dataset.key = 0; uiRender(ui); }
+        }
+      });
+      // Ziehen am inneren Ring (Maus, Stift, Touch); rastet beim Loslassen auf ganze Felder ein.
+      const hit = svg.querySelector('.inner-hit');
+      let drag = null;
+      const angleOf = event => {
+        const pt = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+        return Math.atan2(pt.y - R.c, pt.x - R.c) * 180 / Math.PI;
+      };
+      hit.addEventListener('pointerdown', event => {
+        event.preventDefault();
+        stopAnim(ui);
+        try { hit.setPointerCapture(event.pointerId); } catch { /* Zeiger ohne Capture: Ziehen geht trotzdem */ }
+        hit.focus({ preventScroll: true });
+        drag = { last: angleOf(event), acc: 0, key: Number(ui.dataset.key), frac: Number(ui.dataset.key) };
+        ui.classList.add('dragging');
+      });
+      hit.addEventListener('pointermove', event => {
+        if (!drag) return;
+        const a = angleOf(event);
+        let d = a - drag.last;
+        if (d > 180) d -= 360;
+        if (d < -180) d += 360;
+        drag.last = a;
+        drag.acc += d;
+        drag.frac = drag.key - drag.acc / FIELD;
+        ui.dataset.key = mod26(drag.frac);
+        if (ui.dataset.sel !== '') ui.dataset.calc = 'on';
+        uiRender(ui, drag.frac);
+      });
+      const end = () => {
+        if (!drag) return;
+        const from = drag.frac;
+        drag = null;
+        ui.classList.remove('dragging');
+        tweenKey(ui, from, Math.round(from), 150);
+      };
+      hit.addEventListener('pointerup', end);
+      hit.addEventListener('pointercancel', end);
+    }
+
+    document.querySelectorAll('.disc-ui').forEach(ui => {
+      buildDisc(ui);
+      if (ui.classList.contains('interactive')) setupInteraction(ui);
+      setDisc(ui);
+    });
+
+    // ---------- Folienzustände ----------
+    // SYNC[id](root, step, fresh) zeichnet den Zustand einer Folie für Schritt step. root ist die Folie oder ihr Klon
+    // in der Referentenansicht (dort fresh = false: statisch, ohne Übergang). fresh = true nur, wenn der Schritt gerade
+    // per Weiter aufgedeckt wurde; dann läuft ein kurzer Übergang (höchstens 0,7 s, kein Timer, keine Schleife).
+    const SYNC = {};
+
+    // Folie 1: hallo mit Schlüssel 3.
+    SYNC['folie-1'] = (root, step, fresh) => {
+      const ui = root.querySelector('.disc-ui');
+      const states = [{}, { key: 3 }, { key: 3, sel: 7, calc: 'on' }, { key: 3, sel: 7, calc: 'on' }];
+      setDisc(ui, states[step]);
+      if (fresh && step === 1) tweenKey(ui, 0, 3, 600);
+    };
+
+    // Folie 2: w mit Schlüssel 6. Erst auf dem äußeren Ring zählen, dann mit der Scheibe bestätigen.
+    SYNC['folie-2'] = (root, step, fresh) => {
+      const ui = root.querySelector('.disc-ui');
+      const w = { sel: 22, selCls: 'sel-out' };
+      const up = range(22, 3), over = range(25, 3);
+      const path = seq => seq.map(p => ({ p, cls: 'path' }));
+      const states = [
+        {},
+        w,
+        { ...w, extra: [...path(up), { p: 25, cls: 'pointer' }] },
+        { ...w, extra: [...path([...up, ...over]), { p: 2, cls: 'pointer' }] },
+        { key: 6, sel: 22, calc: 'on', extra: [...path([...up, ...over]), { p: 2, cls: 'pointer' }] }
+      ];
+      setDisc(ui, states[step]);
+      root.querySelector('.strip').dataset.state = step;
+      if (fresh && step === 2) walk(ui, [], up, 'path', 450);
+      if (fresh && step === 3) walk(ui, path(up), over, 'path', 450);
+      if (fresh && step === 4) tweenKey(ui, 0, 6, 600);
+    };
+
+    // Folie 3: kdoor mit Schlüssel 3 entschlüsseln; 3 zurück = 23 vorwärts.
+    SYNC['folie-3'] = (root, step, fresh) => {
+      const ui = root.querySelector('.disc-ui');
+      const start = { p: 10, cls: 'start' };
+      const back = range(10, 3, -1), fwd = range(10, 23);
+      const marks = (seq, cls) => seq.map(p => ({ p, cls }));
+      const states = [
+        { key: 3 },
+        { key: 3, sel: 7 },
+        { key: 3, sel: 7 },
+        { key: 3, sel: 7, extra: [start, ...marks(back, 'back'), { p: 7, cls: 'pointer' }] },
+        { key: 3, sel: 7, extra: [start, ...marks(back, 'back'), ...marks(fwd, 'path'), { p: 7, cls: 'pointer' }] }
+      ];
+      setDisc(ui, states[step]);
+      if (fresh && step === 3) walk(ui, [start], back, 'back', 350);
+      if (fresh && step === 4) walk(ui, [start, ...marks(back, 'back')], fwd, 'path', 700);
+    };
+
+    // Folie 6: y + 3 an der Mini-Scheibe (nur Buchstaben und Positionen).
+    SYNC['folie-6'] = (root, step, fresh) => {
+      const ui = root.querySelector('.disc-ui');
+      const run = range(24, 3);
+      const trail = [{ p: 24, cls: 'start' }, ...run.map(p => ({ p, cls: 'path' })), { p: 1, cls: 'pointer' }];
+      const states = [{}, { sel: 24 }, { sel: 24, extra: trail }, { sel: 1, extra: trail }, { sel: 1, extra: trail }];
+      setDisc(ui, states[step]);
+      if (fresh && step === 2) walk(ui, [{ p: 24, cls: 'start' }], run, 'path', 450);
+    };
+
+    // Folie 7: "guten tag!" Zeichen für Zeichen. Jeder Klick ist ein Zustand.
+    const KLAR = 'guten tag!', KEY = 3, GEHEIM = encrypt(KLAR, KEY);
+    const ANIM = [
+      { done: 0 }, { done: 0 },
+      { done: 1, from: 0, cur: 0 }, { done: 2, from: 1, cur: 1 }, { done: 3, from: 2, cur: 2 },
+      { done: 5, from: 3, cur: 4 }, { done: 6, from: 5, cur: 5 }, { done: 10, from: 6, cur: 9 }, { done: 10, from: 6, cur: 9 }
+    ];
+    const quote = s => '<code class="mono">"' + s + '"</code>';
+    const glyph = c => c === ' ' ? '␣' : c;
+    function animStatus(step) {
+      const { done, from, cur } = ANIM[step];
+      if (step === 0) return '';
+      if (from === undefined) return 'Jedes Zeichen hat einen Index von 0 bis 9. geheimtext startet leer: <code class="mono">""</code>.';
+      const before = quote(GEHEIM.slice(0, from)), after = quote(GEHEIM.slice(0, done));
+      const pairs = [];
+      for (let i = from; i <= cur; i++) pairs.push(KLAR[i] === GEHEIM[i] ? (KLAR[i] === ' ' ? 'das Leerzeichen bleibt ein Leerzeichen' : KLAR[i] + ' bleibt ' + KLAR[i]) : KLAR[i] + ' → ' + GEHEIM[i]);
+      const idx = from === cur ? 'i = ' + cur : cur - from === 1 ? 'i = ' + from + ' und ' + cur : 'i = ' + from + ' bis ' + cur;
+      return `<b>${idx}:</b> ${pairs.join(', ')}. geheimtext: ${before} → ${after}`;
+    }
+    SYNC['folie-7'] = (root, step, fresh) => {
+      const { done, from, cur } = ANIM[step];
+      const prev = step > 0 ? ANIM[step - 1].done : 0;
+      root.querySelectorAll('.klar .cell').forEach((cell, i) => cell.classList.toggle('now', from !== undefined && i >= from && i <= cur));
+      const added = [];
+      root.querySelectorAll('.geheim .cell').forEach((cell, i) => {
+        cell.textContent = i < done ? glyph(GEHEIM[i]) : '';
+        cell.classList.toggle('filled', i < done);
+        cell.classList.toggle('now', from !== undefined && i >= from && i <= cur);
+        cell.classList.toggle('space', GEHEIM[i] === ' ');
+        if (i >= prev && i < done) added.push(cell);
+      });
+      const tag = root.querySelector('.now-tag');
+      tag.hidden = from === undefined;
+      if (from !== undefined) {
+        tag.style.setProperty('--i', (from + cur) / 2);
+        tag.textContent = from === cur ? 'i = ' + cur : 'i = ' + from + (cur - from === 1 ? ', ' : ' … ') + cur;
+      }
+      const machine = root.querySelector('.machine');
+      machine.classList.toggle('idle', from === undefined);
+      machine.querySelector('.m-in').textContent = from === undefined ? '' : glyph(KLAR[cur]);
+      machine.querySelector('.m-out').textContent = from === undefined ? '' : glyph(GEHEIM[cur]);
+      root.querySelector('.anim-status').innerHTML = animStatus(step);
+      if (fresh && !reducedMotion()) {
+        added.forEach((cell, n) => cell.animate([{ transform: 'translateY(-70px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+          { duration: 450, delay: Math.min(n * 50, 200), easing: 'ease-out', fill: 'backwards' }));
+        if (from !== undefined) machine.querySelector('.m-out').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+      }
+    };
+
+    // ---------- Foliensteuerung (Vorlage Inf11-Wiederholungspräsentationen) ----------
+    const slides = [...document.querySelectorAll('.slide')];
+    const presenterMode = new URLSearchParams(location.search).get('presenter') === '1';
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const counter = document.getElementById('counter');
+    let current = 0;
+    let revealed = 0;
+    let presenterWindow = null;
+    const stepCount = index => Math.max(0, ...[...slides[index].querySelectorAll('.reveal-step')].map(item => Number(item.dataset.step)));
+    addEventListener('beforeprint', () => slides.forEach((slide, i) => SYNC[slide.id]?.(slide, stepCount(i), false)));
+    addEventListener('afterprint', () => show(current, revealed, false));
+    function fit() {
+      const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+      document.documentElement.style.setProperty('--scale', Math.max(0.1, scale));
+    }
+    function sendPresenterState() {
+      if (!presenterMode && presenterWindow && !presenterWindow.closed) {
+        presenterWindow.postMessage({ channel: 'module-presentation', type: 'state', index: current, revealed }, '*');
+      }
+    }
+    function show(index, step = 0, updateHash = true) {
+      const oldIndex = current, oldRevealed = revealed;
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      revealed = Math.max(0, Math.min(stepCount(current), step));
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === current);
+        slide.classList.toggle('solved', i === current && revealed > 0);
+        slide.dataset.revealed = i === current ? revealed : 0;
+        slide.setAttribute('aria-hidden', String(i !== current));
+        slide.querySelectorAll('.reveal-step').forEach(item => {
+          item.setAttribute('aria-hidden', String(!(i === current && Number(item.dataset.step) <= revealed)));
+          item.classList.toggle('revealed', i === current && Number(item.dataset.step) <= revealed);
+        });
+        slide.querySelectorAll('[data-now]').forEach(item => item.classList.toggle('now', i === current && Number(item.dataset.now) === revealed));
+      });
+      slides.forEach((slide, i) => {
+        if (!SYNC[slide.id]) return;
+        const step = i === current ? revealed : 0;
+        const fresh = updateHash && i === current && oldIndex === current && revealed === oldRevealed + 1;
+        if (fresh || step !== Number(slide.dataset.syncedStep ?? -1)) SYNC[slide.id](slide, step, fresh);
+        slide.dataset.syncedStep = step;
+      });
+      counter.value = (current + 1) + ' / ' + slides.length;
+      previous.disabled = current === 0 && revealed === 0;
+      next.disabled = current === slides.length - 1 && revealed === stepCount(current);
+      if (updateHash) history.replaceState(null, '', '#folie-' + (current + 1) + (revealed ? '-schritt-' + revealed : ''));
+      sendPresenterState();
+    }
+    function advance() {
+      if (revealed < stepCount(current)) show(current, revealed + 1);
+      else if (current < slides.length - 1) show(current + 1);
+    }
+    function back() {
+      if (revealed > 0) show(current, revealed - 1);
+      else if (current > 0) show(current - 1, stepCount(current - 1));
+    }
+    function scalePresenterSlides() {
+      document.querySelectorAll('.presenter-stage').forEach(stage => {
+        const slide = stage.querySelector('.slide');
+        if (slide) slide.style.transform = 'scale(' + stage.clientWidth / 1280 + ')';
+      });
+    }
+    function showPresenterSlide(stage, index, step) {
+      if (index >= slides.length) {
+        const empty = document.createElement('div');
+        empty.className = 'presenter-empty';
+        empty.textContent = 'Keine weitere Folie';
+        stage.replaceChildren(empty);
+        return;
+      }
+      const clone = slides[index].cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.add('active');
+      clone.classList.toggle('solved', step > 0);
+      clone.dataset.revealed = step;
+      clone.setAttribute('aria-hidden', 'false');
+      clone.querySelectorAll('.reveal-step').forEach(item => {
+        item.setAttribute('aria-hidden', String(Number(item.dataset.step) > step));
+        item.classList.toggle('revealed', Number(item.dataset.step) <= step);
+      });
+      clone.querySelectorAll('[data-now]').forEach(item => item.classList.toggle('now', Number(item.dataset.now) === step));
+      SYNC[slides[index].id]?.(clone, step, false);
+      stage.replaceChildren(clone);
+      scalePresenterSlides();
+    }
+    if (presenterMode) {
+      document.body.classList.add('presenter-mode');
+      const currentStage = document.getElementById('presenter-current-stage');
+      const nextStage = document.getElementById('presenter-next-stage');
+      const status = document.getElementById('presenter-status');
+      const presenterPrevious = document.getElementById('presenter-previous');
+      const presenterNext = document.getElementById('presenter-next');
+      presenterPrevious.disabled = true;
+      presenterNext.disabled = true;
+      function renderPresenter(index, step) {
+        showPresenterSlide(currentStage, index, step);
+        const total = stepCount(index);
+        if (step < total) showPresenterSlide(nextStage, index, step + 1);
+        else showPresenterSlide(nextStage, index + 1, 0);
+        document.getElementById('presenter-notes').textContent = slides[index].dataset.notes;
+        status.value = 'Folie ' + (index + 1) + ' / ' + slides.length + ' · ' + (step ? 'Lösung' + (total > 1 ? ' ' + step + ' / ' + total : '') : 'Aufgabe');
+        presenterPrevious.disabled = index === 0 && step === 0;
+        presenterNext.disabled = index === slides.length - 1 && step === total;
+      }
+      addEventListener('message', event => {
+        if (event.source !== window.opener || event.data?.channel !== 'module-presentation' || event.data.type !== 'state') return;
+        renderPresenter(event.data.index, event.data.revealed);
+      });
+      presenterPrevious.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'back' }, '*'));
+      presenterNext.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'advance' }, '*'));
+      addEventListener('keydown', event => {
+        const command = ['ArrowRight', 'PageDown', ' '].includes(event.key) ? 'advance' : ['ArrowLeft', 'PageUp'].includes(event.key) ? 'back' : null;
+        if (command) {
+          event.preventDefault();
+          window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command }, '*');
+        }
+      });
+      new ResizeObserver(scalePresenterSlides).observe(currentStage);
+      new ResizeObserver(scalePresenterSlides).observe(nextStage);
+      window.opener?.postMessage({ channel: 'module-presentation', type: 'ready' }, '*');
+    } else {
+      previous.addEventListener('click', back);
+      next.addEventListener('click', advance);
+      document.getElementById('open-presenter').addEventListener('click', () => {
+        if (presenterWindow && !presenterWindow.closed) {
+          presenterWindow.focus();
+          sendPresenterState();
+          return;
+        }
+        const presenterUrl = new URL(location.href);
+        presenterUrl.searchParams.set('presenter', '1');
+        presenterUrl.hash = '';
+        presenterWindow = window.open(presenterUrl.href, 'module-presenter', 'width=1400,height=850');
+        if (presenterWindow) presenterWindow.focus();
+      });
+      addEventListener('message', event => {
+        if (event.source !== presenterWindow || event.data?.channel !== 'module-presentation') return;
+        if (event.data.type === 'ready') sendPresenterState();
+        if (event.data.type === 'command' && event.data.command === 'advance') advance();
+        if (event.data.type === 'command' && event.data.command === 'back') back();
+      });
+      addEventListener('keydown', event => {
+        if (event.target.closest?.('.disc-ui') && [' ', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
+        if (event.target.closest?.('button') && [' ', 'Enter'].includes(event.key)) return;
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); advance(); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); back(); }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1, stepCount(slides.length - 1));
+      });
+      addEventListener('hashchange', () => {
+        const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+        if (match) show(Number(match[1]) - 1, Number(match[2] ?? 0), false);
+      });
+      addEventListener('resize', fit);
+      fit();
+      const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+      show(match ? Number(match[1]) - 1 : 0, match ? Number(match[2] ?? 0) : 0, false);
+    }
+
+</script></body></html>

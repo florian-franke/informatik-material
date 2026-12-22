@@ -1,0 +1,596 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zahlensysteme · Inf11 Cryptocastle Skript 4</title><style>
+:root{--scale:1;--ink:#102f53;--blue:#2e62ed;--navy:#174a63;--lightblue:#eaf3f7;--orange:#b96a2b;--lightorange:#f6e7da;--green:#477a63;--midgray:#66727a;--answer:#174ea6}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%}body{display:grid;place-items:center;overflow:hidden;background:#142235;font-family:Arial,sans-serif;color:var(--ink)}#shell{width:calc(1280px * var(--scale));height:calc(720px * var(--scale))}#deck{position:relative;width:1280px;height:720px;transform:scale(var(--scale));transform-origin:top left}.slide{display:none;position:absolute;inset:0;overflow:hidden;background:#f7fbff}.slide.active{display:block}header{height:65px;padding:14px 455px 0 30px;background:var(--blue);color:white;font-size:31px;line-height:1.2;white-space:nowrap}.prompt{position:absolute;left:30px;right:30px;top:86px;margin:0;font-size:28px;font-weight:bold;line-height:1.25}.reveal-step{visibility:hidden}.reveal-step.revealed{visibility:visible}
+nav{position:absolute;right:18px;top:11px;display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;background:#ffffffeb;font:16px Arial}nav button{min-width:38px;height:34px;padding:0 9px;border:1px solid #8c99a8;border-radius:5px;background:white;color:#182737;font:16px Arial;cursor:pointer}nav output{min-width:62px;text-align:center}button:disabled{opacity:.4;cursor:default}#presenter-shell{display:none}body.presenter-mode{display:block;overflow:auto;color:white}body.presenter-mode #shell{display:none}body.presenter-mode #presenter-shell{display:block;width:100%;padding:20px 24px 28px}.presenter-toolbar{display:flex;align-items:center;gap:16px;margin-bottom:18px}.presenter-toolbar h1{margin:0 auto 0 0;font-size:24px}.presenter-toolbar button{padding:9px 14px;font:17px Arial}.presenter-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}.presenter-panel{min-width:0}.presenter-panel h2{font-size:20px;font-weight:normal}.presenter-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#26364a}.presenter-stage .slide{display:block;width:1280px;height:720px;inset:0 auto auto 0;transform-origin:top left;color:var(--ink)}.presenter-empty{display:grid;place-items:center;height:100%;color:#ccd6e1;font-size:20px}.presenter-notes{font-size:23px;line-height:1.45;margin-top:25px;max-width:1100px}@media(max-width:900px){.presenter-grid{grid-template-columns:1fr}.presenter-toolbar{flex-wrap:wrap}}@media print{@page{size:13.333in 7.5in;margin:0}html,body{width:auto;height:auto;overflow:visible;display:block;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#shell,#deck{width:1280px;height:auto;transform:none}.slide,.slide.active{display:block;position:relative;width:1280px;height:720px;break-after:page}.slide:last-of-type{break-after:auto}.reveal-step{visibility:visible}nav,#presenter-shell,.controls{display:none!important}}
+
+header{padding-right:460px;font-size:29px}
+.prompt{font-size:27px;line-height:1.24;right:30px}
+:root{--wrong:#a3332b;--fit:#dcefe3}
+sub{font-size:max(20px,.62em);line-height:0}
+.src-chip,.src-box{display:inline-block;padding:2px 12px;border:3px solid var(--orange);border-radius:8px;background:var(--lightorange);color:#6d3400;font-weight:bold}
+.res-chip,.res-box{display:inline-block;padding:2px 12px;border:3px solid var(--navy);border-radius:8px;background:var(--lightblue);color:var(--navy);font-weight:bold}
+.step-marker{position:absolute;width:0;height:0;overflow:hidden}
+
+/* Folie 1 */
+.conv-card{position:absolute;width:595px;height:248px;padding:20px 26px;border:2px solid #b8c7d3;border-radius:12px;background:white}
+.card-a{left:30px;top:158px}.card-b{left:655px;top:158px}.card-c{left:30px;top:432px}.card-d{left:655px;top:432px}
+.card-label{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:bold;color:var(--navy)}
+.card-key{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:white}
+.card-row{display:flex;align-items:center;gap:18px;margin-top:46px;font-size:44px}
+.card-arrow{color:var(--midgray)}
+.res-slot{display:inline-flex;align-items:center;min-width:250px;height:76px;border:3px dashed #b8c7d3;border-radius:10px}
+.res-slot .res-box{margin:-3px;padding:6px 14px}
+
+/* Folie 2 */
+.conv-stage{position:absolute;left:0;top:132px;width:1280px;height:588px}
+.conv-tabs{position:absolute;left:30px;top:0;display:flex;gap:10px}
+.conv-tab{display:flex;align-items:center;gap:12px;width:297px;height:48px;padding:0 12px;border:2px solid #b8c7d3;border-radius:9px;background:white;color:var(--midgray);font-size:22px;white-space:nowrap}
+.conv-tab.done{background:var(--lightblue);color:var(--navy)}
+.conv-tab.active{background:var(--navy);border-color:var(--navy);color:white;font-weight:bold}
+.tab-key{display:grid;place-items:center;flex:none;width:32px;height:32px;border:2px solid currentColor;border-radius:50%;font-weight:bold}
+.conv-status{position:absolute;left:30px;right:30px;top:60px;margin:0;font-size:24px;font-weight:bold;line-height:1.28;color:var(--navy)}
+.step-tag{display:inline-block;margin-right:6px;padding:0 8px;border-radius:6px;background:#e6ebef;color:var(--midgray);font-weight:normal}
+.conv-part{position:absolute;left:0;top:126px;width:1280px;height:462px}
+.div-table{position:absolute;left:30px;top:0;width:560px;border-collapse:collapse;font-size:24px;color:var(--ink)}
+.div-table th{height:40px;background:var(--lightblue);color:var(--navy);font-size:22px}
+.div-table td{height:44px;border-bottom:1px solid #c9d6df;text-align:center}
+.div-table td.digit{width:96px;background:var(--lightblue);color:var(--answer);font-size:28px;font-weight:bold}
+.div-table td.digit small{font-size:20px;font-weight:normal}
+.div-table tr.cur td{background:var(--fit)}
+.div-table tr.cur td:first-child{box-shadow:inset 6px 0 0 var(--green)}
+.div-table tr.cur td.digit{background:#bfe0cc}
+.conv-result{position:absolute;left:30px;top:322px;width:560px;font-size:24px;font-weight:bold;color:var(--navy);line-height:1.5}
+.conv-result small{display:block;font-size:22px;font-weight:normal;line-height:1.3}
+.conv-result .src-chip,.conv-result .res-chip{font-size:30px}
+.c-result{top:282px}
+.c-result small{display:block;font-size:22px;font-weight:normal;line-height:1.3}
+.conv-svg{position:absolute;left:610px;top:0;overflow:visible}
+.sv-label{font:bold 20px Arial,sans-serif;fill:var(--navy)}
+.sv-count{font:bold 22px Arial,sans-serif;fill:var(--orange)}
+.u-rest{fill:#e2a477;stroke:var(--orange);stroke-width:1}
+.u-bundle{fill:#8fc3a6;stroke:var(--green);stroke-width:1}
+.u-one{fill:#9fc6dc;stroke:var(--blue);stroke-width:1}
+.test-fit{fill:#8fc3a64d;stroke:var(--green);stroke-width:3}
+.test-miss{fill:#a3332b14;stroke:var(--wrong);stroke-width:3;stroke-dasharray:8 5}
+.sv-test{font:bold 20px Arial,sans-serif}.sv-test.ok{fill:var(--green)}.sv-test.no{fill:var(--wrong)}
+.sv-bundle{font:bold 20px Arial,sans-serif;fill:var(--green)}
+.sv-pow{font:20px Arial,sans-serif;fill:var(--midgray)}
+.sv-val{font:bold 24px Arial,sans-serif;fill:var(--navy)}
+.sv-pow.struck,.sv-val.struck{opacity:.55}
+.strike{stroke:var(--wrong);stroke-width:4;stroke-linecap:round}
+.sv-too{font:bold 20px Arial,sans-serif;fill:var(--wrong)}
+.col-active{fill:#dcefe3;stroke:var(--green);stroke-width:3}
+.digit-box{fill:white;stroke:#9fb2c1;stroke-width:2}
+.digit-box.final{fill:var(--lightblue);stroke:var(--navy);stroke-width:3}
+.sv-digit{font:bold 40px Arial,sans-serif;fill:var(--answer)}
+.sv-sum{font:bold 22px Arial,sans-serif;fill:var(--green)}
+.hit{fill:#8fc3a659;stroke:var(--green);stroke-width:3}
+.hit-num{font:bold 20px Arial,sans-serif;fill:#173f2c}
+.ticks{stroke:#ffffffcc;stroke-width:1.5}
+.sv-rownum{font:bold 20px Arial,sans-serif;fill:var(--green)}
+.brace{fill:none;stroke:var(--green);stroke-width:3}
+.sv-note{font:bold 22px Arial,sans-serif;fill:var(--green)}
+.sv-note.small{font-weight:normal;font-size:20px}
+.sv-note.one{fill:var(--blue)}
+.hex-map{position:absolute;left:30px;top:150px;width:560px}
+.map-title{font-size:22px;font-weight:bold;color:var(--navy)}
+.map-grid{display:flex;gap:8px;margin-top:8px}
+.map-cell{display:flex;flex-direction:column;align-items:center;width:62px;padding:4px 0;border:2px solid #b8c7d3;border-radius:8px;background:white;font-size:22px;color:var(--midgray)}
+.map-cell b{font-size:28px;color:var(--navy)}
+.map-cell.on{border:3px solid var(--green);background:var(--fit);color:var(--ink)}
+.pl-stage{position:absolute;inset:0}
+.pl-labels{position:absolute;left:40px;top:10px;width:220px}
+.pl-labels span{position:absolute;left:0;font-size:22px;font-weight:bold;color:var(--navy)}
+.pl-cell{position:absolute;text-align:center}
+.pl-pos{top:10px;font-size:20px;color:var(--midgray)}
+.pl-val{top:38px;font-size:24px;font-weight:bold;color:var(--navy);white-space:nowrap}
+.pl-digit{top:76px;height:72px;line-height:66px;border:3px solid var(--orange);border-radius:8px;background:var(--lightorange);color:#6d3400;font-size:44px;font-weight:bold}
+.pl-dval{top:158px;font-size:24px;font-weight:bold;color:var(--ink)}
+.pl-dval.letter{color:var(--orange)}
+.pl-prod{top:200px;display:flex;flex-direction:column;align-items:center}
+.pl-prod small{font-size:20px;color:var(--midgray);white-space:nowrap}
+.pl-prod b{font-size:32px;color:var(--answer)}
+.pl-prod.zero{opacity:.35}
+.pl-prod.zero b{text-decoration:line-through}
+.pl-sum{position:absolute;left:0;right:0;top:310px;text-align:center;font-size:38px;font-weight:bold;color:var(--answer)}
+.pl-sum .res-chip{font-size:38px}
+
+/* Folie 3 */
+.pv-table{position:absolute;left:30px;top:196px;width:1220px;border-collapse:collapse;font-size:28px;text-align:center}
+.pv-table th,.pv-table td{height:60px;border:2px solid #c9d6df}
+.pv-table thead th{background:var(--lightblue);color:var(--navy);font-size:24px}
+.pv-table tbody th{width:330px;text-align:left;padding-left:16px;color:var(--navy);font-size:25px}
+.pv-table td{color:var(--answer)}
+.pv-expl{position:absolute;left:30px;width:1220px;display:flex;gap:30px;align-items:center;font-size:24px;line-height:1.3}
+.pv-expl p{width:640px;margin:0}
+.pv-expl-bin{top:400px}
+.pv-expl-hex{top:540px;flex-wrap:wrap;row-gap:4px}
+.pv-expl-hex p{width:640px}
+.pv-expl-hex .pv-graphic{margin-top:-2px}
+.unit-one{fill:#9fc6dc;stroke:var(--blue);stroke-width:1.5}
+.unit-bundle{fill:#8fc3a6;stroke:var(--green);stroke-width:2}
+.bundle-arrow{fill:none;stroke:var(--midgray);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bundle-num{font:bold 22px Arial,sans-serif;fill:#173f2c}
+.bundle-text{font:bold 21px Arial,sans-serif;fill:var(--green)}
+.hex-digits{display:flex;gap:4px;width:640px;order:3}
+.hex-digits span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:36px;height:46px;border:2px solid #b8c7d3;border-radius:5px;background:white;font-weight:bold;font-size:22px;line-height:1}
+.hex-digits .hx-letter{border-color:var(--orange);background:var(--lightorange);color:#6d3400}
+.hex-digits small{font-size:12px;font-weight:normal}
+
+/* Folien 4 und 5 */
+.fix-task{position:absolute;left:30px;right:30px;top:150px;padding:10px 16px;border:2px solid #b8c7d3;border-radius:10px;background:white;font-size:27px}
+.bubble{position:absolute;left:30px;top:232px;width:700px;min-height:150px;padding:20px 22px 20px 70px;border:3px solid var(--navy);border-radius:22px;background:white;font-size:29px;line-height:1.4}
+.bubble::after{content:'';position:absolute;left:46px;bottom:-22px;width:34px;height:34px;border-right:3px solid var(--navy);border-bottom:3px solid var(--navy);background:white;transform:skewX(35deg) rotate(45deg)}
+.bubble-key{position:absolute;left:16px;top:18px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:white;font-weight:bold;font-size:24px}
+.err{border-radius:4px}
+.fix-slide:not([data-revealed='0']) .err{background:#f6d5d2;color:var(--wrong);outline:3px solid var(--wrong);outline-offset:1px}
+.fix-box{position:absolute;left:30px;width:700px;padding:12px 16px;border-radius:10px;font-size:25px;line-height:1.35}
+.fix-first{top:432px}.fix-second{top:548px}
+.fix-wrong{border:3px solid var(--wrong);background:#fbeceb}
+.fix-right{border:3px solid var(--green);background:#eef6f1}
+.fix-box small{font-size:22px}
+.fix-side{position:absolute;left:770px;top:232px;width:480px}
+.fix-table{width:100%;border-collapse:collapse;font-size:24px;text-align:center;background:white}
+.fix-table th,.fix-table td{height:54px;padding:0 8px;border:2px solid #c9d6df}
+.fix-table th{background:var(--lightblue);color:var(--navy);font-size:22px}
+.fix-table td.src{background:var(--lightorange);color:#6d3400;font-size:30px;font-weight:bold}
+.fix-table td.res{background:var(--lightblue);color:var(--answer);font-size:30px;font-weight:bold}
+
+/* Folie 6 */
+.vb-label{position:absolute;left:30px;font-size:28px;font-weight:bold;color:var(--navy)}
+.vb-label-1{top:200px}.vb-label-2{top:440px}
+.vb-row{position:absolute;left:400px;display:flex;align-items:flex-start;gap:16px}
+.vb-row-1{top:160px}
+.block{display:flex;flex-direction:column;align-items:center;gap:4px}
+.block-weights{order:-1}
+.weights{display:flex;gap:6px}
+.weights span{width:54px;text-align:center;font-size:20px;color:var(--midgray)}
+.block-bits{display:flex;gap:6px;padding:6px;border:3px solid var(--navy);border-radius:10px;background:white}
+.bit{display:grid;place-items:center;width:48px;height:58px;border:2px solid var(--orange);border-radius:6px;background:var(--lightorange);color:#6d3400;font-size:36px;font-weight:bold}
+.bit.pad{border:3px dashed var(--midgray);background:#eef0f2;color:var(--midgray)}
+.block-value{font-size:30px;font-weight:bold;color:var(--answer)}
+.block-sep{align-self:center;margin-top:-8px;font-size:52px;color:var(--midgray)}
+.pad-note{position:absolute;left:0;top:156px;width:520px;font-size:21px;color:var(--midgray)}
+.vb-result{position:absolute;font-size:34px;font-weight:bold;color:var(--navy)}
+.vb-result-1{left:1000px;top:212px}
+.vb-row-2{top:404px;align-items:flex-start;gap:26px}
+.hexcol{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hexdigit{font-size:36px;font-weight:bold;color:#6d3400;padding:2px 16px;border:3px solid var(--orange);border-radius:8px;background:var(--lightorange);white-space:nowrap}
+.hexdigit small{font-size:20px;font-weight:normal;color:var(--midgray)}
+.down{font-size:28px;line-height:1;color:var(--midgray)}
+.vb-result-2{align-self:flex-end;margin-bottom:12px;font-size:32px;font-weight:bold;color:var(--navy);display:flex;flex-direction:column;gap:2px}
+.vb-result-2 small{font-size:20px;font-weight:normal;color:var(--midgray)}
+.merke-box{position:absolute;left:30px;right:30px;bottom:22px;padding:10px 16px;border:3px solid var(--navy);border-radius:10px;background:#f2f3f4;font-size:24px;line-height:1.3}
+</style></head><body><div id="shell"><main id="deck"><section class="slide question-slide cards-slide" id="folie-1" data-notes="Quelle: Sicherungsblatt Teil 4, Abschnitte 2 und 3 (je eine Richtung pro Feld); PPTX-Folie 9 (Zahlen umwandeln). Vier Weiter-Schritte, je ein Ergebnis a–d; die Rechenwege zeigt Folie 2. Lösungen: 45₁₀ = 101101₂, 1011010₂ = 90₁₀, 174₁₀ = AE₁₆, 1F4₁₆ = 500₁₀. Typische Fehler: die rechte Stelle als Stelle 1 zählen; den Rest statt des Quotienten als Ziffer notieren; F nicht als 15 werten; falscher Startstellenwert." aria-label="1 Zahlen umrechnen"><header>1 Zahlen umrechnen</header><p class="prompt"><b>Wandle</b> die Zahlen in das angegebene Zahlensystem <b>um</b>. Notiere den Rechenweg.</p><div class="conv-card card-a"><div class="card-label"><span class="card-key">a</span>Dezimal → Binär</div><div class="card-row"><span class="src-box">45<sub>10</sub></span><span class="card-arrow">→</span><span class="res-slot"><span class="reveal-step res-box" data-step="1">101101<sub>2</sub></span></span></div></div><div class="conv-card card-b"><div class="card-label"><span class="card-key">b</span>Binär → Dezimal</div><div class="card-row"><span class="src-box">1011010<sub>2</sub></span><span class="card-arrow">→</span><span class="res-slot"><span class="reveal-step res-box" data-step="2">90<sub>10</sub></span></span></div></div><div class="conv-card card-c"><div class="card-label"><span class="card-key">c</span>Dezimal → Hexadezimal</div><div class="card-row"><span class="src-box">174<sub>10</sub></span><span class="card-arrow">→</span><span class="res-slot"><span class="reveal-step res-box" data-step="3">AE<sub>16</sub></span></span></div></div><div class="conv-card card-d"><div class="card-label"><span class="card-key">d</span>Hexadezimal → Dezimal</div><div class="card-row"><span class="src-box">1F4<sub>16</sub></span><span class="card-arrow">→</span><span class="res-slot"><span class="reveal-step res-box" data-step="4">500<sub>10</sub></span></span></div></div></section>
+<section class="slide question-slide conv-slide" id="folie-2" data-notes="Quelle: Sicherungsblatt Teil 4, Abschnitt 2 (Binär/Hex → Dezimal) und Abschnitt 3 mit Merke „Jeder Quotient zählt Bündel“. 27 Weiter-Schritte, nichts läuft automatisch. Schema bei a und c: zuerst die Zahl als Balken, dann der zu große Stellenwert als Balken (passt nicht → Start beim nächstkleineren), danach je Stellenwert der Bündel-Balken im Vergleich mit dem Rest; passt er, folgt ein eigener Klick für den Rest (Bündel wird abgetrennt). a) 45₁₀ → Binär, 13 Klicks: Balken 45; 64 passt nicht → Start bei 32; 45 : 32 = 1, Rest 13; 13 : 16 = 0; 13 : 8 = 1, Rest 5; 5 : 4 = 1, Rest 1; 1 : 2 = 0; 1 : 1 = 1, Rest 0; Ablesen 101101₂. Die abgetrennten Bündel 32 + 8 + 4 + 1 ergeben wieder die 45 Einheiten. b) 1011010₂ → Dezimal, 4 Klicks: Stellenwerte von rechts, Produkte, Summe 64 + 16 + 8 + 2, Ergebnis 90₁₀. c) 174₁₀ → Hex, 7 Klicks: Balken 174; 256 passt nicht → Start bei 16; 174 : 16 = 10 (zehn Bündel nummeriert) → A; Rest 174 − 10 · 16 = 14; 14 : 1 = 14 → E; Rest 0; Ergebnis AE₁₆. d) 1F4₁₆ → Dezimal, 3 Klicks: Stellenwerte und F = 15, Produkte 256 / 240 / 4, Summe 500₁₀. Fehlvorstellungen: „Der Rest wird zur Ziffer“ (der Quotient ist die Ziffer) und „Die rechte Stelle hat die Nummer 1“. Das Verfahren „fortgesetzt durch 2 teilen, Reste von unten lesen“ (Korrektur zu PPTX-Folie 11) nutzt das Sicherungsblatt nicht." aria-label="2 Rechenwege Schritt für Schritt"><header>2 Rechenwege Schritt für Schritt</header><p class="prompt"><b>Erkläre</b> die Rechenwege aus Aufgabe 1 Schritt für Schritt.</p><div class="conv-stage" aria-live="polite"></div><span class="reveal-step step-marker" data-step="27" aria-hidden="true"></span></section>
+<section class="slide question-slide pv-slide" id="folie-3" data-notes="Quelle: Sicherungsblatt Teil 4, Abschnitt 1 (Stellenwerttafel, Merke „So entsteht der Zahlenwert“); PPTX-Folie 9 fragt nach der Wertigkeit der 0. und 1. Stelle, die dritte Frage wiederholt irrtümlich Stelle 1 (gemeint ist Stelle 2). Vier Weiter-Schritte: Binärzeile, Hexadezimalzeile, Begründung Binär mit Bündelgrafik, Begründung Hexadezimal mit A–F. Typische Fehler: Stelle 0 mit b¹ beginnen; 16² = 32 rechnen; die Ziffer 10 als zwei Zeichen schreiben." aria-label="3 Das Stellenwertprinzip"><header>3 Das Stellenwertprinzip</header><p class="prompt"><b>Nenne</b> die Stellenwerte der Stellen 0 bis 3 im Binär- und im Hexadezimalsystem. <b>Begründe</b>, warum das Binärsystem zwei und das Hexadezimalsystem sechzehn Ziffern braucht.</p><table class="pv-table"><thead><tr><th></th><th>Stelle 3</th><th>Stelle 2</th><th>Stelle 1</th><th>Stelle 0</th></tr></thead><tbody><tr><th>Binär (Basis 2)</th><td><span class="reveal-step " data-step="1">2³ = <b>8</b></span></td><td><span class="reveal-step " data-step="1">2² = <b>4</b></span></td><td><span class="reveal-step " data-step="1">2¹ = <b>2</b></span></td><td><span class="reveal-step " data-step="1">2⁰ = <b>1</b></span></td></tr><tr><th>Hexadezimal (Basis 16)</th><td><span class="reveal-step " data-step="2">16³ = <b>4096</b></span></td><td><span class="reveal-step " data-step="2">16² = <b>256</b></span></td><td><span class="reveal-step " data-step="2">16¹ = <b>16</b></span></td><td><span class="reveal-step " data-step="2">16⁰ = <b>1</b></span></td></tr></tbody></table><div class="reveal-step pv-expl pv-expl-bin" data-step="3"><p><b>b Einheiten</b> einer Stelle ergeben <b>eine Einheit</b> der nächsten Stelle links. Eine Stelle braucht deshalb nur die Ziffern 0 bis b − 1.<br>Binär: <b>0 und 1</b>.</p><svg class="pv-graphic" viewBox="0 0 520 70" width="520" height="70" aria-label="Zwei Einer ergeben einen Zweier"><rect class="unit-one" x="4" y="16" width="34" height="34" rx="2"/><rect class="unit-one" x="44" y="16" width="34" height="34" rx="2"/><path class="bundle-arrow" d="M98 33 h46 m-12 -9 l12 9 l-12 9"/><rect class="unit-bundle" x="166" y="16" width="74" height="34" rx="3"/><text class="bundle-num" x="203" y="41" text-anchor="middle">2</text><text class="bundle-text" x="258" y="41">2 Einer = 1 Zweier</text></svg></div><div class="reveal-step pv-expl pv-expl-hex" data-step="4"><p>Hexadezimal: Ziffernwerte <b>0 bis 15</b>. Jede Stelle braucht ein einzelnes Zeichen, deshalb stehen <b>A–F für 10–15</b>.</p><div class="hex-digits"><span class="">0</span><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="">6</span><span class="">7</span><span class="">8</span><span class="">9</span><span class="hx-letter">A</span><span class="hx-letter">B</span><span class="hx-letter">C</span><span class="hx-letter">D</span><span class="hx-letter">E</span><span class="hx-letter">F</span></div><svg class="pv-graphic" viewBox="0 0 520 70" width="520" height="70" aria-label="Sechzehn Einer ergeben einen Sechzehner"><rect class="unit-one" x="4" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="21" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="38" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="55" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="72" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="89" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="106" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="123" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="140" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="157" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="174" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="191" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="208" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="225" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="242" y="22" width="15" height="15" rx="2"/><rect class="unit-one" x="259" y="22" width="15" height="15" rx="2"/><path class="bundle-arrow" d="M290 30 h46 m-12 -9 l12 9 l-12 9"/><rect class="unit-bundle" x="352" y="13" width="60" height="34" rx="3"/><text class="bundle-num" x="382" y="38" text-anchor="middle">16</text><text class="bundle-text" x="4" y="66">16 Einer = 1 Sechzehner</text></svg></div></section>
+<section class="slide question-slide fix-slide" id="folie-4" data-notes="Nach PPTX-Folie 10, mit eigener Zahl und als Aufgabe mit fehlerhafter Lösung. Drei Weiter-Schritte: Fehler benennen (markierte Exponenten), Stellenwerttafel mit Stelle 1 und Stelle 0, richtige Rechnung 35₁₀. Die Originalfolie enthält selbst einen Rechenfehler: 1 · 16² + 1 · 16¹ wären 272, nicht 256. Diesen Fehler nicht auf der Folie zeigen. Fehlvorstellung: „Die rechte Stelle hat die Nummer 1“." aria-label="4 Fehler finden: Hexadezimal → Dezimal"><header>4 Fehler finden: Hexadezimal → Dezimal</header><p class="prompt"><b>Korrigiere</b> die Lösung. <b>Begründe</b> den Fehler.</p><div class="fix-task"><b>Aufgabe:</b> Wandle 23<sub>16</sub> in eine Dezimalzahl um.</div><div class="bubble fix-bubble"><span class="bubble-key">?</span>„23<sub>16</sub> = 2 · 16<span class="err">²</span> + 3 · 16<span class="err">¹</span> = 512 + 48 = 560<sub>10</sub>“</div><div class="reveal-step fix-box fix-wrong fix-first" data-step="1"><b>Fehler:</b> Die rechte Stelle hat die Nummer 0, nicht 1. Die Exponenten sind um eins zu groß.</div><div class="reveal-step fix-side" data-step="2"><table class="fix-table"><tr><th></th><th>Stelle 1</th><th>Stelle 0</th></tr><tr><th>Stellenwert</th><td>16¹ = 16</td><td>16⁰ = 1</td></tr><tr><th>Ziffer</th><td class="src">2</td><td class="src">3</td></tr><tr><th>Beitrag</th><td>2 · 16 = 32</td><td>3 · 1 = 3</td></tr></table></div><div class="reveal-step fix-box fix-right fix-second" data-step="3"><b>Richtig:</b> 2 · 16¹ + 3 · 16⁰ = 32 + 3 = <span class="res-chip">35<sub>10</sub></span></div></section>
+<section class="slide question-slide fix-slide" id="folie-5" data-notes="Nach PPTX-Folie 11, mit eigener Zahl und eingebettet in die Aufgabe, 58₁₀ in eine Hexadezimalzahl umzuwandeln. Drei Weiter-Schritte: Fehler benennen (markierter Satz), Rechentabelle wie im Sicherungsblatt (58 : 16 = 3 Rest 10 → Ziffer 3; 10 : 1 = 10 → Ziffer A), Ergebnis 3A₁₆ mit Probe; A3₁₆ wäre 163₁₀. Die Originalfolie rechnet „256/20 = 12 R16“ und liest Reste von unten nach oben – ein anderes Verfahren als das Sicherungsblatt; nicht auf der Folie zeigen. Fehlvorstellung: „Beim Teilen durch Stellenwerte wird der Rest zur Ziffer“." aria-label="5 Fehler finden: Dezimal → Hexadezimal"><header>5 Fehler finden: Dezimal → Hexadezimal</header><p class="prompt"><b>Korrigiere</b> die Lösung. <b>Begründe</b> den Fehler.</p><div class="fix-task"><b>Aufgabe:</b> Wandle 58<sub>10</sub> in eine Hexadezimalzahl um.</div><div class="bubble fix-bubble"><span class="bubble-key">?</span>„Ich rechne 58 : 16 = 3 Rest 10. <span class="err">Der Rest ist die erste Ziffer</span>, also 58<sub>10</sub> = A3<sub>16</sub>.“</div><div class="reveal-step fix-box fix-wrong fix-first" data-step="1"><b>Fehler:</b> Der Quotient 3 ist die Ziffer der 16er-Stelle. Der Rest 10 wird auf die Einerstelle verteilt.</div><div class="reveal-step fix-side" data-step="2"><table class="fix-table"><tr><th>Stellenwert</th><th>Division</th><th>Rest</th><th>Ziffer</th></tr><tr><td>16¹ = 16</td><td>58 : 16 = <b>3</b></td><td>10</td><td class="res">3</td></tr><tr><td>16⁰ = 1</td><td>10 : 1 = <b>10</b></td><td>0</td><td class="res">A</td></tr></table></div><div class="reveal-step fix-box fix-right fix-second" data-step="3"><b>Richtig:</b> 58<sub>10</sub> = <span class="res-chip">3A<sub>16</sub></span><br><small>Probe: 3 · 16 + 10 = 58. A3<sub>16</sub> wäre 163<sub>10</sub>.</small></div></section>
+<section class="slide question-slide blocks-slide" id="folie-6" data-notes="Quelle: Sicherungsblatt Teil 4, Abschnitt 4 (Viererblöcke, 16 = 2⁴). Vier Weiter-Schritte: von rechts gruppieren mit ergänzter Null, Blockwerte 6 und E, 2D₁₆ → 0010 1101 → 101101₂ (Rückbezug auf Aufgabe 1a: 45₁₀), Begründung. Probe über Dezimal: 1101110₂ = 64 + 32 + 8 + 4 + 2 = 110 = 6 · 16 + 14. Typischer Fehler: von links gruppieren, 1101 | 110 → D6₁₆ = 214₁₀ statt 110₁₀. Führende Nullen dürfen beim Zurückwandeln stehen bleiben; sie ändern den Wert nicht." aria-label="6 Viererblöcke"><header>6 Viererblöcke</header><p class="prompt"><b>Wandle</b> 1101110<sub>2</sub> direkt in Hexadezimal und 2D<sub>16</sub> direkt in Binär <b>um</b>. <b>Begründe</b>, warum ein Viererblock genau einer Hexziffer entspricht.</p><div class="vb-label vb-label-1">1101110<sub>2</sub> → Hexadezimal</div><div class="reveal-step vb-row vb-row-1" data-step="1"><span class="block"><span class="block-bits"><span class="bit pad">0</span><span class="bit">1</span><span class="bit">1</span><span class="bit">0</span></span><span class="reveal-step block-weights" data-step="2"><span class="weights"><span>8</span><span>4</span><span>2</span><span>1</span></span></span><span class="reveal-step block-value" data-step="2">6</span></span><span class="block-sep">|</span><span class="block"><span class="block-bits"><span class="bit">1</span><span class="bit">1</span><span class="bit">1</span><span class="bit">0</span></span><span class="reveal-step block-weights" data-step="2"><span class="weights"><span>8</span><span>4</span><span>2</span><span>1</span></span></span><span class="reveal-step block-value" data-step="2">14 → E</span></span><span class="pad-note">von rechts gruppiert, links eine <b>0</b> ergänzt</span></div><div class="reveal-step vb-result vb-result-1" data-step="2">= <span class="res-chip">6E<sub>16</sub></span></div><div class="vb-label vb-label-2">2D<sub>16</sub> → Binär</div><div class="reveal-step vb-row vb-row-2" data-step="3"><span class="hexcol"><span class="hexdigit">2</span><span class="down">↓</span><span class="block-bits"><span class="bit pad">0</span><span class="bit pad">0</span><span class="bit">1</span><span class="bit">0</span></span></span><span class="hexcol"><span class="hexdigit">D <small>= 13 = 8 + 4 + 1</small></span><span class="down">↓</span><span class="block-bits"><span class="bit">1</span><span class="bit">1</span><span class="bit">0</span><span class="bit">1</span></span></span><span class="vb-result-2"><span>= <span class="res-chip">101101<sub>2</sub></span></span><small>führende Nullen entfallen<br>(= 45<sub>10</sub> aus Aufgabe 1a)</small></span></div><div class="reveal-step merke-box" data-step="4"><b>Begründung:</b> 16 = 2⁴. Vier Bits mit den Gewichten 8, 4, 2, 1 ergeben die Werte 0 bis 15 – genau den Umfang einer Hexziffer.</div></section>
+    <nav aria-label="Präsentationssteuerung">
+      <button id="open-presenter" type="button" title="Referentenansicht in einem zweiten Fenster öffnen">Referentenansicht</button>
+      <button id="previous" type="button" aria-label="Vorheriger Schritt">Zurück</button>
+      <output id="counter" aria-live="polite"></output>
+      <button id="next" type="button" aria-label="Nächster Schritt">Weiter</button>
+    </nav>
+  </main></div>
+  <div id="presenter-shell">
+    <div class="presenter-toolbar">
+      <h1>Referentenansicht</h1>
+      <output id="presenter-status" aria-live="polite"></output>
+      <button id="presenter-previous" type="button">Zurück</button>
+      <button id="presenter-next" type="button">Weiter</button>
+    </div>
+    <div class="presenter-grid">
+      <section class="presenter-panel" aria-label="Aktuelle Folie">
+        <h2>Aktuelle Folie</h2>
+        <div class="presenter-stage" id="presenter-current-stage"></div>
+      </section>
+      <section class="presenter-panel" aria-label="Nächste Folie">
+        <h2>Nächste Folie</h2>
+        <div class="presenter-stage" id="presenter-next-stage"></div>
+      </section>
+    </div>
+    <div class="presenter-notes" id="presenter-notes"></div>
+  </div>
+  <script>
+    // ---------- Folie 2: Rechenwege als Klick-Animation (kein Timer, keine Schleife) ----------
+    const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SUP = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶'];
+    const HEX = '0123456789ABCDEF';
+    const z = (value, base) => `${value}<sub>${base}</sub>`;
+    const PARTS = [
+      { key: 'a', label: `${z(45, 10)} → Binär` },
+      { key: 'b', label: `${z(1011010, 2)} → Dezimal` },
+      { key: 'c', label: `${z(174, 10)} → Hex` },
+      { key: 'd', label: `${z('1F4', 16)} → Dezimal` }
+    ];
+
+    function divRows(number, places) {
+      let rest = number;
+      return places.map(pv => {
+        const q = Math.floor(rest / pv);
+        const row = { pv, r: rest, q, ra: rest - q * pv };
+        rest = row.ra;
+        return row;
+      });
+    }
+
+    // Ablauf beim Teilen durch absteigende Stellenwerte:
+    // Zahl als Balken → zu großer Stellenwert → je Stellenwert Vergleich (und bei Treffer Rest) → Ergebnis.
+    function divEvents(rows) {
+      const events = [{ t: 'number' }, { t: 'big' }];
+      rows.forEach((row, i) => {
+        if (row.q) events.push({ t: 'cmp', i }, { t: 'rest', i });
+        else events.push({ t: 'miss', i });
+      });
+      events.push({ t: 'result' });
+      return events;
+    }
+
+    const A_CFG = { n: 45, base: 2, places: [32, 16, 8, 4, 2, 1], powers: [5, 4, 3, 2, 1, 0], big: 64, bigPow: 6, scale: 8, tick: 1, cw: 78, hex: false,
+      result: `<span class="src-chip">${z(45, 10)}</span> = <span class="res-chip">${z(101101, 2)}</span>`, probe: '32 + 8 + 4 + 1 = 45', resultText: `${z(45, 10)} = ${z(101101, 2)}` };
+    const C_CFG = { n: 174, base: 16, places: [16, 1], powers: [1, 0], big: 256, bigPow: 2, scale: 2, tick: 0, cw: 120, hex: true,
+      result: `<span class="src-chip">${z(174, 10)}</span> = <span class="res-chip">${z('AE', 16)}</span>`, probe: '10 · 16 + 14 = 174', resultText: `${z(174, 10)} = ${z('AE', 16)}` };
+    [A_CFG, C_CFG].forEach(cfg => { cfg.rows = divRows(cfg.n, cfg.places); cfg.events = divEvents(cfg.rows); });
+
+    const CONV_STEPS = [A_CFG.events.length, 4, C_CFG.events.length, 3];
+    const CONV_TOTAL = CONV_STEPS.reduce((a, b) => a + b, 0);
+
+    function convLocate(step) {
+      let s = step;
+      for (let p = 0; p < CONV_STEPS.length; p++) {
+        if (s <= CONV_STEPS[p]) return { part: p, local: s };
+        s -= CONV_STEPS[p];
+      }
+      return { part: 3, local: CONV_STEPS[3] };
+    }
+
+    function divState(cfg, local) {
+      const past = cfg.events.slice(0, local);
+      const ev = past[local - 1] ?? { t: 'none' };
+      const cmpDone = i => past.some(e => (e.t === 'cmp' || e.t === 'miss') && e.i === i);
+      const restDone = i => past.some(e => (e.t === 'rest' || e.t === 'miss') && e.i === i);
+      let rest = cfg.n, anyRest = false;
+      cfg.rows.forEach((row, i) => { if (restDone(i)) { rest = row.ra; if (row.q) anyRest = true; } });
+      return { past, ev, cmpDone, restDone, rest, anyRest, cur: 'i' in ev ? ev.i : -1, bigDone: local >= 2 };
+    }
+
+    const digitOf = (cfg, q) => cfg.hex && q > 9 ? `${HEX[q]} <small>(${q})</small>` : HEX[q];
+    const place = pv => pv === 1 ? 'Einerstelle' : `${pv}er-Stelle`;
+    const bundleName = pv => pv === 1 ? 'der Einer' : `das ${pv}er-Bündel`;
+    const times = q => q === 1 ? 'einmal' : q === 10 ? 'zehnmal' : `${q}-mal`;
+    const minus = row => row.q > 1 ? `${row.r} − ${row.q} · ${row.pv} = ${row.ra}` : `${row.r} − ${row.pv} = ${row.ra}`;
+
+    function divStatus(cfg, key, local) {
+      const { ev } = divState(cfg, local);
+      const sys = cfg.hex ? 'Hexadezimalsystem' : 'Binärsystem';
+      if (ev.t === 'none') return `Rechenweg ${key}: ${z(cfg.n, 10)} in das ${sys} umwandeln.`;
+      if (ev.t === 'number') return `Die Zahl ${cfg.n} als Balken aus ${cfg.n} Einheiten.`;
+      if (ev.t === 'big') return `${cfg.big} ist länger als ${cfg.n} und passt nicht – Start beim nächstkleineren Stellenwert ${cfg.places[0]}.`;
+      if (ev.t === 'result') return cfg.hex ? `${cfg.resultText}. Probe: ${cfg.probe}.` : `Ziffern von oben nach unten lesen: ${cfg.resultText}. Probe: ${cfg.probe}.`;
+      const row = cfg.rows[ev.i];
+      if (ev.t === 'miss') return `${row.r} : ${row.pv} = 0 – ${row.pv} ist länger als ${row.r}, passt keinmal: 0 an der ${place(row.pv)}. Rest bleibt ${row.r}.`;
+      if (ev.t === 'cmp') return `${row.r} : ${row.pv} = ${row.q} – ${bundleName(row.pv)} passt ${times(row.q)} in ${row.r}. ` + (cfg.hex && row.q > 9 ? `Der Quotient ${row.q} ist die Ziffer ${HEX[row.q]}.` : `Die ${row.q} kommt an die ${place(row.pv)}.`);
+      return `Rest: ${minus(row)}.` + (row.ra === 0 ? ' Rest 0: fertig.' : ` Mit ${row.ra} geht es beim nächsten Stellenwert weiter.`);
+    }
+
+    // Rechentabelle wie im Sicherungsblatt: Stellenwert | Division | Rest | Ziffer
+    function divTable(cfg, st, anim) {
+      const { ev, cmpDone, restDone } = st;
+      const body = cfg.rows.map((row, i) => {
+        if (!cmpDone(i)) return '<tr class="empty"><td></td><td></td><td></td><td class="digit"></td></tr>';
+        const rowNew = anim && (ev.t === 'cmp' || ev.t === 'miss') && ev.i === i;
+        const restNew = anim && ev.t === 'rest' && ev.i === i;
+        return `<tr class="${i === st.cur ? 'cur' : ''}"${rowNew ? ' data-anim="fade"' : ''}><td>${cfg.base}${SUP[cfg.powers[i]]} = ${row.pv}</td><td>${row.r} : ${row.pv} = <b>${row.q}</b></td><td${restNew ? ' data-anim="fade"' : ''}>${restDone(i) ? row.ra : ''}</td><td class="digit">${digitOf(cfg, row.q)}</td></tr>`;
+      }).join('');
+      return `<table class="div-table"><thead><tr><th>Stellenwert</th><th>Division</th><th>Rest</th><th>Ziffer</th></tr></thead><tbody>${body}</tbody></table>`;
+    }
+
+    // Balken: Breite = Einheiten · Maßstab; bei tick > 0 Striche je tick Einheiten.
+    function bar(cfg, x, y, units, h, cls, tick = cfg.tick) {
+      const w = units * cfg.scale;
+      let out = `<rect class="${cls}" x="${x}" y="${y}" width="${Math.max(w, 1)}" height="${h}"/>`;
+      if (tick && units > tick) {
+        let d = '';
+        for (let k = tick; k < units; k += tick) d += `M${x + k * cfg.scale} ${y}v${h}`;
+        out += `<path class="ticks" d="${d}"/>`;
+      }
+      return out;
+    }
+    const grow = (anim, x) => anim ? ` data-anim="grow" style="transform-origin:${x}px 0px"` : '';
+
+    function partDiv(cfg, local, anim) {
+      const st = divState(cfg, local);
+      const { ev, cmpDone, restDone, rest } = st;
+      const S = cfg.scale, X0 = 96, RY = 8, RH = 30, CY = 56, CH = 24, BY = 124, BH = 30;
+      let svg = '';
+      // Zahl bzw. Rest
+      if (local >= 1) {
+        svg += `<text class="sv-label" x="0" y="${RY + 22}">${st.anyRest ? 'Rest' : 'Zahl'}</text>`;
+        const cut = ev.t === 'rest' ? cfg.rows[ev.i].q * cfg.rows[ev.i].pv * S : 0;
+        const restAttr = ev.t === 'number' ? grow(anim, X0) : anim && cut ? ` data-anim="move" data-dx="${cut}" data-dy="0"` : '';
+        svg += `<g${restAttr}>${rest ? bar(cfg, X0, RY, rest, RH, 'u-rest') : ''}<text class="sv-count" x="${X0 + rest * S + 8}" y="${RY + 22}">${rest}</text></g>`;
+      }
+      // Vergleich
+      svg += `<text class="sv-label" x="0" y="${CY + 19}">${ev.t === 'rest' ? '' : 'Vergleich'}</text>`;
+      if (ev.t === 'big') {
+        svg += `<g>${'<rect class="test-miss"' + grow(anim, X0) + ` x="${X0}" y="${CY}" width="${cfg.big * S}" height="${CH}" rx="3"/>`}<text class="sv-test no"${anim ? ' data-anim="fade" data-delay="350"' : ''} x="${X0}" y="${CY + CH + 24}">${cfg.big} &gt; ${cfg.n}: passt nicht → Start bei ${cfg.places[0]}</text></g>`;
+      } else if (ev.t === 'cmp' || ev.t === 'miss') {
+        const row = cfg.rows[ev.i];
+        const fit = ev.t === 'cmp';
+        svg += `<rect class="${fit ? 'test-fit' : 'test-miss'}"${grow(anim, X0)} x="${X0}" y="${CY}" width="${Math.max(row.pv * S - 1, 3)}" height="${CH}" rx="2"/>`;
+        svg += `<text class="sv-test ${fit ? 'ok' : 'no'}"${anim ? ' data-anim="fade" data-delay="300"' : ''} x="${X0}" y="${CY + CH + 24}">${fit ? `${row.pv} passt ${row.q}-mal in ${row.r} ✓` : `${row.pv} &gt; ${row.r}: passt 0-mal ✗`}</text>`;
+        if (fit) {
+          // Treffer im Rest-Balken markieren, bei großen Bündeln einzeln nummeriert
+          const seg = row.pv * S;
+          if (row.q > 1 && seg >= 24) {
+            for (let k = 0; k < row.q; k++) svg += `<g${anim ? ` data-anim="fade" data-delay="${300 + k * 50}"` : ''}><rect class="hit" x="${X0 + k * seg}" y="${RY}" width="${seg}" height="${RH}"/><text class="hit-num" x="${X0 + k * seg + seg / 2}" y="${RY + 22}" text-anchor="middle">${k + 1}</text></g>`;
+          } else {
+            svg += `<rect class="hit"${anim ? ' data-anim="fade" data-delay="300"' : ''} x="${X0}" y="${RY}" width="${Math.max(row.q * seg, 3)}" height="${RH}"/>`;
+          }
+        }
+      } else if (ev.t === 'rest') {
+        svg += `<text class="sv-test ok"${anim ? ' data-anim="fade" data-delay="300"' : ''} x="${X0}" y="${CY + 19}">Rest: ${minus(cfg.rows[ev.i])}</text>`;
+      }
+      // Abgetrennte Bündel
+      svg += `<text class="sv-label" x="0" y="${BY + 21}">Bündel</text>`;
+      let bx = X0;
+      cfg.rows.forEach((row, i) => {
+        if (!row.q || !restDone(i)) return;
+        const units = row.q * row.pv;
+        const isNew = anim && ev.t === 'rest' && ev.i === i;
+        const label = row.q > 1 ? `${row.q} · ${row.pv} = ${units}` : `${row.pv}`;
+        svg += `<g${isNew ? ` data-anim="move" data-dx="${X0 - bx}" data-dy="${RY - BY}"` : ''}>${bar(cfg, bx, BY, units, BH, 'u-bundle', cfg.tick || (row.q > 1 ? row.pv : 0))}<text class="sv-bundle" x="${bx + units * S / 2}" y="${BY + 52}" text-anchor="middle">${label}</text></g>`;
+        bx += units * S;
+      });
+      // Stellenwerttafel
+      const TX = X0 - 10, CW = cfg.cw, TY = 214;
+      svg += `<text class="sv-label" x="0" y="${TY + 46}">Wert</text><text class="sv-label" x="0" y="${TY + 104}">Ziffer</text>`;
+      [cfg.big, ...cfg.places].forEach((pv, j) => {
+        const x = TX + j * CW, cx = x + CW / 2;
+        const struck = j === 0 && st.bigDone;
+        const active = (ev.t === 'big' && j === 1) || (st.cur >= 0 && j === st.cur + 1);
+        if (active) svg += `<rect class="col-active"${anim ? ' data-anim="fade"' : ''} x="${x + 3}" y="${TY}" width="${CW - 6}" height="140" rx="6"/>`;
+        svg += `<text class="sv-pow${struck ? ' struck' : ''}" x="${cx}" y="${TY + 22}" text-anchor="middle">${cfg.base}${SUP[j === 0 ? cfg.bigPow : cfg.powers[j - 1]]}</text><text class="sv-val${struck ? ' struck' : ''}" x="${cx}" y="${TY + 48}" text-anchor="middle">${pv}</text>`;
+        if (struck) {
+          svg += `<g${anim && ev.t === 'big' ? ' data-anim="fade" data-delay="350"' : ''}><path class="strike" d="M${x + 12} ${TY + 4} L${x + CW - 12} ${TY + 54}"/><text class="sv-too" x="${cx}" y="${TY + 96}" text-anchor="middle">zu groß</text></g>`;
+          return;
+        }
+        const i = j - 1;
+        svg += `<rect class="digit-box${ev.t === 'result' ? ' final' : ''}" x="${cx - 30}" y="${TY + 62}" width="60" height="64" rx="6"/>`;
+        if (i >= 0 && cmpDone(i)) svg += `<text class="sv-digit"${anim && st.cur === i && ev.t !== 'rest' ? ' data-anim="drop" data-delay="300"' : ''} x="${cx}" y="${TY + 108}" text-anchor="middle">${HEX[cfg.rows[i].q]}</text>`;
+      });
+      let left = divTable(cfg, st, anim);
+      if (cfg.hex) {
+        left += `<div class="hex-map"><span class="map-title">Ziffernwerte ab 10</span><div class="map-grid">${[10, 11, 12, 13, 14, 15].map(v => {
+          const i = cfg.rows.findIndex(row => row.q === v);
+          const on = i >= 0 && cmpDone(i);
+          const isNew = anim && on && ev.t === 'cmp' && ev.i === i;
+          return `<span class="map-cell${on ? ' on' : ''}"${isNew ? ' data-anim="pulse" data-delay="300"' : ''}><span>${v}</span><b>${HEX[v]}</b></span>`;
+        }).join('')}</div></div>`;
+      }
+      if (ev.t === 'result') left += `<div class="conv-result${cfg.hex ? ' c-result' : ''}"${anim ? ' data-anim="fade"' : ''}>${cfg.hex ? '' : 'Ziffern von oben nach unten lesen:<br>'}${cfg.result}<small>Probe: ${cfg.probe}</small></div>`;
+      return left + `<svg class="conv-svg" viewBox="0 0 640 400" width="640" height="400" aria-label="Balkengrafik zum Teilen durch Stellenwerte">${svg}</svg>`;
+    }
+
+    // ---- b) und d): Stellenwerte zuordnen, multiplizieren, addieren ----
+    const B_CFG = { digits: [...'1011010'], values: [1, 0, 1, 1, 0, 1, 0], base: 2, powers: [6, 5, 4, 3, 2, 1, 0], x: 300, pitch: 104, w: 80, digitLabel: 'Bit', sumStep: 3, resultStep: 4, source: z(1011010, 2), result: z(90, 10), showValues: false };
+    const D_CFG = { digits: [...'1F4'], values: [1, 15, 4], base: 16, powers: [2, 1, 0], x: 420, pitch: 190, w: 110, digitLabel: 'Ziffer', sumStep: 3, resultStep: 3, source: z('1F4', 16), result: z(500, 10), showValues: true };
+    function partPlace(cfg, local, anim) {
+      const n = cfg.digits.length;
+      const products = cfg.values.map((v, i) => v * cfg.base ** cfg.powers[i]);
+      const col = (i, content, cls, delay, isNew) => `<div class="pl-cell ${cls}" style="left:${cfg.x + i * cfg.pitch}px;width:${cfg.w}px"${isNew ? ` data-anim="drop" data-delay="${delay}"` : ''}>${content}</div>`;
+      let html = `<div class="pl-labels"><span style="top:0">Stelle</span><span style="top:30px">Stellenwert</span><span style="top:86px">${cfg.digitLabel}</span>${cfg.showValues ? '<span style="top:162px">Ziffernwert</span>' : ''}<span style="top:200px">Beitrag</span></div>`;
+      cfg.digits.forEach((d, i) => {
+        const rtl = (n - 1 - i) * 90;
+        if (local >= 1) {
+          html += col(i, `Stelle ${cfg.powers[i]}`, 'pl-pos', rtl, anim && local === 1);
+          html += col(i, `${cfg.base}${SUP[cfg.powers[i]]} = ${cfg.base ** cfg.powers[i]}`, 'pl-val', rtl, anim && local === 1);
+        }
+        html += col(i, d, 'pl-digit', 0, false);
+        if (cfg.showValues && local >= 1) html += col(i, cfg.values[i] > 9 ? `${d} = ${cfg.values[i]}` : String(cfg.values[i]), 'pl-dval' + (cfg.values[i] > 9 ? ' letter' : ''), rtl, anim && local === 1);
+        if (local >= 2) {
+          const zero = local >= cfg.sumStep && products[i] === 0;
+          html += col(i, `<small>${cfg.values[i]} · ${cfg.base ** cfg.powers[i]}</small><b>${products[i]}</b>`, 'pl-prod' + (zero ? ' zero' : ''), i * 70, anim && local === 2);
+        }
+      });
+      if (local >= cfg.sumStep) {
+        const terms = products.filter(p => p).join(' + ');
+        const showResult = local >= cfg.resultStep;
+        html += `<div class="pl-sum"${anim && local === cfg.sumStep ? ' data-anim="fade"' : ''}>${terms}${showResult ? ` = <span class="res-chip"${anim && local === cfg.resultStep && cfg.resultStep !== cfg.sumStep ? ' data-anim="drop"' : ''}>${cfg.result}</span>` : ''}</div>`;
+      }
+      return `<div class="pl-stage">${html}</div>`;
+    }
+    const partBStatus = local => [
+      `Rechenweg b: ${z(1011010, 2)} in das Dezimalsystem umwandeln.`,
+      'Stellenwerte von rechts zuordnen: Die rechte Stelle hat die Nummer 0 und den Wert 2⁰ = 1.',
+      'Jedes Bit mal seinen Stellenwert.',
+      'Nullbeiträge fallen weg. Die übrigen Beiträge werden addiert.',
+      `${z(1011010, 2)} = ${z(90, 10)}`
+    ][local];
+    const partDStatus = local => [
+      `Rechenweg d: ${z('1F4', 16)} in das Dezimalsystem umwandeln.`,
+      'Stellenwerte 16², 16¹, 16⁰ zuordnen. Die Ziffer F hat den Ziffernwert 15.',
+      'Ziffernwert mal Stellenwert.',
+      `Beiträge addieren: ${z('1F4', 16)} = ${z(500, 10)}.`
+    ][local];
+
+    function renderConv(slideEl, step, animate) {
+      const stage = slideEl.querySelector('.conv-stage');
+      if (!stage) return;
+      const { part, local } = convLocate(Math.max(0, Math.min(CONV_TOTAL, step)));
+      const anim = animate && !REDUCED && local > 0;
+      const tabs = PARTS.map((p, i) => `<div class="conv-tab ${i < part ? 'done' : i === part ? 'active' : ''}"><span class="tab-key">${p.key}</span><span>${p.label}</span></div>`).join('');
+      const status = part === 0 ? divStatus(A_CFG, 'a', local) : part === 1 ? partBStatus(local) : part === 2 ? divStatus(C_CFG, 'c', local) : partDStatus(local);
+      const body = part === 0 ? partDiv(A_CFG, local, anim) : part === 1 ? partPlace(B_CFG, local, anim) : part === 2 ? partDiv(C_CFG, local, anim) : partPlace(D_CFG, local, anim);
+      stage.innerHTML = `<div class="conv-tabs">${tabs}</div><p class="conv-status"><span class="step-tag">${PARTS[part].key} · Schritt ${local}/${CONV_STEPS[part]}</span> ${status}</p><div class="conv-part part-${PARTS[part].key}">${body}</div>`;
+      if (!anim) return;
+      stage.querySelectorAll('[data-anim]').forEach(el => {
+        const delay = Number(el.dataset.delay ?? 0);
+        const type = el.dataset.anim;
+        const options = { duration: type === 'move' ? 700 : 450, delay, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'backwards' };
+        if (type === 'grow') el.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { ...options, duration: 600 });
+        else if (type === 'move') el.animate([{ transform: `translate(${el.dataset.dx}px, ${el.dataset.dy}px)` }, { transform: 'translate(0, 0)' }], options);
+        else if (type === 'drop') el.animate([{ opacity: 0, transform: 'translateY(-26px)' }, { opacity: 1, transform: 'translateY(0)' }], options);
+        else if (type === 'pulse') el.animate([{ transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { ...options, duration: 600 });
+        else el.animate([{ opacity: 0 }, { opacity: 1 }], options);
+      });
+    }
+
+    // ---------- Foliensteuerung (Vorlage Inf11-Wiederholungspräsentationen) ----------
+    const slides = [...document.querySelectorAll('.slide')];
+    const presenterMode = new URLSearchParams(location.search).get('presenter') === '1';
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const counter = document.getElementById('counter');
+    let current = 0;
+    let revealed = 0;
+    let presenterWindow = null;
+    const stepCount = index => Math.max(0, ...[...slides[index].querySelectorAll('.reveal-step')].map(item => Number(item.dataset.step)));
+    addEventListener('beforeprint', () => renderConv(slides[1], CONV_TOTAL, false));
+    addEventListener('afterprint', () => show(current, revealed, false));
+    function fit() {
+      const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+      document.documentElement.style.setProperty('--scale', Math.max(0.1, scale));
+    }
+    function sendPresenterState() {
+      if (!presenterMode && presenterWindow && !presenterWindow.closed) {
+        presenterWindow.postMessage({ channel: 'module-presentation', type: 'state', index: current, revealed }, '*');
+      }
+    }
+    function show(index, step = 0, updateHash = true) {
+      const oldIndex = current, oldRevealed = revealed;
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      revealed = Math.max(0, Math.min(stepCount(current), step));
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === current);
+        slide.classList.toggle('solved', i === current && revealed > 0);
+        slide.dataset.revealed = i === current ? revealed : 0;
+        slide.setAttribute('aria-hidden', String(i !== current));
+        slide.querySelectorAll('.reveal-step').forEach(item => {
+          item.setAttribute('aria-hidden', String(!(i === current && Number(item.dataset.step) <= revealed)));
+          item.classList.toggle('revealed', i === current && Number(item.dataset.step) <= revealed);
+        });
+        slide.querySelectorAll('[data-now]').forEach(item => item.classList.toggle('now', i === current && Number(item.dataset.now) === revealed));
+      });
+      const convStep = current === 1 ? revealed : 0;
+      const fresh = updateHash && oldIndex === current && revealed === oldRevealed + 1 && current === 1;
+      if (fresh || convStep !== Number(slides[1].dataset.syncedStep ?? -1)) renderConv(slides[1], convStep, fresh);
+      slides[1].dataset.syncedStep = convStep;
+      counter.value = (current + 1) + ' / ' + slides.length;
+      previous.disabled = current === 0 && revealed === 0;
+      next.disabled = current === slides.length - 1 && revealed === stepCount(current);
+      if (updateHash) history.replaceState(null, '', '#folie-' + (current + 1) + (revealed ? '-schritt-' + revealed : ''));
+      sendPresenterState();
+    }
+    function advance() {
+      if (revealed < stepCount(current)) show(current, revealed + 1);
+      else if (current < slides.length - 1) show(current + 1);
+    }
+    function back() {
+      if (revealed > 0) show(current, revealed - 1);
+      else if (current > 0) show(current - 1, stepCount(current - 1));
+    }
+    function scalePresenterSlides() {
+      document.querySelectorAll('.presenter-stage').forEach(stage => {
+        const slide = stage.querySelector('.slide');
+        if (slide) slide.style.transform = 'scale(' + stage.clientWidth / 1280 + ')';
+      });
+    }
+    function showPresenterSlide(stage, index, step) {
+      if (index >= slides.length) {
+        const empty = document.createElement('div');
+        empty.className = 'presenter-empty';
+        empty.textContent = 'Keine weitere Folie';
+        stage.replaceChildren(empty);
+        return;
+      }
+      const clone = slides[index].cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.add('active');
+      clone.classList.toggle('solved', step > 0);
+      clone.dataset.revealed = step;
+      clone.setAttribute('aria-hidden', 'false');
+      clone.querySelectorAll('.reveal-step').forEach(item => {
+        item.setAttribute('aria-hidden', String(Number(item.dataset.step) > step));
+        item.classList.toggle('revealed', Number(item.dataset.step) <= step);
+      });
+      clone.querySelectorAll('[data-now]').forEach(item => item.classList.toggle('now', Number(item.dataset.now) === step));
+      if (index === 1) renderConv(clone, step, false);
+      stage.replaceChildren(clone);
+      scalePresenterSlides();
+    }
+    if (presenterMode) {
+      document.body.classList.add('presenter-mode');
+      const currentStage = document.getElementById('presenter-current-stage');
+      const nextStage = document.getElementById('presenter-next-stage');
+      const status = document.getElementById('presenter-status');
+      const presenterPrevious = document.getElementById('presenter-previous');
+      const presenterNext = document.getElementById('presenter-next');
+      presenterPrevious.disabled = true;
+      presenterNext.disabled = true;
+      function renderPresenter(index, step) {
+        showPresenterSlide(currentStage, index, step);
+        const total = stepCount(index);
+        if (step < total) showPresenterSlide(nextStage, index, step + 1);
+        else showPresenterSlide(nextStage, index + 1, 0);
+        document.getElementById('presenter-notes').textContent = slides[index].dataset.notes;
+        status.value = 'Folie ' + (index + 1) + ' / ' + slides.length + ' · ' + (step ? 'Lösung' + (total > 1 ? ' ' + step + ' / ' + total : '') : 'Aufgabe');
+        presenterPrevious.disabled = index === 0 && step === 0;
+        presenterNext.disabled = index === slides.length - 1 && step === total;
+      }
+      addEventListener('message', event => {
+        if (event.source !== window.opener || event.data?.channel !== 'module-presentation' || event.data.type !== 'state') return;
+        renderPresenter(event.data.index, event.data.revealed);
+      });
+      presenterPrevious.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'back' }, '*'));
+      presenterNext.addEventListener('click', () => window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command: 'advance' }, '*'));
+      addEventListener('keydown', event => {
+        const command = ['ArrowRight', 'PageDown', ' '].includes(event.key) ? 'advance' : ['ArrowLeft', 'PageUp'].includes(event.key) ? 'back' : null;
+        if (command) {
+          event.preventDefault();
+          window.opener?.postMessage({ channel: 'module-presentation', type: 'command', command }, '*');
+        }
+      });
+      new ResizeObserver(scalePresenterSlides).observe(currentStage);
+      new ResizeObserver(scalePresenterSlides).observe(nextStage);
+      window.opener?.postMessage({ channel: 'module-presentation', type: 'ready' }, '*');
+    } else {
+      previous.addEventListener('click', back);
+      next.addEventListener('click', advance);
+      document.getElementById('open-presenter').addEventListener('click', () => {
+        if (presenterWindow && !presenterWindow.closed) {
+          presenterWindow.focus();
+          sendPresenterState();
+          return;
+        }
+        const presenterUrl = new URL(location.href);
+        presenterUrl.searchParams.set('presenter', '1');
+        presenterUrl.hash = '';
+        presenterWindow = window.open(presenterUrl.href, 'module-presenter', 'width=1400,height=850');
+        if (presenterWindow) presenterWindow.focus();
+      });
+      addEventListener('message', event => {
+        if (event.source !== presenterWindow || event.data?.channel !== 'module-presentation') return;
+        if (event.data.type === 'ready') sendPresenterState();
+        if (event.data.type === 'command' && event.data.command === 'advance') advance();
+        if (event.data.type === 'command' && event.data.command === 'back') back();
+      });
+      addEventListener('keydown', event => {
+        if (event.target.closest('button') && [' ', 'Enter'].includes(event.key)) return;
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); advance(); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); back(); }
+        if (event.key === 'Home') show(0);
+        if (event.key === 'End') show(slides.length - 1, stepCount(slides.length - 1));
+      });
+      addEventListener('hashchange', () => {
+        const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+        if (match) show(Number(match[1]) - 1, Number(match[2] ?? 0), false);
+      });
+      addEventListener('resize', fit);
+      fit();
+      const match = location.hash.match(/^#folie-(\d+)(?:-schritt-(\d+))?$/);
+      show(match ? Number(match[1]) - 1 : 0, match ? Number(match[2] ?? 0) : 0, false);
+    }
+
+</script></body></html>

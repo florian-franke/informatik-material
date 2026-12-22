@@ -1,19 +1,20 @@
 # Aufgabenübersicht Informatik 11
 
-Die eigenständige HTML-Präsentation liegt unter `inf11/inf11-ki.html`.
-Sie enthält die 16 aktuellen Kacheln aus
+Die eigenständige HTML-Präsentation liegt unter `inf11/inf11.html`.
+Sie enthält die 17 aktuellen Kacheln aus
 `../unterricht/faecher/informatik/klasse-11/index.html` in ihrer Reihenfolge,
 zusätzlich das Quiz zu Aufgabe 3a und die Themenfolie Codierung und
 Verschlüsselung. Die Kachel „Sicherungsblätter für die Cryptocastle“ erhält
-je Skriptteil eine eigene Folie. Insgesamt sind es 20 Folien mit 14
+je Skriptteil eine eigene Folie. Insgesamt sind es 22 Folien mit 16
 Lehrercode-Einblendungen.
 
-Stand 29. November 2026: Jeder Teil des Cryptocastle-Skripts hat einen eigenen
+Jeder Teil des Cryptocastle-Skripts hat einen eigenen
 Lehrercode und eine eigene Folie: Teil 1 **M4KW-DTC2**, Teil 2 **M7RZ-DWCP**,
-Teil 3 **M5HQ-DNCM** (Häufigkeitsanalyse). Alle drei Folien
-verweisen auf die Sammelseite. Der frühere Sammelcode
-**M9VT-DRCK** gilt nicht mehr. Die Folie zu Codierung, Aufgabe 1 zeigt
-weiterhin den Code **M6LN-DH2T** des Sicherungsblatts CuV 1.
+Teil 3 **M5HQ-DNCM** (Häufigkeitsanalyse) und Teil 4 **M8VF-DLC7**
+(Zahlensysteme im Burgturm). Die Cryptocastle-Kachel führt zur Sammelseite.
+Der frühere Sammelcode **M9VT-DRCK** gilt nicht mehr. Unter Codierung zeigt
+Aufgabe 1 den Code **M6LN-DH2T** für CuV 1 und Aufgabe 2 „Cäsar-Verschlüsselung
+programmieren“ den Code **M3KT-D8PH** für CuV 2.
 
 Stand 27. Oktober 2026: Aufgabe 6.1 wiederholt Kontrollstrukturen und hat kein
 Sicherungsblatt. Die Perzeptron-Implementierung folgt als Aufgabe 6.2; ihr
@@ -31,7 +32,7 @@ Aufrufe vom Repository-Wurzelordner:
 
 ```powershell
 node presentations/scripts/build-html-presentation.mjs presentations/modules/inf11-ki/presentation.json --overwrite
-node presentations/scripts/test-module-deck.mjs inf11/inf11-ki.html presentations/modules/inf11-ki/presentation.json
+node presentations/scripts/test-module-deck.mjs inf11/inf11.html presentations/modules/inf11-ki/presentation.json
 ```
 
 Für die Browserprüfung werden `CODEX_PRESENTATION_NODE_MODULES` und
