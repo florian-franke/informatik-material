@@ -1,0 +1,336 @@
+{
+  "id": "inf10-prog-aufgabe-6-int-array",
+  "outputHtml": "inf10/2-Programmierung/Wiederholungspräsentationen/Inf10-Lernmodul-6-Int-Array.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/: aufgabe6.html, aufgabe6-spielstand.html, int-array-programme.mjs, spielstand-int-array.mjs, sicherungsblatt-aufgabe-6-loesungen.tex; Schema nach presentations/modules/inf10-prog-aufgabe-1-spielstand/",
+  "solutionReveal": "step-by-step",
+  "inlineCode": true,
+  "slides": [
+    {
+      "kind": "question",
+      "title": "1 · Programm beschreiben",
+      "question": "Beschreibe das Programm Zeile für Zeile. Gib auch die beiden Ausgaben an.",
+      "trains": {
+        "items": [
+          {
+            "name": "tore",
+            "type": "int[]",
+            "cells": [
+              2,
+              0,
+              7,
+              0
+            ]
+          }
+        ],
+        "reveal": "last"
+      },
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          "int[] tore = new int[4];",
+          "tore[0] = 2;",
+          "tore[2] = 5;",
+          "tore[2] = tore[2] + tore[0];",
+          "System.out.println(tore[1]);",
+          "System.out.println(tore[2]);"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          {
+            "text": "Zeile 1: Ein Zug mit vier Wagen entsteht. In jedem steht 0.",
+            "highlightLine": 0
+          },
+          {
+            "text": "Zeile 2: 2 kommt in Wagen 0.",
+            "highlightLine": 1
+          },
+          {
+            "text": "Zeile 3: 5 kommt in Wagen 2.",
+            "highlightLine": 2
+          },
+          {
+            "text": "Zeile 4: Zuerst wird 5 + 2 = 7 gerechnet. 7 ersetzt die 5.",
+            "highlightLine": 3
+          },
+          {
+            "text": "Zeile 5: Ausgabe `0`. Wagen 1 ist noch unverändert.",
+            "highlightLine": 4
+          },
+          {
+            "text": "Zeile 6: Ausgabe `7`.",
+            "highlightLine": 5
+          }
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "2 · Lücken ergänzen",
+      "lead": "Im Array `regen` steht die Regenmenge von vier Tagen in mm.",
+      "question": "Ergänze die Lücken so, dass das Programm den Durchschnitt als Kommazahl ausgibt.",
+      "trains": {
+        "items": [
+          {
+            "name": "regen",
+            "type": "int[]",
+            "cells": [
+              3,
+              0,
+              8,
+              2
+            ]
+          }
+        ]
+      },
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "int summe = 0;",
+          [
+            "for (int i = 0; i < ",
+            {
+              "answer": "regen.length"
+            },
+            "; i++) {"
+          ],
+          [
+            "    summe = summe + ",
+            {
+              "answer": "regen[i]"
+            },
+            ";"
+          ],
+          "}",
+          [
+            {
+              "answer": "double"
+            },
+            " durchschnitt = ",
+            {
+              "answer": "1.0"
+            },
+            " * summe / ",
+            {
+              "answer": "regen.length"
+            },
+            ";"
+          ],
+          "System.out.println(durchschnitt);"
+        ]
+      },
+      "solution": {
+        "kind": "code-fill",
+        "note": "Ausgabe: `3.25`. Ohne `1.0 *` teilt Java ganzzahlig: 13 / 4 ergibt dann 3."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "3 · Bestzeit finden",
+      "lead": "Im Array `zeiten` stehen Laufzeiten in Sekunden.",
+      "question": "Schreibe Code, der die kürzeste Zeit bestimmt und nach der Schleife ausgibt.",
+      "trains": {
+        "items": [
+          {
+            "name": "zeiten",
+            "type": "int[]",
+            "cells": [
+              14,
+              12,
+              17,
+              11,
+              15
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "int min = zeiten[0];",
+          "for (int i = 0; i < zeiten.length; i++) {",
+          "    if (zeiten[i] < min) { min = zeiten[i]; }",
+          "}",
+          "System.out.println(\"Bestzeit: \" + min + \" s\");"
+        ],
+        "note": "Ausgabe: `Bestzeit: 11 s`. Der Startwert kommt aus Wagen 0. Mit `int min = 0;` bliebe es bei 0, weil keine Zeit kleiner ist."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "4 · Spielstand: Ablauf beschreiben",
+      "question": "Beschreibe den Ablauf des Programms und gib die Ausgabe an.",
+      "trains": {
+        "items": [
+          {
+            "name": "namen",
+            "type": "String[]",
+            "cells": [
+              "Mia",
+              "Ben",
+              "Ali",
+              "Lea"
+            ]
+          },
+          {
+            "name": "punkte",
+            "type": "int[]",
+            "cells": [
+              130,
+              150,
+              110,
+              135
+            ]
+          }
+        ]
+      },
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          "int bestePunkte = punkte[0];",
+          "int besterIndex = 0;",
+          "for (int i = 0; i < punkte.length; i++) {",
+          "    if (punkte[i] > bestePunkte) {",
+          "        bestePunkte = punkte[i];",
+          "        besterIndex = i;",
+          "    }",
+          "}",
+          "System.out.println(\"Sieger: \" + namen[besterIndex]);"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          {
+            "text": "Zeile 1 und 2: Start mit Wagen 0, also 130 Punkte und Index 0.",
+            "highlightLine": 0
+          },
+          {
+            "text": "Zeile 4: Jede Punktzahl wird mit der bisher besten verglichen.",
+            "highlightLine": 3
+          },
+          {
+            "text": "Zeile 5 und 6: Nur 150 ist größer. Gemerkt werden 150 und Index 1.",
+            "highlightLine": 4
+          },
+          {
+            "text": "Zeile 9: `namen[1]` ist Ben. Ausgabe: `Sieger: Ben`.",
+            "highlightLine": 8
+          }
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "5 · Spielstand: Lücken ergänzen",
+      "question": "Ergänze die Lücken so, dass das Programm alle Spieler ausgibt, die mehr Punkte als der Highscore haben.",
+      "trains": {
+        "items": [
+          {
+            "name": "namen",
+            "type": "String[]",
+            "cells": [
+              "Mia",
+              "Ben",
+              "Ali",
+              "Lea"
+            ]
+          },
+          {
+            "name": "punkte",
+            "type": "int[]",
+            "cells": [
+              130,
+              150,
+              110,
+              135
+            ]
+          }
+        ]
+      },
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          [
+            {
+              "answer": "int"
+            },
+            " highscore = 130;"
+          ],
+          "for (int i = 0; i < namen.length; i++) {",
+          [
+            "    if (",
+            {
+              "answer": "punkte[i]"
+            },
+            " ",
+            {
+              "answer": ">"
+            },
+            " highscore) {"
+          ],
+          [
+            "        System.out.println(",
+            {
+              "answer": "namen[i]"
+            },
+            " + \": \" + punkte[i]);"
+          ],
+          "    }",
+          "}"
+        ]
+      },
+      "solution": {
+        "kind": "code-fill",
+        "note": "Ausgabe: `Ben: 150` und `Lea: 135`. Mit `>=` käme auch Mia mit genau 130 Punkten dazu. Gleicher Index heißt gleicher Spieler."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "6 · Spielstand: Zwei Arrays",
+      "question": "Schreibe ein Programm, das beide Züge als Arrays anlegt und mit einer Schleife alle Spieler ausgibt. Die erste Zeile lautet `Mia: 80 Punkte`.",
+      "trains": {
+        "items": [
+          {
+            "name": "namen",
+            "type": "String[]",
+            "cells": [
+              "Mia",
+              "Ben",
+              "Ali"
+            ]
+          },
+          {
+            "name": "punkte",
+            "type": "int[]",
+            "cells": [
+              80,
+              125,
+              95
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "String[] namen = {\"Mia\", \"Ben\", \"Ali\"};",
+          "int[] punkte = {80, 125, 95};",
+          "for (int i = 0; i < namen.length; i++) {",
+          "    System.out.println(namen[i] + \": \" + punkte[i] + \" Punkte\");",
+          "}"
+        ],
+        "note": "Eine Schleife mit einem `i` reicht für beide Arrays. Stehen die Punkte in falscher Reihenfolge, meldet Java keinen Fehler."
+      }
+    }
+  ]
+}

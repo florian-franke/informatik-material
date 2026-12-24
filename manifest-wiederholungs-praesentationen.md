@@ -194,6 +194,9 @@ die letzte Folie, ist `Weiter` bereits beim Öffnen deaktiviert.
   Lückencode verwendet `solution.kind: "code-fill"`; die Codezeilen enthalten
   dann Lücken `{ "answer": "…" }`, die einzeln in Leserichtung erscheinen.
   Beispiel: `presentations/modules/inf10-prog-aufgabe-1-spielstand/`.
+- Arrays in Java-Aufgaben erscheinen mit `trains` als Zug wie in den
+  Lernmodulen; der Endzustand kann mit `reveal: "last"` als letzter Klick
+  folgen. Beispiel: `presentations/modules/inf10-prog-aufgabe-5-string-array/`.
 - Struktogramme zu Java-Code stehen mit `context.struktogram` neben dem Code,
   mit `context.kind: "struktogram"` allein als Aufgabe oder mit
   `solution.kind: "struktogram"` und `notation: "java"` als schrittweise

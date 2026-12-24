@@ -1,0 +1,31 @@
+/* Scoped to this deck by the module builder. Coordinates use the 1280 × 720 canvas. */
+/* Folien über data-folie, damit das Layout auch in der Referentenansicht gilt. */
+.slide.question-slide .question-text { top: 90px; left: 60px; right: 60px; font-size: 31px; }
+.slide.question-slide .question-lead { margin-bottom: 8px; font-size: 26px; }
+/* Beschreiben: Code links, rechts Zug und darunter die Lösung. */
+.slide.with-code-context .code-context { top: 190px; width: 640px; padding: 14px 18px; font-size: 22px; }
+.slide.with-code-context .question-solution { top: 190px; left: 716px; font-size: 23px; }
+.slide.with-code-context .question-solution li + li { margin-top: 8px; }
+.slide.with-code-context .train-figure { left: 716px; top: 190px; }
+/* Lücken und Schreiben: Zug unter dem Auftrag, darunter Code oder Lösung. */
+.slide.with-code-fill .train-figure, .slide.with-code-solution .train-figure { left: 60px; top: 216px; }
+.slide.with-code-fill .code-fill-context { top: 322px; }
+.slide.with-code-fill .code-fill-context .code-context { width: auto; font-size: 25px; line-height: 1.5; }
+.slide.with-code-fill .code-fill-note { margin-top: 14px; font-size: 25px; }
+.slide.with-code-solution .question-solution { left: 60px; right: 60px; top: 322px; }
+.slide.with-code-solution .code-solution { font-size: 26px; }
+/* Aufgabe 1: Der Zug erscheint als letzter Klick unter der Lösung. */
+.slide.question-slide[data-folie="1"] .train-figure { top: 596px; }
+/* Aufgabe 4: lange Ausgabezeile links, zwei Züge und Lösung rechts. */
+.slide.question-slide[data-folie="4"] .code-context { top: 164px; width: 664px; padding: 14px; font-size: 20px; line-height: 1.6; }
+.slide.question-slide[data-folie="4"] .question-solution { top: 362px; left: 742px; }
+.slide.question-slide[data-folie="4"] .train-figure { top: 164px; left: 742px; }
+/* Aufgabe 5 und 6: zwei Züge übereinander, darunter etwas kleinerer Code. */
+.slide.question-slide[data-folie="5"] .train-figure, .slide.question-slide[data-folie="6"] .train-figure { top: 178px; }
+.slide.question-slide[data-folie="5"] .code-fill-context { top: 378px; }
+.slide.question-slide[data-folie="5"] .code-fill-context .code-context { padding: 12px 24px; font-size: 22px; line-height: 1.42; }
+.slide.question-slide[data-folie="5"] .code-fill-note { margin-top: 10px; font-size: 24px; }
+.slide.question-slide[data-folie="6"] .question-solution { top: 378px; padding-top: 12px; padding-bottom: 12px; }
+.slide.question-slide[data-folie="6"] .question-solution h2 { margin-bottom: 6px; }
+.slide.question-slide[data-folie="6"] .code-solution { font-size: 24px; }
+.slide.question-slide[data-folie="6"] .code-note { margin-top: 10px; font-size: 24px; }

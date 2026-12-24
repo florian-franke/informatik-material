@@ -1,0 +1,310 @@
+{
+  "id": "inf10-prog-aufgabe-5-string-array",
+  "outputHtml": "inf10/2-Programmierung/Wiederholungspräsentationen/Inf10-Lernmodul-5-String-Array.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/: aufgabe5.html, aufgabe5-spielstand.html, array-zug.mjs, spielstand-array.mjs, sicherungsblatt-aufgabe-5-loesungen.tex; Schema nach presentations/modules/inf10-prog-aufgabe-1-spielstand/",
+  "solutionReveal": "step-by-step",
+  "inlineCode": true,
+  "slides": [
+    {
+      "kind": "question",
+      "title": "1 · Programm beschreiben",
+      "question": "Beschreibe das Programm Zeile für Zeile. Gib auch die beiden Ausgaben an.",
+      "trains": {
+        "items": [
+          {
+            "name": "tiere",
+            "type": "String[]",
+            "cells": [
+              "Katze",
+              null,
+              null,
+              "Igel"
+            ]
+          }
+        ],
+        "reveal": "last"
+      },
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          "String[] tiere = new String[4];",
+          "tiere[0] = \"Hund\";",
+          "tiere[3] = \"Igel\";",
+          "tiere[0] = \"Katze\";",
+          "System.out.println(tiere[0]);",
+          "System.out.println(tiere.length);"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          {
+            "text": "Zeile 1: Ein Zug mit vier leeren Wagen entsteht. In jedem steht `null`.",
+            "highlightLine": 0
+          },
+          {
+            "text": "Zeile 2: `\"Hund\"` kommt in Wagen 0.",
+            "highlightLine": 1
+          },
+          {
+            "text": "Zeile 3: `\"Igel\"` kommt in Wagen 3, den letzten.",
+            "highlightLine": 2
+          },
+          {
+            "text": "Zeile 4: `\"Katze\"` ersetzt `\"Hund\"`.",
+            "highlightLine": 3
+          },
+          {
+            "text": "Zeile 5: Ausgabe `Katze`.",
+            "highlightLine": 4
+          },
+          {
+            "text": "Zeile 6: Ausgabe `4`. Leere Wagen zählen mit.",
+            "highlightLine": 5
+          }
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "2 · Lücken ergänzen",
+      "question": "Ergänze die Lücken so, dass das Programm alle Städte der Reihe nach und danach noch einmal die letzte Stadt ausgibt.",
+      "trains": {
+        "items": [
+          {
+            "name": "halte",
+            "type": "String[]",
+            "cells": [
+              "Ulm",
+              "Hof",
+              "Bonn",
+              "Kiel"
+            ]
+          }
+        ]
+      },
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          [
+            "for (int i = ",
+            {
+              "answer": "0"
+            },
+            "; i < ",
+            {
+              "answer": "halte.length"
+            },
+            "; ",
+            {
+              "answer": "i++"
+            },
+            ") {"
+          ],
+          [
+            "    System.out.println(\"Halt: \" + ",
+            {
+              "answer": "halte[i]"
+            },
+            ");"
+          ],
+          "}",
+          [
+            "System.out.println(\"Ziel: \" + halte[",
+            {
+              "answer": "halte.length - 1"
+            },
+            "]);"
+          ]
+        ]
+      },
+      "solution": {
+        "kind": "code-fill",
+        "note": "Letzte Ausgabe: `Ziel: Kiel`. Der letzte Index ist 3, die Länge ist 4. Mit `i <= halte.length` bricht das Programm bei `halte[4]` mit einer Fehlermeldung ab."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "3 · Wagen zählen",
+      "question": "Schreibe Code, der im vorhandenen Array `farben` die Wagen mit der Ladung `\"rot\"` zählt und die Anzahl nach der Schleife ausgibt.",
+      "trains": {
+        "items": [
+          {
+            "name": "farben",
+            "type": "String[]",
+            "cells": [
+              "rot",
+              "blau",
+              "rot",
+              "grün",
+              "rot"
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "int anzahl = 0;",
+          "for (int i = 0; i < farben.length; i++) {",
+          "    if (farben[i] == \"rot\") { anzahl++; }",
+          "}",
+          "System.out.println(\"Anzahl: \" + anzahl);"
+        ],
+        "note": "Ausgabe: `Anzahl: 3`. `anzahl` startet vor der Schleife bei 0 und wächst nur bei einem Treffer."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "4 · Spielstand: Suche beschreiben",
+      "question": "Beschreibe den Ablauf der Suche und gib die Ausgabe an.",
+      "trains": {
+        "items": [
+          {
+            "name": "namen",
+            "type": "String[]",
+            "cells": [
+              "Mia",
+              "Ali",
+              "Ben",
+              "Lea"
+            ]
+          }
+        ]
+      },
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          "String gesucht = \"Ben\";",
+          "int position = -1;",
+          "for (int i = 0; i < namen.length; i++) {",
+          "    if (namen[i] == gesucht) {",
+          "        position = i;",
+          "    }",
+          "}",
+          "System.out.println(\"Position: \" + position);"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          {
+            "text": "Zeile 2: -1 heißt „noch nicht gefunden“.",
+            "highlightLine": 1
+          },
+          {
+            "text": "Zeile 3: `i` läuft von 0 bis 3 durch alle Wagen.",
+            "highlightLine": 2
+          },
+          {
+            "text": "Zeile 4: Jeder Name wird mit `\"Ben\"` verglichen.",
+            "highlightLine": 3
+          },
+          {
+            "text": "Zeile 5: Nur bei `i = 2` ist der Vergleich `true`. `position` merkt sich die 2.",
+            "highlightLine": 4
+          },
+          {
+            "text": "Zeile 8: Ausgabe `Position: 2`. Ohne Treffer bliebe es bei -1.",
+            "highlightLine": 7
+          }
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "5 · Spielstand: Lücken ergänzen",
+      "lead": "Gesucht wurde Mia. In `position` steht der gefundene Index oder -1.",
+      "question": "Ergänze die Lücken so, dass das Programm das Ergebnis der Suche für beide Fälle richtig ausgibt.",
+      "trains": {
+        "items": [
+          {
+            "name": "namen",
+            "type": "String[]",
+            "cells": [
+              "Mia",
+              "Ali",
+              "Ben",
+              "Lea"
+            ]
+          }
+        ]
+      },
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          [
+            "if (",
+            {
+              "answer": "position >= 0"
+            },
+            ") {"
+          ],
+          [
+            "    System.out.println(gesucht + \" fährt in Wagen \" + ",
+            {
+              "answer": "position"
+            },
+            " + \".\");"
+          ],
+          [
+            "} ",
+            {
+              "answer": "else"
+            },
+            " {"
+          ],
+          [
+            "    System.out.println(",
+            {
+              "answer": "gesucht"
+            },
+            " + \" fährt nicht mit.\");"
+          ],
+          "}"
+        ]
+      },
+      "solution": {
+        "kind": "code-fill",
+        "note": "Ausgabe: `Mia fährt in Wagen 0.` Mit `position > 0` würde Mia als nicht gefunden gelten, denn 0 ist ein gültiger Index. Gleichwertig: `position != -1`."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "6 · Spielstand: Rangliste ausgeben",
+      "lead": "Im Array `namen` stehen die Spieler schon in der Reihenfolge der Rangliste.",
+      "question": "Schreibe eine for-Schleife, die alle Spieler mit ihrem Platz ausgibt. Die erste Zeile lautet `Platz 1: Ali`.",
+      "trains": {
+        "items": [
+          {
+            "name": "namen",
+            "type": "String[]",
+            "cells": [
+              "Ali",
+              "Mia",
+              "Ben"
+            ]
+          }
+        ]
+      },
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "for (int i = 0; i < namen.length; i++) {",
+          "    int platz = i + 1;",
+          "    System.out.println(\"Platz \" + platz + \": \" + namen[i]);",
+          "}"
+        ],
+        "note": "Der Index beginnt bei 0, der Platz bei 1. Auf den Wagen greift deshalb `namen[i]` zu, nicht `namen[platz]`."
+      }
+    }
+  ]
+}

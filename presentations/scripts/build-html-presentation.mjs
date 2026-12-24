@@ -5,6 +5,7 @@ import { renderDataFlow } from './data-flow-diagram.mjs';
 import { renderStruktogram, renderCodeStruktogram, codeStruktogramStyles, codeStruktogramLoopStyles, codeStruktogramForStyles } from './struktogram.mjs';
 import { renderRelationships, renderRecursiveRelationship, relationshipStyles } from './relationship-diagram.mjs';
 import { renderParticleMixing, shiftSteps, particleMixingStyles, particleMixingScript } from './particle-mixing.mjs';
+import { renderTrains, trainStyles } from './array-train.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const workspaceDir = path.resolve(scriptDir, '../..');
@@ -44,7 +45,7 @@ const richText = value => manifest.inlineCode
   : escapeHtml(value);
 
 // Java-Hervorhebung für context/solution.kind "code" und codeColumns in Ausfülltabellen.
-const javaKeywords = new Set(['int', 'double', 'String', 'boolean', 'true', 'false', 'if', 'else', 'while', 'for']);
+const javaKeywords = new Set(['int', 'double', 'String', 'boolean', 'true', 'false', 'if', 'else', 'while', 'for', 'new', 'void', 'return']);
 function highlightJava(line) {
   return String(line).split(/("(?:[^"\\]|\\.)*"|\/\/.*$|\b[A-Za-z_]\w*(?:\.\w+)*\b|\b\d+(?:\.\d+)?\b)/).map((part, index) => {
     if (index % 2 === 0) return escapeHtml(part);
@@ -672,6 +673,13 @@ async function renderSlide(slide, index) {
         ? `<div class="question-solution reveal-step" data-step="2"><h2>Lösung</h2>${shiftSteps(solutionHtml, 1)}</div>`
         : `<div class="question-solution reveal-step" data-step="1"><h2>${conditionalRule ? 'Struktogramm' : 'Lösung'}</h2>${solutionHtml}</div>`;
     }
+    // Optional (slide.trains): Arrays als Zug, sofort sichtbar oder mit reveal "last" als letzter Klick.
+    if (slide.trains !== undefined) {
+      const lastStep = Math.max(0, ...[...content.matchAll(/data-step="(\d+)"/g)].map(match => Number(match[1])));
+      if (slide.trains?.reveal === 'last' && !hasSolution) throw new Error(`Folie ${index + 1}: Spätes Zugbild benötigt eine Lösung`);
+      content += renderTrains(slide.trains, index + 1, escapeHtml, lastStep + 1);
+      slideClass += ` with-trains${slide.trains.items.length === 2 ? ' with-two-trains' : ''}`;
+    }
   } else if (slide.kind === 'link-summary') {
     for (const link of [slide.link, slide.additionalLink]) {
       if (!link || typeof link.text !== 'string' || !link.text.trim() || new URL(link.url).protocol !== 'https:') {
@@ -1181,7 +1189,7 @@ const html = `<!doctype html>
     .class-box { display: grid; place-items: center; width: 255px; height: 105px; border: 3px solid #193653; background: #f5faff; font-weight: bold; text-align: center; }
     .class-relation { display: flex; align-items: center; justify-content: space-between; width: 250px; height: 3px; background: #193653; }
     .class-relation span { position: relative; top: -23px; background: #fff; padding: 0 5px; font-size: 29px; }
-${manifest.slides.some(slide => slide.solution?.kind === 'relationships' || slide.kind === 'relationship-summary') ? relationshipStyles : ''}${manifest.slides.some(slide => slide.context?.kind === 'schemas' || slide.solution?.kind === 'schemas' || slide.diagram?.kind === 'pair') ? schemaCardStyles : ''}${manifest.slides.some(slide => slide.context?.kind === 'sql' && slide.context.tables !== undefined) ? sqlTableStyles : ''}${usesCode ? codeStyles : ''}${usesCodeFill ? codeFillStyles : ''}${usesCards ? cardStyles : ''}${slidesHtml.includes('class="card-strike"') ? cardStrikeStyles : ''}${slidesHtml.includes('class="card-bottom-note ') ? cardBottomNoteStyles : ''}${slidesHtml.includes('class="code-struktogram"') ? codeStruktogramStyles : ''}${/cs-while|cs-loop-branch|code-struktogram-result|with-code-struktogram-question/.test(slidesHtml) ? codeStruktogramLoopStyles : ''}${/cs-change-branch|cs-for-cond/.test(slidesHtml) ? codeStruktogramForStyles : ''}${slidesHtml.includes('fill-table-code') ? fillTableCodeStyles : ''}${slidesHtml.includes('class="image-context"') ? imageContextStyles : ''}${slidesHtml.includes('class="solution-columns"') ? columnSolutionStyles : ''}${slidesHtml.includes('class="lead-mark"') ? leadMarkStyles : ''}${slidesHtml.includes('class="particle-mixing"') ? particleMixingStyles : ''}
+${manifest.slides.some(slide => slide.solution?.kind === 'relationships' || slide.kind === 'relationship-summary') ? relationshipStyles : ''}${manifest.slides.some(slide => slide.context?.kind === 'schemas' || slide.solution?.kind === 'schemas' || slide.diagram?.kind === 'pair') ? schemaCardStyles : ''}${manifest.slides.some(slide => slide.context?.kind === 'sql' && slide.context.tables !== undefined) ? sqlTableStyles : ''}${usesCode ? codeStyles : ''}${usesCodeFill ? codeFillStyles : ''}${slidesHtml.includes('class="train-figure') ? trainStyles : ''}${usesCards ? cardStyles : ''}${slidesHtml.includes('class="card-strike"') ? cardStrikeStyles : ''}${slidesHtml.includes('class="card-bottom-note ') ? cardBottomNoteStyles : ''}${slidesHtml.includes('class="code-struktogram"') ? codeStruktogramStyles : ''}${/cs-while|cs-loop-branch|code-struktogram-result|with-code-struktogram-question/.test(slidesHtml) ? codeStruktogramLoopStyles : ''}${/cs-change-branch|cs-for-cond/.test(slidesHtml) ? codeStruktogramForStyles : ''}${slidesHtml.includes('fill-table-code') ? fillTableCodeStyles : ''}${slidesHtml.includes('class="image-context"') ? imageContextStyles : ''}${slidesHtml.includes('class="solution-columns"') ? columnSolutionStyles : ''}${slidesHtml.includes('class="lead-mark"') ? leadMarkStyles : ''}${slidesHtml.includes('class="particle-mixing"') ? particleMixingStyles : ''}
     .sequence-line { position: absolute; left: 66px; right: 66px; top: 430px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: Arial, sans-serif; }
     .sequence-item { display: flex; align-items: center; justify-content: center; gap: 12px; width: 330px; height: 135px; padding: 16px; border: 2px solid #000; background: #fff; font-size: 30px; text-align: center; white-space: nowrap; }
     .sequence-item.current { border: 6px solid #2e62ed; font-weight: bold; }

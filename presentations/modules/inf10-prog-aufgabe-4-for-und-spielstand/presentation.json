@@ -1,0 +1,241 @@
+{
+  "id": "inf10-prog-aufgabe-4-for-und-spielstand",
+  "outputHtml": "inf10/2-Programmierung/Wiederholungspräsentationen/Inf10-Lernmodul-4-For-und-Spielstand.html",
+  "sourcePresentation": "../unterricht/faecher/informatik/klasse-10/2-Modellierung-und-Programmierung-Online-IDE/: aufgabe4.html, aufgabe4-spielstand.html, spielstand-for.mjs, sicherungsblatt-aufgabe-4-loesungen.tex; Schema nach presentations/modules/inf10-prog-aufgabe-1-spielstand/",
+  "solutionReveal": "step-by-step",
+  "inlineCode": true,
+  "slides": [
+    {
+      "kind": "question",
+      "title": "1 · Programm beschreiben",
+      "question": "Beschreibe den Ablauf des Programms. Gib auch die Zahl der Durchläufe und die Ausgabe an.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          "int anzahl = 0;",
+          "for (int i = 3; i <= 15; i = i + 4) {",
+          "    anzahl++;",
+          "}",
+          "System.out.println(\"Anzahl: \" + anzahl);"
+        ],
+        "struktogram": [
+          "anzahl = 0",
+          "i = 3",
+          {
+            "while": "i <= 15",
+            "body": [
+              "anzahl = anzahl + 1"
+            ],
+            "change": "i = i + 4"
+          },
+          "gib \"Anzahl: \" + anzahl aus"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          {
+            "text": "Zeile 1: `anzahl` startet vor der Schleife bei 0.",
+            "highlightLine": 0
+          },
+          {
+            "text": "Zeile 2: `i` startet bei 3 und wird nach jedem Durchlauf um 4 größer. Die Schleife läuft, solange `i <= 15` ist.",
+            "highlightLine": 1
+          },
+          {
+            "text": "Zeile 3: Der Rumpf läuft für 3, 7, 11 und 15, also viermal. Jedes Mal wird `anzahl` um 1 größer.",
+            "highlightLine": 2
+          },
+          {
+            "text": "Zeile 5: Bei `i = 19` endet die Schleife. Ausgabe: `Anzahl: 4`.",
+            "highlightLine": 4
+          }
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "2 · Lücken ergänzen",
+      "lead": "Ein Handyakku ist zu 100 % geladen und verliert jede Stunde 15 %.",
+      "question": "Ergänze die Lücken so, dass der Code zum Struktogramm passt.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          [
+            {
+              "answer": "for"
+            },
+            " (int akku = 100; akku ",
+            {
+              "answer": ">"
+            },
+            " 20; ",
+            {
+              "answer": "akku = akku - 15"
+            },
+            ") {"
+          ],
+          [
+            "    System.out.println(",
+            {
+              "answer": "akku"
+            },
+            ");"
+          ],
+          "}",
+          "System.out.println(\"Bitte laden!\");"
+        ],
+        "struktogram": [
+          "akku = 100",
+          {
+            "while": "akku größer als 20",
+            "body": [
+              "akku ausgeben"
+            ],
+            "change": "akku um 15 verkleinern"
+          },
+          "gib \"Bitte laden!\" aus"
+        ]
+      },
+      "solution": {
+        "kind": "code-fill",
+        "note": "Ausgabe: `100`, `85`, `70`, `55`, `40`, `25`, danach `Bitte laden!`. Bei `akku = 10` ergibt `akku > 20` `false`."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "3 · Vielfache addieren",
+      "question": "Schreibe ein Programm, das mit einer for-Schleife die Zahlen 5, 10, 15, …, 50 addiert und die Summe nach der Schleife ausgibt.",
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "int summe = 0;",
+          "for (int i = 5; i <= 50; i = i + 5) {",
+          "    summe = summe + i;",
+          "}",
+          "System.out.println(\"Summe: \" + summe);"
+        ],
+        "note": "Ausgabe: `Summe: 275`. Der Rumpf läuft zehnmal. Mit `i < 50` würde die 50 fehlen."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "4 · Spielstand: Ablauf beschreiben",
+      "lead": "Mia spielt fünf Runden. In `p` stehen nacheinander 50, 80, 90, 80 und 50 Punkte.",
+      "question": "Beschreibe den Ablauf des Programms und gib die Ausgabe an.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lineNumbers": true,
+        "lines": [
+          "int bestePunkte = 0;",
+          "int besteRunde = 0;",
+          "for (int runde = 1; runde <= 5; runde++) {",
+          "    int p = 90 - 10 * (runde - 3) * (runde - 3);",
+          "    if (p > bestePunkte) {",
+          "        bestePunkte = p;",
+          "        besteRunde = runde;",
+          "    }",
+          "}",
+          "System.out.println(\"Beste Runde: \" + besteRunde);"
+        ]
+      },
+      "solution": {
+        "kind": "bullets",
+        "items": [
+          {
+            "text": "Zeile 1 und 2: Beide Merkvariablen starten vor der Schleife bei 0.",
+            "highlightLine": 0
+          },
+          {
+            "text": "Zeile 5: Jede Punktzahl wird mit der bisher besten verglichen.",
+            "highlightLine": 4
+          },
+          {
+            "text": "Zeile 6 und 7: Nur in den Runden 1, 2 und 3 ist `p` größer. Dann werden Punkte und Runde gemerkt.",
+            "highlightLine": 5
+          },
+          {
+            "text": "Zeile 10: Gemerkt sind 90 Punkte aus Runde 3. Ausgabe: `Beste Runde: 3`.",
+            "highlightLine": 9
+          }
+        ]
+      }
+    },
+    {
+      "kind": "question",
+      "title": "5 · Spielstand: Lücken ergänzen",
+      "lead": "Ali spielt acht Runden. Seine Punkte in einer Runde stehen in `p`.",
+      "question": "Ergänze die Lücken so, dass das Programm alle Punkte addiert und die Runden mit mehr als 100 Punkten zählt.",
+      "context": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "int summe = 0;",
+          [
+            "int anzahl = ",
+            {
+              "answer": "0"
+            },
+            ";"
+          ],
+          [
+            "for (int runde = 1; runde ",
+            {
+              "answer": "<="
+            },
+            " 8; runde++) {"
+          ],
+          "    int p = 80 + 5 * runde;",
+          [
+            "    summe = ",
+            {
+              "answer": "summe + p"
+            },
+            ";"
+          ],
+          [
+            "    if (",
+            {
+              "answer": "p > 100"
+            },
+            ") { ",
+            {
+              "answer": "anzahl++"
+            },
+            "; }"
+          ],
+          "}",
+          "System.out.println(\"Punkte: \" + summe + \", über 100: \" + anzahl);"
+        ]
+      },
+      "solution": {
+        "kind": "code-fill",
+        "note": "Ausgabe: `Punkte: 820, über 100: 4`. Mit `summe = p;` bliebe nur die letzte Runde übrig: 120 Punkte."
+      }
+    },
+    {
+      "kind": "question",
+      "title": "6 · Spielstand: Höchste Punktzahl",
+      "lead": "Ben spielt acht Runden. Seine Punkte in Runde `runde` berechnet `int p = 25 * runde - 3 * runde * runde;`.",
+      "question": "Schreibe ein Programm mit einer for-Schleife, das Bens höchste Punktzahl in `bestePunkte` speichert und danach ausgibt.",
+      "solution": {
+        "kind": "code",
+        "language": "java",
+        "lines": [
+          "int bestePunkte = 0;",
+          "for (int runde = 1; runde <= 8; runde++) {",
+          "    int p = 25 * runde - 3 * runde * runde;",
+          "    if (p > bestePunkte) { bestePunkte = p; }",
+          "}",
+          "System.out.println(\"Beste Punktzahl: \" + bestePunkte);"
+        ],
+        "note": "Ausgabe: `Beste Punktzahl: 52`. Verglichen wird immer mit dem bisher besten Wert. Der Start mit 0 passt, weil alle Punktzahlen positiv sind."
+      }
+    }
+  ]
+}

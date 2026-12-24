@@ -1,0 +1,28 @@
+/* Scoped to this deck by the module builder. Coordinates use the 1280 × 720 canvas. */
+/* Folien über data-folie, damit das Layout auch in der Referentenansicht gilt. */
+.slide.question-slide .question-text { top: 90px; left: 60px; right: 60px; font-size: 31px; }
+.slide.question-slide .question-lead { margin-bottom: 8px; font-size: 26px; }
+/* Beschreiben: Code links, rechts Zug und darunter die Lösung. */
+.slide.with-code-context .code-context { top: 190px; width: 640px; padding: 14px 18px; font-size: 22px; }
+.slide.with-code-context .question-solution { top: 190px; left: 716px; font-size: 23px; }
+.slide.with-code-context .question-solution li + li { margin-top: 8px; }
+.slide.with-code-context .train-figure { left: 716px; top: 190px; }
+/* Lücken und Schreiben: Zug unter dem Auftrag, darunter Code oder Lösung. */
+.slide.with-code-fill .train-figure, .slide.with-code-solution .train-figure { left: 60px; top: 216px; }
+.slide.with-code-fill .code-fill-context { top: 322px; }
+.slide.with-code-fill .code-fill-context .code-context { width: auto; font-size: 25px; line-height: 1.5; }
+.slide.with-code-fill .code-fill-note { margin-top: 14px; font-size: 25px; }
+.slide.with-code-solution .question-solution { left: 60px; right: 60px; top: 322px; }
+.slide.with-code-solution .code-solution { font-size: 26px; }
+/* Aufgabe 2: neun Codezeilen ohne Zug. */
+.slide.question-slide[data-folie="2"] .code-fill-context { top: 184px; }
+/* Aufgabe 3 und 6: Lösung ohne Zug direkt unter dem Auftrag. */
+.slide.question-slide[data-folie="3"] .question-solution { top: 230px; }
+.slide.question-slide[data-folie="6"] .question-solution { top: 270px; }
+/* Aufgabe 4: zwölf Codezeilen links, Lösung unter dem Zug. */
+.slide.question-slide[data-folie="4"] .question-solution { top: 296px; }
+/* Aufgabe 5: Zug, neun Codezeilen und Hinweis. */
+.slide.question-slide[data-folie="5"] .train-figure { top: 178px; }
+.slide.question-slide[data-folie="5"] .code-fill-context { top: 282px; }
+.slide.question-slide[data-folie="5"] .code-fill-context .code-context { padding: 12px 24px; font-size: 23px; line-height: 1.4; }
+.slide.question-slide[data-folie="5"] .code-fill-note { margin-top: 10px; font-size: 24px; }
